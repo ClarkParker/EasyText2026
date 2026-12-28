@@ -128,7 +128,10 @@ What the script has to work around (all verified on 5.2.0):
 
 ## Target version
 
-Blender 5.2 LTS, Python 3.13. API specifics that the builder relies on:
+Blender 5.2 LTS, Python 3.13. Checked on Blender 5.3.1 as well (bpy wheel, 2026-12-28): the 5.2-built assets load,
+smoke and verify give identical numbers, and a rebuild with 5.3.1 differs only by the new "Preserve Normals" input
+of Realize Instances (default off, same result). Files saved by 5.3 do not open in 5.2, so keep 5.2 copies of the
+.blend files when testing in 5.3. The build and CI stay pinned to bpy 5.2.0. API specifics that the builder relies on:
 `tree.interface.new_socket/new_panel` (4.0), nested panels (4.4), panel toggles (4.5),
 `default_input` on sockets (4.1), font socket (5.1), modifier properties via `modifier.properties` (5.2).
 

@@ -51,9 +51,10 @@ server does not start. Alternative without Claude Code: Claude Desktop → Custo
 A **cloud** session cannot use any of this: the bridge would run in the cloud container and its localhost is not
 the PC. There, `tools/report.py` run inside Blender gives the same facts as text.
 
-Note: the owner's screenshot shows the extension under `...\Blender\5.3\extensions\...`, i.e. that Blender is
-5.3, not the 5.2.0 LTS the assets were built with. The assets and the add-on (min 5.2.0) load in 5.3; report
-any difference you see.
+Note: the owner tests in Blender 5.3 (confirmed), not the 5.2.0 LTS the assets were built with. Checked here with
+bpy 5.3.1: assets load, smoke and verify pass with identical numbers, a 5.3 rebuild differs only by the new
+"Preserve Normals" input of Realize Instances. A file saved by 5.3 cannot be opened by 5.2 again: never save the
+owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner saves.
 
 ## 4. Rules on the owner's computer
 
