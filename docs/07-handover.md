@@ -59,8 +59,10 @@ owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner sav
 ## 4. Rules on the owner's computer
 
 See `CLAUDE.md`: back up before changing or deleting anything outside the tracked files (copy to
-`<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy, no
-commit or push without saying so. Repository in English, chat in German.
+`<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy.
+The owner does no git by hand: pull when you start, commit as you go, push your results to your own branch
+`claude/local-<topic>` and say so in one line; the cloud session merges and re-verifies, then you pull again.
+Repository in English, chat in German.
 
 ## 5. First things to do live
 

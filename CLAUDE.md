@@ -18,4 +18,8 @@
   Blender Lab, port 9876 on that computer; setup in docs/07-handover.md). Read-only inspection first (addon
   status, scene info, pictures); ask before opening another file or changing the scene when unsaved work may
   be lost. The owner tests in Blender 5.3: never save their 5.2 files in place from 5.3.
-- Do not commit or push from the owner's computer without saying so.
+- The owner does no git by hand. A local session therefore keeps the repository in sync itself: `git pull`
+  on the working branch when it starts and before it builds; commit its results as it goes; at the end of every
+  piece of work push to its own branch `claude/local-<topic>` (never force-push, never rewrite the main branch)
+  and say in one line what was pushed. The cloud session merges local branches into
+  `claude/lucid-babbage-9b3k4k`, rebuilds and re-verifies; afterwards the local session pulls again.
