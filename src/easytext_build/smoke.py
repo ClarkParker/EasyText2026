@@ -86,8 +86,43 @@ def main() -> int:
         if attr not in anim_attrs:
             errors.append(f"animation: attribute {attr} missing on the mesh")
 
-    # light rig: three instances of the light objects around the text
+    # layers: Layer 1 = Every Nth Letter (N = 2) with a material paints front and back of every second letter
     from . import rigs
+
+    layer_material = bpy.data.materials.new("smoke layer")
+    for name, value in (
+        ("Keep Helper Attributes", True),
+        ("Layer 1", True),
+        ("Layer 1 Material", layer_material),
+        ("Layer 1 Rule", "Every Nth Letter"),
+        ("Layer 1 Step", 2),
+    ):
+        rigs.set_modifier_input(mod, name, value)
+    depsgraph.update()
+    lgeo = obj.evaluated_get(depsgraph).evaluated_geometry()
+    lmesh = lgeo.mesh
+    slot = next((i for i, m in enumerate(lmesh.materials) if m is not None and m.name == layer_material.name), None)
+    if slot is None:
+        errors.append("layers: the layer material is not in the material slots")
+    else:
+        chars = [d.value for d in lmesh.attributes["et_char_index"].data]
+        groups = [d.value for d in lmesh.attributes["et_face_group"].data]
+        layers = [d.value for d in lmesh.attributes["et_layer"].data]
+        letters, painted, wrong = set(), set(), 0
+        for poly, group, layer in zip(lmesh.polygons, groups, layers, strict=True):
+            char = chars[poly.vertices[0]]
+            if char >= 0:
+                letters.add(char)
+            expected = char >= 0 and char % 2 == 0 and group in (1, 2)  # front and back faces, even letters
+            if (poly.material_index == slot) != expected or layer != (1 if expected else -1):
+                wrong += 1
+            if expected:
+                painted.add(char)
+        print(f"[smoke] layers: {len(painted)} of {len(letters)} letters painted by layer 1, {wrong} faces wrong")
+        if wrong or not letters or not 0.3 <= len(painted) / len(letters) <= 0.7:
+            errors.append(f"layers: Every Nth Letter (N = 2): {len(painted)}/{len(letters)} letters, {wrong} wrong")
+
+    # light rig: three instances of the light objects around the text
 
     rig = rigs.add_light_rig(bpy.context.scene, obj)
     depsgraph.update()

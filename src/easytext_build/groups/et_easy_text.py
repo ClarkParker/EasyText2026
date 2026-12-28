@@ -19,7 +19,7 @@ import bpy
 
 from .. import catalog, materials
 from ..core import GroupBuilder, NodeRef, builtin_font, group_socket, heading
-from . import et_animation, et_lines_join, et_mesh_generation, et_text_source
+from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_text_source
 
 NAME = "Easy Text"
 
@@ -143,7 +143,7 @@ def build():
             mesh.node.use_custom_color = True
             mesh.node.color = MESH_NODE_COLOR
             group_socket(mesh.node, "Bevel").default_value = True  # the good-looking default
-            for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd")):
+            for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), *et_layers.MENU_DEFAULTS):
                 mesh.node.inputs[name].default_value = value
             for name, mat in (
                 ("Front Material", "ET Front"),

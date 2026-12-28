@@ -70,7 +70,7 @@ remain unchanged.
 |---|---|---|---|
 | `Easy Text` | Easy Text | 1 (built) | Control panel in the node editor, the v3 of the v2.1 GUI: three settings nodes with every control as a widget (Text Lines, Text Settings, Mesh Generation) in the frames Text Input, Font Settings, Mesh Settings; a note with the export hint. |
 | `ET Text Mesh` | Text | 1 (built) | Main modifier for the properties editor: inputs as panels (Text, Typography, Outline, Shape, Material, UV, Output); inside the same three nodes as the panel. From Phase 2 an animation panel with preset menu. |
-| `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish; inputs in panels (Outline, Shape with Bevel switch, Material, UV switch, Output). |
+| `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish, Plate, Layers; inputs in panels (Shape with Bevel switch, Material, UV switch, Plate, Layers, Outline). |
 | `.ET Text Source` | internal | 1 (built) | "Text Settings" on the panel: String to Curves with the options in panels (Font, Alignment, Spacing, Text Box), `et_char_index`, "No text" warning. |
 | `.ET Lines Join` | internal | 1 (built) | 4 string inputs → one string with Line Break, empty lines skipped. |
 | `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`. |
@@ -79,6 +79,7 @@ remain unchanged.
 | `.ET Text UV` | internal | 1 (built) | `UVMap`: planar caps, continuous band for sides and bevel (U = contour length, V = arc length); bypass toggle. |
 | `.ET Finish` | internal | 1 (built) | Side/bevel materials, Shade Smooth by Angle. |
 | `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on a subdivided top), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. |
+| `.ET Layers` | internal | 3 (prototype, branch `claude/proto-layers`) | "Layers" panel: eight fixed material slots, each with material, face targets (front, back, side, bevel, plate), a rule (Every Letter / Every Nth Letter, Word, Line / Letter Range / Word Range / Random) and its parameters; one Set Material per slot, higher slot wins; `et_layer` on faces (1..8, -1 none). Runs after the plate join, before the animation. |
 | `.ET Animation` | internal | 2 (built) | "Animation" on the panel: local time per letter/word/line (Start, Duration, Stagger, Order, Loop), easing, direction In/Out, move/rotate/scale around the glyph, word, line or text pivot, Hide Before Start, Bounce; removes the `et_*` helpers unless kept. |
 | `ET Time` | Animators | 2 | Frame (default input SCENE_FRAME), Start, Duration, Stagger, Order (Index/Random/Reverse/From Center), Easing menu, Loop/Ping-Pong → `et_time`. |
 | `ET Select Range` | Selectors | 2 | AE model: Start/End/Offset, Unit (Percent/Index), Basis (Character/Word/Line), Shape, Ease, Random + Seed, Mode → `et_weight`. |

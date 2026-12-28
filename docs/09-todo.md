@@ -19,7 +19,8 @@ overall); the owner does no git by hand; backups before touching anything on the
 ## Decided, not yet built (see `docs/08-concept-upgrades.md`)
 
 - [ ] v3.1 Look: material layers (L1–L5), edge profile presets + editor + front/back bevel (P1–P3), variants
-      (V1–V2), fade/colour per letter (M1), user presets (A4).
+      (V1–V2), fade/colour per letter (M1), user presets (A4). L1 + L3 prototyped headless on branch
+      `claude/proto-layers` (`.ET Layers`, smoke check included); L2 (UI), L4, L5 open.
 - [ ] **Levels (new wish 2026-12-28)**: stacked copies of the text inside one object, each level inset or outset
       from the outline, shifted in depth, scaled from a common centre (innermost smallest, growing outward or the
       reverse), each with its own profile, material and optional image; a large profile library plus a profile

@@ -71,6 +71,24 @@ attaches the test group as a modifier to an object and evaluates it.
 - Geometry Proximity (target faces) against the text mesh gives the relief; Map Range with Smooth Step turns the
   distance into the bump, Triangulate + Subdivide Mesh give the top enough vertices.
 
+### Layers (found while prototyping .ET Layers, branch claude/proto-layers)
+
+- A menu socket of the group interface may feed only one Menu Switch: linked to a second one, the socket's items
+  become empty (a conflict between two enum definitions). So `.ET Layers` turns the rule menu into an integer with
+  one Menu Switch and makes the per-rule choices with Index Switch nodes (`core.index_switch`), one for the element
+  index (letter, word or line) and one for the result (every letter, Nth, range, random).
+- Point attributes read in the face context of Set Material or Store Named Attribute are averaged per face by
+  Blender; for `et_char_index`, `et_word_index` and `et_line_index` that is exact because every face of a glyph
+  shares one index (checked: no face with mixed indices in the test texts). No Sample Index needed.
+- The plate has `et_char_index` -1 but no word or line index of its own, so after the join it reads 0 for those:
+  a word or line rule with the Plate target also paints the plate. Open question whether the plate should ignore
+  the rules.
+- Integer Math (`FunctionNodeIntegerMath`, inputs `Value`/`Value_001`, FLOORED_MODULO) keeps the modulo exact and
+  negative-safe; Compare with data type INT takes plain `A`/`B`.
+- Eight Set Material + Store Named Attribute stages cost nothing measurable on a text mesh (3.5k faces: 33 ms with
+  all eight layers on vs 30 ms off, headless 5.2.0). The interface is the cost: ET Text Mesh grows to 178 inputs in
+  27 panels, all still visible in the modifier (hiding comes with the layer UI, L2).
+
 ### Rigs (found while building ET Light Rig and the camera orbit)
 
 - Geometry Nodes instances of Light objects (Object Info with As Instance → Instance on Points) render as lights:
