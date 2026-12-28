@@ -71,14 +71,16 @@ In the 3D viewport sidebar (N) a tab **Easy Text** appears:
 The panel never duplicates the node group: it reads the interface (`interface.items_tree`) and draws each input
 through `mod.properties.inputs`, so new inputs in the node group show up in the sidebar automatically.
 
-## Working in a running Blender (MCP for Blender)
+## Working in a running Blender (official Blender Lab "MCP" add-on)
 
-`.mcp.json` registers the open-source MCP server "MCP for Blender" (`uvx mcp-for-blender`, GPL-3.0) for Claude Code
-sessions that run **on the computer where Blender runs**: a local session in the Claude app opened on this folder.
-Blender side, once: `uvx mcp-for-blender install-addon` (or Preferences → Add-ons → Install → `addon.py` from
-https://github.com/ahujasid/blender-mcp), then in the 3D viewport sidebar the tab "MCP for Blender" → Connect
-(port 9876, localhost only). Claude can then read the scene, run checks and take viewport screenshots live.
-A cloud session cannot reach that port; there, `tools/report.py` run inside Blender gives the same facts as text.
+`.mcp.json` registers the bridge of Blender's official *MCP* add-on (Blender Lab, port 9876) for Claude Code
+sessions that run **on the computer where Blender runs**. One-time setup there: install the add-on from the
+Blender Lab extensions repository (Preferences → Get Extensions; "Allow Online Access" must be on), clone the bridge
+`https://projects.blender.org/lab/blender_mcp.git` next to this folder and run `uv sync` in its `mcp` directory.
+The session then starts `uv --directory ../blender_mcp/mcp run blender-mcp` (override the location with
+`BLENDER_MCP_DIR`). The community add-on "MCP for Blender" is a different, incompatible pair that uses the same
+port; run only one of them. A cloud session cannot reach the port at all; there, `tools/report.py` run inside
+Blender gives the same facts as text. Details: `docs/07-handover.md`.
 
 ## Layout
 
