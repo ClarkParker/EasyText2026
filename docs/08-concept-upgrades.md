@@ -51,8 +51,15 @@ correct), Google Fonts download (network permission, API key, upkeep).
 | V1 | "Make Variant" button | One click: independent second text next to the original, same node group | Add-on: `object.copy()` (inputs stay independent), "Variants" collection, placed beside via bounds | S |
 | V2 | Variations generator | A grid of N variants with font, size, depth, bevel, preset, materials varied, reproducible by seed | Add-on operator with redo panel: count, columns, seed, per-parameter ranges; `random.Random(seed)` | M |
 
-Dropped: stacked rim layers (overlaps the layer system, true outline offset is hard), contact sheet and variant
-manager (after V2), array copies inside one object (an effect, later).
+Dropped: contact sheet and variant manager (after V2), array copies inside one object (an effect, later).
+
+**Added 2026-12-28 on the owner's wish, P4 "Levels"**: stacked copies of the text inside one object. Each level
+is an inset or outset of the outline (e.g. innermost smallest, growing outward, or the reverse), shifted in depth
+(forward or back), scaled from a common centre, with its own edge profile, material and optional image/texture;
+a large profile library and the profile editor (P1/P2) serve every level. The hard part is a clean 2D outline
+offset (self-intersections, corners); candidates are a polygon-offset library as a wheel (Clipper-type), the SDF
+route in nodes, or a native curve-offset node if 5.2/5.3 has one. Research round 2 settles which (bucket 3).
+Benchmarks: Element 3D "bevel copies" (up to five per shape, own material each), C4D MoText caps.
 
 ### Bucket 4 — Multi-material layer system
 
@@ -132,9 +139,12 @@ panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
    (`template_icon_view`, `bpy.utils.previews`), usable in the Studio window, in popups and in the node-editor
    preview. Fed by a small **preview render service** in the add-on: background timer, EEVEE or viewport render
    of a tiny scene per tile, PNG cache on disk keyed by inputs, so every picker shows the same tiles.
-4. **Sidebar shrinks to essentials**: Create Text, Open Studio, font folders, preview quality, export. The
-   automatic drawing of all node-group inputs moves into the Studio window; the sidebar no longer tries to be the
-   main UI.
+4. **Sidebar shrinks to essentials** (owner's rule): at the top one big button that opens the Studio; below it
+   only deep configuration that changes the workflow, not the look (folders, preview quality, render depth,
+   defaults), everything collapsed and explained in plain text. The work itself (style, font, levels, copies,
+   materials, animation) lives in the Studio surface with a big preview and big, complete controls. Blender's
+   native widgets cannot be restyled per add-on (not a switch anyone turned off: the theme is global by design),
+   which is why they are kept for the deep settings only.
 
 Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
 the node-editor preview, gizmos last.
