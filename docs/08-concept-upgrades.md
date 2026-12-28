@@ -139,6 +139,30 @@ panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
 Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
 the node-editor preview, gizmos last.
 
+**Branding and a custom look: what Blender really allows (owner's question, 2026-12-28)**
+
+Blender's standard widgets cannot be restyled per add-on (no colours, fonts, borders or textures beyond the user's
+theme). But an add-on may **paint its own interface** into any editor region with the `gpu` module and `blf`:
+images and textures (`gpu.texture.from_image`), rounded panels, gradients, lines, and text in **its own font,
+size and colour** (`blf.load` of a bundled TTF). Interaction comes from a **modal operator** that receives mouse
+and keyboard events and hit-tests the painted widgets. This is proven ground: BlenderKit's asset bar, several
+hard-surface add-ons' HUDs and the GPL widget library `bl_ui_widgets` (buttons, sliders, panels, text boxes,
+drag) are built exactly this way. The cost is a small widget toolkit of our own (hover, drag, text input,
+tooltips, DPI scaling via `preferences.system.ui_scale`, redraw tags), roughly 2–3k lines, or that library as a
+base.
+
+Where that leads for the Studio window: a 3D viewport area with headers, gizmos and overlays switched off, and
+our **branded panel painted on top** (logo, own typeface, colour system, textured backgrounds, tile grids with
+rendered previews, rounded sliders). The Blender window chrome stays Blender's; everything inside the area is
+ours. The same painter can put a logo, status and a preview image into the node editor on top of the control
+panel. Custom icons in ordinary buttons are also possible (`bpy.utils.previews`), including the sidebar tab icon.
+
+Not sensible: changing Blender's C++ UI (a private build like K-Cycles could, but then the tool lives only in that
+build); a shipped theme (changes the user's whole Blender; at most an optional preset); Qt/PySide windows (huge
+platform wheels, event-loop glue, review risk) or a browser UI (a local web server, out of place in an extension).
+Decision for now: standard widgets for the long tail of settings, the painted branded surface for the Studio
+window and the tile pickers; the painter is an item of the design track after the tiles exist.
+
 **Alternatives kept for discussion (not chosen now)**
 
 - *Viewport gizmos*: interactive handles on the text itself (depth, bevel, spacing, plate margin dragged in 3D),
