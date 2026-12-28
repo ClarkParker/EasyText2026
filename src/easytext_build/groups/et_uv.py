@@ -134,12 +134,30 @@ def build():
                 "Selection": g.compare("EQUAL", ref_group, FACE_SIDE, data_type="INT", name="Is Wall")[0],
             },
         )["Selection"]
-        wall_dist = g.node(
+        # distance to the wall plane, not to the finite wall face: at concave outline corners the nearest point is
+        # the corner edge, so the plain distance would be too long; projecting onto the wall normal gives r (1 - y)
+        nearest_wall = g.node(
             "GeometryNodeProximity",
-            "Wall Distance",
+            "Nearest Wall Point",
             props={"target_element": "FACES"},
             inputs={"Geometry": walls, "Sample Position": position},
-        )["Distance"]
+        )["Position"]
+        wall_normal = g.node(
+            "GeometryNodeSampleNearestSurface",
+            "Wall Normal",
+            props={"data_type": "FLOAT_VECTOR"},
+            inputs={
+                "Mesh": walls,
+                "Value": g.node("GeometryNodeInputNormal", "Wall Normals")["Normal"],
+                "Sample Position": position,
+            },
+        )["Value"]
+        to_wall = g.vmath("SUBTRACT", position, nearest_wall, name="To Wall")[0]
+        wall_dist = g.math(
+            "ABSOLUTE",
+            g.vmath("DOT_PRODUCT", to_wall, wall_normal, name="Plane Distance")["Value"],
+            name="Wall Distance",
+        )[0]
         wn = g.math(
             "MULTIPLY", g.math("DIVIDE", wall_dist, r_safe, name="Wall / r")[0], WALL_WEIGHT, name="Wall Lookup"
         )[0]

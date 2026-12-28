@@ -926,10 +926,28 @@
    "Index"
   ],
   [
+   "Nearest Wall Point",
+   "Position",
+   "To Wall",
+   "Vector_001"
+  ],
+  [
    "Normalize",
    "Output",
    "UV Factor",
    "Value"
+  ],
+  [
+   "Plane Distance",
+   "Value",
+   "Wall Distance",
+   "Value"
+  ],
+  [
+   "Position",
+   "Position",
+   "Nearest Wall Point",
+   "Source Position"
   ],
   [
    "Position",
@@ -940,8 +958,14 @@
   [
    "Position",
    "Position",
-   "Wall Distance",
-   "Source Position"
+   "To Wall",
+   "Vector"
+  ],
+  [
+   "Position",
+   "Position",
+   "Wall Normal",
+   "Sample Position"
   ],
   [
    "Position XYZ",
@@ -1096,8 +1120,14 @@
   [
    "Reference Walls",
    "Selection",
-   "Wall Distance",
+   "Nearest Wall Point",
    "Target"
+  ],
+  [
+   "Reference Walls",
+   "Selection",
+   "Wall Normal",
+   "Mesh"
   ],
   [
    "Shift Corner",
@@ -1139,6 +1169,12 @@
    "Text Bounds",
    "Min",
    "Bounds Min",
+   "Vector"
+  ],
+  [
+   "To Wall",
+   "Vector",
+   "Plane Distance",
    "Vector"
   ],
   [
@@ -1329,7 +1365,7 @@
   ],
   [
    "Wall Distance",
-   "Distance",
+   "Value",
    "Wall / r",
    "Value"
   ],
@@ -1338,6 +1374,18 @@
    "Value",
    "Lookup",
    "Y"
+  ],
+  [
+   "Wall Normal",
+   "Value",
+   "Plane Distance",
+   "Vector_001"
+  ],
+  [
+   "Wall Normals",
+   "Normal",
+   "Wall Normal",
+   "Value"
   ],
   [
    "Wall Weighted",
@@ -1555,8 +1603,8 @@
    },
    "label": "90° - Back",
    "location": [
-    5748,
-    -933
+    5781,
+    -1183
    ],
    "mute": false,
    "name": "90° - Back",
@@ -1638,8 +1686,8 @@
    },
    "label": "Arc from Cap",
    "location": [
-    6115,
-    -500
+    6687,
+    -273
    ],
    "mute": false,
    "name": "Arc from Cap",
@@ -1665,8 +1713,8 @@
    },
    "label": "Back Angle",
    "location": [
-    5571,
-    -933
+    5583,
+    -1183
    ],
    "mute": false,
    "name": "Back Angle",
@@ -1696,7 +1744,7 @@
    "label": "Back Cap / r",
    "location": [
     5005,
-    -503
+    -619
    ],
    "mute": false,
    "name": "Back Cap / r",
@@ -1726,7 +1774,7 @@
    "label": "Back Ratio",
    "location": [
     5005,
-    -571
+    -687
    ],
    "mute": false,
    "name": "Back Ratio",
@@ -1759,7 +1807,7 @@
    },
    "label": "Back or Side",
    "location": [
-    6723,
+    7294,
     -387
    ],
    "mute": false,
@@ -1788,8 +1836,8 @@
    },
    "label": "Back ≤ 1",
    "location": [
-    5408,
-    -933
+    5420,
+    -1183
    ],
    "mute": false,
    "name": "Back ≤ 1",
@@ -1819,7 +1867,7 @@
    "label": "Back ≥ 0",
    "location": [
     5210,
-    -933
+    -1183
    ],
    "mute": false,
    "name": "Back ≥ 0",
@@ -1848,7 +1896,7 @@
    },
    "label": "Band U Scaled",
    "location": [
-    7478,
+    8049,
     0
    ],
    "mute": false,
@@ -1882,7 +1930,7 @@
    },
    "label": "Band UV",
    "location": [
-    7669,
+    8240,
     0
    ],
    "mute": false,
@@ -1912,7 +1960,7 @@
    },
    "label": "Band V",
    "location": [
-    7118,
+    7689,
     -44
    ],
    "mute": false,
@@ -1941,7 +1989,7 @@
    },
    "label": "Band V Scaled",
    "location": [
-    7478,
+    8049,
     -68
    ],
    "mute": false,
@@ -2470,7 +2518,7 @@
    },
    "label": "Face Group",
    "location": [
-    7479,
+    8050,
     -136
    ],
    "mute": false,
@@ -2580,7 +2628,7 @@
    },
    "label": "Front Angle",
    "location": [
-    5748,
+    5781,
     -639
    ],
    "mute": false,
@@ -2610,7 +2658,7 @@
    },
    "label": "Front Arc",
    "location": [
-    5925,
+    5972,
     -47
    ],
    "mute": false,
@@ -2640,7 +2688,7 @@
    },
    "label": "Front Arc Profile",
    "location": [
-    6504,
+    7075,
     -47
    ],
    "mute": false,
@@ -2730,7 +2778,7 @@
    },
    "label": "Front ≤ 1",
    "location": [
-    5571,
+    5583,
     -639
    ],
    "mute": false,
@@ -2760,7 +2808,7 @@
    },
    "label": "Front ≥ 0",
    "location": [
-    5408,
+    5420,
     -639
    ],
    "mute": false,
@@ -2808,7 +2856,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    8545,
+    9116,
     0
    ],
    "mute": false,
@@ -2862,7 +2910,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    7975,
+    8546,
     0
    ],
    "mute": false,
@@ -2951,7 +2999,7 @@
    },
    "label": "",
    "location": [
-    9095,
+    9666,
     0
    ],
    "mute": false,
@@ -3131,7 +3179,7 @@
    },
    "label": "Is Back",
    "location": [
-    7669,
+    8240,
     -161
    ],
    "mute": false,
@@ -3162,7 +3210,7 @@
    },
    "label": "Is Cap",
    "location": [
-    7825,
+    8396,
     -229
    ],
    "mute": false,
@@ -3191,7 +3239,7 @@
    },
    "label": "Is Front",
    "location": [
-    7669,
+    8240,
     -229
    ],
    "mute": false,
@@ -3253,8 +3301,8 @@
    },
    "label": "L - Arc",
    "location": [
-    6306,
-    -525
+    6877,
+    -298
    ],
    "mute": false,
    "name": "L - Arc",
@@ -3317,8 +3365,8 @@
    },
    "label": "Lookup",
    "location": [
-    5748,
-    -707
+    6347,
+    -480
    ],
    "mute": false,
    "name": "Lookup",
@@ -3580,8 +3628,8 @@
    },
    "label": "Nearest Profile Point",
    "location": [
-    5925,
-    -614
+    6497,
+    -387
    ],
    "mute": false,
    "name": "Nearest Profile Point",
@@ -3591,6 +3639,45 @@
    "parent": "[Band V]",
    "props": {
     "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeProximity",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Target": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Nearest Wall Point",
+   "location": [
+    5210,
+    -707
+   ],
+   "mute": false,
+   "name": "Nearest Wall Point",
+   "outputs": [
+    "Position",
+    "Distance",
+    "Is Valid"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "target_element": "FACES"
    },
    "width": 140.0
   },
@@ -3626,6 +3713,35 @@
     "input_type": "FLOAT"
    },
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Plane Distance",
+   "location": [
+    5583,
+    -1251
+   ],
+   "mute": false,
+   "name": "Plane Distance",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "operation": "DOT_PRODUCT"
+   },
+   "width": 148.0
   },
   {
    "hide": false,
@@ -3958,7 +4074,7 @@
    },
    "label": "Store UVMap",
    "location": [
-    8165,
+    8736,
     70
    ],
    "mute": false,
@@ -4098,6 +4214,35 @@
    ],
    "parent": "[Scale]",
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "To Wall",
+   "location": [
+    5420,
+    -732
+   ],
+   "mute": false,
+   "name": "To Wall",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
   },
   {
    "hide": false,
@@ -4347,7 +4492,7 @@
    },
    "label": "UV",
    "location": [
-    7975,
+    8546,
     -158
    ],
    "mute": false,
@@ -4410,7 +4555,7 @@
    },
    "label": "Use UV",
    "location": [
-    8735,
+    9306,
     68
    ],
    "mute": false,
@@ -4443,8 +4588,8 @@
    },
    "label": "V Back",
    "location": [
-    6504,
-    -683
+    7075,
+    -115
    ],
    "mute": false,
    "name": "V Back",
@@ -4472,8 +4617,8 @@
    },
    "label": "V Back Bevel",
    "location": [
-    5925,
-    -776
+    5972,
+    -115
    ],
    "mute": false,
    "name": "V Back Bevel",
@@ -4502,8 +4647,8 @@
    },
    "label": "V Back Profile",
    "location": [
-    6306,
-    -47
+    6877,
+    -366
    ],
    "mute": false,
    "name": "V Back Profile",
@@ -4536,7 +4681,7 @@
    },
    "label": "V Front",
    "location": [
-    6928,
+    7499,
     -294
    ],
    "mute": false,
@@ -4565,7 +4710,7 @@
    },
    "label": "V Front Bevel",
    "location": [
-    6115,
+    6156,
     -387
    ],
    "mute": false,
@@ -4595,7 +4740,7 @@
    },
    "label": "V Front Profile",
    "location": [
-    6723,
+    7294,
     -319
    ],
    "mute": false,
@@ -4626,7 +4771,7 @@
    "label": "V Side",
    "location": [
     5005,
-    -639
+    -755
    ],
    "mute": false,
    "name": "V Side",
@@ -4655,8 +4800,8 @@
    },
    "label": "Wall / r",
    "location": [
-    5408,
-    -754
+    5972,
+    -1251
    ],
    "mute": false,
    "name": "Wall / r",
@@ -4671,43 +4816,30 @@
    "width": 106.0
   },
   {
-   "hide": false,
-   "idname": "GeometryNodeProximity",
+   "hide": true,
+   "idname": "ShaderNodeMath",
    "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Source Position": {
+    "Value": {
      "linked": true,
-     "name": "Sample Position"
-    },
-    "Target": {
-     "linked": true,
-     "name": "Geometry"
+     "name": "Value"
     }
    },
    "label": "Wall Distance",
    "location": [
-    5210,
-    -707
+    5781,
+    -1251
    ],
    "mute": false,
    "name": "Wall Distance",
    "outputs": [
-    "Position",
-    "Distance",
-    "Is Valid"
+    "Value"
    ],
    "parent": "[Band V]",
    "props": {
-    "target_element": "FACES"
+    "operation": "ABSOLUTE",
+    "use_clamp": false
    },
-   "width": 140.0
+   "width": 141.0
   },
   {
    "hide": true,
@@ -4724,8 +4856,8 @@
    },
    "label": "Wall Lookup",
    "location": [
-    5571,
-    -754
+    6156,
+    -1251
    ],
    "mute": false,
    "name": "Wall Lookup",
@@ -4738,6 +4870,69 @@
     "use_clamp": false
    },
    "width": 127.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Wall Normal",
+   "location": [
+    5210,
+    -933
+   ],
+   "mute": false,
+   "name": "Wall Normal",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNormal",
+   "inputs": {},
+   "label": "Wall Normals",
+   "location": [
+    5020,
+    -503
+   ],
+   "mute": false,
+   "name": "Wall Normals",
+   "outputs": [
+    "Normal",
+    "True Normal"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "legacy_corner_normals": false
+   },
+   "width": 140.0
   },
   {
    "hide": true,

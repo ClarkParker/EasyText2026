@@ -129,8 +129,15 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
   carries per-preset facts (length, segment multiple, flags) as a point attribute on each curve, read back after the
   switch with Attribute Statistic.
 - **Bound Box pads curves by their point radius** (1.0 on curve objects): set the radius to 0 before measuring.
-- **Corner patches:** at outline corners Mesh Bevel builds patches whose vertices do not lie on the profile; their
-  band V is a nearest-point approximation (about 2 % of the bevel corners on the step profiles, none on the chamfer).
+- **Band V at outline corners:** `.ET Text UV` locates a bevel vertex by its distance to the cap plane and, where
+  the profile runs parallel to the wall axis (the treads of Step and Double Step, the inflection of the Ogee), by
+  its distance to the wall *plane* of the un-bevelled solid: the nearest wall point from Geometry Proximity,
+  projected onto the wall normal from Sample Nearest Surface. The plain distance to the finite wall face is too
+  long at concave outline corners (the perpendicular foot lies beyond the face). At sharp convex corners Mesh Bevel
+  clamps the offset, so a few ring vertices sit closer to the walls than the profile says; their band V follows
+  their actual position along the profile. Vertices of the patches Mesh Bevel builds at outline corners lie between
+  the ring levels and get a nearest-point V. `verify.py` counts both kinds and requires band V to be exact on every
+  other bevel corner.
 - **nodebpy layout** aborts on `.ET Text UV` with an assertion in its stack contraction although the tree is
   acyclic; `GroupBuilder._arrange` falls back to the block layout for that tree.
 

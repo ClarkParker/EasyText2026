@@ -22,7 +22,9 @@ from .groups import registry
 FACE_SIDE, FACE_FRONT, FACE_BACK, FACE_BEVEL, FACE_PLATE = 0, 1, 2, 3, 4
 DEPTH, RADIUS, SEGMENTS = 0.1, 0.02, 4  # bevel settings of the profile cases (Depth is the group default)
 
-OFF_PROFILE = 0.02  # a bevel vertex further than this (in units of r) from the profile sits in a corner patch
+LEVEL_TOLERANCE = 2e-3  # a bevel vertex this close (in units of r) to a sample's cap distance sits on that ring
+WALL_TOLERANCE = 0.02  # a ring vertex this far (in units of r) from its sample's wall distance was pulled off the
+# profile by Mesh Bevel's clamped offset at a sharp convex outline corner; its band V is counted, not checked
 V_TOLERANCE = 2e-4  # band V in mesh units (the Ogee is a 33-point polyline in the group, the true arc here)
 
 
@@ -42,26 +44,23 @@ PROFILES = {
 }
 
 
-def _profile_table(points):
-    """(distance to cap, distance to wall, arc length from the cap end) per profile point, in units of r."""
+def _samples(points, segments):
+    """Mesh Bevel's samples of a profile, segments + 1 points evenly by length, as (distance to the cap, distance
+    to the wall, arc length from the cap end) in units of r; the profile starts on the wall and ends on the cap."""
     arcs = [0.0]
     for a, b in zip(points, points[1:], strict=False):
         arcs.append(arcs[-1] + math.dist(a, b))
     length = arcs[-1]
-    return length, [(1.0 - x, 1.0 - y, length - s) for (x, y), s in zip(points, arcs, strict=True)]
-
-
-def _nearest_arc(table, zn, wn):
-    """Arc length from the cap end at the table polyline's point nearest to (zn, wn), and the distance to it."""
-    best = (math.inf, 0.0)
-    for (ax, ay, aa), (bx, by, ba) in zip(table, table[1:], strict=False):
-        dx, dy = bx - ax, by - ay
-        seg = dx * dx + dy * dy
-        t = 0.0 if seg == 0.0 else max(0.0, min(1.0, ((zn - ax) * dx + (wn - ay) * dy) / seg))
-        dist = math.hypot(zn - (ax + t * dx), wn - (ay + t * dy))
-        if dist < best[0]:
-            best = (dist, aa + t * (ba - aa))
-    return best[1], best[0]
+    samples = []
+    for k in range(segments + 1):
+        s = length * k / segments
+        i = max(0, min(len(points) - 2, next(j for j in range(len(arcs)) if arcs[j] >= s - 1e-12) - 1))
+        span = arcs[i + 1] - arcs[i]
+        t = 0.0 if span == 0.0 else (s - arcs[i]) / span
+        x = points[i][0] + t * (points[i + 1][0] - points[i][0])
+        y = points[i][1] + t * (points[i + 1][1] - points[i][1])
+        samples.append((1.0 - x, 1.0 - y, length - s))
+    return length, samples
 
 
 def _evaluate(settings: dict):
@@ -163,20 +162,22 @@ def wall_tree(mesh):
 
 
 def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
-    """The bevel follows the profile: its vertices lie on the profile placed at the edge (a chamfer gives evenly
-    spaced levels, a straight 45 degree cut), and the band V across the bevel is the arc length along the profile,
-    so the UV band stays continuous and undistorted for every profile type. A vertex is located by its distance to
-    the cap plane and to the walls of the un-bevelled solid, both in units of r; vertices off the profile belong to
-    the patches Mesh Bevel builds at outline corners, whose V is only approximate, and are counted, not checked."""
+    """The bevel follows the profile: its ring vertices sit at the cap distances of Mesh Bevel's profile samples
+    (a chamfer gives evenly spaced levels, a straight 45 degree cut), and the band V across the bevel is the arc
+    length along the profile, so the UV band stays continuous and undistorted for every profile type. A vertex is
+    located by its distance to the cap plane and, between samples at the same cap distance, by its distance to the
+    wall plane of the un-bevelled solid, as .ET Text UV does. Vertices between the levels (the patches Mesh Bevel
+    builds at outline corners) and ring vertices pulled towards the walls by the clamped offset at sharp convex
+    corners get an approximate V; they are counted, not checked."""
     problems: list[str] = []
-    length, table = _profile_table(PROFILES[profile])
+    length, samples = _samples(PROFILES[profile], SEGMENTS)
     groups = [d.value for d in mesh.attributes["et_face_group"].data]
     uvs = [d.vector for d in mesh.attributes["UVMap"].data]
     xs = [v.co.x for v in mesh.vertices]
     ys = [v.co.y for v in mesh.vertices]
     uv_factor = 1.0 / max(max(xs) - min(xs), max(ys) - min(ys))  # Normalize to Text
     levels = set()
-    corners = off_profile = v_errors = 0
+    corners = patches = clamped = v_errors = 0
     for poly, group in zip(mesh.polygons, groups, strict=True):
         if group != FACE_BEVEL:
             continue
@@ -185,11 +186,16 @@ def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
             co = mesh.vertices[vert_index].co
             front = co.z > DEPTH / 2
             zn = (DEPTH - co.z) / RADIUS if front else co.z / RADIUS
-            wn = walls.find_nearest(co)[3] / RADIUS
+            candidates = [sample for sample in samples if abs(sample[0] - zn) <= LEVEL_TOLERANCE]
+            if not candidates:
+                patches += 1
+                continue
             levels.add(round(zn, 3))
-            arc, distance = _nearest_arc(table, zn, wn)
-            if distance > OFF_PROFILE:
-                off_profile += 1
+            location, normal, _index, _distance = walls.find_nearest(co)
+            wn = abs((co - location).dot(normal)) / RADIUS  # distance to the wall plane, as the UV group measures
+            _cap, wall, arc = min(candidates, key=lambda sample: abs(sample[1] - wn))
+            if abs(wall - wn) > WALL_TOLERANCE:
+                clamped += 1
                 continue
             arc *= RADIUS
             expected = RADIUS * length + (DEPTH - 2 * RADIUS) + (RADIUS * length - arc) if front else arc
@@ -201,11 +207,11 @@ def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
             problems.append(
                 f"{label}: bevel levels {sorted(levels)} are not the straight cut {sorted(expected_levels)}"
             )
-    if off_profile > corners * 0.05:
-        problems.append(f"{label}: {off_profile} of {corners} bevel corners lie off the profile")
+    if patches + clamped > corners * 0.05:
+        problems.append(f"{label}: {patches + clamped} of {corners} bevel corners lie off the profile")
     if v_errors:
-        problems.append(f"{label}: {v_errors} bevel corners whose band V is not the arc length along the profile")
-    print(f"[verify]   {label}: {corners} bevel corners, {off_profile} in corner patches off the profile")
+        problems.append(f"{label}: {v_errors} ring corners whose band V is not the arc length along the profile")
+    print(f"[verify]   {label}: {corners} bevel corners, {patches} in corner patches, {clamped} at clamped corners")
     return problems
 
 
