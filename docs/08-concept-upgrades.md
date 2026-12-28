@@ -51,8 +51,15 @@ correct), Google Fonts download (network permission, API key, upkeep).
 | V1 | "Make Variant" button | One click: independent second text next to the original, same node group | Add-on: `object.copy()` (inputs stay independent), "Variants" collection, placed beside via bounds | S |
 | V2 | Variations generator | A grid of N variants with font, size, depth, bevel, preset, materials varied, reproducible by seed | Add-on operator with redo panel: count, columns, seed, per-parameter ranges; `random.Random(seed)` | M |
 
-Dropped: stacked rim layers (overlaps the layer system, true outline offset is hard), contact sheet and variant
-manager (after V2), array copies inside one object (an effect, later).
+Dropped: contact sheet and variant manager (after V2), array copies inside one object (an effect, later).
+
+**Added 2026-12-28 on the owner's wish, P4 "Levels"**: stacked copies of the text inside one object. Each level
+is an inset or outset of the outline (e.g. innermost smallest, growing outward, or the reverse), shifted in depth
+(forward or back), scaled from a common centre, with its own edge profile, material and optional image/texture;
+a large profile library and the profile editor (P1/P2) serve every level. The hard part is a clean 2D outline
+offset (self-intersections, corners); candidates are a polygon-offset library as a wheel (Clipper-type), the SDF
+route in nodes, or a native curve-offset node if 5.2/5.3 has one. Research round 2 settles which (bucket 3).
+Benchmarks: Element 3D "bevel copies" (up to five per shape, own material each), C4D MoText caps.
 
 ### Bucket 4 — Multi-material layer system
 
@@ -108,6 +115,9 @@ Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3
 - Sidebar: new panels "Material Layers" (UIList), "Edge Profile", "Variants", "Fonts" (browser grid); the main
   panel keeps drawing the node group inputs automatically.
 
+- **Wheels in the extension** (round 2): pyclipper for Levels (and possibly skia-pathops) ship as platform wheels in
+  `blender_manifest.toml`; keep every engine behind one function so it can be swapped.
+
 ## 3b. Design track: how the tool is operated (decided 2026-12-28, alternatives kept for discussion)
 
 The owner's judgement: the sidebar looks cheap; the v2.1 way (a clean, well-arranged node tree as the control
@@ -132,9 +142,12 @@ panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
    (`template_icon_view`, `bpy.utils.previews`), usable in the Studio window, in popups and in the node-editor
    preview. Fed by a small **preview render service** in the add-on: background timer, EEVEE or viewport render
    of a tiny scene per tile, PNG cache on disk keyed by inputs, so every picker shows the same tiles.
-4. **Sidebar shrinks to essentials**: Create Text, Open Studio, font folders, preview quality, export. The
-   automatic drawing of all node-group inputs moves into the Studio window; the sidebar no longer tries to be the
-   main UI.
+4. **Sidebar shrinks to essentials** (owner's rule): at the top one big button that opens the Studio; below it
+   only deep configuration that changes the workflow, not the look (folders, preview quality, render depth,
+   defaults), everything collapsed and explained in plain text. The work itself (style, font, levels, copies,
+   materials, animation) lives in the Studio surface with a big preview and big, complete controls. Blender's
+   native widgets cannot be restyled per add-on (not a switch anyone turned off: the theme is global by design),
+   which is why they are kept for the deep settings only.
 
 Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
 the node-editor preview, gizmos last.
@@ -177,6 +190,41 @@ window and the tile pickers; the painter is an item of the design track after th
   add-on then adds only pickers and the Studio window.
 - *Custom overlay HUD in the viewport* (draw handler with sliders painted by hand): possible, but reimplements
   widgets and breaks with themes; not recommended.
+
+## 3c. Research round 2: reuse, not reinvent (2026-12-28)
+
+Five buckets, ten distinct hits each, by five agents; full reports with licences, dates and 5.x status under
+`docs/reference/research-round2/`. Fifty hits, no duplicates across buckets, so no repeat round was needed. The
+ten we take, one line each (licence; how we use it):
+
+| # | Pick | Licence | Use |
+|---|------|---------|-----|
+| 1 | **pyclipper** (Clipper polygon offset, wheels for Python 3.13 on all platforms; measured here: 17 glyph contours offset in under 4 ms in bpy 5.2) | MIT / BSL | engine for the **Levels** inset/outset, baked by the add-on into level curves; the nodes keep fill, depth, profile, material live |
+| 2 | **bl_ui_widgets** (GPL widget set drawn with gpu/blf: panel, button, slider, textbox, checkbox, tooltip, follows ui_scale) | GPL-3 | seed of our painted Studio surface; port to 5.x (no `bgl`, sRGB image shader) |
+| 3 | **BlenderKit asset bar** (image grid, thumbnail strip, tooltips, path→GPUTexture cache) | GPL-2+ (confirm) | image tiles in the Studio surface |
+| 4 | **TextHelper** font thumbnails (`imbuf` + `blf.bind_imbuf`, user sample text, PNG cache, timer queue; 5.2) | GPL-3 | font tiles with the user's own text |
+| 5 | **Node Peek** (persistent `blender -b` worker, JSON jobs, content-hash PNG cache, node-editor draw handler; v0.7, Dec 2026) | GPL-3 | preset/style tiles and the live preview image |
+| 6 | **Blender CurveProfile** (Bevel modifier's profile widget, `template_curveprofile`, presets) | part of Blender | profile **editor** on a hidden host modifier with Apply; presets read at runtime, never copied |
+| 7 | **Classical moulding canon + BOSL2 patterns** (ovolo, cavetto, cyma, scotia, torus, bead, chamfer, step, ogee) | PD / BSD pattern | our own **CC0 profile library** generated from code, 24–30 profiles with thumbnails |
+| 8 | **generic_ui_list.draw_ui_list** + material-slot UI pattern | part of Blender | layer stack list (add, remove, reorder, enable) for the deep-settings side |
+| 9 | **K-Tools preset manager pattern** (JSON import/export, safe attribute traversal, no exec) | GPL-3 | versioned JSON presets with PNG previews and migration chain |
+| 10 | **Asset Shelf API** (`bpy.types.AssetShelf`, pose library as reference) | part of Blender | later: looks shipped as real assets with catalogs, tiles in the viewport |
+
+Checked and set aside (with reason): Shapely/GEOS (works, heavier, LGPL part), skia-pathops (good for overlap
+cleanup of variable fonts, keep in mind), SDF offset in nodes (live but round-only and dense; optional "soft"
+style or preview), straight-skeleton libraries (robustness on dense glyphs unproven), Blender's `.py` presets
+(executable, unsafe to share), third-party moulding catalogues (no CC0 licence), commercial profile packs
+(benchmark only), Qt/browser UIs (out of place in an extension).
+
+Measured in this round (bpy 5.2.0 and 5.3.1): no native curve-offset node in 5.2 or 5.3; Grid to Mesh
+`Threshold` must be 0.0 after an SDF offset or the result is empty; SDF offset of a word costs 0.5 s at voxel
+0.01 and 3–4 s at 0.005 with 70k–460k faces.
+
+Consequence for the plan: **Levels become a baked add-on feature** (offset sliders re-run a millisecond bake,
+not keyframe-live) sitting on the existing node stages; the painted UI starts from bl_ui_widgets plus
+BlenderKit tiles; previews follow the Node Peek worker pattern; profiles are our own CC0 set edited with
+Blender's own widget. Benchmarks kept in view: Element 3D (bevel copies with Z offset, 30 bevel presets),
+Cinema 4D MoText caps, 3ds Max profile list.
 
 ## 4. Decisions for the owner
 

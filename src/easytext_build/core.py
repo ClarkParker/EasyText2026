@@ -48,6 +48,7 @@ SOCKET_MAP_KEY = "et_sockets"  # ID property on every built group: input name ->
 COMPACT_TYPES = {
     "ShaderNodeMath",
     "ShaderNodeVectorMath",
+    "FunctionNodeIntegerMath",
     "FunctionNodeBooleanMath",
     "FunctionNodeCompare",
     "ShaderNodeSeparateXYZ",
@@ -374,6 +375,13 @@ class GroupBuilder:
             inputs["Value_002"] = c
         return self.node("ShaderNodeMath", name, props={"operation": op, "use_clamp": clamp}, inputs=inputs)
 
+    def int_math(self, op: str, a, b=None, *, name: str | None = None) -> NodeRef:
+        """Integer Math (ADD, FLOORED_MODULO, ...); like Math, the inputs share a name, so identifiers are used."""
+        inputs = {"Value": a}
+        if b is not None:
+            inputs["Value_001"] = b
+        return self.node("FunctionNodeIntegerMath", name, props={"operation": op}, inputs=inputs)
+
     def vmath(self, op: str, a, b=None, *, scale=None, name: str | None = None) -> NodeRef:
         inputs = {"Vector": a}
         if b is not None:
@@ -412,6 +420,16 @@ class GroupBuilder:
             self.set_input(ref, "Menu", select)
         for label, value in options.items():
             self.set_input(ref, label, value)
+        return ref
+
+    def index_switch(self, type: str, index, items: list, *, name: str | None = None) -> NodeRef:
+        """Index Switch: `items` in index order (0, 1, ...); a new node starts with two items, more are added."""
+        ref = self.node("GeometryNodeIndexSwitch", name, props={"data_type": type})
+        for _ in range(len(items) - len(ref.node.index_switch_items)):
+            ref.node.index_switch_items.new()
+        self.set_input(ref, "Index", index)
+        for i, value in enumerate(items):
+            self.set_input(ref, f"Item_{i}", value)
         return ref
 
     def fallback(self, type: str, value, default, *, name: str | None = None) -> SocketRef:
