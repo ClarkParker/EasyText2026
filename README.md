@@ -71,6 +71,15 @@ In the 3D viewport sidebar (N) a tab **Easy Text** appears:
 The panel never duplicates the node group: it reads the interface (`interface.items_tree`) and draws each input
 through `mod.properties.inputs`, so new inputs in the node group show up in the sidebar automatically.
 
+## Working in a running Blender (MCP for Blender)
+
+`.mcp.json` registers the open-source MCP server "MCP for Blender" (`uvx mcp-for-blender`, GPL-3.0) for Claude Code
+sessions that run **on the computer where Blender runs**: a local session in the Claude app opened on this folder.
+Blender side, once: `uvx mcp-for-blender install-addon` (or Preferences → Add-ons → Install → `addon.py` from
+https://github.com/ahujasid/blender-mcp), then in the 3D viewport sidebar the tab "MCP for Blender" → Connect
+(port 9876, localhost only). Claude can then read the scene, run checks and take viewport screenshots live.
+A cloud session cannot reach that port; there, `tools/report.py` run inside Blender gives the same facts as text.
+
 ## Layout
 
 | Path | Content |
