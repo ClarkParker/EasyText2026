@@ -14,7 +14,8 @@
   .blend files in place.
 - Look for an existing working copy of this repository in the allowed local folder before cloning a new one;
   if one exists, fetch and check out the branch there instead of creating a second copy.
-- The owner's running Blender is reached through the MCP server in `.mcp.json` (MCP for Blender, port 9876 on
-  that computer). Read-only inspection first (`get_addon_status`, `get_scene_info`, `look`); ask before opening
-  another file or changing the scene when unsaved work may be lost.
+- The owner's running Blender is reached through the bridge in `.mcp.json` (Blender's official "MCP" add-on by
+  Blender Lab, port 9876 on that computer; setup in docs/07-handover.md). Read-only inspection first (addon
+  status, scene info, pictures); ask before opening another file or changing the scene when unsaved work may
+  be lost. The owner tests in Blender 5.3: never save their 5.2 files in place from 5.3.
 - Do not commit or push from the owner's computer without saying so.
