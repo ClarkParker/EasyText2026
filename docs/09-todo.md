@@ -15,7 +15,9 @@ overall); the owner does no git by hand; backups before touching anything on the
       `docs/reference/research-round2/`.
 - [x] `claude/proto-layers` (material layer engine) merged into main, re-verified (smoke, verify, lint, tests);
       plate faces now follow the Plate checkbox alone. Screenshots of the panel still to regenerate.
-- [ ] `claude/proto-profiles` (edge profile presets, lower cloud chat) waits for the owner's go in its window.
+- [ ] `claude/proto-profiles` (edge profile presets, lower cloud chat): first head 7620087 pushed; build, smoke,
+      lint, tests pass, `verify` fails on the four profile cases (band V vs arc length, corner patches). Sent
+      back for a fix; merge only when verify is green. Trial merge showed only three trivial line conflicts.
 - [ ] Layers follow-ups: hide the eight slots in the modifier until the layer UI exists (L2); letter index
       counts spaces, so "every 2nd letter" counts positions, not visible letters (prefix count in Text Source);
       decide 1-based `et_layer` (current) vs 0-based.
