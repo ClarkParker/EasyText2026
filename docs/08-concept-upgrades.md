@@ -45,7 +45,7 @@ correct), Google Fonts download (network permission, API key, upkeep).
 
 | # | Pick | What the user gets | How | Effort |
 |---|---|---|---|---|
-| P1 | Edge profile presets | Chamfer, round, cove, step, double step, plus "from curve object" | New `.ET Profile`: preset curves built in nodes, Menu Switch into Mesh Bevel **Profile**; UV band V follows the profile's arc length | M |
+| P1 | Edge profile presets | Chamfer, round, cove, step, double step, plus "from curve object" | New `.ET Profile`: preset curves built in nodes, Menu Switch into Mesh Bevel **Profile**; UV band V follows the profile's arc length. Prototype on branch `claude/proto-profiles` (see docs/03-development.md "Edge profiles") | M |
 | P2 | Profile editor in the sidebar | Draw any edge profile by hand, like the Bevel modifier's widget | Hidden helper object with a Bevel modifier (`profile_type` CUSTOM) as host for `template_curveprofile`; "Apply" samples the curve into a poly curve read by Object Info | M |
 | P3 | Separate front and back bevel | Rich front edge, small or no back edge | Boundary selection split by position Z; two Mesh Bevel nodes; face groups and UV adapted | M |
 | V1 | "Make Variant" button | One click: independent second text next to the original, same node group | Add-on: `object.copy()` (inputs stay independent), "Variants" collection, placed beside via bounds | S |

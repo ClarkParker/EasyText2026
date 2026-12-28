@@ -1,11 +1,24 @@
-"""UVMap: planar caps, sides and bevel as one continuous band (U = contour length, V = arc length)."""
+"""UVMap: planar caps, sides and bevel as one continuous band (U = contour length, V = arc length).
+
+V across a bevel is the arc length along the edge profile. With the round profile it is the circular arc, computed
+from the depth coordinate; with a profile curve (.ET Profile) it is looked up in a table of profile points sampled
+like Mesh Bevel samples them (16 per segment, so every bevel vertex hits a table point). Mesh Bevel places profile
+point (x, y) at the inner point plus r * (x along the cap normal, y along the wall normal), measured on 5.2.0: the
+profile starts on the wall at (0, 1) and ends on the cap at (1, 0), a vertex's distance to the cap is r (1 - x) and
+to the wall r (1 - y). The table therefore stores (1 - x, 1 - y) with the arc length from the cap end, and a bevel
+vertex is looked up by its distance to the cap plane and to the wall it came from, both in units of r. The wall
+distance only breaks ties, scaled down by WALL_WEIGHT: it matters on the risers of the step profiles, where several
+points share one cap distance, and it is not exact inside the patches Mesh Bevel builds at outline corners. .ET Bevel
+runs the back cap loop with the mirrored profile, so one table serves both caps."""
 
 import math
 
 from ..core import GroupBuilder
-from .et_solid import FACE_BACK, FACE_FRONT
+from .et_solid import FACE_BACK, FACE_FRONT, FACE_SIDE
 
 NAME = ".ET Text UV"
+TABLE_PER_SEGMENT = 16  # table points per bevel segment: Mesh Bevel's samples fall exactly on table points
+WALL_WEIGHT = 0.05  # weight of the wall distance in the lookup; the cap distance decides, the wall breaks ties
 
 
 def build():
@@ -14,6 +27,17 @@ def build():
     g.input("UV", "bool", True, description="Off: the mesh passes through unchanged.")
     g.input("Depth", "float", 0.1, min=0.0, max=10.0, subtype="DISTANCE")
     g.input("Radius", "float", 0.0, min=0.0, max=1.0, subtype="DISTANCE", description="Effective bevel radius.")
+    g.input("Reference", "geometry", description="The solid before the bevel; its walls locate the bevel vertices.")
+    g.input("Profile", "geometry", description="Profile curve of the bevel in the unit square; empty = round arc.")
+    g.input(
+        "Profile Length",
+        "float",
+        math.pi / 2,
+        min=0.0,
+        max=100.0,
+        description="Length of the profile in the unit square.",
+    )
+    g.input("Segments", "int", 3, min=1, max=128, description="Bevel segments actually used.")
     g.input("Normalize to Text", "bool", True)
     g.input("Scale", "float", 1.0, min=0.0001, max=1000.0)
     g.output("Mesh", "geometry")
@@ -40,7 +64,8 @@ def build():
         )[0]
 
     with g.frame("Caps"):
-        pos_xyz = g.separate_xyz(g.node("GeometryNodeInputPosition", "Position")[0], name="Position XYZ")
+        position = g.node("GeometryNodeInputPosition", "Position")[0]
+        pos_xyz = g.separate_xyz(position, name="Position XYZ")
         cap_uv = g.combine_xyz(
             g.math("MULTIPLY", g.math("SUBTRACT", pos_xyz["X"], bmin["X"], name="X - Min")[0], uv_factor, name="Cap U")[
                 0
@@ -52,12 +77,107 @@ def build():
             name="Cap UV",
         )[0]
 
+    with g.frame("Profile Table"):
+        gi = g.inputs("Profile", "Profile Length", "Segments", label="Profile")
+        length = gi["Profile Length"]
+        table_count = g.math(
+            "ADD",
+            g.math("MULTIPLY", gi["Segments"], TABLE_PER_SEGMENT, name="16 x Segments")[0],
+            1.0,
+            name="Table Count",
+        )[0]
+        dense = g.node(
+            "GeometryNodeResampleCurve", "Dense Profile", inputs={"Curve": gi["Profile"], "Count": table_count}
+        )["Curve"]
+        # the profile starts on the wall and ends on the cap: arc length from the cap end = L - s
+        s_from_wall = g.node("GeometryNodeSplineParameter", "Arc Length")["Length"]
+        dense = g.store(dense, "et_s", g.math("SUBTRACT", length, s_from_wall, name="L - s")[0], name="Store et_s")[0]
+        points = g.node(
+            "GeometryNodeCurveToPoints", "Profile Points", props={"mode": "EVALUATED"}, inputs={"Curve": dense}
+        )["Points"]
+        s_attr = g.named("et_s", name="et_s")["Attribute"]
+        cap_n = g.math("SUBTRACT", 1.0, pos_xyz["X"], name="1 - x")[0]
+        wall_n = g.math(
+            "MULTIPLY", g.math("SUBTRACT", 1.0, pos_xyz["Y"], name="1 - y")[0], WALL_WEIGHT, name="Wall Weighted"
+        )[0]
+        table = g.node(
+            "GeometryNodeSetPosition",
+            "Profile Table",
+            inputs={"Geometry": points, "Position": g.combine_xyz(cap_n, wall_n, 0.0, name="Table Position")[0]},
+        )[0]
+        profile_points = g.node(
+            "GeometryNodeAttributeDomainSize",
+            "Profile Size",
+            props={"component": "CURVE"},
+            inputs={"Geometry": gi["Profile"]},
+        )["Point Count"]
+        has_profile = g.compare("GREATER_THAN", profile_points, 0, data_type="INT", name="Has Profile")[0]
+
     with g.frame("Band V"):
-        gi = g.inputs("Depth", "Radius")
+        gi = g.inputs("Depth", "Radius", "Reference", label="Band V")
         z = pos_xyz["Z"]
         r, depth = gi["Radius"], gi["Depth"]
         r_safe = g.math("MAXIMUM", r, 0.000001, name="Radius Safe")[0]
-        quarter = g.math("MULTIPLY", r, math.pi / 2, name="Quarter Arc")[0]
+        quarter = g.math("MULTIPLY", r, length, name="Profile Arc")[0]  # r * pi/2 for the round profile
+        in_back = g.compare("LESS_THAN", z, r, name="In Back Bevel")[0]
+        front_start = g.math("SUBTRACT", depth, r, name="Depth - r")[0]
+        in_front = g.compare("GREATER_THAN", z, front_start, name="In Front Bevel")[0]
+        side_len = g.math("SUBTRACT", depth, g.math("MULTIPLY", r, 2.0, name="2r")[0], name="Depth - 2r")[0]
+        # profile curve: arc length from the cap end, looked up by (distance to the cap, distance to the wall) / r
+        ref_group = g.named("et_face_group", "INT", name="Reference Face Group")["Attribute"]
+        walls = g.node(
+            "GeometryNodeSeparateGeometry",
+            "Reference Walls",
+            props={"domain": "FACE"},
+            inputs={
+                "Geometry": gi["Reference"],
+                "Selection": g.compare("EQUAL", ref_group, FACE_SIDE, data_type="INT", name="Is Wall")[0],
+            },
+        )["Selection"]
+        # distance to the wall plane, not to the finite wall face: at concave outline corners the nearest point is
+        # the corner edge, so the plain distance would be too long; projecting onto the wall normal gives r (1 - y)
+        nearest_wall = g.node(
+            "GeometryNodeProximity",
+            "Nearest Wall Point",
+            props={"target_element": "FACES"},
+            inputs={"Geometry": walls, "Sample Position": position},
+        )["Position"]
+        wall_normal = g.node(
+            "GeometryNodeSampleNearestSurface",
+            "Wall Normal",
+            props={"data_type": "FLOAT_VECTOR"},
+            inputs={
+                "Mesh": walls,
+                "Value": g.node("GeometryNodeInputNormal", "Wall Normals")["Normal"],
+                "Sample Position": position,
+            },
+        )["Value"]
+        to_wall = g.vmath("SUBTRACT", position, nearest_wall, name="To Wall")[0]
+        wall_dist = g.math(
+            "ABSOLUTE",
+            g.vmath("DOT_PRODUCT", to_wall, wall_normal, name="Plane Distance")["Value"],
+            name="Wall Distance",
+        )[0]
+        wn = g.math(
+            "MULTIPLY", g.math("DIVIDE", wall_dist, r_safe, name="Wall / r")[0], WALL_WEIGHT, name="Wall Lookup"
+        )[0]
+        zn_front = g.math("DIVIDE", g.math("SUBTRACT", depth, z, name="Depth - z")[0], r_safe, name="Front Cap / r")[0]
+        zn_back = g.math("DIVIDE", z, r_safe, name="Back Cap / r")[0]
+        zn = g.switch("FLOAT", in_front, zn_back, zn_front, name="Cap / r")[0]
+        nearest = g.node(
+            "GeometryNodeSampleNearest",
+            "Nearest Profile Point",
+            inputs={"Geometry": table, "Sample Position": g.combine_xyz(zn, wn, 0.0, name="Lookup")[0]},
+        )["Index"]
+        s_cap = g.sample_index(table, s_attr, nearest, name="Arc from Cap")[0]
+        v_back_profile = g.math("MULTIPLY", r, s_cap, name="V Back Profile")[0]
+        v_front_profile = g.math(
+            "ADD",
+            g.math("ADD", quarter, side_len, name="Arc + Side")[0],
+            g.math("MULTIPLY", r, g.math("SUBTRACT", length, s_cap, name="L - Arc")[0], name="Front Arc Profile")[0],
+            name="V Front Profile",
+        )[0]
+        # round profile: circular arc from the depth coordinate alone
         back_ratio = g.math("DIVIDE", g.math("SUBTRACT", r, z, name="r - z")[0], r_safe, name="Back Ratio")[0]
         back_clamped = g.math("MINIMUM", g.math("MAXIMUM", back_ratio, 0.0, name="Back ≥ 0")[0], 1.0, name="Back ≤ 1")[
             0
@@ -67,7 +187,6 @@ def build():
             "MULTIPLY", r, g.math("SUBTRACT", math.pi / 2, back_t, name="90° - Back")[0], name="V Back Bevel"
         )[0]
         v_side = g.math("ADD", quarter, g.math("SUBTRACT", z, r, name="z - r")[0], name="V Side")[0]
-        front_start = g.math("SUBTRACT", depth, r, name="Depth - r")[0]
         front_ratio = g.math(
             "DIVIDE", g.math("SUBTRACT", z, front_start, name="z - (Depth - r)")[0], r_safe, name="Front Ratio"
         )[0]
@@ -75,15 +194,14 @@ def build():
             "MINIMUM", g.math("MAXIMUM", front_ratio, 0.0, name="Front ≥ 0")[0], 1.0, name="Front ≤ 1"
         )[0]
         front_t = g.math("ARCSINE", front_clamped, name="Front Angle")[0]
-        side_len = g.math("SUBTRACT", depth, g.math("MULTIPLY", r, 2.0, name="2r")[0], name="Depth - 2r")[0]
         v_front = g.math(
             "ADD",
             g.math("ADD", quarter, side_len, name="Quarter + Side")[0],
             g.math("MULTIPLY", r, front_t, name="Front Arc")[0],
             name="V Front Bevel",
         )[0]
-        in_back = g.compare("LESS_THAN", z, r, name="In Back Bevel")[0]
-        in_front = g.compare("GREATER_THAN", z, front_start, name="In Front Bevel")[0]
+        v_back = g.switch("FLOAT", has_profile, v_back, v_back_profile, name="V Back")[0]
+        v_front = g.switch("FLOAT", has_profile, v_front, v_front_profile, name="V Front")[0]
         v = g.switch(
             "FLOAT",
             in_front,

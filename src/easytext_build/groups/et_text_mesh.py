@@ -6,7 +6,7 @@ Lines Join, Text Source ("Text Settings") and Mesh Generation.
 
 from .. import catalog, materials
 from ..core import GroupBuilder, builtin_font
-from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_plate, et_text_source
+from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_plate, et_profile, et_text_source
 
 NAME = "ET Text Mesh"
 LINE_INPUTS = ("Text", "Line 2", "Line 3", "Line 4")
@@ -55,7 +55,9 @@ def build():
                 description="Bevel width, at most half the depth.",
             )
             g.input("Segments", "int", 3, min=1, max=16, description="Bevel subdivisions.")
-            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="0.5 = round.")
+            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="Round: 0.5 = circular.")
+            g.input("Profile Type", "menu", description=et_profile.TYPE_DESCRIPTION)
+            g.input("Profile Curve", "object", description=et_profile.CURVE_DESCRIPTION)
         g.input(
             "Smooth Angle",
             "float",
@@ -107,6 +109,7 @@ def build():
         ("Overflow", "Overflow"),
         ("Fill Mode", "N-gons"),
         ("Fill Rule", "Even-Odd"),
+        ("Profile Type", "Round"),
     ):
         g.menu_default(name, value)
 

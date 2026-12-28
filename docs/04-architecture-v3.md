@@ -125,7 +125,7 @@ Outline
   Resolution, Simplify, Fill Mode, Fill Rule
 Shape
   Depth (planned: linear gizmo)
-  Bevel [panel toggle]: Bevel Width, Segments, Profile
+  Bevel [panel toggle]: Bevel Width, Segments, Profile, Profile Type, Profile Curve
   Smooth Angle
 Material
   Front Material, Side Material, Bevel Material

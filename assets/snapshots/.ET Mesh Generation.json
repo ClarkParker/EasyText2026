@@ -15,7 +15,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_160",
+   "identifier": "Socket_162",
    "in_out": "OUTPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -84,7 +84,7 @@
    "description": "Edges above this angle (degrees) stay sharp.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_8",
+   "identifier": "Socket_10",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -177,7 +177,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 0.5,
-   "description": "0.5 = round.",
+   "description": "Round: 0.5 = circular.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_7",
@@ -194,6 +194,46 @@
    "socket_type": "NodeSocketFloat",
    "structure_type": "AUTO",
    "subtype": "FACTOR"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Round",
+   "description": "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_8",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Type",
+   "optional_label": false,
+   "parent": "-- Bevel --",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "For Profile Type Custom: a curve object drawn in XY from the top-left to the bottom-right; scaled to fit.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Curve",
+   "optional_label": false,
+   "parent": "-- Bevel --",
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
   },
   {
    "default_closed": false,
@@ -213,7 +253,7 @@
    "description": "Also used for the back face.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_10",
+   "identifier": "Socket_12",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -236,7 +276,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_11",
+   "identifier": "Socket_13",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -259,7 +299,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_12",
+   "identifier": "Socket_14",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -286,7 +326,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_14",
+   "identifier": "Socket_16",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -306,7 +346,7 @@
    "description": "Scale the caps into 0..1; off = Blender units (tileable).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_15",
+   "identifier": "Socket_17",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -326,7 +366,7 @@
    "description": "Additional UV factor.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_16",
+   "identifier": "Socket_18",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -356,7 +396,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_18",
+   "identifier": "Socket_20",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -376,7 +416,7 @@
    "description": "Size the plate from the text bounds plus the margins.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_19",
+   "identifier": "Socket_21",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -396,7 +436,7 @@
    "description": "Left and right.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_20",
+   "identifier": "Socket_22",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -419,7 +459,7 @@
    "description": "Top and bottom.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_21",
+   "identifier": "Socket_23",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -442,7 +482,7 @@
    "description": "When not fitted.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_22",
+   "identifier": "Socket_24",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -465,7 +505,7 @@
    "description": "When not fitted.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_23",
+   "identifier": "Socket_25",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -488,7 +528,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_24",
+   "identifier": "Socket_26",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -511,7 +551,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_25",
+   "identifier": "Socket_27",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -534,7 +574,7 @@
    "description": "Top rim; 0 = off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_26",
+   "identifier": "Socket_28",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -557,7 +597,7 @@
    "description": "Space between plate and text back; negative sinks the text into the plate.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_27",
+   "identifier": "Socket_29",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -583,7 +623,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_33",
+   "identifier": "Socket_35",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -610,7 +650,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_29",
+   "identifier": "Socket_31",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -630,7 +670,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_30",
+   "identifier": "Socket_32",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -653,7 +693,7 @@
    "description": "Reach.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_31",
+   "identifier": "Socket_33",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -676,7 +716,7 @@
    "description": "Subdivision levels of the plate top.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_32",
+   "identifier": "Socket_34",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -713,7 +753,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_36",
+   "identifier": "Socket_38",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -733,7 +773,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_37",
+   "identifier": "Socket_39",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -753,7 +793,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_38",
+   "identifier": "Socket_40",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -773,7 +813,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_39",
+   "identifier": "Socket_41",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -793,7 +833,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_40",
+   "identifier": "Socket_42",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -813,7 +853,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_41",
+   "identifier": "Socket_43",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -833,7 +873,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_42",
+   "identifier": "Socket_44",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -853,7 +893,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_43",
+   "identifier": "Socket_45",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -873,7 +913,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_44",
+   "identifier": "Socket_46",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -896,7 +936,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_45",
+   "identifier": "Socket_47",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -919,7 +959,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_46",
+   "identifier": "Socket_48",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -942,7 +982,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_47",
+   "identifier": "Socket_49",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -965,7 +1005,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_48",
+   "identifier": "Socket_50",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -988,7 +1028,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_49",
+   "identifier": "Socket_51",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1018,7 +1058,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_51",
+   "identifier": "Socket_53",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -1038,7 +1078,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_52",
+   "identifier": "Socket_54",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1058,7 +1098,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_53",
+   "identifier": "Socket_55",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1078,7 +1118,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_54",
+   "identifier": "Socket_56",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1098,7 +1138,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_55",
+   "identifier": "Socket_57",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1118,7 +1158,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_56",
+   "identifier": "Socket_58",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1138,7 +1178,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_57",
+   "identifier": "Socket_59",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1158,7 +1198,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_58",
+   "identifier": "Socket_60",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1178,7 +1218,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_59",
+   "identifier": "Socket_61",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1201,7 +1241,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_60",
+   "identifier": "Socket_62",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1224,7 +1264,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_61",
+   "identifier": "Socket_63",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1247,7 +1287,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_62",
+   "identifier": "Socket_64",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1270,7 +1310,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_63",
+   "identifier": "Socket_65",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1293,7 +1333,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_64",
+   "identifier": "Socket_66",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1323,7 +1363,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_66",
+   "identifier": "Socket_68",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -1343,7 +1383,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_67",
+   "identifier": "Socket_69",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1363,7 +1403,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_68",
+   "identifier": "Socket_70",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1383,7 +1423,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_69",
+   "identifier": "Socket_71",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1403,7 +1443,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_70",
+   "identifier": "Socket_72",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1423,7 +1463,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_71",
+   "identifier": "Socket_73",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1443,7 +1483,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_72",
+   "identifier": "Socket_74",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1463,7 +1503,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_73",
+   "identifier": "Socket_75",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1483,7 +1523,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_74",
+   "identifier": "Socket_76",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1506,7 +1546,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_75",
+   "identifier": "Socket_77",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1529,7 +1569,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_76",
+   "identifier": "Socket_78",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1552,7 +1592,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_77",
+   "identifier": "Socket_79",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1575,7 +1615,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_78",
+   "identifier": "Socket_80",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1598,7 +1638,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_79",
+   "identifier": "Socket_81",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1628,7 +1668,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_81",
+   "identifier": "Socket_83",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -1648,7 +1688,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_82",
+   "identifier": "Socket_84",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1668,7 +1708,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_83",
+   "identifier": "Socket_85",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1688,7 +1728,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_84",
+   "identifier": "Socket_86",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1708,7 +1748,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_85",
+   "identifier": "Socket_87",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1728,7 +1768,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_86",
+   "identifier": "Socket_88",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1748,7 +1788,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_87",
+   "identifier": "Socket_89",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1768,7 +1808,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_88",
+   "identifier": "Socket_90",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1788,7 +1828,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_89",
+   "identifier": "Socket_91",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1811,7 +1851,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_90",
+   "identifier": "Socket_92",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1834,7 +1874,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_91",
+   "identifier": "Socket_93",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1857,7 +1897,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_92",
+   "identifier": "Socket_94",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1880,7 +1920,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_93",
+   "identifier": "Socket_95",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1903,7 +1943,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_94",
+   "identifier": "Socket_96",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1933,7 +1973,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_96",
+   "identifier": "Socket_98",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -1953,7 +1993,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_97",
+   "identifier": "Socket_99",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1973,7 +2013,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_98",
+   "identifier": "Socket_100",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -1993,7 +2033,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_99",
+   "identifier": "Socket_101",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2013,7 +2053,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_100",
+   "identifier": "Socket_102",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2033,7 +2073,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_101",
+   "identifier": "Socket_103",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2053,7 +2093,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_102",
+   "identifier": "Socket_104",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2073,7 +2113,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_103",
+   "identifier": "Socket_105",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2093,7 +2133,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_104",
+   "identifier": "Socket_106",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2116,7 +2156,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_105",
+   "identifier": "Socket_107",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2139,7 +2179,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_106",
+   "identifier": "Socket_108",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2162,7 +2202,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_107",
+   "identifier": "Socket_109",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2185,7 +2225,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_108",
+   "identifier": "Socket_110",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2208,7 +2248,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_109",
+   "identifier": "Socket_111",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2238,7 +2278,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_111",
+   "identifier": "Socket_113",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -2258,7 +2298,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_112",
+   "identifier": "Socket_114",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2278,7 +2318,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_113",
+   "identifier": "Socket_115",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2298,7 +2338,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_114",
+   "identifier": "Socket_116",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2318,7 +2358,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_115",
+   "identifier": "Socket_117",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2338,7 +2378,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_116",
+   "identifier": "Socket_118",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2358,7 +2398,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_117",
+   "identifier": "Socket_119",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2378,7 +2418,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_118",
+   "identifier": "Socket_120",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2398,7 +2438,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_119",
+   "identifier": "Socket_121",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2421,7 +2461,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_120",
+   "identifier": "Socket_122",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2444,7 +2484,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_121",
+   "identifier": "Socket_123",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2467,7 +2507,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_122",
+   "identifier": "Socket_124",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2490,7 +2530,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_123",
+   "identifier": "Socket_125",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2513,7 +2553,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_124",
+   "identifier": "Socket_126",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2543,7 +2583,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_126",
+   "identifier": "Socket_128",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -2563,7 +2603,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_127",
+   "identifier": "Socket_129",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2583,7 +2623,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_128",
+   "identifier": "Socket_130",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2603,7 +2643,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_129",
+   "identifier": "Socket_131",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2623,7 +2663,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_130",
+   "identifier": "Socket_132",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2643,7 +2683,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_131",
+   "identifier": "Socket_133",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2663,7 +2703,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_132",
+   "identifier": "Socket_134",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2683,7 +2723,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_133",
+   "identifier": "Socket_135",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2703,7 +2743,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_134",
+   "identifier": "Socket_136",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2726,7 +2766,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_135",
+   "identifier": "Socket_137",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2749,7 +2789,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_136",
+   "identifier": "Socket_138",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2772,7 +2812,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_137",
+   "identifier": "Socket_139",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2795,7 +2835,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_138",
+   "identifier": "Socket_140",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2818,7 +2858,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_139",
+   "identifier": "Socket_141",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2848,7 +2888,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_141",
+   "identifier": "Socket_143",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -2868,7 +2908,7 @@
    "description": "Material of the layer; empty = layer off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_142",
+   "identifier": "Socket_144",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2888,7 +2928,7 @@
    "description": "Paint the front faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_143",
+   "identifier": "Socket_145",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2908,7 +2948,7 @@
    "description": "Paint the back faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_144",
+   "identifier": "Socket_146",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2928,7 +2968,7 @@
    "description": "Paint the side faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_145",
+   "identifier": "Socket_147",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2948,7 +2988,7 @@
    "description": "Paint the bevel faces.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_146",
+   "identifier": "Socket_148",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2968,7 +3008,7 @@
    "description": "Paint the whole plate (the rule applies to letters only).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_147",
+   "identifier": "Socket_149",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -2988,7 +3028,7 @@
    "description": "Which letters the layer paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_148",
+   "identifier": "Socket_150",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3008,7 +3048,7 @@
    "description": "N of the Every Nth rules: every Nth letter, word or line.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_149",
+   "identifier": "Socket_151",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3031,7 +3071,7 @@
    "description": "Shift of the Every Nth rules; 0 starts with the first element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_150",
+   "identifier": "Socket_152",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3054,7 +3094,7 @@
    "description": "First letter or word of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_151",
+   "identifier": "Socket_153",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3077,7 +3117,7 @@
    "description": "Last letter or word of the range, inclusive.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_152",
+   "identifier": "Socket_154",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3100,7 +3140,7 @@
    "description": "Share of the letters the Random rule paints.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_153",
+   "identifier": "Socket_155",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3123,7 +3163,7 @@
    "description": "Seed of the Random rule.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_154",
+   "identifier": "Socket_156",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3153,7 +3193,7 @@
    "description": "Points per curve segment.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_156",
+   "identifier": "Socket_158",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3176,7 +3216,7 @@
    "description": "Remove points whose direction changes less than this angle (degrees). 0 = off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_157",
+   "identifier": "Socket_159",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3199,7 +3239,7 @@
    "description": "N-gons or triangles on the caps.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_158",
+   "identifier": "Socket_160",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3219,7 +3259,7 @@
    "description": "Even-Odd or Non-Zero for overlapping outlines.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_159",
+   "identifier": "Socket_161",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3235,15 +3275,33 @@
  "links": [
   [
    "ET Bevel",
-   "Socket_6",
+   "Socket_11",
+   "ET Text UV",
+   "Socket_5"
+  ],
+  [
+   "ET Bevel",
+   "Socket_12",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "ET Bevel",
+   "Socket_13",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "ET Bevel",
+   "Socket_8",
    "ET Text UV",
    "Socket_0"
   ],
   [
    "ET Bevel",
-   "Socket_7",
-   "Reroute",
-   "Input"
+   "Socket_9",
+   "ET Text UV",
+   "Socket_3"
   ],
   [
    "ET Finish",
@@ -3255,7 +3313,7 @@
    "ET Layers",
    "Socket_122",
    "Group Output",
-   "Socket_160"
+   "Socket_162"
   ],
   [
    "ET Outline Clean",
@@ -3272,12 +3330,12 @@
   [
    "ET Solid",
    "Socket_5",
-   "ET Bevel",
-   "Socket_0"
+   "Reroute",
+   "Input"
   ],
   [
    "ET Text UV",
-   "Socket_6",
+   "Socket_10",
    "ET Finish",
    "Socket_0"
   ],
@@ -3285,7 +3343,7 @@
    "Group Input (Bevel)",
    "Socket_2",
    "ET Bevel",
-   "Socket_5"
+   "Socket_7"
   ],
   [
    "Group Input (Bevel)",
@@ -3312,694 +3370,706 @@
    "Socket_4"
   ],
   [
+   "Group Input (Bevel)",
+   "Socket_8",
+   "ET Bevel",
+   "Socket_5"
+  ],
+  [
+   "Group Input (Bevel)",
+   "Socket_9",
+   "ET Bevel",
+   "Socket_6"
+  ],
+  [
    "Group Input (Finish)",
-   "Socket_11",
+   "Socket_10",
+   "ET Finish",
+   "Socket_3"
+  ],
+  [
+   "Group Input (Finish)",
+   "Socket_13",
    "ET Finish",
    "Socket_1"
   ],
   [
    "Group Input (Finish)",
-   "Socket_12",
+   "Socket_14",
    "ET Finish",
    "Socket_2"
-  ],
-  [
-   "Group Input (Finish)",
-   "Socket_8",
-   "ET Finish",
-   "Socket_3"
   ],
   [
    "Group Input (Layers)",
    "Socket_100",
    "ET Layers",
-   "Socket_67"
+   "Socket_65"
   ],
   [
    "Group Input (Layers)",
    "Socket_101",
    "ET Layers",
-   "Socket_68"
+   "Socket_66"
   ],
   [
    "Group Input (Layers)",
    "Socket_102",
    "ET Layers",
-   "Socket_69"
+   "Socket_67"
   ],
   [
    "Group Input (Layers)",
    "Socket_103",
    "ET Layers",
-   "Socket_70"
+   "Socket_68"
   ],
   [
    "Group Input (Layers)",
    "Socket_104",
    "ET Layers",
-   "Socket_71"
+   "Socket_69"
   ],
   [
    "Group Input (Layers)",
    "Socket_105",
    "ET Layers",
-   "Socket_72"
+   "Socket_70"
   ],
   [
    "Group Input (Layers)",
    "Socket_106",
    "ET Layers",
-   "Socket_73"
+   "Socket_71"
   ],
   [
    "Group Input (Layers)",
    "Socket_107",
    "ET Layers",
-   "Socket_74"
+   "Socket_72"
   ],
   [
    "Group Input (Layers)",
    "Socket_108",
    "ET Layers",
-   "Socket_75"
+   "Socket_73"
   ],
   [
    "Group Input (Layers)",
    "Socket_109",
    "ET Layers",
-   "Socket_76"
+   "Socket_74"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_110",
+   "ET Layers",
+   "Socket_75"
   ],
   [
    "Group Input (Layers)",
    "Socket_111",
    "ET Layers",
-   "Socket_78"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_112",
-   "ET Layers",
-   "Socket_79"
+   "Socket_76"
   ],
   [
    "Group Input (Layers)",
    "Socket_113",
    "ET Layers",
-   "Socket_80"
+   "Socket_78"
   ],
   [
    "Group Input (Layers)",
    "Socket_114",
    "ET Layers",
-   "Socket_81"
+   "Socket_79"
   ],
   [
    "Group Input (Layers)",
    "Socket_115",
    "ET Layers",
-   "Socket_82"
+   "Socket_80"
   ],
   [
    "Group Input (Layers)",
    "Socket_116",
    "ET Layers",
-   "Socket_83"
+   "Socket_81"
   ],
   [
    "Group Input (Layers)",
    "Socket_117",
    "ET Layers",
-   "Socket_84"
+   "Socket_82"
   ],
   [
    "Group Input (Layers)",
    "Socket_118",
    "ET Layers",
-   "Socket_85"
+   "Socket_83"
   ],
   [
    "Group Input (Layers)",
    "Socket_119",
    "ET Layers",
-   "Socket_86"
+   "Socket_84"
   ],
   [
    "Group Input (Layers)",
    "Socket_120",
    "ET Layers",
-   "Socket_87"
+   "Socket_85"
   ],
   [
    "Group Input (Layers)",
    "Socket_121",
    "ET Layers",
-   "Socket_88"
+   "Socket_86"
   ],
   [
    "Group Input (Layers)",
    "Socket_122",
    "ET Layers",
-   "Socket_89"
+   "Socket_87"
   ],
   [
    "Group Input (Layers)",
    "Socket_123",
    "ET Layers",
-   "Socket_90"
+   "Socket_88"
   ],
   [
    "Group Input (Layers)",
    "Socket_124",
    "ET Layers",
-   "Socket_91"
+   "Socket_89"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_125",
+   "ET Layers",
+   "Socket_90"
   ],
   [
    "Group Input (Layers)",
    "Socket_126",
    "ET Layers",
-   "Socket_93"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_127",
-   "ET Layers",
-   "Socket_94"
+   "Socket_91"
   ],
   [
    "Group Input (Layers)",
    "Socket_128",
    "ET Layers",
-   "Socket_95"
+   "Socket_93"
   ],
   [
    "Group Input (Layers)",
    "Socket_129",
    "ET Layers",
-   "Socket_96"
+   "Socket_94"
   ],
   [
    "Group Input (Layers)",
    "Socket_130",
    "ET Layers",
-   "Socket_97"
+   "Socket_95"
   ],
   [
    "Group Input (Layers)",
    "Socket_131",
    "ET Layers",
-   "Socket_98"
+   "Socket_96"
   ],
   [
    "Group Input (Layers)",
    "Socket_132",
    "ET Layers",
-   "Socket_99"
+   "Socket_97"
   ],
   [
    "Group Input (Layers)",
    "Socket_133",
    "ET Layers",
-   "Socket_100"
+   "Socket_98"
   ],
   [
    "Group Input (Layers)",
    "Socket_134",
    "ET Layers",
-   "Socket_101"
+   "Socket_99"
   ],
   [
    "Group Input (Layers)",
    "Socket_135",
    "ET Layers",
-   "Socket_102"
+   "Socket_100"
   ],
   [
    "Group Input (Layers)",
    "Socket_136",
    "ET Layers",
-   "Socket_103"
+   "Socket_101"
   ],
   [
    "Group Input (Layers)",
    "Socket_137",
    "ET Layers",
-   "Socket_104"
+   "Socket_102"
   ],
   [
    "Group Input (Layers)",
    "Socket_138",
    "ET Layers",
-   "Socket_105"
+   "Socket_103"
   ],
   [
    "Group Input (Layers)",
    "Socket_139",
    "ET Layers",
-   "Socket_106"
+   "Socket_104"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_140",
+   "ET Layers",
+   "Socket_105"
   ],
   [
    "Group Input (Layers)",
    "Socket_141",
    "ET Layers",
-   "Socket_108"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_142",
-   "ET Layers",
-   "Socket_109"
+   "Socket_106"
   ],
   [
    "Group Input (Layers)",
    "Socket_143",
    "ET Layers",
-   "Socket_110"
+   "Socket_108"
   ],
   [
    "Group Input (Layers)",
    "Socket_144",
    "ET Layers",
-   "Socket_111"
+   "Socket_109"
   ],
   [
    "Group Input (Layers)",
    "Socket_145",
    "ET Layers",
-   "Socket_112"
+   "Socket_110"
   ],
   [
    "Group Input (Layers)",
    "Socket_146",
    "ET Layers",
-   "Socket_113"
+   "Socket_111"
   ],
   [
    "Group Input (Layers)",
    "Socket_147",
    "ET Layers",
-   "Socket_114"
+   "Socket_112"
   ],
   [
    "Group Input (Layers)",
    "Socket_148",
    "ET Layers",
-   "Socket_115"
+   "Socket_113"
   ],
   [
    "Group Input (Layers)",
    "Socket_149",
    "ET Layers",
-   "Socket_116"
+   "Socket_114"
   ],
   [
    "Group Input (Layers)",
    "Socket_150",
    "ET Layers",
-   "Socket_117"
+   "Socket_115"
   ],
   [
    "Group Input (Layers)",
    "Socket_151",
    "ET Layers",
-   "Socket_118"
+   "Socket_116"
   ],
   [
    "Group Input (Layers)",
    "Socket_152",
    "ET Layers",
-   "Socket_119"
+   "Socket_117"
   ],
   [
    "Group Input (Layers)",
    "Socket_153",
    "ET Layers",
-   "Socket_120"
+   "Socket_118"
   ],
   [
    "Group Input (Layers)",
    "Socket_154",
    "ET Layers",
+   "Socket_119"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_155",
+   "ET Layers",
+   "Socket_120"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_156",
+   "ET Layers",
    "Socket_121"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_36",
-   "ET Layers",
-   "Socket_3"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_37",
-   "ET Layers",
-   "Socket_4"
   ],
   [
    "Group Input (Layers)",
    "Socket_38",
    "ET Layers",
-   "Socket_5"
+   "Socket_3"
   ],
   [
    "Group Input (Layers)",
    "Socket_39",
    "ET Layers",
-   "Socket_6"
+   "Socket_4"
   ],
   [
    "Group Input (Layers)",
    "Socket_40",
    "ET Layers",
-   "Socket_7"
+   "Socket_5"
   ],
   [
    "Group Input (Layers)",
    "Socket_41",
    "ET Layers",
-   "Socket_8"
+   "Socket_6"
   ],
   [
    "Group Input (Layers)",
    "Socket_42",
    "ET Layers",
-   "Socket_9"
+   "Socket_7"
   ],
   [
    "Group Input (Layers)",
    "Socket_43",
    "ET Layers",
-   "Socket_10"
+   "Socket_8"
   ],
   [
    "Group Input (Layers)",
    "Socket_44",
    "ET Layers",
-   "Socket_11"
+   "Socket_9"
   ],
   [
    "Group Input (Layers)",
    "Socket_45",
    "ET Layers",
-   "Socket_12"
+   "Socket_10"
   ],
   [
    "Group Input (Layers)",
    "Socket_46",
    "ET Layers",
-   "Socket_13"
+   "Socket_11"
   ],
   [
    "Group Input (Layers)",
    "Socket_47",
    "ET Layers",
-   "Socket_14"
+   "Socket_12"
   ],
   [
    "Group Input (Layers)",
    "Socket_48",
    "ET Layers",
-   "Socket_15"
+   "Socket_13"
   ],
   [
    "Group Input (Layers)",
    "Socket_49",
    "ET Layers",
-   "Socket_16"
+   "Socket_14"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_50",
+   "ET Layers",
+   "Socket_15"
   ],
   [
    "Group Input (Layers)",
    "Socket_51",
    "ET Layers",
-   "Socket_18"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_52",
-   "ET Layers",
-   "Socket_19"
+   "Socket_16"
   ],
   [
    "Group Input (Layers)",
    "Socket_53",
    "ET Layers",
-   "Socket_20"
+   "Socket_18"
   ],
   [
    "Group Input (Layers)",
    "Socket_54",
    "ET Layers",
-   "Socket_21"
+   "Socket_19"
   ],
   [
    "Group Input (Layers)",
    "Socket_55",
    "ET Layers",
-   "Socket_22"
+   "Socket_20"
   ],
   [
    "Group Input (Layers)",
    "Socket_56",
    "ET Layers",
-   "Socket_23"
+   "Socket_21"
   ],
   [
    "Group Input (Layers)",
    "Socket_57",
    "ET Layers",
-   "Socket_24"
+   "Socket_22"
   ],
   [
    "Group Input (Layers)",
    "Socket_58",
    "ET Layers",
-   "Socket_25"
+   "Socket_23"
   ],
   [
    "Group Input (Layers)",
    "Socket_59",
    "ET Layers",
-   "Socket_26"
+   "Socket_24"
   ],
   [
    "Group Input (Layers)",
    "Socket_60",
    "ET Layers",
-   "Socket_27"
+   "Socket_25"
   ],
   [
    "Group Input (Layers)",
    "Socket_61",
    "ET Layers",
-   "Socket_28"
+   "Socket_26"
   ],
   [
    "Group Input (Layers)",
    "Socket_62",
    "ET Layers",
-   "Socket_29"
+   "Socket_27"
   ],
   [
    "Group Input (Layers)",
    "Socket_63",
    "ET Layers",
-   "Socket_30"
+   "Socket_28"
   ],
   [
    "Group Input (Layers)",
    "Socket_64",
    "ET Layers",
-   "Socket_31"
+   "Socket_29"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_65",
+   "ET Layers",
+   "Socket_30"
   ],
   [
    "Group Input (Layers)",
    "Socket_66",
    "ET Layers",
-   "Socket_33"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_67",
-   "ET Layers",
-   "Socket_34"
+   "Socket_31"
   ],
   [
    "Group Input (Layers)",
    "Socket_68",
    "ET Layers",
-   "Socket_35"
+   "Socket_33"
   ],
   [
    "Group Input (Layers)",
    "Socket_69",
    "ET Layers",
-   "Socket_36"
+   "Socket_34"
   ],
   [
    "Group Input (Layers)",
    "Socket_70",
    "ET Layers",
-   "Socket_37"
+   "Socket_35"
   ],
   [
    "Group Input (Layers)",
    "Socket_71",
    "ET Layers",
-   "Socket_38"
+   "Socket_36"
   ],
   [
    "Group Input (Layers)",
    "Socket_72",
    "ET Layers",
-   "Socket_39"
+   "Socket_37"
   ],
   [
    "Group Input (Layers)",
    "Socket_73",
    "ET Layers",
-   "Socket_40"
+   "Socket_38"
   ],
   [
    "Group Input (Layers)",
    "Socket_74",
    "ET Layers",
-   "Socket_41"
+   "Socket_39"
   ],
   [
    "Group Input (Layers)",
    "Socket_75",
    "ET Layers",
-   "Socket_42"
+   "Socket_40"
   ],
   [
    "Group Input (Layers)",
    "Socket_76",
    "ET Layers",
-   "Socket_43"
+   "Socket_41"
   ],
   [
    "Group Input (Layers)",
    "Socket_77",
    "ET Layers",
-   "Socket_44"
+   "Socket_42"
   ],
   [
    "Group Input (Layers)",
    "Socket_78",
    "ET Layers",
-   "Socket_45"
+   "Socket_43"
   ],
   [
    "Group Input (Layers)",
    "Socket_79",
    "ET Layers",
-   "Socket_46"
+   "Socket_44"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_80",
+   "ET Layers",
+   "Socket_45"
   ],
   [
    "Group Input (Layers)",
    "Socket_81",
    "ET Layers",
-   "Socket_48"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_82",
-   "ET Layers",
-   "Socket_49"
+   "Socket_46"
   ],
   [
    "Group Input (Layers)",
    "Socket_83",
    "ET Layers",
-   "Socket_50"
+   "Socket_48"
   ],
   [
    "Group Input (Layers)",
    "Socket_84",
    "ET Layers",
-   "Socket_51"
+   "Socket_49"
   ],
   [
    "Group Input (Layers)",
    "Socket_85",
    "ET Layers",
-   "Socket_52"
+   "Socket_50"
   ],
   [
    "Group Input (Layers)",
    "Socket_86",
    "ET Layers",
-   "Socket_53"
+   "Socket_51"
   ],
   [
    "Group Input (Layers)",
    "Socket_87",
    "ET Layers",
-   "Socket_54"
+   "Socket_52"
   ],
   [
    "Group Input (Layers)",
    "Socket_88",
    "ET Layers",
-   "Socket_55"
+   "Socket_53"
   ],
   [
    "Group Input (Layers)",
    "Socket_89",
    "ET Layers",
-   "Socket_56"
+   "Socket_54"
   ],
   [
    "Group Input (Layers)",
    "Socket_90",
    "ET Layers",
-   "Socket_57"
+   "Socket_55"
   ],
   [
    "Group Input (Layers)",
    "Socket_91",
    "ET Layers",
-   "Socket_58"
+   "Socket_56"
   ],
   [
    "Group Input (Layers)",
    "Socket_92",
    "ET Layers",
-   "Socket_59"
+   "Socket_57"
   ],
   [
    "Group Input (Layers)",
    "Socket_93",
    "ET Layers",
-   "Socket_60"
+   "Socket_58"
   ],
   [
    "Group Input (Layers)",
    "Socket_94",
    "ET Layers",
-   "Socket_61"
+   "Socket_59"
+  ],
+  [
+   "Group Input (Layers)",
+   "Socket_95",
+   "ET Layers",
+   "Socket_60"
   ],
   [
    "Group Input (Layers)",
    "Socket_96",
    "ET Layers",
-   "Socket_63"
-  ],
-  [
-   "Group Input (Layers)",
-   "Socket_97",
-   "ET Layers",
-   "Socket_64"
+   "Socket_61"
   ],
   [
    "Group Input (Layers)",
    "Socket_98",
    "ET Layers",
-   "Socket_65"
+   "Socket_63"
   ],
   [
    "Group Input (Layers)",
    "Socket_99",
    "ET Layers",
-   "Socket_66"
+   "Socket_64"
   ],
   [
    "Group Input (Outline)",
@@ -4009,121 +4079,121 @@
   ],
   [
    "Group Input (Outline)",
-   "Socket_156",
+   "Socket_158",
    "ET Outline Clean",
    "Socket_1"
   ],
   [
    "Group Input (Outline)",
-   "Socket_157",
+   "Socket_159",
    "ET Outline Clean",
    "Socket_2"
   ],
   [
    "Group Input (Plate)",
-   "Socket_18",
-   "ET Plate",
-   "Socket_2"
-  ],
-  [
-   "Group Input (Plate)",
-   "Socket_19",
-   "ET Plate",
-   "Socket_3"
-  ],
-  [
-   "Group Input (Plate)",
    "Socket_20",
    "ET Plate",
-   "Socket_4"
+   "Socket_2"
   ],
   [
    "Group Input (Plate)",
    "Socket_21",
    "ET Plate",
-   "Socket_5"
+   "Socket_3"
   ],
   [
    "Group Input (Plate)",
    "Socket_22",
    "ET Plate",
-   "Socket_6"
+   "Socket_4"
   ],
   [
    "Group Input (Plate)",
    "Socket_23",
    "ET Plate",
-   "Socket_7"
+   "Socket_5"
   ],
   [
    "Group Input (Plate)",
    "Socket_24",
    "ET Plate",
-   "Socket_8"
+   "Socket_6"
   ],
   [
    "Group Input (Plate)",
    "Socket_25",
    "ET Plate",
-   "Socket_9"
+   "Socket_7"
   ],
   [
    "Group Input (Plate)",
    "Socket_26",
    "ET Plate",
-   "Socket_10"
+   "Socket_8"
   ],
   [
    "Group Input (Plate)",
    "Socket_27",
    "ET Plate",
-   "Socket_11"
+   "Socket_9"
+  ],
+  [
+   "Group Input (Plate)",
+   "Socket_28",
+   "ET Plate",
+   "Socket_10"
   ],
   [
    "Group Input (Plate)",
    "Socket_29",
    "ET Plate",
-   "Socket_13"
-  ],
-  [
-   "Group Input (Plate)",
-   "Socket_30",
-   "ET Plate",
-   "Socket_14"
+   "Socket_11"
   ],
   [
    "Group Input (Plate)",
    "Socket_31",
    "ET Plate",
-   "Socket_15"
+   "Socket_13"
   ],
   [
    "Group Input (Plate)",
    "Socket_32",
    "ET Plate",
-   "Socket_16"
+   "Socket_14"
   ],
   [
    "Group Input (Plate)",
    "Socket_33",
    "ET Plate",
+   "Socket_15"
+  ],
+  [
+   "Group Input (Plate)",
+   "Socket_34",
+   "ET Plate",
+   "Socket_16"
+  ],
+  [
+   "Group Input (Plate)",
+   "Socket_35",
+   "ET Plate",
    "Socket_17"
   ],
   [
    "Group Input (Solid)",
-   "Socket_10",
+   "Socket_12",
    "ET Solid",
    "Socket_4"
   ],
   [
    "Group Input (Solid)",
-   "Socket_158",
+   "Socket_160",
    "ET Solid",
    "Socket_2"
   ],
   [
    "Group Input (Solid)",
-   "Socket_159",
+   "Socket_161",
    "ET Solid",
    "Socket_3"
   ],
@@ -4135,21 +4205,21 @@
   ],
   [
    "Group Input (UV)",
-   "Socket_14",
+   "Socket_16",
    "ET Text UV",
    "Socket_1"
   ],
   [
    "Group Input (UV)",
-   "Socket_15",
+   "Socket_17",
    "ET Text UV",
-   "Socket_4"
+   "Socket_8"
   ],
   [
    "Group Input (UV)",
-   "Socket_16",
+   "Socket_18",
    "ET Text UV",
-   "Socket_5"
+   "Socket_9"
   ],
   [
    "Group Input (UV)",
@@ -4160,8 +4230,56 @@
   [
    "Reroute",
    "Output",
+   "ET Bevel",
+   "Socket_0"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Reroute.002",
+   "Output",
    "ET Text UV",
-   "Socket_3"
+   "Socket_4"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "ET Text UV",
+   "Socket_7"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "ET Text UV",
+   "Socket_6"
   ]
  ],
  "name": ".ET Mesh Generation",
@@ -4192,20 +4310,31 @@
     },
     "Socket_5": {
      "linked": true,
+     "name": "Profile Type"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Profile Curve"
+    },
+    "Socket_7": {
+     "linked": true,
      "name": "Depth"
     }
    },
    "label": "ET Bevel",
    "location": [
-    -660,
-    20
+    -540,
+    -20
    ],
    "mute": false,
    "name": "ET Bevel",
    "outputs": [
-    "Socket_6",
-    "Socket_7",
-    "Socket_8"
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13"
    ],
    "parent": "[Bevel]",
    "props": {
@@ -4239,8 +4368,8 @@
    },
    "label": "ET Finish",
    "location": [
-    500,
-    100
+    620,
+    60
    ],
    "mute": false,
    "name": "ET Finish",
@@ -4715,8 +4844,8 @@
    },
    "label": "ET Layers",
    "location": [
-    1800,
-    200
+    1940,
+    160
    ],
    "mute": false,
    "name": "ET Layers",
@@ -4751,8 +4880,8 @@
    },
    "label": "ET Outline Clean",
    "location": [
-    -1800,
-    -120
+    -1780,
+    20
    ],
    "mute": false,
    "name": "ET Outline Clean",
@@ -4839,8 +4968,8 @@
    },
    "label": "ET Plate",
    "location": [
-    1160,
-    160
+    1280,
+    120
    ],
    "mute": false,
    "name": "ET Plate",
@@ -4883,8 +5012,8 @@
    },
    "label": "ET Solid",
    "location": [
-    -1240,
-    -80
+    -1200,
+    80
    ],
    "mute": false,
    "name": "ET Solid",
@@ -4922,22 +5051,38 @@
     },
     "Socket_4": {
      "linked": true,
-     "name": "Normalize to Text"
+     "name": "Reference"
     },
     "Socket_5": {
+     "linked": true,
+     "name": "Profile"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Profile Length"
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Segments"
+    },
+    "Socket_8": {
+     "linked": true,
+     "name": "Normalize to Text"
+    },
+    "Socket_9": {
      "linked": true,
      "name": "Scale"
     }
    },
    "label": "ET Text UV",
    "location": [
-    -80,
-    60
+    60,
+    20
    ],
    "mute": false,
    "name": "ET Text UV",
    "outputs": [
-    "Socket_6"
+    "Socket_10"
    ],
    "parent": "[UV]",
    "props": {
@@ -4954,27 +5099,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -840,
-    -140
+    -800,
+    -20
    ],
    "mute": false,
    "name": "Group Input (Bevel)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -4983,13 +5128,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5002,8 +5147,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5016,8 +5161,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5030,8 +5175,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5044,8 +5189,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5058,8 +5203,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5072,8 +5217,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5086,8 +5231,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5100,10 +5245,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Bevel]",
@@ -5115,27 +5262,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    320,
-    -20
+    440,
+    -60
    ],
    "mute": false,
    "name": "Group Input (Finish)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5144,13 +5291,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5163,8 +5310,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5177,8 +5324,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5191,8 +5338,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5205,8 +5352,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5219,8 +5366,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5233,8 +5380,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5247,8 +5394,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5261,10 +5408,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Finish]",
@@ -5276,27 +5425,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    1540,
-    80
+    1680,
+    40
    ],
    "mute": false,
    "name": "Group Input (Layers)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5305,13 +5454,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5324,8 +5473,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5338,8 +5487,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5352,8 +5501,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5366,8 +5515,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5380,8 +5529,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5394,8 +5543,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5408,8 +5557,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5422,10 +5571,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Layers]",
@@ -5437,27 +5588,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1980,
-    -120
+    -1960,
+    20
    ],
    "mute": false,
    "name": "Group Input (Outline)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5466,13 +5617,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5485,8 +5636,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5499,8 +5650,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5513,8 +5664,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5527,8 +5678,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5541,8 +5692,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5555,8 +5706,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5569,8 +5720,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5583,10 +5734,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Outline]",
@@ -5598,27 +5751,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    900,
-    40
+    1020,
+    0
    ],
    "mute": false,
    "name": "Group Input (Plate)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5627,13 +5780,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5646,8 +5799,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5660,8 +5813,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5674,8 +5827,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5688,8 +5841,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5702,8 +5855,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5716,8 +5869,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5730,8 +5883,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5744,10 +5897,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Plate]",
@@ -5759,27 +5914,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1420,
-    -200
+    -1380,
+    -40
    ],
    "mute": false,
    "name": "Group Input (Solid)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5788,13 +5943,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5807,8 +5962,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5821,8 +5976,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5835,8 +5990,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -5849,8 +6004,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -5863,8 +6018,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -5877,8 +6032,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -5891,8 +6046,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -5905,10 +6060,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[Solid]",
@@ -5920,27 +6077,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -260,
-    -80
+    -140,
+    -180
    ],
    "mute": false,
    "name": "Group Input (UV)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -5949,13 +6106,13 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_36",
-    "Socket_37",
+    "Socket_33",
+    "Socket_34",
     "Socket_38",
     "Socket_39",
     "Socket_40",
@@ -5968,8 +6125,8 @@
     "Socket_47",
     "Socket_48",
     "Socket_49",
+    "Socket_50",
     "Socket_51",
-    "Socket_52",
     "Socket_53",
     "Socket_54",
     "Socket_55",
@@ -5982,8 +6139,8 @@
     "Socket_62",
     "Socket_63",
     "Socket_64",
+    "Socket_65",
     "Socket_66",
-    "Socket_67",
     "Socket_68",
     "Socket_69",
     "Socket_70",
@@ -5996,8 +6153,8 @@
     "Socket_77",
     "Socket_78",
     "Socket_79",
+    "Socket_80",
     "Socket_81",
-    "Socket_82",
     "Socket_83",
     "Socket_84",
     "Socket_85",
@@ -6010,8 +6167,8 @@
     "Socket_92",
     "Socket_93",
     "Socket_94",
+    "Socket_95",
     "Socket_96",
-    "Socket_97",
     "Socket_98",
     "Socket_99",
     "Socket_100",
@@ -6024,8 +6181,8 @@
     "Socket_107",
     "Socket_108",
     "Socket_109",
+    "Socket_110",
     "Socket_111",
-    "Socket_112",
     "Socket_113",
     "Socket_114",
     "Socket_115",
@@ -6038,8 +6195,8 @@
     "Socket_122",
     "Socket_123",
     "Socket_124",
+    "Socket_125",
     "Socket_126",
-    "Socket_127",
     "Socket_128",
     "Socket_129",
     "Socket_130",
@@ -6052,8 +6209,8 @@
     "Socket_137",
     "Socket_138",
     "Socket_139",
+    "Socket_140",
     "Socket_141",
-    "Socket_142",
     "Socket_143",
     "Socket_144",
     "Socket_145",
@@ -6066,10 +6223,12 @@
     "Socket_152",
     "Socket_153",
     "Socket_154",
+    "Socket_155",
     "Socket_156",
-    "Socket_157",
     "Socket_158",
     "Socket_159",
+    "Socket_160",
+    "Socket_161",
     "__extend__"
    ],
    "parent": "[UV]",
@@ -6079,7 +6238,7 @@
    "hide": false,
    "idname": "NodeGroupOutput",
    "inputs": {
-    "Socket_160": {
+    "Socket_162": {
      "linked": true,
      "name": "Mesh"
     },
@@ -6089,8 +6248,8 @@
    },
    "label": "",
    "location": [
-    2200,
-    200
+    2340,
+    160
    ],
    "mute": false,
    "name": "Group Output",
@@ -6112,11 +6271,186 @@
    },
    "label": "",
    "location": [
-    -120,
-    -40
+    -660,
+    45
    ],
    "mute": false,
    "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -140,
+    29
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    0,
+    29
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -218,
+    45
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -270,
+    -113
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    0,
+    -113
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -270,
+    -131
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    0,
+    -131
+   ],
+   "mute": false,
+   "name": "Reroute.007",
    "outputs": [
     "Output"
    ],
