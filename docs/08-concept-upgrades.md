@@ -88,6 +88,7 @@ first).
 | Release | Theme | Content | Why first |
 |---|---|---|---|
 | v3.1 Look | materials, edges, variants | L1–L5, P1–P3, V1–V2, M1, A4 | the owner's explicit wishes (layer system, profile editor, copies), all reachable with existing nodes |
+| v3.1b Design | how it is operated | tiles for fonts and presets, Studio window, slim sidebar, then node-editor preview (see 3b) | the owner's verdict on the sidebar; previews are the biggest visible gain |
 | v3.2 Motion and flow | animation and data | M2–M5, A1–A3, A5 | turns fixed presets into a system, closes the gap to MoText and After Effects |
 | v3.3 Type | fonts | F1–F4, then F5 as a prototype; update path | browser and index are add-on work; shaping is the one item with real risk |
 
@@ -107,6 +108,52 @@ Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3
 - Sidebar: new panels "Material Layers" (UIList), "Edge Profile", "Variants", "Fonts" (browser grid); the main
   panel keeps drawing the node group inputs automatically.
 
+## 3b. Design track: how the tool is operated (decided 2026-12-28, alternatives kept for discussion)
+
+The owner's judgement: the sidebar looks cheap; the v2.1 way (a clean, well-arranged node tree as the control
+panel) is the heart, and the main settings deserve a proper dialog with graphics and previews. What Blender 5.2
+allows, measured against that wish:
+
+**Not possible in Blender's UI**: a live 3D viewport inside a popup dialog; HTML-like layouts; free placement of
+images; custom fonts or colours beyond the theme. Dialogs (props dialog, popover, menu) take the same widgets as
+panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
+
+**Decided direction (we follow this first)**
+
+1. **Node-editor control panel stays the main UI** (v2.1 principle, already built): sections as frames, settings as
+   group-node panels, ASCII headings. It gains a **live preview image** drawn into the node editor by a draw
+   handler (precedent: the "Node Preview" add-on paints thumbnails above shader nodes), re-rendered when inputs
+   change.
+2. **"Easy Text Studio" window**: one button opens a second Blender window with its own screen: a real 3D viewport
+   (material or rendered shading, framed on the text) next to the settings. A living viewport instead of a
+   pre-render, built from the same workspace tooling as the demo layout (`demo_ui.py`).
+3. **Image tiles instead of lists** everywhere a choice is visual: fonts (rendered with the user's own text),
+   presets, material layer styles, edge profiles. Drawn as icon grids like Blender's Matcap/HDRI pickers
+   (`template_icon_view`, `bpy.utils.previews`), usable in the Studio window, in popups and in the node-editor
+   preview. Fed by a small **preview render service** in the add-on: background timer, EEVEE or viewport render
+   of a tiny scene per tile, PNG cache on disk keyed by inputs, so every picker shows the same tiles.
+4. **Sidebar shrinks to essentials**: Create Text, Open Studio, font folders, preview quality, export. The
+   automatic drawing of all node-group inputs moves into the Studio window; the sidebar no longer tries to be the
+   main UI.
+
+Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
+the node-editor preview, gizmos last.
+
+**Alternatives kept for discussion (not chosen now)**
+
+- *Viewport gizmos*: interactive handles on the text itself (depth, bevel, spacing, plate margin dragged in 3D),
+  Blender's own tool-gizmo API (`Gizmo`/`GizmoGroup`). Highest perceived quality, highest effort; candidate for
+  after the design track.
+- *Asset Shelf (5.2)* at the bottom of the viewport: presets and layer styles as tiles directly in the viewport.
+  Cheap once the tiles exist; needs the presets to be assets.
+- *Pure popup dialogs* for the main settings (props dialog with tiles and sliders, no viewport): simpler than the
+  Studio window, but no live view; could serve as the quick-edit path from the sidebar.
+- *Properties-editor panel* under the modifier (same drawing as the sidebar): free, conventional, no gain in look.
+- *Node-editor only* (no add-on UI at all beyond the node panel): possible for the node-only deliverable; the
+  add-on then adds only pickers and the Studio window.
+- *Custom overlay HUD in the viewport* (draw handler with sliders painted by hand): possible, but reimplements
+  widgets and breaks with themes; not recommended.
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?
@@ -114,4 +161,6 @@ Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3
    for complex scripts, or skip F5?
 3. Variable fonts: needed in v3.3 or later?
 4. Google Fonts download inside Blender (network permission, API key): wanted or not?
-5. Release order as above, v3.1 Look first?
+5. Release order as above, v3.1 Look first, then the design track (v3.1b)?
+6. Design track: Studio window with a live viewport as the main dialog (decided for now); gizmos and Asset Shelf
+   stay open for discussion.
