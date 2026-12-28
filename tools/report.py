@@ -16,9 +16,8 @@ def main():
     add = out.append
     scene = bpy.context.scene
     add(f"Blender {bpy.app.version_string} ({bpy.app.build_platform.decode()}), file: {bpy.data.filepath or 'unsaved'}")
-    add(
-        f"render engine: {scene.render.engine}, frames {scene.frame_start}-{scene.frame_end}, current {scene.frame_current}"
-    )
+    frames = f"{scene.frame_start}-{scene.frame_end}, current {scene.frame_current}"
+    add(f"render engine: {scene.render.engine}, frames {frames}")
     window = bpy.context.window
     if window is not None:
         areas = line(sorted({a.type for a in window.screen.areas}))
@@ -45,12 +44,10 @@ def main():
                 ev = ob.evaluated_get(depsgraph)
                 mesh = ev.data
                 attrs = [a.name for a in mesh.attributes if not a.name.startswith(".")]
-                add(
-                    f"    evaluated: {len(mesh.vertices)} vertices, {len(mesh.polygons)} faces, attributes {line(attrs)}"
-                )
-                add(
-                    f"    material slots: {line(s.material.name if s.material else '(empty)' for s in ev.material_slots)}"
-                )
+                add(f"    evaluated: {len(mesh.vertices)} vertices, {len(mesh.polygons)} faces")
+                add(f"    attributes: {line(attrs)}")
+                slots = line(s.material.name if s.material else "(empty)" for s in ev.material_slots)
+                add(f"    material slots: {slots}")
             if mod.node_group.name == "ET Light Rig":
                 geo = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).evaluated_geometry()
                 points = geo.instances_pointcloud()
