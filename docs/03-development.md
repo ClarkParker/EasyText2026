@@ -80,9 +80,9 @@ attaches the test group as a modifier to an object and evaluates it.
 - Point attributes read in the face context of Set Material or Store Named Attribute are averaged per face by
   Blender; for `et_char_index`, `et_word_index` and `et_line_index` that is exact because every face of a glyph
   shares one index (checked: no face with mixed indices in the test texts). No Sample Index needed.
-- The plate has `et_char_index` -1 but no word or line index of its own, so after the join it reads 0 for those:
-  a word or line rule with the Plate target also paints the plate. Open question whether the plate should ignore
-  the rules.
+- The plate has `et_char_index` -1 but no word or line index of its own, so after the join it reads 0 for those.
+  Decided: the rule applies to letters only; plate faces are painted whenever the slot's Plate checkbox is on
+  (`is_plate OR picked`).
 - Integer Math (`FunctionNodeIntegerMath`, inputs `Value`/`Value_001`, FLOORED_MODULO) keeps the modulo exact and
   negative-safe; Compare with data type INT takes plain `A`/`B`.
 - Eight Set Material + Store Named Attribute stages cost nothing measurable on a text mesh (3.5k faces: 33 ms with

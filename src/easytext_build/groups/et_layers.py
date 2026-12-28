@@ -8,6 +8,7 @@ still exist.
 
 The indices (et_char_index, et_word_index, et_line_index) live on points; read in the face context of
 Set Material, Blender averages them per face, which is exact because every face of a glyph shares one index.
+The plate has no word or line index, so its faces follow the Plate checkbox alone, whatever the rule says.
 A menu socket of the group may feed only one Menu Switch, so the rule is turned into an integer once and the
 per-rule choices are made with Index Switch nodes."""
 
@@ -76,7 +77,9 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
                 g.input(n("Back"), "bool", True, description="Paint the back faces.")
                 g.input(n("Side"), "bool", False, description="Paint the side faces.")
                 g.input(n("Bevel"), "bool", False, description="Paint the bevel faces.")
-                g.input(n("Plate"), "bool", False, description="Paint the plate (needs a rule that covers it).")
+                g.input(
+                    n("Plate"), "bool", False, description="Paint the whole plate (the rule applies to letters only)."
+                )
                 g.input(n("Rule"), "menu", description="Which letters the layer paints.")
                 g.input(
                     n("Step"),
@@ -162,6 +165,9 @@ def _slot(g: GroupBuilder, slot: int, mesh, face_group, char, word, line):
         picked = g.index_switch(
             "BOOLEAN", rule, [True, nth, nth, nth, in_range, in_range, random], name=f"{tag} Picked"
         )[0]
+        # the plate is one element without word or line index: the Plate checkbox alone decides for its faces
+        is_plate = g.compare("EQUAL", face_group, FACE_PLATE, data_type="INT", name=f"{tag} Is Plate")[0]
+        picked = g.boolean("OR", picked, is_plate, name=f"{tag} Picked or Plate")[0]
         selection = g.boolean(
             "AND", g.boolean("AND", enabled, on_target, name=f"{tag} On Target")[0], picked, name=f"{tag} Select"
         )[0]

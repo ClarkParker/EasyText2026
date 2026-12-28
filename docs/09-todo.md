@@ -13,9 +13,12 @@ overall); the owner does no git by hand; backups before touching anything on the
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
       `docs/reference/research-round2/`.
-- [ ] **Prototype branches in flight**: `claude/proto-profiles` (edge profile presets, lower cloud chat, waits for
-      the owner's go in its window) and `claude/proto-layers` (material layer engine, worker session). Cloud
-      session merges, rebuilds, verifies.
+- [x] `claude/proto-layers` (material layer engine) merged into main, re-verified (smoke, verify, lint, tests);
+      plate faces now follow the Plate checkbox alone. Screenshots of the panel still to regenerate.
+- [ ] `claude/proto-profiles` (edge profile presets, lower cloud chat) waits for the owner's go in its window.
+- [ ] Layers follow-ups: hide the eight slots in the modifier until the layer UI exists (L2); letter index
+      counts spaces, so "every 2nd letter" counts positions, not visible letters (prefix count in Text Source);
+      decide 1-based `et_layer` (current) vs 0-based.
 
 ## Decided, not yet built (see `docs/08-concept-upgrades.md`)
 
