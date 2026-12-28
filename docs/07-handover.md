@@ -64,10 +64,59 @@ The owner does no git by hand: pull when you start, commit as you go, push your 
 `claude/local-<topic>` and say so in one line; the cloud session merges and re-verifies, then you pull again.
 Repository in English, chat in German.
 
-## 5. First things to do live
+## 5. Live check on the PC (a local session does this, step by step)
 
-1. `get_addon_status`, `get_scene_info` through the bridge; stop and say so if port 9876 does not answer.
-2. Open `assets/easytext_v3_demo.blend` (ask first if other work is open), run the logic of `tools/report.py`,
-   `look` at frames 1 and 30 (material and rendered).
-3. Install `dist/easy_text-3.0.0.zip` if the add-on is not enabled; Create Text, presets, rigs.
-4. Report in German, short, with pictures; collect the owner's findings against `docs/06-test-guide.md`.
+The card or chat message that starts a local session only needs to say "do the live check"; the steps are here.
+Chat in German, repository in English.
+
+0. **Working copy.** Look in `PlugIn-DEV` (drive `O:`) and its parent for an existing clone (`pyproject.toml`,
+   `src/easytext_build`, `extension/easy_text`). List what is there (clone, backups, extra files, uncommitted
+   changes) without deleting anything; older Easy Text material (v2.1 .blend files, earlier clones) is listed,
+   not touched. Reuse the clone: `git fetch origin`, back up or stash local changes with a note, check out
+   `claude/lucid-babbage-9b3k4k`, `git pull`. Clone only if nothing exists:
+   `git clone https://github.com/ClarkParker/EasyText2026 -b claude/lucid-babbage-9b3k4k O:/PlugIn-DEV/EasyText2026`.
+1. **Bridge.** Set up §3 if needed (`uv`, the `blender_mcp` clone with `uv sync`, "Allow Online Access", add-on
+   *MCP* by Blender Lab showing "Server is running"). Then addon status and scene info (settings, modifiers,
+   materials). If port 9876 does not answer, say exactly that and stop; do not guess.
+2. **Which file is open?** If it is not `assets/easytext_v3_demo.blend` from the working copy, ask before opening
+   anything (unsaved work). Note the real Blender version; from 5.3 never save the 5.2 files in place.
+3. **Report.** Run the logic of `tools/report.py` through the bridge and relay it: Blender version, workspace,
+   add-on state, node groups, undefined nodes, modifier warnings, evaluated mesh counts and attributes, material
+   slots, light rig instances, camera constraints, fonts.
+4. **Pictures.** Camera view, material shading and then rendered (max 512 px), at frames 1 and 30: letters arrive
+   one after the other on a rounded plate, lit by the three rig lights; the plate stays still. Compare with
+   `docs/screenshots/workspace.png`. Pictures worth keeping go to `docs/screenshots/local/` (viewport render
+   written to PNG through bpy).
+5. **Add-on.** Is `easy_text` enabled (a module like `bl_ext.user_default.easy_text` in
+   `bpy.context.preferences.addons`)? If not: install `dist/easy_text-3.0.0.zip` via Preferences → Get Extensions →
+   Install from Disk (build it with `python -m easytext_build.package` if `dist/` is missing; needs the bpy wheel,
+   see README "Building"). If enabled, in a new scene or after asking: `bpy.ops.easytext.create_text()`, presets
+   SIGN and REVEAL via `bpy.ops.easytext.preset(preset=...)`, light rig and camera orbit, picture.
+6. **Mesh quality.** `python -m easytext_build.verify` in the working copy if the bpy wheel is installed; otherwise
+   the same checks through the bridge on the evaluated mesh: every edge in two faces, no duplicate vertices, quads
+   in face groups 0 and 3, UVMap on corners, cap UVs inside 0..1.
+7. **Push.** Commit what is worth keeping (report text, pictures under `docs/screenshots/local/`, small fixes;
+   never the owner's .blend files, never `dist/`) and push to `claude/local-<topic>`, e.g.
+   `git push -u origin claude/local-check-pc`. Never push to or rewrite `claude/lucid-babbage-9b3k4k`. Say in one
+   line what was pushed.
+8. **Report** in German, short, pictures inline: what works, what does not, what was found in the local folder.
+   Expectations per step: `docs/06-test-guide.md`.
+
+## 6. Cloud session: merging local work
+
+A cloud session (Linux container, `/home/user`, no `PlugIn-DEV`) cannot reach Blender or the PC's files, however
+the card is worded. It does not clone there, does not start the bridge, and does not stand in for the live check
+with guesses; it says so in one line and does its own job: `git fetch origin`, merge each `claude/local-*` branch
+into `claude/lucid-babbage-9b3k4k`, rebuild (`python -m easytext_build.build`), `smoke`, `verify`, keep the
+snapshots, push, and say what was merged. The local session then pulls again.
+
+## 7. Pitfalls seen so far
+
+- Two different MCP add-ons share port 9876: the official *MCP* by Blender Lab (what the owner has; bridge
+  `uv ... run blender-mcp` from `.mcp.json`) and the community *MCP for Blender* (`uvx mcp-for-blender`). They do
+  not talk to each other. Any instruction that names the community one is outdated; only the official one applies.
+- A card started in the cloud cannot do the live check. Start it "on my machine" in the Claude app.
+- Blender 5.3 writes files that 5.2 cannot open: keep the 5.2 copies, save test files under new names.
+- 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
+  with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
+  not delete them.

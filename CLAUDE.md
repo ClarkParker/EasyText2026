@@ -6,6 +6,18 @@
 - The node groups are generated from `src/easytext_build/`; never edit `assets/*.blend` by hand. Rebuild with
   `python -m easytext_build.build`, check with `smoke` and `verify`, keep the snapshots committed.
 
+## Where every session starts
+
+This file is read by every Claude Code session on this repository, wherever it runs. The plan itself lives in
+the repository, not in chat: a card or message only has to say which part to do.
+
+- **Local session on the owner's PC** (Windows, drive `O:`, folder `PlugIn-DEV`, Blender 5.3 open): do the live
+  check in `docs/07-handover.md` §5, step by step, and push the results to `claude/local-<topic>`.
+- **Cloud session** (Linux container, `/home/user`, no `PlugIn-DEV`): it cannot reach Blender or the PC's files;
+  it does not clone or guess there. It merges `claude/local-*` branches into `claude/lucid-babbage-9b3k4k`,
+  rebuilds and re-verifies (`docs/07-handover.md` §6).
+- Expectations per test step: `docs/06-test-guide.md`. Pitfalls already met: `docs/07-handover.md` §7.
+
 ## On the owner's computer (local sessions, Remote Control)
 
 - Before deleting or changing any file outside this repository's tracked files (the owner's own .blend files,
