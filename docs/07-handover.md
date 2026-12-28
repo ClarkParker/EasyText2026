@@ -122,3 +122,17 @@ snapshots, push, and say what was merged. The local session then pulls again.
 - 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
   with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
   not delete them.
+
+## 8. Starting a fresh session (any kind) without losing anything
+
+Chats get long; nothing of value lives in them. A new session on `claude/lucid-babbage-9b3k4k` is up to speed
+after reading, in this order: `CLAUDE.md` (rules), `docs/09-todo.md` (what is open, decided, done),
+`docs/08-concept-upgrades.md` (the plan and the research picks), `docs/03-development.md` (5.2 pitfalls),
+and this file (local setup and live check). Research raw material is under `docs/reference/`, helper scripts
+under `tools/`, the build under `src/easytext_build/` (README "Building" for the bpy wheel and the real Blender
+under Xvfb). Before closing a session: push, update `docs/09-todo.md`, and note in-flight branches there.
+
+Model choice for helper sessions (owner's rule, 2026-12-28): research and collection on the cheapest tier
+(Sonnet); building from a complete brief on Sonnet first, Opus if it fails twice; judging, merging and
+re-verifying in the steering session. Prototype sessions must get the model set explicitly at creation, they
+inherit the steering session's model otherwise.
