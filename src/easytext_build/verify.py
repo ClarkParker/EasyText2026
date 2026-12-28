@@ -20,6 +20,48 @@ from . import paths
 from .groups import registry
 
 FACE_SIDE, FACE_FRONT, FACE_BACK, FACE_BEVEL, FACE_PLATE = 0, 1, 2, 3, 4
+DEPTH, RADIUS, SEGMENTS = 0.1, 0.02, 4  # bevel settings of the profile cases (Depth is the group default)
+
+OFF_PROFILE = 0.02  # a bevel vertex further than this (in units of r) from the profile sits in a corner patch
+V_TOLERANCE = 2e-4  # band V in mesh units (the Ogee is a 33-point polyline in the group, the true arc here)
+
+
+def _arc(centre, radius, start, end, count=64):
+    return [
+        (centre[0] + radius * math.cos(a), centre[1] + radius * math.sin(a))
+        for a in (start + (end - start) * i / count for i in range(count + 1))
+    ]
+
+
+# the profiles of .ET Profile in profile coordinates: from the wall end (0, 1) to the cap end (1, 0)
+PROFILES = {
+    "Round": _arc((0.0, 0.0), 1.0, math.pi / 2, 0.0),
+    "Chamfer": [(0.0, 1.0), (1.0, 0.0)],
+    "Ogee": _arc((0.0, 0.5), 0.5, math.pi / 2, 0.0) + _arc((1.0, 0.5), 0.5, math.pi, 3 * math.pi / 2)[1:],
+    "Step": [(0.0, 1.0), (0.5, 1.0), (0.5, 0.5), (1.0, 0.5), (1.0, 0.0)],
+}
+
+
+def _profile_table(points):
+    """(distance to cap, distance to wall, arc length from the cap end) per profile point, in units of r."""
+    arcs = [0.0]
+    for a, b in zip(points, points[1:], strict=False):
+        arcs.append(arcs[-1] + math.dist(a, b))
+    length = arcs[-1]
+    return length, [(1.0 - x, 1.0 - y, length - s) for (x, y), s in zip(points, arcs, strict=True)]
+
+
+def _nearest_arc(table, zn, wn):
+    """Arc length from the cap end at the table polyline's point nearest to (zn, wn), and the distance to it."""
+    best = (math.inf, 0.0)
+    for (ax, ay, aa), (bx, by, ba) in zip(table, table[1:], strict=False):
+        dx, dy = bx - ax, by - ay
+        seg = dx * dx + dy * dy
+        t = 0.0 if seg == 0.0 else max(0.0, min(1.0, ((zn - ax) * dx + (wn - ay) * dy) / seg))
+        dist = math.hypot(zn - (ax + t * dx), wn - (ay + t * dy))
+        if dist < best[0]:
+            best = (dist, aa + t * (ba - aa))
+    return best[1], best[0]
 
 
 def _evaluate(settings: dict):
@@ -111,22 +153,86 @@ def check_mesh(label: str, mesh) -> list[str]:
     return problems
 
 
+def wall_tree(mesh):
+    """BVH of the walls (face group side) of the un-bevelled solid: a bevel vertex's distance to it is r (1 - y)."""
+    from mathutils.bvhtree import BVHTree
+
+    groups = [d.value for d in mesh.attributes["et_face_group"].data]
+    walls = [list(poly.vertices) for poly, group in zip(mesh.polygons, groups, strict=True) if group == FACE_SIDE]
+    return BVHTree.FromPolygons([v.co.copy() for v in mesh.vertices], walls)
+
+
+def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
+    """The bevel follows the profile: its vertices lie on the profile placed at the edge (a chamfer gives evenly
+    spaced levels, a straight 45 degree cut), and the band V across the bevel is the arc length along the profile,
+    so the UV band stays continuous and undistorted for every profile type. A vertex is located by its distance to
+    the cap plane and to the walls of the un-bevelled solid, both in units of r; vertices off the profile belong to
+    the patches Mesh Bevel builds at outline corners, whose V is only approximate, and are counted, not checked."""
+    problems: list[str] = []
+    length, table = _profile_table(PROFILES[profile])
+    groups = [d.value for d in mesh.attributes["et_face_group"].data]
+    uvs = [d.vector for d in mesh.attributes["UVMap"].data]
+    xs = [v.co.x for v in mesh.vertices]
+    ys = [v.co.y for v in mesh.vertices]
+    uv_factor = 1.0 / max(max(xs) - min(xs), max(ys) - min(ys))  # Normalize to Text
+    levels = set()
+    corners = off_profile = v_errors = 0
+    for poly, group in zip(mesh.polygons, groups, strict=True):
+        if group != FACE_BEVEL:
+            continue
+        for vert_index, loop_index in zip(poly.vertices, poly.loop_indices, strict=True):
+            corners += 1
+            co = mesh.vertices[vert_index].co
+            front = co.z > DEPTH / 2
+            zn = (DEPTH - co.z) / RADIUS if front else co.z / RADIUS
+            wn = walls.find_nearest(co)[3] / RADIUS
+            levels.add(round(zn, 3))
+            arc, distance = _nearest_arc(table, zn, wn)
+            if distance > OFF_PROFILE:
+                off_profile += 1
+                continue
+            arc *= RADIUS
+            expected = RADIUS * length + (DEPTH - 2 * RADIUS) + (RADIUS * length - arc) if front else arc
+            if abs(uvs[loop_index].y / uv_factor - expected) > V_TOLERANCE:
+                v_errors += 1
+    if profile == "Chamfer":
+        expected_levels = {round(k / SEGMENTS, 3) for k in range(SEGMENTS + 1)}
+        if levels != expected_levels:
+            problems.append(
+                f"{label}: bevel levels {sorted(levels)} are not the straight cut {sorted(expected_levels)}"
+            )
+    if off_profile > corners * 0.05:
+        problems.append(f"{label}: {off_profile} of {corners} bevel corners lie off the profile")
+    if v_errors:
+        problems.append(f"{label}: {v_errors} bevel corners whose band V is not the arc length along the profile")
+    print(f"[verify]   {label}: {corners} bevel corners, {off_profile} in corner patches off the profile")
+    return problems
+
+
 def main() -> int:
     import bpy
 
     bpy.ops.wm.open_mainfile(filepath=str(paths.BLEND_FILE))
+    bevel = {"Bevel": True, "Bevel Width": RADIUS, "Segments": SEGMENTS}
     cases = {
         "plain": {"Bevel": False},
-        "bevel": {"Bevel": True, "Bevel Width": 0.02, "Segments": 3},
+        "bevel": {**bevel, "Segments": 3},
         "two lines, bevel, triangles": {"Line 2": "Node 3", "Bevel": True, "Fill Mode": "Triangles"},
     }
+    for profile in PROFILES:
+        cases[f"{profile.lower()} profile"] = {**bevel, "Profile Type": profile}
     problems: list[str] = []
+    walls = None
     for label, settings in cases.items():
         _geo, mesh = _evaluate(settings)
         if mesh is None:
             problems.append(f"{label}: no mesh")
             continue
         found = check_mesh(label, mesh)
+        if label == "plain":
+            walls = wall_tree(mesh)
+        if label.endswith(" profile") and not found and walls is not None:
+            found = check_profile(label, mesh, settings["Profile Type"], walls)
         groups = (
             Counter(d.value for d in mesh.attributes["et_face_group"].data)
             if "et_face_group" in mesh.attributes
@@ -142,7 +248,7 @@ def main() -> int:
     if problems:
         print("[verify] FAILED:\n  " + "\n  ".join(problems))
         return 1
-    print("[verify] OK: manifold, no doubles, quads on sides and bevel, UV band without seam")
+    print("[verify] OK: manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed")
     return 0
 
 

@@ -108,6 +108,32 @@ attaches the test group as a modifier to an object and evaluates it.
 - Appending a node group with `bpy.data.libraries.load(path, link=False)` brings its sub-groups, materials and
   fonts along; the add-on appends on first use and sets a fake user.
 
+### Edge profiles (found while building .ET Profile, prototype branch claude/proto-profiles)
+
+Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `verify.py` rely on every point.
+
+- **Mesh Bevel Profile input:** an empty geometry leaves the Shape behaviour untouched; a curve replaces Shape. The
+  curve lives in the unit square and runs from (0, 1) to (1, 0): a straight line is a chamfer, a quarter circle
+  about (0, 0) the convex round, about (1, 1) the cove. Blender snaps the two ends but does not normalise the
+  interior, so `.ET Profile` scales custom curves to the unit square itself.
+- **Placement:** profile point (x, y) lands at the inner point plus r (x along the cap normal, y along the wall
+  normal). The profile therefore starts on the wall (0, 1) and ends on the cap (1, 0); a vertex's distance to the
+  cap is r (1 - x), to the wall r (1 - y). The direction is taken from the geometry, the point order is irrelevant.
+- **Sampling:** the curve is resampled evenly by length to Segments + 1 points. Corners of a step profile stay sharp
+  only when Segments is a multiple of the step count (Step: 4, Double Step: 8); `.ET Profile` rounds Segments up.
+- **Front and back loops run in opposite directions,** so an asymmetric profile (Ogee, Custom) comes out mirrored
+  on the back cap when one Mesh Bevel does both loops. `.ET Bevel` bevels the front loop (Face Set Boundaries of the
+  front faces) with the profile and the back loop with the mirrored profile (positions swapped, curve reversed).
+- **One Menu Switch per menu socket:** a second Menu Switch linked to the same group menu input invalidates every
+  link to it (`is_valid` False, empty enum items). `.ET Profile` selects the curve with a single Menu Switch and
+  carries per-preset facts (length, segment multiple, flags) as a point attribute on each curve, read back after the
+  switch with Attribute Statistic.
+- **Bound Box pads curves by their point radius** (1.0 on curve objects): set the radius to 0 before measuring.
+- **Corner patches:** at outline corners Mesh Bevel builds patches whose vertices do not lie on the profile; their
+  band V is a nearest-point approximation (about 2 % of the bevel corners on the step profiles, none on the chamfer).
+- **nodebpy layout** aborts on `.ET Text UV` with an assertion in its stack contraction although the tree is
+  acyclic; `GroupBuilder._arrange` falls back to the block layout for that tree.
+
 ### Demo file: window layout and screenshots
 
 `build` writes the demo scene headless. The window layout (workspace "Easy Text", camera view on top, node editor

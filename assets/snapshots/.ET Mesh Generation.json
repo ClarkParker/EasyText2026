@@ -15,7 +15,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_39",
+   "identifier": "Socket_41",
    "in_out": "OUTPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -84,7 +84,7 @@
    "description": "Edges above this angle (degrees) stay sharp.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_8",
+   "identifier": "Socket_10",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -177,7 +177,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 0.5,
-   "description": "0.5 = round.",
+   "description": "Round: 0.5 = circular.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_7",
@@ -194,6 +194,46 @@
    "socket_type": "NodeSocketFloat",
    "structure_type": "AUTO",
    "subtype": "FACTOR"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Round",
+   "description": "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_8",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Type",
+   "optional_label": false,
+   "parent": "-- Bevel --",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "For Profile Type Custom: a curve object drawn in XY from the top-left to the bottom-right; scaled to fit.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Curve",
+   "optional_label": false,
+   "parent": "-- Bevel --",
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
   },
   {
    "default_closed": false,
@@ -213,7 +253,7 @@
    "description": "Also used for the back face.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_10",
+   "identifier": "Socket_12",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -236,7 +276,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_11",
+   "identifier": "Socket_13",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -259,7 +299,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_12",
+   "identifier": "Socket_14",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -286,7 +326,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_14",
+   "identifier": "Socket_16",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -306,7 +346,7 @@
    "description": "Scale the caps into 0..1; off = Blender units (tileable).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_15",
+   "identifier": "Socket_17",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -326,7 +366,7 @@
    "description": "Additional UV factor.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_16",
+   "identifier": "Socket_18",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -356,7 +396,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_18",
+   "identifier": "Socket_20",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -376,7 +416,7 @@
    "description": "Size the plate from the text bounds plus the margins.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_19",
+   "identifier": "Socket_21",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -396,7 +436,7 @@
    "description": "Left and right.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_20",
+   "identifier": "Socket_22",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -419,7 +459,7 @@
    "description": "Top and bottom.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_21",
+   "identifier": "Socket_23",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -442,7 +482,7 @@
    "description": "When not fitted.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_22",
+   "identifier": "Socket_24",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -465,7 +505,7 @@
    "description": "When not fitted.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_23",
+   "identifier": "Socket_25",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -488,7 +528,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_24",
+   "identifier": "Socket_26",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -511,7 +551,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_25",
+   "identifier": "Socket_27",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -534,7 +574,7 @@
    "description": "Top rim; 0 = off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_26",
+   "identifier": "Socket_28",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -557,7 +597,7 @@
    "description": "Space between plate and text back; negative sinks the text into the plate.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_27",
+   "identifier": "Socket_29",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -583,7 +623,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_33",
+   "identifier": "Socket_35",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -610,7 +650,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_29",
+   "identifier": "Socket_31",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -630,7 +670,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_30",
+   "identifier": "Socket_32",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -653,7 +693,7 @@
    "description": "Reach.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_31",
+   "identifier": "Socket_33",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -676,7 +716,7 @@
    "description": "Subdivision levels of the plate top.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_32",
+   "identifier": "Socket_34",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -706,7 +746,7 @@
    "description": "Points per curve segment.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_35",
+   "identifier": "Socket_37",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -729,7 +769,7 @@
    "description": "Remove points whose direction changes less than this angle (degrees). 0 = off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_36",
+   "identifier": "Socket_38",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -752,7 +792,7 @@
    "description": "N-gons or triangles on the caps.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_37",
+   "identifier": "Socket_39",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -772,7 +812,7 @@
    "description": "Even-Odd or Non-Zero for overlapping outlines.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_38",
+   "identifier": "Socket_40",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -788,15 +828,33 @@
  "links": [
   [
    "ET Bevel",
-   "Socket_6",
+   "Socket_11",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "ET Bevel",
+   "Socket_12",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "ET Bevel",
+   "Socket_13",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "ET Bevel",
+   "Socket_8",
    "ET Text UV",
    "Socket_0"
   ],
   [
    "ET Bevel",
-   "Socket_7",
-   "Reroute",
-   "Input"
+   "Socket_9",
+   "ET Text UV",
+   "Socket_3"
   ],
   [
    "ET Finish",
@@ -814,17 +872,17 @@
    "ET Plate",
    "Socket_18",
    "Group Output",
-   "Socket_39"
+   "Socket_41"
   ],
   [
    "ET Solid",
    "Socket_5",
-   "ET Bevel",
-   "Socket_0"
+   "Reroute",
+   "Input"
   ],
   [
    "ET Text UV",
-   "Socket_6",
+   "Socket_10",
    "ET Finish",
    "Socket_0"
   ],
@@ -832,7 +890,7 @@
    "Group Input (Bevel)",
    "Socket_2",
    "ET Bevel",
-   "Socket_5"
+   "Socket_7"
   ],
   [
    "Group Input (Bevel)",
@@ -859,22 +917,34 @@
    "Socket_4"
   ],
   [
+   "Group Input (Bevel)",
+   "Socket_8",
+   "ET Bevel",
+   "Socket_5"
+  ],
+  [
+   "Group Input (Bevel)",
+   "Socket_9",
+   "ET Bevel",
+   "Socket_6"
+  ],
+  [
    "Group Input (Finish)",
-   "Socket_11",
+   "Socket_10",
+   "ET Finish",
+   "Socket_3"
+  ],
+  [
+   "Group Input (Finish)",
+   "Socket_13",
    "ET Finish",
    "Socket_1"
   ],
   [
    "Group Input (Finish)",
-   "Socket_12",
+   "Socket_14",
    "ET Finish",
    "Socket_2"
-  ],
-  [
-   "Group Input (Finish)",
-   "Socket_8",
-   "ET Finish",
-   "Socket_3"
   ],
   [
    "Group Input (Outline)",
@@ -884,109 +954,109 @@
   ],
   [
    "Group Input (Outline)",
-   "Socket_35",
+   "Socket_37",
    "ET Outline Clean",
    "Socket_1"
   ],
   [
    "Group Input (Outline)",
-   "Socket_36",
+   "Socket_38",
    "ET Outline Clean",
    "Socket_2"
   ],
   [
    "Group Input (Plate)",
-   "Socket_18",
+   "Socket_20",
    "ET Plate",
    "Socket_2"
   ],
   [
    "Group Input (Plate)",
-   "Socket_19",
+   "Socket_21",
    "ET Plate",
    "Socket_3"
   ],
   [
    "Group Input (Plate)",
-   "Socket_20",
+   "Socket_22",
    "ET Plate",
    "Socket_4"
   ],
   [
    "Group Input (Plate)",
-   "Socket_21",
+   "Socket_23",
    "ET Plate",
    "Socket_5"
   ],
   [
    "Group Input (Plate)",
-   "Socket_22",
+   "Socket_24",
    "ET Plate",
    "Socket_6"
   ],
   [
    "Group Input (Plate)",
-   "Socket_23",
+   "Socket_25",
    "ET Plate",
    "Socket_7"
   ],
   [
    "Group Input (Plate)",
-   "Socket_24",
+   "Socket_26",
    "ET Plate",
    "Socket_8"
   ],
   [
    "Group Input (Plate)",
-   "Socket_25",
+   "Socket_27",
    "ET Plate",
    "Socket_9"
   ],
   [
    "Group Input (Plate)",
-   "Socket_26",
+   "Socket_28",
    "ET Plate",
    "Socket_10"
   ],
   [
    "Group Input (Plate)",
-   "Socket_27",
+   "Socket_29",
    "ET Plate",
    "Socket_11"
   ],
   [
    "Group Input (Plate)",
-   "Socket_29",
+   "Socket_31",
    "ET Plate",
    "Socket_13"
   ],
   [
    "Group Input (Plate)",
-   "Socket_30",
+   "Socket_32",
    "ET Plate",
    "Socket_14"
   ],
   [
    "Group Input (Plate)",
-   "Socket_31",
+   "Socket_33",
    "ET Plate",
    "Socket_15"
   ],
   [
    "Group Input (Plate)",
-   "Socket_32",
+   "Socket_34",
    "ET Plate",
    "Socket_16"
   ],
   [
    "Group Input (Plate)",
-   "Socket_33",
+   "Socket_35",
    "ET Plate",
    "Socket_17"
   ],
   [
    "Group Input (Solid)",
-   "Socket_10",
+   "Socket_12",
    "ET Solid",
    "Socket_4"
   ],
@@ -998,33 +1068,33 @@
   ],
   [
    "Group Input (Solid)",
-   "Socket_37",
+   "Socket_39",
    "ET Solid",
    "Socket_2"
   ],
   [
    "Group Input (Solid)",
-   "Socket_38",
+   "Socket_40",
    "ET Solid",
    "Socket_3"
   ],
   [
    "Group Input (UV)",
-   "Socket_14",
+   "Socket_16",
    "ET Text UV",
    "Socket_1"
   ],
   [
    "Group Input (UV)",
-   "Socket_15",
+   "Socket_17",
    "ET Text UV",
-   "Socket_4"
+   "Socket_8"
   ],
   [
    "Group Input (UV)",
-   "Socket_16",
+   "Socket_18",
    "ET Text UV",
-   "Socket_5"
+   "Socket_9"
   ],
   [
    "Group Input (UV)",
@@ -1035,14 +1105,56 @@
   [
    "Reroute",
    "Output",
-   "Reroute.001",
+   "ET Bevel",
+   "Socket_0"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.007",
    "Input"
   ],
   [
    "Reroute.001",
    "Output",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Reroute.002",
+   "Output",
    "ET Text UV",
-   "Socket_3"
+   "Socket_5"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "ET Text UV",
+   "Socket_7"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "ET Text UV",
+   "Socket_6"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "ET Text UV",
+   "Socket_4"
   ]
  ],
  "name": ".ET Mesh Generation",
@@ -1073,20 +1185,31 @@
     },
     "Socket_5": {
      "linked": true,
+     "name": "Profile Type"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Profile Curve"
+    },
+    "Socket_7": {
+     "linked": true,
      "name": "Depth"
     }
    },
    "label": "ET Bevel",
    "location": [
-    -360,
-    40
+    -340,
+    0
    ],
    "mute": false,
    "name": "ET Bevel",
    "outputs": [
-    "Socket_6",
-    "Socket_7",
-    "Socket_8"
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13"
    ],
    "parent": "[Bevel]",
    "props": {
@@ -1120,8 +1243,8 @@
    },
    "label": "ET Finish",
    "location": [
-    800,
-    140
+    840,
+    100
    ],
    "mute": false,
    "name": "ET Finish",
@@ -1156,8 +1279,8 @@
    },
    "label": "ET Outline Clean",
    "location": [
-    -1500,
-    -100
+    -1560,
+    40
    ],
    "mute": false,
    "name": "ET Outline Clean",
@@ -1244,8 +1367,8 @@
    },
    "label": "ET Plate",
    "location": [
-    1460,
-    180
+    1500,
+    140
    ],
    "mute": false,
    "name": "ET Plate",
@@ -1288,8 +1411,8 @@
    },
    "label": "ET Solid",
    "location": [
-    -940,
-    -40
+    -1000,
+    100
    ],
    "mute": false,
    "name": "ET Solid",
@@ -1327,22 +1450,38 @@
     },
     "Socket_4": {
      "linked": true,
-     "name": "Normalize to Text"
+     "name": "Reference"
     },
     "Socket_5": {
+     "linked": true,
+     "name": "Profile"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Profile Length"
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Segments"
+    },
+    "Socket_8": {
+     "linked": true,
+     "name": "Normalize to Text"
+    },
+    "Socket_9": {
      "linked": true,
      "name": "Scale"
     }
    },
    "label": "ET Text UV",
    "location": [
-    220,
-    80
+    260,
+    40
    ],
    "mute": false,
    "name": "ET Text UV",
    "outputs": [
-    "Socket_6"
+    "Socket_10"
    ],
    "parent": "[UV]",
    "props": {
@@ -1359,27 +1498,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -540,
-    -120
+    -600,
+    0
    ],
    "mute": false,
    "name": "Group Input (Bevel)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1388,15 +1527,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[Bevel]",
@@ -1408,27 +1549,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    620,
-    20
+    660,
+    -20
    ],
    "mute": false,
    "name": "Group Input (Finish)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1437,15 +1578,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[Finish]",
@@ -1457,27 +1600,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1680,
-    -100
+    -1740,
+    40
    ],
    "mute": false,
    "name": "Group Input (Outline)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1486,15 +1629,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[Outline]",
@@ -1506,27 +1651,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    1200,
-    60
+    1240,
+    20
    ],
    "mute": false,
    "name": "Group Input (Plate)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1535,15 +1680,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[Plate]",
@@ -1555,27 +1702,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1120,
-    -160
+    -1180,
+    -20
    ],
    "mute": false,
    "name": "Group Input (Solid)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1584,15 +1731,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[Solid]",
@@ -1604,27 +1753,27 @@
    "inputs": {},
    "label": "",
    "location": [
-    40,
-    -40
+    60,
+    -140
    ],
    "mute": false,
    "name": "Group Input (UV)",
    "outputs": [
     "Socket_0",
     "Socket_2",
-    "Socket_8",
+    "Socket_10",
     "Socket_4",
     "Socket_5",
     "Socket_6",
     "Socket_7",
-    "Socket_10",
-    "Socket_11",
+    "Socket_8",
+    "Socket_9",
     "Socket_12",
+    "Socket_13",
     "Socket_14",
-    "Socket_15",
     "Socket_16",
+    "Socket_17",
     "Socket_18",
-    "Socket_19",
     "Socket_20",
     "Socket_21",
     "Socket_22",
@@ -1633,15 +1782,17 @@
     "Socket_25",
     "Socket_26",
     "Socket_27",
-    "Socket_33",
+    "Socket_28",
     "Socket_29",
-    "Socket_30",
+    "Socket_35",
     "Socket_31",
     "Socket_32",
-    "Socket_35",
-    "Socket_36",
+    "Socket_33",
+    "Socket_34",
     "Socket_37",
     "Socket_38",
+    "Socket_39",
+    "Socket_40",
     "__extend__"
    ],
    "parent": "[UV]",
@@ -1651,7 +1802,7 @@
    "hide": false,
    "idname": "NodeGroupOutput",
    "inputs": {
-    "Socket_39": {
+    "Socket_41": {
      "linked": true,
      "name": "Mesh"
     },
@@ -1661,8 +1812,8 @@
    },
    "label": "",
    "location": [
-    1720,
-    180
+    1760,
+    140
    ],
    "mute": false,
    "name": "Group Output",
@@ -1684,11 +1835,136 @@
    },
    "label": "",
    "location": [
-    -90,
-    -10
+    -460,
+    65
    ],
    "mute": false,
    "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -70,
+    -72
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    200,
+    -72
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -70,
+    -91
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    200,
+    -91
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -70,
+    -109
+   ],
+   "mute": false,
+   "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
@@ -1709,17 +1985,42 @@
    },
    "label": "",
    "location": [
-    180,
-    -10
+    200,
+    -109
    ],
    "mute": false,
-   "name": "Reroute.001",
+   "name": "Reroute.006",
    "outputs": [
     "Output"
    ],
    "parent": "[UV]",
    "props": {
     "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    200,
+    65
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },

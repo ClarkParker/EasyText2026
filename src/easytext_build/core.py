@@ -488,7 +488,10 @@ class GroupBuilder:
 
     # ---------------------------------------------------------------- layout
     def _arrange(self) -> bool:
-        """Sugiyama layout from nodebpy (headless port of the Node Arrange add-on). Returns False if unavailable."""
+        """Sugiyama layout from nodebpy (headless port of the Node Arrange add-on).
+
+        Returns False if nodebpy is unavailable or gives up on the tree (its stack contraction asserts an acyclic
+        graph and can fail on an acyclic tree, seen with .ET Text UV); the block layout is used then."""
         try:
             from nodebpy.layout import api, config
         except ImportError:
@@ -499,7 +502,14 @@ class GroupBuilder:
             reroutes="blocked",
             fit_collapsed_widths=True,
         )
-        api.arrange(self.tree, options)
+        try:
+            api.arrange(self.tree, options)
+        except AssertionError:
+            print(f"[build] nodebpy layout failed for {self.tree.name!r}; block layout used")
+            for node in list(self.tree.nodes):
+                if node.bl_idname == "NodeReroute" and node.name.startswith("Reroute"):
+                    self.tree.nodes.remove(node)  # reroutes the engine may have added before it stopped
+            return False
         return True
 
     def _layout(self) -> None:

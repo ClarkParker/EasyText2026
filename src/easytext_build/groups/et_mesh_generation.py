@@ -5,7 +5,7 @@ The inputs are organised in panels so the node itself reads like a settings pane
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_outline, et_plate, et_solid, et_uv
+from . import et_bevel, et_finish, et_outline, et_plate, et_profile, et_solid, et_uv
 
 NAME = ".ET Mesh Generation"
 MESH_INPUTS = (
@@ -18,6 +18,8 @@ MESH_INPUTS = (
     "Bevel Width",
     "Segments",
     "Profile",
+    "Profile Type",
+    "Profile Curve",
     "Smooth Angle",
     "Front Material",
     "Side Material",
@@ -53,7 +55,9 @@ def build():
                 description="Bevel width, at most half the depth.",
             )
             g.input("Segments", "int", 3, min=1, max=16, description="Bevel subdivisions.")
-            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="0.5 = round.")
+            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="Round: 0.5 = circular.")
+            g.input("Profile Type", "menu", description=et_profile.TYPE_DESCRIPTION)
+            g.input("Profile Curve", "object", description=et_profile.CURVE_DESCRIPTION)
         g.input(
             "Smooth Angle",
             "float",
@@ -89,7 +93,7 @@ def build():
         g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
     g.output("Mesh", "geometry")
-    for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd")):
+    for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
         g.menu_default(name, value)
 
     # ------------------------------------------------------------------ Stages
@@ -114,7 +118,9 @@ def build():
         )["Mesh"]
 
     with g.frame("Bevel"):
-        gi = g.inputs("Bevel", "Bevel Width", "Segments", "Profile", "Depth", label="Bevel")
+        gi = g.inputs(
+            "Bevel", "Bevel Width", "Segments", "Profile", "Profile Type", "Profile Curve", "Depth", label="Bevel"
+        )
         bevel = g.group(
             et_bevel.NAME,
             inputs={
@@ -123,6 +129,8 @@ def build():
                 "Width": gi["Bevel Width"],
                 "Segments": gi["Segments"],
                 "Profile": gi["Profile"],
+                "Profile Type": gi["Profile Type"],
+                "Profile Curve": gi["Profile Curve"],
                 "Depth": gi["Depth"],
             },
         )
@@ -133,9 +141,13 @@ def build():
             et_uv.NAME,
             inputs={
                 "Mesh": bevel["Mesh"],
+                "Reference": solid,
                 "UV": gi["UV"],
                 "Depth": gi["Depth"],
                 "Radius": bevel["Radius"],
+                "Profile": bevel["Profile"],
+                "Profile Length": bevel["Profile Length"],
+                "Segments": bevel["Segments"],
                 "Normalize to Text": gi["Normalize to Text"],
                 "Scale": gi["UV Scale"],
             },

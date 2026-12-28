@@ -1,0 +1,5365 @@
+{
+ "asset_catalog_id": null,
+ "description": "Bevel edge profile as a curve in the unit square for Mesh Bevel's Profile input; empty = round.",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 200,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "Profile curve for Mesh Bevel; empty for Round.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The same profile mirrored across the diagonal, for the loop that Mesh Bevel runs the other way.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Mirrored",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Segments, rounded up for the step presets so the corners stay sharp.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Segments",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Length of the profile in the unit square (Round: quarter circle).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Length",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Round",
+   "description": "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Type",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "For Profile Type Custom: a curve object drawn in XY from the top-left to the bottom-right; scaled to fit.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Profile Curve",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 3,
+   "description": "Requested bevel segments.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 16,
+   "menu_expanded": false,
+   "min_value": 1,
+   "name": "Segments",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "-Min",
+   "Vector",
+   "To Origin",
+   "Translation"
+  ],
+  [
+   "1 / Extent X",
+   "Value",
+   "Unit Scale",
+   "X"
+  ],
+  [
+   "1 / Extent Y",
+   "Value",
+   "Unit Scale",
+   "Y"
+  ],
+  [
+   "Adjusted Segments",
+   "Value",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Ceil",
+   "Value",
+   "Adjusted Segments",
+   "Value"
+  ],
+  [
+   "Chamfer",
+   "Curve",
+   "Tag Chamfer",
+   "Geometry"
+  ],
+  [
+   "Chamfer Facts",
+   "Vector",
+   "Tag Chamfer",
+   "Value"
+  ],
+  [
+   "Components",
+   "Curve",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Components",
+   "Mesh",
+   "Edges to Curve",
+   "Mesh"
+  ],
+  [
+   "Cove",
+   "Curve",
+   "Tag Cove",
+   "Geometry"
+  ],
+  [
+   "Cove Facts",
+   "Vector",
+   "Tag Cove",
+   "Value"
+  ],
+  [
+   "Custom Bounds",
+   "Max",
+   "Custom Max",
+   "Vector"
+  ],
+  [
+   "Custom Bounds",
+   "Min",
+   "-Min",
+   "Vector"
+  ],
+  [
+   "Custom Bounds",
+   "Min",
+   "Custom Min",
+   "Vector"
+  ],
+  [
+   "Custom Curve",
+   "Geometry",
+   "Resample Custom",
+   "Curve"
+  ],
+  [
+   "Custom Extent X",
+   "Value",
+   "Extent X Safe",
+   "Value"
+  ],
+  [
+   "Custom Extent Y",
+   "Value",
+   "Extent Y Safe",
+   "Value"
+  ],
+  [
+   "Custom Facts",
+   "Vector",
+   "Tag Custom",
+   "Value"
+  ],
+  [
+   "Custom Length",
+   "Length",
+   "Custom Facts",
+   "X"
+  ],
+  [
+   "Custom Max",
+   "X",
+   "Custom Extent X",
+   "Value"
+  ],
+  [
+   "Custom Max",
+   "Y",
+   "Custom Extent Y",
+   "Value"
+  ],
+  [
+   "Custom Min",
+   "X",
+   "Custom Extent X",
+   "Value_001"
+  ],
+  [
+   "Custom Min",
+   "Y",
+   "Custom Extent Y",
+   "Value_001"
+  ],
+  [
+   "Custom Missing",
+   "Result",
+   "Warn Profile",
+   "Show"
+  ],
+  [
+   "Custom or Missing",
+   "Output",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Double Step",
+   "Curves",
+   "Tag Double Step",
+   "Geometry"
+  ],
+  [
+   "Double Step Ceil",
+   "Value",
+   "Double Step X",
+   "Value"
+  ],
+  [
+   "Double Step Drop",
+   "Value",
+   "Double Step Y",
+   "Value_001"
+  ],
+  [
+   "Double Step Facts",
+   "Vector",
+   "Tag Double Step",
+   "Value"
+  ],
+  [
+   "Double Step Floor",
+   "Value",
+   "Double Step Drop",
+   "Value"
+  ],
+  [
+   "Double Step Index",
+   "Index",
+   "Double Step k/2",
+   "Value"
+  ],
+  [
+   "Double Step Order",
+   "Index",
+   "Double Step",
+   "Weight"
+  ],
+  [
+   "Double Step Point",
+   "Vector",
+   "Double Step Points",
+   "Position"
+  ],
+  [
+   "Double Step Points",
+   "Geometry",
+   "Double Step",
+   "Points"
+  ],
+  [
+   "Double Step X",
+   "Value",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Double Step Y",
+   "Value",
+   "Double Step Point",
+   "Y"
+  ],
+  [
+   "Double Step k/2",
+   "Value",
+   "Double Step Ceil",
+   "Value"
+  ],
+  [
+   "Double Step k/2",
+   "Value",
+   "Double Step Floor",
+   "Value"
+  ],
+  [
+   "Drop Radius",
+   "Curve",
+   "Custom Bounds",
+   "Geometry"
+  ],
+  [
+   "Drop Radius",
+   "Curve",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Edges to Curve",
+   "Curve",
+   "Custom Curve",
+   "Geometry"
+  ],
+  [
+   "Empty",
+   "Geometry",
+   "Profile or Empty",
+   "True"
+  ],
+  [
+   "Empty",
+   "Geometry",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Extent X Safe",
+   "Value",
+   "1 / Extent X",
+   "Value_001"
+  ],
+  [
+   "Extent Y Safe",
+   "Value",
+   "1 / Extent Y",
+   "Value_001"
+  ],
+  [
+   "Facts",
+   "Attribute",
+   "Profile Facts",
+   "Attribute"
+  ],
+  [
+   "Facts XYZ",
+   "X",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Facts XYZ",
+   "Y",
+   "Multiple (min 1)",
+   "Value"
+  ],
+  [
+   "Facts XYZ",
+   "Z",
+   "Custom Missing",
+   "A"
+  ],
+  [
+   "Facts XYZ",
+   "Z",
+   "Round Flag",
+   "Value"
+  ],
+  [
+   "Group Input (Profile Curve)",
+   "Socket_1",
+   "No Profile Curve",
+   "A"
+  ],
+  [
+   "Group Input (Profile Curve)",
+   "Socket_1",
+   "Profile Object",
+   "Object"
+  ],
+  [
+   "Group Input (Select)",
+   "Socket_0",
+   "Profile Type",
+   "Menu"
+  ],
+  [
+   "Group Input (Select)",
+   "Socket_2",
+   "Segments / Multiple",
+   "Value"
+  ],
+  [
+   "Is Round",
+   "Result",
+   "Profile or Empty",
+   "Switch"
+  ],
+  [
+   "Is Round",
+   "Result",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Mirrored Profile",
+   "Curve",
+   "Mirrored or Empty",
+   "False"
+  ],
+  [
+   "Mirrored or Empty",
+   "Output",
+   "Group Output",
+   "Socket_4"
+  ],
+  [
+   "Missing",
+   "Curve",
+   "Tag Missing",
+   "Geometry"
+  ],
+  [
+   "Missing Facts",
+   "Vector",
+   "Tag Missing",
+   "Value"
+  ],
+  [
+   "Multiple (min 1)",
+   "Value",
+   "Adjusted Segments",
+   "Value_001"
+  ],
+  [
+   "Multiple (min 1)",
+   "Value",
+   "Segments / Multiple",
+   "Value_001"
+  ],
+  [
+   "No Profile Curve",
+   "Result",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Ogee",
+   "Curves",
+   "Tag Ogee",
+   "Geometry"
+  ],
+  [
+   "Ogee Angle 1",
+   "Value",
+   "Ogee cos 1",
+   "Value"
+  ],
+  [
+   "Ogee Angle 1",
+   "Value",
+   "Ogee sin 1",
+   "Value"
+  ],
+  [
+   "Ogee Angle 2",
+   "Value",
+   "Ogee cos 2",
+   "Value"
+  ],
+  [
+   "Ogee Angle 2",
+   "Value",
+   "Ogee sin 2",
+   "Value"
+  ],
+  [
+   "Ogee Facts",
+   "Vector",
+   "Tag Ogee",
+   "Value"
+  ],
+  [
+   "Ogee First Arc",
+   "Result",
+   "Ogee Point",
+   "Switch"
+  ],
+  [
+   "Ogee Index",
+   "Index",
+   "Ogee t",
+   "Value"
+  ],
+  [
+   "Ogee Order",
+   "Index",
+   "Ogee",
+   "Weight"
+  ],
+  [
+   "Ogee Point",
+   "Output",
+   "Ogee Points",
+   "Position"
+  ],
+  [
+   "Ogee Point 1",
+   "Vector",
+   "Ogee Point",
+   "True"
+  ],
+  [
+   "Ogee Point 2",
+   "Vector",
+   "Ogee Point",
+   "False"
+  ],
+  [
+   "Ogee Points",
+   "Geometry",
+   "Ogee",
+   "Points"
+  ],
+  [
+   "Ogee X1",
+   "Value",
+   "Ogee Point 1",
+   "X"
+  ],
+  [
+   "Ogee X2",
+   "Value",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Ogee X2 arc",
+   "Value",
+   "Ogee X2",
+   "Value_001"
+  ],
+  [
+   "Ogee Y1",
+   "Value",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Ogee Y1 arc",
+   "Value",
+   "Ogee Y1",
+   "Value_001"
+  ],
+  [
+   "Ogee Y2",
+   "Value",
+   "Ogee Point 2",
+   "Y"
+  ],
+  [
+   "Ogee Y2 arc",
+   "Value",
+   "Ogee Y2",
+   "Value_001"
+  ],
+  [
+   "Ogee cos 1",
+   "Value",
+   "Ogee Y1 arc",
+   "Value"
+  ],
+  [
+   "Ogee cos 2",
+   "Value",
+   "Ogee X2 arc",
+   "Value"
+  ],
+  [
+   "Ogee sin 1",
+   "Value",
+   "Ogee X1",
+   "Value"
+  ],
+  [
+   "Ogee sin 2",
+   "Value",
+   "Ogee Y2 arc",
+   "Value"
+  ],
+  [
+   "Ogee t",
+   "Value",
+   "Ogee Angle 1",
+   "Value"
+  ],
+  [
+   "Ogee t",
+   "Value",
+   "Ogee t - 1",
+   "Value"
+  ],
+  [
+   "Ogee t",
+   "Value",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Ogee t - 1",
+   "Value",
+   "Ogee Angle 2",
+   "Value"
+  ],
+  [
+   "Profile",
+   "Output",
+   "Group Output",
+   "Socket_3"
+  ],
+  [
+   "Profile Facts",
+   "Max",
+   "Facts XYZ",
+   "Vector"
+  ],
+  [
+   "Profile Object",
+   "Geometry",
+   "Components",
+   "Geometry"
+  ],
+  [
+   "Profile Position",
+   "Position",
+   "Profile XYZ",
+   "Vector"
+  ],
+  [
+   "Profile Type",
+   "Output",
+   "Profile Facts",
+   "Geometry"
+  ],
+  [
+   "Profile Type",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Profile XYZ",
+   "X",
+   "Swapped",
+   "Y"
+  ],
+  [
+   "Profile XYZ",
+   "Y",
+   "Swapped",
+   "X"
+  ],
+  [
+   "Profile or Empty",
+   "Output",
+   "Profile",
+   "False"
+  ],
+  [
+   "Profile or Empty",
+   "Output",
+   "Profile",
+   "True"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Ogee Point 1",
+   "Y"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Ogee Point 2",
+   "X"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Step Point",
+   "X"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Double Step Point",
+   "X"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Ogee First Arc",
+   "A"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Custom Curve",
+   "Geometry"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "To Origin",
+   "Geometry"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Profile Type",
+   "Item_7"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Profile Type",
+   "Item_8"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Profile or Empty",
+   "False"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Swap Axes",
+   "Geometry"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Mirrored or Empty",
+   "True"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Mirrored or Empty",
+   "Switch"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Custom or Missing",
+   "Switch"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Group Output",
+   "Socket_5"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Group Output",
+   "Socket_6"
+  ],
+  [
+   "Resample Custom",
+   "Curve",
+   "Drop Radius",
+   "Curve"
+  ],
+  [
+   "Round",
+   "Curve",
+   "Tag Round",
+   "Geometry"
+  ],
+  [
+   "Round Facts",
+   "Vector",
+   "Tag Round",
+   "Value"
+  ],
+  [
+   "Round Flag",
+   "Value",
+   "Is Round",
+   "A"
+  ],
+  [
+   "Segments / Multiple",
+   "Value",
+   "Ceil",
+   "Value"
+  ],
+  [
+   "Step",
+   "Curves",
+   "Tag Step",
+   "Geometry"
+  ],
+  [
+   "Step Ceil",
+   "Value",
+   "Step X",
+   "Value"
+  ],
+  [
+   "Step Drop",
+   "Value",
+   "Step Y",
+   "Value_001"
+  ],
+  [
+   "Step Facts",
+   "Vector",
+   "Tag Step",
+   "Value"
+  ],
+  [
+   "Step Floor",
+   "Value",
+   "Step Drop",
+   "Value"
+  ],
+  [
+   "Step Index",
+   "Index",
+   "Step k/2",
+   "Value"
+  ],
+  [
+   "Step Order",
+   "Index",
+   "Step",
+   "Weight"
+  ],
+  [
+   "Step Point",
+   "Vector",
+   "Step Points",
+   "Position"
+  ],
+  [
+   "Step Points",
+   "Geometry",
+   "Step",
+   "Points"
+  ],
+  [
+   "Step X",
+   "Value",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Step Y",
+   "Value",
+   "Step Point",
+   "Y"
+  ],
+  [
+   "Step k/2",
+   "Value",
+   "Step Ceil",
+   "Value"
+  ],
+  [
+   "Step k/2",
+   "Value",
+   "Step Floor",
+   "Value"
+  ],
+  [
+   "Swap Axes",
+   "Geometry",
+   "Mirrored Profile",
+   "Curve"
+  ],
+  [
+   "Swapped",
+   "Vector",
+   "Swap Axes",
+   "Position"
+  ],
+  [
+   "Tag Chamfer",
+   "Geometry",
+   "Profile Type",
+   "Item_3"
+  ],
+  [
+   "Tag Cove",
+   "Geometry",
+   "Profile Type",
+   "Item_4"
+  ],
+  [
+   "Tag Custom",
+   "Geometry",
+   "Custom or Missing",
+   "False"
+  ],
+  [
+   "Tag Double Step",
+   "Geometry",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Tag Missing",
+   "Geometry",
+   "Custom or Missing",
+   "True"
+  ],
+  [
+   "Tag Ogee",
+   "Geometry",
+   "Profile Type",
+   "Item_5"
+  ],
+  [
+   "Tag Round",
+   "Geometry",
+   "Profile Type",
+   "Item_2"
+  ],
+  [
+   "Tag Step",
+   "Geometry",
+   "Profile Type",
+   "Item_6"
+  ],
+  [
+   "To Origin",
+   "Geometry",
+   "To Unit Square",
+   "Geometry"
+  ],
+  [
+   "To Unit Square",
+   "Geometry",
+   "Custom Length",
+   "Curve"
+  ],
+  [
+   "To Unit Square",
+   "Geometry",
+   "Tag Custom",
+   "Geometry"
+  ],
+  [
+   "Unit Scale",
+   "Vector",
+   "To Unit Square",
+   "Scale"
+  ],
+  [
+   "Warn Profile",
+   "Show",
+   "Profile",
+   "Switch"
+  ]
+ ],
+ "name": ".ET Profile",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": -1.0
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "-Min",
+   "location": [
+    -1180,
+    -900
+   ],
+   "mute": false,
+   "name": "-Min",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 / Extent X",
+   "location": [
+    -940,
+    -1080
+   ],
+   "mute": false,
+   "name": "1 / Extent X",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 108.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 / Extent Y",
+   "location": [
+    -940,
+    -1240
+   ],
+   "mute": false,
+   "name": "1 / Extent Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 108.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Adjusted Segments",
+   "location": [
+    1620,
+    60
+   ],
+   "mute": false,
+   "name": "Adjusted Segments",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 150.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ceil",
+   "location": [
+    1460,
+    20
+   ],
+   "mute": false,
+   "name": "Ceil",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "operation": "CEIL",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurvePrimitiveLine",
+   "inputs": {
+    "End": {
+     "name": "End",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Start": {
+     "name": "Start",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "label": "Chamfer",
+   "location": [
+    20,
+    1340
+   ],
+   "mute": false,
+   "name": "Chamfer",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "mode": "POINTS"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.41421
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Chamfer Facts",
+   "location": [
+    20,
+    1040
+   ],
+   "mute": false,
+   "name": "Chamfer Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 123.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSeparateComponents",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Components",
+   "location": [
+    -2340,
+    -960
+   ],
+   "mute": false,
+   "name": "Components",
+   "outputs": [
+    "Mesh",
+    "Curve",
+    "Grease Pencil",
+    "Point Cloud",
+    "Volume",
+    "Instances"
+   ],
+   "parent": "[Custom]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveArc",
+   "inputs": {
+    "Connect Center": {
+     "name": "Connect Center",
+     "value": false
+    },
+    "End": {
+     "name": "End",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Invert Arc": {
+     "name": "Invert Arc",
+     "value": false
+    },
+    "Middle": {
+     "name": "Middle",
+     "value": [
+      0.29289,
+      0.29289,
+      0.0
+     ]
+    },
+    "Offset Angle": {
+     "name": "Offset Angle",
+     "value": 0.0
+    },
+    "Resolution": {
+     "name": "Resolution",
+     "value": 16
+    },
+    "Start": {
+     "name": "Start",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "label": "Cove",
+   "location": [
+    20,
+    980
+   ],
+   "mute": false,
+   "name": "Cove",
+   "outputs": [
+    "Curve",
+    "Center",
+    "Normal",
+    "Radius"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "mode": "POINTS"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.5708
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Cove Facts",
+   "location": [
+    40,
+    440
+   ],
+   "mute": false,
+   "name": "Cove Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 105.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "Custom Bounds",
+   "location": [
+    -1380,
+    -960
+   ],
+   "mute": false,
+   "name": "Custom Bounds",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": "[Custom]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Custom Curve",
+   "location": [
+    -1960,
+    -960
+   ],
+   "mute": false,
+   "name": "Custom Curve",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Custom Extent X",
+   "location": [
+    -960,
+    -1000
+   ],
+   "mute": false,
+   "name": "Custom Extent X",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Custom Extent Y",
+   "location": [
+    -960,
+    -1160
+   ],
+   "mute": false,
+   "name": "Custom Extent Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Custom Facts",
+   "location": [
+    -180,
+    -740
+   ],
+   "mute": false,
+   "name": "Custom Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Custom]",
+   "width": 120.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveLength",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    }
+   },
+   "label": "Custom Length",
+   "location": [
+    -360,
+    -720
+   ],
+   "mute": false,
+   "name": "Custom Length",
+   "outputs": [
+    "Length"
+   ],
+   "parent": "[Custom]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Custom Max",
+   "location": [
+    -1180,
+    -1000
+   ],
+   "mute": false,
+   "name": "Custom Max",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Custom]",
+   "width": 113.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Custom Min",
+   "location": [
+    -1180,
+    -1160
+   ],
+   "mute": false,
+   "name": "Custom Min",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Custom]",
+   "width": 111.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2.0
+    }
+   },
+   "label": "Custom Missing",
+   "location": [
+    1840,
+    640
+   ],
+   "mute": false,
+   "name": "Custom Missing",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 133.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Custom or Missing",
+   "location": [
+    260,
+    -580
+   ],
+   "mute": false,
+   "name": "Custom or Missing",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Double Step",
+   "location": [
+    20,
+    -220
+   ],
+   "mute": false,
+   "name": "Double Step",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Double Step Ceil",
+   "location": [
+    -780,
+    -240
+   ],
+   "mute": false,
+   "name": "Double Step Ceil",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "CEIL",
+    "use_clamp": false
+   },
+   "width": 134.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.25
+    }
+   },
+   "label": "Double Step Drop",
+   "location": [
+    -580,
+    -300
+   ],
+   "mute": false,
+   "name": "Double Step Drop",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 2.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 8.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Double Step Facts",
+   "location": [
+    20,
+    -380
+   ],
+   "mute": false,
+   "name": "Double Step Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 143.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Double Step Floor",
+   "location": [
+    -580,
+    -260
+   ],
+   "mute": false,
+   "name": "Double Step Floor",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "FLOOR",
+    "use_clamp": false
+   },
+   "width": 142.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Step Index",
+   "location": [
+    -960,
+    -160
+   ],
+   "mute": false,
+   "name": "Double Step Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Step Order",
+   "location": [
+    -180,
+    -380
+   ],
+   "mute": false,
+   "name": "Double Step Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Double Step Point",
+   "location": [
+    -360,
+    -280
+   ],
+   "mute": false,
+   "name": "Double Step Point",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 142.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 9
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Double Step Points",
+   "location": [
+    -180,
+    -220
+   ],
+   "mute": false,
+   "name": "Double Step Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.25
+    }
+   },
+   "label": "Double Step X",
+   "location": [
+    -760,
+    -280
+   ],
+   "mute": false,
+   "name": "Double Step X",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Double Step Y",
+   "location": [
+    -560,
+    -340
+   ],
+   "mute": false,
+   "name": "Double Step Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Double Step k/2",
+   "location": [
+    -760,
+    -200
+   ],
+   "mute": false,
+   "name": "Double Step k/2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 131.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetCurveRadius",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.0
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Drop Radius",
+   "location": [
+    -1600,
+    -940
+   ],
+   "mute": false,
+   "name": "Drop Radius",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Custom]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshToCurve",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Edges to Curve",
+   "location": [
+    -2140,
+    -960
+   ],
+   "mute": false,
+   "name": "Edges to Curve",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "mode": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "name": "Geometry"
+    }
+   },
+   "label": "Empty",
+   "location": [
+    1620,
+    140
+   ],
+   "mute": false,
+   "name": "Empty",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Select]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Extent X Safe",
+   "location": [
+    -940,
+    -1040
+   ],
+   "mute": false,
+   "name": "Extent X Safe",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Extent Y Safe",
+   "location": [
+    -940,
+    -1200
+   ],
+   "mute": false,
+   "name": "Extent Y Safe",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 116.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    }
+   },
+   "label": "Facts",
+   "location": [
+    900,
+    660
+   ],
+   "mute": false,
+   "name": "Facts",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Facts XYZ",
+   "location": [
+    1280,
+    560
+   ],
+   "mute": false,
+   "name": "Facts XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Select]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -2720,
+    -960
+   ],
+   "mute": false,
+   "name": "Group Input (Profile Curve)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "__extend__"
+   ],
+   "parent": "[Custom]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    700,
+    100
+   ],
+   "mute": false,
+   "name": "Group Input (Select)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "__extend__"
+   ],
+   "parent": "[Select]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_3": {
+     "linked": true,
+     "name": "Profile"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "Profile Mirrored"
+    },
+    "Socket_5": {
+     "linked": true,
+     "name": "Segments"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Length"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    3320,
+    600
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1.0
+    }
+   },
+   "label": "Is Round",
+   "location": [
+    1640,
+    520
+   ],
+   "mute": false,
+   "name": "Is Round",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeReverseCurve",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Mirrored Profile",
+   "location": [
+    2880,
+    300
+   ],
+   "mute": false,
+   "name": "Mirrored Profile",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Mirror]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Mirrored or Empty",
+   "location": [
+    3080,
+    360
+   ],
+   "mute": false,
+   "name": "Mirrored or Empty",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveArc",
+   "inputs": {
+    "Connect Center": {
+     "name": "Connect Center",
+     "value": false
+    },
+    "End": {
+     "name": "End",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Invert Arc": {
+     "name": "Invert Arc",
+     "value": false
+    },
+    "Middle": {
+     "name": "Middle",
+     "value": [
+      0.70711,
+      0.70711,
+      0.0
+     ]
+    },
+    "Offset Angle": {
+     "name": "Offset Angle",
+     "value": 0.0
+    },
+    "Resolution": {
+     "name": "Resolution",
+     "value": 16
+    },
+    "Start": {
+     "name": "Start",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "label": "Missing",
+   "location": [
+    -180,
+    -820
+   ],
+   "mute": false,
+   "name": "Missing",
+   "outputs": [
+    "Curve",
+    "Center",
+    "Normal",
+    "Radius"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "mode": "POINTS"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.5708
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 3.0
+    }
+   },
+   "label": "Missing Facts",
+   "location": [
+    -180,
+    -1340
+   ],
+   "mute": false,
+   "name": "Missing Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Custom]",
+   "width": 120.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Multiple (min 1)",
+   "location": [
+    1440,
+    100
+   ],
+   "mute": false,
+   "name": "Multiple (min 1)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 130.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "No Profile Curve",
+   "location": [
+    -2520,
+    -540
+   ],
+   "mute": false,
+   "name": "No Profile Curve",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "data_type": "OBJECT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 132.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Ogee",
+   "location": [
+    20,
+    380
+   ],
+   "mute": false,
+   "name": "Ogee",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.5708
+    }
+   },
+   "label": "Ogee Angle 1",
+   "location": [
+    -1180,
+    360
+   ],
+   "mute": false,
+   "name": "Ogee Angle 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.5708
+    }
+   },
+   "label": "Ogee Angle 2",
+   "location": [
+    -940,
+    480
+   ],
+   "mute": false,
+   "name": "Ogee Angle 2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.5708
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Ogee Facts",
+   "location": [
+    40,
+    200
+   ],
+   "mute": false,
+   "name": "Ogee Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1.0
+    }
+   },
+   "label": "Ogee First Arc",
+   "location": [
+    -560,
+    660
+   ],
+   "mute": false,
+   "name": "Ogee First Arc",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 121.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Ogee Index",
+   "location": [
+    -1380,
+    440
+   ],
+   "mute": false,
+   "name": "Ogee Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Ogee Order",
+   "location": [
+    -180,
+    220
+   ],
+   "mute": false,
+   "name": "Ogee Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Ogee Point",
+   "location": [
+    -360,
+    380
+   ],
+   "mute": false,
+   "name": "Ogee Point",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "input_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Ogee Point 1",
+   "location": [
+    -760,
+    140
+   ],
+   "mute": false,
+   "name": "Ogee Point 1",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 114.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Ogee Point 2",
+   "location": [
+    -560,
+    380
+   ],
+   "mute": false,
+   "name": "Ogee Point 2",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 114.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 33
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Ogee Points",
+   "location": [
+    -180,
+    380
+   ],
+   "mute": false,
+   "name": "Ogee Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Ogee X1",
+   "location": [
+    -940,
+    200
+   ],
+   "mute": false,
+   "name": "Ogee X1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee X2",
+   "location": [
+    -940,
+    360
+   ],
+   "mute": false,
+   "name": "Ogee X2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Ogee X2 arc",
+   "location": [
+    -940,
+    400
+   ],
+   "mute": false,
+   "name": "Ogee X2 arc",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 0.5
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee Y1",
+   "location": [
+    -1180,
+    240
+   ],
+   "mute": false,
+   "name": "Ogee Y1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Ogee Y1 arc",
+   "location": [
+    -1180,
+    280
+   ],
+   "mute": false,
+   "name": "Ogee Y1 arc",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 0.5
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee Y2",
+   "location": [
+    -760,
+    320
+   ],
+   "mute": false,
+   "name": "Ogee Y2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Ogee Y2 arc",
+   "location": [
+    -760,
+    360
+   ],
+   "mute": false,
+   "name": "Ogee Y2 arc",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee cos 1",
+   "location": [
+    -1180,
+    320
+   ],
+   "mute": false,
+   "name": "Ogee cos 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "COSINE",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee cos 2",
+   "location": [
+    -940,
+    440
+   ],
+   "mute": false,
+   "name": "Ogee cos 2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "COSINE",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee sin 1",
+   "location": [
+    -940,
+    240
+   ],
+   "mute": false,
+   "name": "Ogee sin 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SINE",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ogee sin 2",
+   "location": [
+    -760,
+    400
+   ],
+   "mute": false,
+   "name": "Ogee sin 2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SINE",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 16.0
+    }
+   },
+   "label": "Ogee t",
+   "location": [
+    -1180,
+    400
+   ],
+   "mute": false,
+   "name": "Ogee t",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Ogee t - 1",
+   "location": [
+    -940,
+    540
+   ],
+   "mute": false,
+   "name": "Ogee t - 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Profile",
+   "location": [
+    2360,
+    600
+   ],
+   "mute": false,
+   "name": "Profile",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Warning]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeStatistic",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Profile Facts",
+   "location": [
+    1100,
+    660
+   ],
+   "mute": false,
+   "name": "Profile Facts",
+   "outputs": [
+    "Mean",
+    "Median",
+    "Sum",
+    "Min",
+    "Max",
+    "Range",
+    "Standard Deviation",
+    "Variance"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeObjectInfo",
+   "inputs": {
+    "As Instance": {
+     "name": "As Instance",
+     "value": false
+    },
+    "Object": {
+     "linked": true,
+     "name": "Object"
+    }
+   },
+   "label": "Profile Object",
+   "location": [
+    -2520,
+    -960
+   ],
+   "mute": false,
+   "name": "Profile Object",
+   "outputs": [
+    "Transform",
+    "Location",
+    "Rotation",
+    "Scale",
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "transform_space": "ORIGINAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "Profile Position",
+   "location": [
+    2180,
+    180
+   ],
+   "mute": false,
+   "name": "Profile Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": "[Mirror]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "linked": true,
+     "name": "Round"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Chamfer"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Cove"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Ogee"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Step"
+    },
+    "Item_7": {
+     "linked": true,
+     "name": "Double Step"
+    },
+    "Item_8": {
+     "linked": true,
+     "name": "Custom"
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Profile Type",
+   "location": [
+    900,
+    460
+   ],
+   "mute": false,
+   "name": "Profile Type",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "Item_7",
+    "Item_8"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "active_index": 6,
+    "active_item": {
+     "id": "Custom",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Profile XYZ",
+   "location": [
+    2380,
+    180
+   ],
+   "mute": false,
+   "name": "Profile XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Mirror]",
+   "width": 105.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Profile or Empty",
+   "location": [
+    1840,
+    520
+   ],
+   "mute": false,
+   "name": "Profile or Empty",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -970,
+    113
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -810,
+    113
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -776,
+    444
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -642,
+    444
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -590,
+    24
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -430,
+    24
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -589,
+    -216
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -429,
+    -216
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -970,
+    667
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2140,
+    -898
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2000,
+    -898
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1380,
+    -715
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1836,
+    575
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1976,
+    575
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    510,
+    248
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    510,
+    -26
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    840,
+    -26
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1100,
+    265
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1765,
+    265
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1830,
+    72
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3020,
+    72
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2060,
+    346
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3020,
+    346
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    160,
+    -548
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1830,
+    32
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3220,
+    32
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1434,
+    -50
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3220,
+    -59
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeResampleCurve",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 64
+    },
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Length": {
+     "name": "Length",
+     "value": 0.1
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Count"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Resample Custom",
+   "location": [
+    -1780,
+    -940
+   ],
+   "mute": false,
+   "name": "Resample Custom",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "keep_last_segment": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveArc",
+   "inputs": {
+    "Connect Center": {
+     "name": "Connect Center",
+     "value": false
+    },
+    "End": {
+     "name": "End",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Invert Arc": {
+     "name": "Invert Arc",
+     "value": false
+    },
+    "Middle": {
+     "name": "Middle",
+     "value": [
+      0.70711,
+      0.70711,
+      0.0
+     ]
+    },
+    "Offset Angle": {
+     "name": "Offset Angle",
+     "value": 0.0
+    },
+    "Resolution": {
+     "name": "Resolution",
+     "value": 16
+    },
+    "Start": {
+     "name": "Start",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "label": "Round",
+   "location": [
+    20,
+    1940
+   ],
+   "mute": false,
+   "name": "Round",
+   "outputs": [
+    "Curve",
+    "Center",
+    "Normal",
+    "Radius"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "mode": "POINTS"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.5708
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 1.0
+    }
+   },
+   "label": "Round Facts",
+   "location": [
+    20,
+    1400
+   ],
+   "mute": false,
+   "name": "Round Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 113.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 2.0
+    }
+   },
+   "label": "Round Flag",
+   "location": [
+    1460,
+    520
+   ],
+   "mute": false,
+   "name": "Round Flag",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "operation": "MODULO",
+    "use_clamp": false
+   },
+   "width": 107.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Segments / Multiple",
+   "location": [
+    1440,
+    60
+   ],
+   "mute": false,
+   "name": "Segments / Multiple",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 152.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Step",
+   "location": [
+    20,
+    20
+   ],
+   "mute": false,
+   "name": "Step",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Step Ceil",
+   "location": [
+    -760,
+    0
+   ],
+   "mute": false,
+   "name": "Step Ceil",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "CEIL",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Step Drop",
+   "location": [
+    -560,
+    -60
+   ],
+   "mute": false,
+   "name": "Step Drop",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 2.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 4.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Step Facts",
+   "location": [
+    40,
+    -140
+   ],
+   "mute": false,
+   "name": "Step Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Step Floor",
+   "location": [
+    -560,
+    -20
+   ],
+   "mute": false,
+   "name": "Step Floor",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "FLOOR",
+    "use_clamp": false
+   },
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Step Index",
+   "location": [
+    -960,
+    80
+   ],
+   "mute": false,
+   "name": "Step Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Step Order",
+   "location": [
+    -180,
+    -140
+   ],
+   "mute": false,
+   "name": "Step Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Step Point",
+   "location": [
+    -340,
+    -40
+   ],
+   "mute": false,
+   "name": "Step Point",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Presets]",
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 5
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Step Points",
+   "location": [
+    -180,
+    20
+   ],
+   "mute": false,
+   "name": "Step Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Step X",
+   "location": [
+    -760,
+    -40
+   ],
+   "mute": false,
+   "name": "Step X",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Step Y",
+   "location": [
+    -560,
+    -100
+   ],
+   "mute": false,
+   "name": "Step Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Step k/2",
+   "location": [
+    -760,
+    40
+   ],
+   "mute": false,
+   "name": "Step k/2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetPosition",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Offset": {
+     "name": "Offset",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Swap Axes",
+   "location": [
+    2700,
+    300
+   ],
+   "mute": false,
+   "name": "Swap Axes",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mirror]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Swapped",
+   "location": [
+    2560,
+    180
+   ],
+   "mute": false,
+   "name": "Swapped",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mirror]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Chamfer",
+   "location": [
+    240,
+    1340
+   ],
+   "mute": false,
+   "name": "Tag Chamfer",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Cove",
+   "location": [
+    240,
+    980
+   ],
+   "mute": false,
+   "name": "Tag Cove",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Custom",
+   "location": [
+    0,
+    -580
+   ],
+   "mute": false,
+   "name": "Tag Custom",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Double Step",
+   "location": [
+    240,
+    -220
+   ],
+   "mute": false,
+   "name": "Tag Double Step",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Missing",
+   "location": [
+    0,
+    -820
+   ],
+   "mute": false,
+   "name": "Tag Missing",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Ogee",
+   "location": [
+    240,
+    380
+   ],
+   "mute": false,
+   "name": "Tag Ogee",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Round",
+   "location": [
+    240,
+    1940
+   ],
+   "mute": false,
+   "name": "Tag Round",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Step",
+   "location": [
+    240,
+    20
+   ],
+   "mute": false,
+   "name": "Tag Step",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTransform",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Components"
+    },
+    "Rotation": {
+     "name": "Rotation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "Transform": {
+     "name": "Transform"
+    },
+    "Translation": {
+     "linked": true,
+     "name": "Translation"
+    }
+   },
+   "label": "To Origin",
+   "location": [
+    -980,
+    -680
+   ],
+   "mute": false,
+   "name": "To Origin",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTransform",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Components"
+    },
+    "Rotation": {
+     "name": "Rotation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Transform": {
+     "name": "Transform"
+    },
+    "Translation": {
+     "name": "Translation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "label": "To Unit Square",
+   "location": [
+    -580,
+    -680
+   ],
+   "mute": false,
+   "name": "To Unit Square",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Custom]",
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Unit Scale",
+   "location": [
+    -760,
+    -1180
+   ],
+   "mute": false,
+   "name": "Unit Scale",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Custom]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeWarning",
+   "inputs": {
+    "Message": {
+     "name": "Message",
+     "value": "Profile Type Custom needs a Profile Curve object; using Round."
+    },
+    "Show": {
+     "linked": true,
+     "name": "Show"
+    }
+   },
+   "label": "Warn Profile",
+   "location": [
+    2180,
+    620
+   ],
+   "mute": false,
+   "name": "Warn Profile",
+   "outputs": [
+    "Show"
+   ],
+   "parent": "[Warning]",
+   "props": {
+    "warning_type": "INFO"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Custom",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Custom]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Mirror",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Mirror]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Presets",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Presets]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Select",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Select]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Warning",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Warning]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}
