@@ -11,10 +11,11 @@ overall); the owner does no git by hand; backups before touching anything on the
       `claude/local-check-pc`. Cloud session then merges, rebuilds, verifies, rates. Earlier local session left
       `O:/PlugIn-DEV/EasyText_v2.1_backup` and `dist/easytext_v3_demo_test.blend` (list, do not delete).
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
-- [ ] **Research round 2 (reuse, not reinvent)**: five buckets, existing code/libraries/papers with licences:
-      painted UI toolkits for Blender, preview/thumbnail pipelines, 2D outline offset for text levels, edge profile
-      libraries and editors, layer/preset system patterns. Consolidate to 10 best overall; repeat if duplicates
-      outnumber distinct hits.
+- [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
+      `docs/reference/research-round2/`.
+- [ ] **Prototype branches in flight**: `claude/proto-profiles` (edge profile presets, lower cloud chat, waits for
+      the owner's go in its window) and `claude/proto-layers` (material layer engine, worker session). Cloud
+      session merges, rebuilds, verifies.
 
 ## Decided, not yet built (see `docs/08-concept-upgrades.md`)
 
@@ -23,7 +24,7 @@ overall); the owner does no git by hand; backups before touching anything on the
 - [ ] **Levels (new wish 2026-12-28)**: stacked copies of the text inside one object, each level inset or outset
       from the outline, shifted in depth, scaled from a common centre (innermost smallest, growing outward or the
       reverse), each with its own profile, material and optional image; a large profile library plus a profile
-      editor. Needs a 2D outline offset (research round 2, bucket 3). Goes into v3.1 Look after the layer system.
+      editor. Engine decided: pyclipper bake in the add-on (concept §3c). Goes into v3.1 Look after the layers.
 - [ ] v3.1b Design track: image tiles for fonts and presets, Studio window (viewport + settings), slim sidebar,
       node-editor preview, painted branded surface; gizmos and Asset Shelf open.
 - [ ] v3.2 Motion and flow: selectors, text on path, kinetic preset library, counters, CSV/render queue,
