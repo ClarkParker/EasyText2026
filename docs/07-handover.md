@@ -69,7 +69,9 @@ Repository in English, chat in German.
 The card or chat message that starts a local session only needs to say "do the live check"; the steps are here.
 Chat in German, repository in English.
 
-0. **Working copy.** Look in `PlugIn-DEV` (drive `O:`) and its parent for an existing clone (`pyproject.toml`,
+0. **Working copy.** Before anything is committed or pushed anywhere: `git remote -v` must show
+   `github.com/ClarkParker/EasyText2026`; if not, stop and report the remote and path (see CLAUDE.md).
+   Look in `PlugIn-DEV` (drive `O:`) and its parent for an existing clone (`pyproject.toml`,
    `src/easytext_build`, `extension/easy_text`). List what is there (clone, backups, extra files, uncommitted
    changes) without deleting anything; older Easy Text material (v2.1 .blend files, earlier clones) is listed,
    not touched. Reuse the clone: `git fetch origin`, back up or stash local changes with a note, check out

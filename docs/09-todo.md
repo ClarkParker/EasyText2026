@@ -31,6 +31,11 @@ overall); the owner does no git by hand; backups before touching anything on the
 - [ ] v3.3 Type: font browser, family index and filters, favourites, missing-glyph warning and licence check,
       shaping pipeline prototype; update path for old files before any public release.
 
+## Guard rails added 2026-12-28
+
+- Local sessions verify the remote (`github.com/ClarkParker/EasyText2026`) and the branch before every commit or
+  push; a working copy that points elsewhere is reported, not used (CLAUDE.md, handover §5 step 0).
+
 ## UI split (owner's rule, 2026-12-28)
 
 - Sidebar: at the top one big button that opens the work window (Studio). Below it only deep configuration that
