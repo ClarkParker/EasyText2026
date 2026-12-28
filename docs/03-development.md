@@ -23,9 +23,14 @@ CI fails if the snapshots do not match the code.
 ```bash
 python -m easytext_build.build
 python -m easytext_build.smoke
+python -m easytext_build.verify
 pytest
 ruff check .
 ```
+
+`verify` measures the guarantees of ET Text Mesh on the built file (plain, bevelled, two lines with triangles):
+every edge in exactly two faces, no loose or duplicate vertices, quads on sides and bevel, UVMap on corners,
+caps inside 0..1, no U jump inside the band. It replaces an earlier scratch script that was never committed.
 
 The smoke test loads the built file, checks that no node was loaded as `NodeUndefined`,
 attaches the test group as a modifier to an object and evaluates it.

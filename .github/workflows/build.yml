@@ -27,6 +27,8 @@ jobs:
         run: python -m easytext_build.build
       - name: Smoke test
         run: python -m easytext_build.smoke
+      - name: Mesh quality
+        run: python -m easytext_build.verify
       - name: Snapshots must be committed
         run: git diff --exit-code -- assets/snapshots assets/blender_assets.cats.txt
       - name: Package the add-on

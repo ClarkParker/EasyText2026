@@ -95,6 +95,7 @@ Requires Python 3.13 (like Blender 5.2). The `bpy` wheel is Blender as a Python 
 python -m pip install -e ".[dev,bpy]"
 python -m easytext_build.build     # builds assets/easytext_v3.blend, the demo, catalog and snapshots
 python -m easytext_build.smoke     # loads the file, attaches the modifier, checks the result
+python -m easytext_build.verify    # mesh quality: manifold, no doubles, quads, UV band without seam
 pytest                             # tests without Blender
 ```
 
