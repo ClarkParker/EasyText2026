@@ -261,7 +261,9 @@ are what a round 3b would target, if wanted.
    affected). Unit: Letter, Letter without spaces, Word, Line. Stagger in three modes: Step, Total, Overlap ratio
    (Manim's `min(4/n, 0.2)`). Every DCC uses either the simple "progress + stagger" model or the stackable
    "effector × falloff" model; this engine serves both. `.ET Animation` already has timing, order and easing;
-   the selector, the unit switch and the stagger modes are the extension.
+   the selector, the unit switch and the stagger modes are the extension. **Built 2026-12-29** on
+   `claude/cloud-anim-engine` (channel order 5): ideas 1 to 5 as one `.ET Animation` group; the preset library
+   (idea 3) still to come.
 2. **In / Loop / Out slots** (B2, B6): every preset works as entrance, as loop (once, repeat, ping-pong) and as
    exit (reversed progress, accelerating ease, about 30 % shorter). Packs sell "4000 presets" that are largely
    unit × direction × property combinations; a few orthogonal settings give the same range.

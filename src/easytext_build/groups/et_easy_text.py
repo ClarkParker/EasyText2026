@@ -47,7 +47,7 @@ FOOT = 30.0  # card edge below its content
 STACK = 30.0  # gap between two stacked cards; the text wire runs in it
 
 # Node heights as Blender 5.2 draws them at 100 % (measured in a window); the grid is computed from them.
-H_TEXT, H_FONT, H_MESH, H_ANIM, H_OUT = 135.0, 344.0, 429.0, 703.0, 72.0
+H_TEXT, H_FONT, H_MESH, H_ANIM, H_OUT = 135.0, 344.0, 429.0, 882.0, 72.0
 SOCKET_OUT = 35.0  # first output row below the node top
 SOCKET_IN = 57.0  # first input row below the node top, on a node that has one output row
 

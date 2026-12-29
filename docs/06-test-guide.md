@@ -22,6 +22,13 @@ viewport, and the K-Cycles build. That is what this round is for.
    the "F" field), Depth and Bevel in **3. Mesh Settings**, Order and Easing in **4. Animation**.
 4. Switch the viewport to Material Preview and Rendered (EEVEE and Cycles). Expected: three lights from the rig,
    the plate dark, the letters light, the bevel golden.
+5. **4. Animation**, the engine: set Order to Center Out and Stagger Mode to Total Frames with Stagger 40.
+   Expected: the middle letters arrive first, the outer ones last, all within 40 frames. Try Easing Bounce,
+   Back, Elastic and Spring (Ease Direction Out); Spring Bounce 0 and 1. Open the Selector sub-panel, switch
+   it on, Range End 0.5, Shape Ramp Up: only the first half of the letters moves, fading in strength towards
+   the middle; drag Range Offset to sweep the range. Add an Empty, set it as Origin, Order From Object: the
+   letters nearest the Empty start first; Falloff Sphere with Radius 1 limits the motion to letters near it.
+   Direction In and Out with Out Start 72: the letters leave again from frame 72, reversed.
 
 Tell me: zoom level and node widths at opening, readability of the ASCII headings, anything that feels in the
 wrong place.
@@ -44,9 +51,11 @@ wrong place.
 2. **Create Text**. Expected: an upright text at the cursor, the panel fills with Text, Typography, Shape,
    Material, UV, Plate, Animate, Outline, Output. Menus are dropdowns, materials and fonts are pickers.
 3. **System Font** → search popup lists your installed fonts; pick one. **Load Font File** for a file.
-4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce. Play after Reveal and Typewriter. Expected: only
-   Sign has the plate; choose any other preset after Sign and the plate is gone. Reveal, Typewriter and Bounce
-   keep the depth and the bevel the letters have.
+4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce, Drop, Pop, In and Out. Play after Reveal,
+   Typewriter, Drop (letters fall from the middle outwards and bounce), Pop (letters grow with an overshoot)
+   and In and Out (words rise in, hold, sink out from frame 72). Expected: only Sign has the plate; choose any
+   other preset after Sign and the plate is gone. The animation presets keep the depth and the bevel the
+   letters have.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,

@@ -311,3 +311,30 @@ project skill `.claude/skills/blender-source/SKILL.md`. First lookup (v5.2.0, `n
 Bevel declares, besides the four end offsets and Offset, a Miter switch, Spread and the menu Affect Kind; its
 output propagates all input attributes. Miter and Spread are not used by `.ET Bevel` yet; worth a look against
 the corner limit of 3.0.4.
+
+Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
+
+- `node_geo_input_scene_time.cc`: outputs `Seconds` and `Frame`. `node_geo_object_info.cc`: inputs Object,
+  As Instance; outputs Transform (matrix), Location, Rotation, Scale, Geometry; property `transform_space`
+  (`RELATIVE` gives the object's place relative to the modifier's object). `node_fn_transform_direction.cc`:
+  Direction × Transform → Direction (used for the Origin's X axis). `node_fn_random_value.cc`: Min, Max, ID,
+  Seed per data type. `node_geo_attribute_statistic.cc`: Mean, Median, Sum, Min, Max, Range, Standard Deviation,
+  Variance. `node_geo_accumulate_field.cc`: Value, Group ID → Leading, Trailing, Total.
+- `node_shader_map_range.cc`: `interpolation_type` LINEAR, STEPPED, SMOOTHSTEP, SMOOTHERSTEP; `clamp`
+  (`rna_nodetree.cc`, `def_map_range`). `node_shader_tex_noise.cc`: `noise_dimensions` 1D–4D, W only with 1D or
+  4D; inputs Vector, W, Scale, Detail, Roughness, Lacunarity, Offset, Gain.
+- `node_shader_curves.cc` / `rna_nodetree.cc` `def_float_curve`: `ShaderNodeFloatCurve` with inputs Factor and
+  Value, property `mapping` (CurveMapping); `rna_color.cc`: `CurveMapPoint` has `location` and `handle_type`
+  (AUTO, AUTO_CLAMPED, VECTOR), `curve.points.new(x, y)`; call `mapping.update()` after editing. The engine
+  draws the Material 3 motion curves as Float Curves through five sampled points of the CSS cubic-bezier.
+- `node_geo_menu_switch.cc`: items from `enum_definition`; the node evaluates only the used inputs for
+  geometry, all of them for fields (they are cheap math). Pitfall met: a group panel that carries the same
+  name as a menu socket ("Easing" panel and "Easing" input) made `items_tree[name]` return the panel; the
+  builder now resolves menu defaults through the socket identifier (`core.finish`).
+- Easing constants after Penner, read in the easings.net source (GPL, maths only): Back c1 = 1.70158,
+  c3 = c1 + 1; Elastic c4 = 2π/3; Bounce n1 = 7.5625, d1 = 2.75. Spring is our own closed form,
+  `1 − e^(−6p)·cos(2π·(0.25 + 1.75·bounce)·p)` as the Out shape; all families are written as In and turned
+  by the direction logic (Out = 1 − f(1 − p), In-Out = f(2p)/2 or 1 − f(2 − 2p)/2) with one evaluation.
+- Panel card height: `H_ANIM` in `et_easy_text.py` is measured in a 5.2.0 window with
+  `node.dimensions` after `wm.redraw_timer` (scratch script, Xvfb): the Animation node draws 928 px where the
+  old one drew 740 px for the recorded 703, so 882.

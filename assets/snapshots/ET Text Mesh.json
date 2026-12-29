@@ -15,7 +15,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_207",
+   "identifier": "Socket_228",
    "in_out": "OUTPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3590,7 +3590,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 2.0,
-   "description": "Frames between two elements.",
+   "description": "Delay between elements; what the number means is set by Stagger Mode.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_179",
@@ -3612,11 +3612,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
-   "default_value": "Left to Right",
-   "description": "Which element starts first.",
+   "default_value": "Frames per Element",
+   "description": "Frames per Element: frames between two starts. Total Frames: from the first to the last start. Fraction of Duration: Stagger × Duration between two starts (1 = one after the other).",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_180",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Stagger Mode",
+   "optional_label": false,
+   "parent": "Timing",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Left to Right",
+   "description": "Which element starts first. From Object: nearest to Origin first.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_181",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3636,7 +3656,7 @@
    "description": "What counts as one element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_181",
+   "identifier": "Socket_182",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3652,71 +3672,11 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
-   "default_value": "Ease Out",
-   "description": "Speed curve of one element.",
-   "hide_in_modifier": false,
-   "hide_value": false,
-   "identifier": "Socket_182",
-   "in_out": "INPUT",
-   "is_panel_toggle": false,
-   "item_type": "SOCKET",
-   "layer_selection_field": false,
-   "menu_expanded": false,
-   "name": "Easing",
-   "optional_label": false,
-   "parent": "Timing",
-   "socket_type": "NodeSocketMenu",
-   "structure_type": "AUTO"
-  },
-  {
-   "attribute_domain": "POINT",
-   "default_attribute_name": "",
-   "default_input": "VALUE",
-   "default_value": "Once",
-   "description": "Play once, repeat, or go back and forth.",
+   "default_value": 0,
+   "description": "Seed for the Random order and the Noise falloff.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_183",
-   "in_out": "INPUT",
-   "is_panel_toggle": false,
-   "item_type": "SOCKET",
-   "layer_selection_field": false,
-   "menu_expanded": false,
-   "name": "Loop",
-   "optional_label": false,
-   "parent": "Timing",
-   "socket_type": "NodeSocketMenu",
-   "structure_type": "AUTO"
-  },
-  {
-   "attribute_domain": "POINT",
-   "default_attribute_name": "",
-   "default_input": "VALUE",
-   "default_value": "In",
-   "description": "In: from the start state into place. Out: from place away.",
-   "hide_in_modifier": false,
-   "hide_value": false,
-   "identifier": "Socket_184",
-   "in_out": "INPUT",
-   "is_panel_toggle": false,
-   "item_type": "SOCKET",
-   "layer_selection_field": false,
-   "menu_expanded": false,
-   "name": "Direction",
-   "optional_label": false,
-   "parent": "Timing",
-   "socket_type": "NodeSocketMenu",
-   "structure_type": "AUTO"
-  },
-  {
-   "attribute_domain": "POINT",
-   "default_attribute_name": "",
-   "default_input": "VALUE",
-   "default_value": 0,
-   "description": "Seed for the Random order.",
-   "hide_in_modifier": false,
-   "hide_value": false,
-   "identifier": "Socket_185",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3728,6 +3688,212 @@
    "optional_label": false,
    "parent": "Timing",
    "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Object for the order From Object and for the Falloff.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_184",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Origin",
+   "optional_label": false,
+   "parent": "Timing",
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": false,
+   "description": "",
+   "item_type": "PANEL",
+   "name": "Speed Curve",
+   "parent": "Animate"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Quad",
+   "description": "Speed curve family. Material curves follow the Material 3 motion tokens; Custom Curve is the Float Curve inside this group.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_186",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Easing",
+   "optional_label": false,
+   "parent": "Speed Curve",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Out",
+   "description": "In: slow start. Out: slow end. In-Out: both.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_187",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Ease Direction",
+   "optional_label": false,
+   "parent": "Speed Curve",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.3,
+   "description": "Spring only: 0 = no overshoot.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_188",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Spring Bounce",
+   "optional_label": false,
+   "parent": "Speed Curve",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 4,
+   "description": "Steps only: number of steps.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_189",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100,
+   "menu_expanded": false,
+   "min_value": 1,
+   "name": "Steps",
+   "optional_label": false,
+   "parent": "Speed Curve",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "default_closed": false,
+   "description": "",
+   "item_type": "PANEL",
+   "name": "Play",
+   "parent": "Animate"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "In",
+   "description": "In: from the start state into place. Out: from place away. In and Out: in at Start, the same motion reversed from Out Start.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_191",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Direction",
+   "optional_label": false,
+   "parent": "Play",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Once",
+   "description": "Play once, repeat, or go back and forth (entrance only).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_192",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Loop",
+   "optional_label": false,
+   "parent": "Play",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 72,
+   "description": "In and Out: frame of the first exit.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_193",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100000,
+   "menu_expanded": false,
+   "min_value": -10000,
+   "name": "Out Start",
+   "optional_label": false,
+   "parent": "Play",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.7,
+   "description": "In and Out: exit duration as a factor.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_194",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.0,
+   "menu_expanded": false,
+   "min_value": 0.1,
+   "name": "Out Length",
+   "optional_label": false,
+   "parent": "Play",
+   "socket_type": "NodeSocketFloat",
    "structure_type": "AUTO",
    "subtype": "NONE"
   },
@@ -3750,7 +3916,7 @@
    "description": "Where an element starts, relative to its place.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_187",
+   "identifier": "Socket_196",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3784,7 +3950,7 @@
    "description": "Start rotation.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_189",
+   "identifier": "Socket_198",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3807,7 +3973,7 @@
    "description": "Rotation and scale centre: glyph pivot, word, line or text.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_190",
+   "identifier": "Socket_199",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3838,7 +4004,7 @@
    "description": "Start scale.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_192",
+   "identifier": "Socket_201",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3855,6 +4021,238 @@
   },
   {
    "default_closed": true,
+   "description": "Which elements the motion reaches, by their position in the order (0 = first, 1 = last).",
+   "item_type": "PANEL",
+   "name": "Selector",
+   "parent": "Animate"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_203",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Selector",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Start of the range, 0 to 1.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_204",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2.0,
+   "menu_expanded": false,
+   "min_value": -1.0,
+   "name": "Range Start",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "End of the range, 0 to 1.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_205",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2.0,
+   "menu_expanded": false,
+   "min_value": -1.0,
+   "name": "Range End",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the range; animate it.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_206",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2.0,
+   "menu_expanded": false,
+   "min_value": -2.0,
+   "name": "Range Offset",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Square",
+   "description": "Weight across the range: Square, Ramp Up, Ramp Down, Triangle, Round, Smooth.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_207",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Shape",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "How much of the motion the range gets.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_208",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Amount",
+   "optional_label": false,
+   "parent": "Selector",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "default_closed": true,
+   "description": "Weight by distance from Origin (Falloff), combined with the Selector.",
+   "item_type": "PANEL",
+   "name": "Distance",
+   "parent": "Animate"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "None",
+   "description": "None, Linear (along the object's X), Sphere, Box or Noise.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_210",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Falloff",
+   "optional_label": false,
+   "parent": "Distance",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Full weight inside, none outside.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_211",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Radius",
+   "optional_label": false,
+   "parent": "Distance",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.5,
+   "description": "Soft edge of the falloff.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_212",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Feather",
+   "optional_label": false,
+   "parent": "Distance",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Multiply",
+   "description": "Falloff × Selector, Falloff + Selector, or Selector − Falloff.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_213",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Combine",
+   "optional_label": false,
+   "parent": "Distance",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
    "description": "",
    "item_type": "PANEL",
    "name": "Reveal",
@@ -3865,10 +4263,10 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": false,
-   "description": "Elements are invisible until they start.",
+   "description": "Elements are invisible before they start and, with In and Out, after their exit.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_194",
+   "identifier": "Socket_215",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3895,7 +4293,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_196",
+   "identifier": "Socket_217",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -3919,7 +4317,7 @@
    "description": "Amplitude per axis.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_197",
+   "identifier": "Socket_218",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3942,7 +4340,7 @@
    "description": "Cycles per second.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_198",
+   "identifier": "Socket_219",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3965,7 +4363,7 @@
    "description": "Cycle offset per element.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_199",
+   "identifier": "Socket_220",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3995,7 +4393,7 @@
    "description": "Points per curve segment.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_201",
+   "identifier": "Socket_222",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4018,7 +4416,7 @@
    "description": "Remove points whose direction changes less than this angle (degrees). 0 = off.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_202",
+   "identifier": "Socket_223",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4041,7 +4439,7 @@
    "description": "N-gons or triangles on the caps.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_203",
+   "identifier": "Socket_224",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4061,7 +4459,7 @@
    "description": "Even-Odd or Non-Zero for overlapping outlines.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_204",
+   "identifier": "Socket_225",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4088,7 +4486,7 @@
    "description": "Keep the et_* attributes (character, word, line index, pivot, weight) on the mesh.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_206",
+   "identifier": "Socket_227",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4104,9 +4502,9 @@
  "links": [
   [
    "Animation",
-   "Socket_29",
+   "Socket_50",
    "Group Output",
-   "Socket_207"
+   "Socket_228"
   ],
   [
    "Group Input (Animation)",
@@ -4164,9 +4562,9 @@
   ],
   [
    "Group Input (Animation)",
-   "Socket_185",
+   "Socket_186",
    "Animation",
-   "Socket_12"
+   "Socket_13"
   ],
   [
    "Group Input (Animation)",
@@ -4176,21 +4574,33 @@
   ],
   [
    "Group Input (Animation)",
+   "Socket_188",
+   "Animation",
+   "Socket_15"
+  ],
+  [
+   "Group Input (Animation)",
    "Socket_189",
    "Animation",
    "Socket_16"
   ],
   [
    "Group Input (Animation)",
-   "Socket_190",
+   "Socket_191",
    "Animation",
-   "Socket_17"
+   "Socket_18"
   ],
   [
    "Group Input (Animation)",
    "Socket_192",
    "Animation",
    "Socket_19"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_193",
+   "Animation",
+   "Socket_20"
   ],
   [
    "Group Input (Animation)",
@@ -4206,12 +4616,6 @@
   ],
   [
    "Group Input (Animation)",
-   "Socket_197",
-   "Animation",
-   "Socket_24"
-  ],
-  [
-   "Group Input (Animation)",
    "Socket_198",
    "Animation",
    "Socket_25"
@@ -4224,9 +4628,105 @@
   ],
   [
    "Group Input (Animation)",
-   "Socket_206",
+   "Socket_201",
    "Animation",
    "Socket_28"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_203",
+   "Animation",
+   "Socket_30"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_204",
+   "Animation",
+   "Socket_31"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_205",
+   "Animation",
+   "Socket_32"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_206",
+   "Animation",
+   "Socket_33"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_207",
+   "Animation",
+   "Socket_34"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_208",
+   "Animation",
+   "Socket_35"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_210",
+   "Animation",
+   "Socket_37"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_211",
+   "Animation",
+   "Socket_38"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_212",
+   "Animation",
+   "Socket_39"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_213",
+   "Animation",
+   "Socket_40"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_215",
+   "Animation",
+   "Socket_42"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_217",
+   "Animation",
+   "Socket_44"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_218",
+   "Animation",
+   "Socket_45"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_219",
+   "Animation",
+   "Socket_46"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_220",
+   "Animation",
+   "Socket_47"
+  ],
+  [
+   "Group Input (Animation)",
+   "Socket_227",
+   "Animation",
+   "Socket_49"
   ],
   [
    "Group Input (Lines)",
@@ -4680,30 +5180,6 @@
   ],
   [
    "Group Input (Mesh)",
-   "Socket_201",
-   "Mesh Generation",
-   "Socket_158"
-  ],
-  [
-   "Group Input (Mesh)",
-   "Socket_202",
-   "Mesh Generation",
-   "Socket_159"
-  ],
-  [
-   "Group Input (Mesh)",
-   "Socket_203",
-   "Mesh Generation",
-   "Socket_160"
-  ],
-  [
-   "Group Input (Mesh)",
-   "Socket_204",
-   "Mesh Generation",
-   "Socket_161"
-  ],
-  [
-   "Group Input (Mesh)",
    "Socket_21",
    "Mesh Generation",
    "Socket_4"
@@ -4713,6 +5189,30 @@
    "Socket_22",
    "Mesh Generation",
    "Socket_5"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_222",
+   "Mesh Generation",
+   "Socket_158"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_223",
+   "Mesh Generation",
+   "Socket_159"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_224",
+   "Mesh Generation",
+   "Socket_160"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_225",
+   "Mesh Generation",
+   "Socket_161"
   ],
   [
    "Group Input (Mesh)",
@@ -5201,10 +5701,16 @@
    "Socket_0"
   ],
   [
-   "Text Source",
-   "Socket_16",
+   "Reroute",
+   "Output",
    "Mesh Generation",
    "Socket_0"
+  ],
+  [
+   "Text Source",
+   "Socket_16",
+   "Reroute",
+   "Input"
   ]
  ],
  "name": "ET Text Mesh",
@@ -5219,63 +5725,131 @@
     },
     "Socket_10": {
      "linked": true,
-     "name": "Loop"
+     "name": "Seed"
     },
     "Socket_11": {
      "linked": true,
-     "name": "Direction"
+     "name": "Origin"
     },
-    "Socket_12": {
+    "Socket_13": {
      "linked": true,
-     "name": "Seed"
+     "name": "Easing"
     },
     "Socket_14": {
      "linked": true,
-     "name": "Offset"
+     "name": "Ease Direction"
+    },
+    "Socket_15": {
+     "linked": true,
+     "name": "Spring Bounce"
     },
     "Socket_16": {
      "linked": true,
-     "name": "Rotation"
+     "name": "Steps"
     },
-    "Socket_17": {
+    "Socket_18": {
      "linked": true,
-     "name": "Center"
+     "name": "Direction"
     },
     "Socket_19": {
      "linked": true,
-     "name": "Scale"
+     "name": "Loop"
     },
     "Socket_2": {
      "linked": true,
      "name": "-=| Animate |=-"
     },
+    "Socket_20": {
+     "linked": true,
+     "name": "Out Start"
+    },
     "Socket_21": {
      "linked": true,
-     "name": "Hide Before Start"
+     "name": "Out Length"
     },
     "Socket_23": {
      "linked": true,
-     "name": "-- Bounce --"
-    },
-    "Socket_24": {
-     "linked": true,
-     "name": "Bounce Strength"
+     "name": "Offset"
     },
     "Socket_25": {
      "linked": true,
-     "name": "Bounce Speed"
+     "name": "Rotation"
     },
     "Socket_26": {
      "linked": true,
-     "name": "Bounce Phase"
+     "name": "Center"
     },
     "Socket_28": {
      "linked": true,
-     "name": "Keep Helper Attributes"
+     "name": "Scale"
+    },
+    "Socket_30": {
+     "linked": true,
+     "name": "-- Selector --"
+    },
+    "Socket_31": {
+     "linked": true,
+     "name": "Range Start"
+    },
+    "Socket_32": {
+     "linked": true,
+     "name": "Range End"
+    },
+    "Socket_33": {
+     "linked": true,
+     "name": "Range Offset"
+    },
+    "Socket_34": {
+     "linked": true,
+     "name": "Shape"
+    },
+    "Socket_35": {
+     "linked": true,
+     "name": "Amount"
+    },
+    "Socket_37": {
+     "linked": true,
+     "name": "Falloff"
+    },
+    "Socket_38": {
+     "linked": true,
+     "name": "Radius"
+    },
+    "Socket_39": {
+     "linked": true,
+     "name": "Feather"
     },
     "Socket_4": {
      "linked": true,
      "name": "Start"
+    },
+    "Socket_40": {
+     "linked": true,
+     "name": "Combine"
+    },
+    "Socket_42": {
+     "linked": true,
+     "name": "Hide Before Start"
+    },
+    "Socket_44": {
+     "linked": true,
+     "name": "-- Bounce --"
+    },
+    "Socket_45": {
+     "linked": true,
+     "name": "Bounce Strength"
+    },
+    "Socket_46": {
+     "linked": true,
+     "name": "Bounce Speed"
+    },
+    "Socket_47": {
+     "linked": true,
+     "name": "Bounce Phase"
+    },
+    "Socket_49": {
+     "linked": true,
+     "name": "Keep Helper Attributes"
     },
     "Socket_5": {
      "linked": true,
@@ -5287,26 +5861,26 @@
     },
     "Socket_7": {
      "linked": true,
-     "name": "Order"
+     "name": "Stagger Mode"
     },
     "Socket_8": {
      "linked": true,
-     "name": "Basis"
+     "name": "Order"
     },
     "Socket_9": {
      "linked": true,
-     "name": "Easing"
+     "name": "Basis"
     }
    },
    "label": "Animation",
    "location": [
-    900,
-    120
+    940,
+    180
    ],
    "mute": false,
    "name": "Animation",
    "outputs": [
-    "Socket_29"
+    "Socket_50"
    ],
    "parent": "[Animation]",
    "props": {
@@ -5323,8 +5897,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    720,
-    0
+    740,
+    60
    ],
    "mute": false,
    "name": "Group Input (Animation)",
@@ -5494,21 +6068,38 @@
     "Socket_182",
     "Socket_183",
     "Socket_184",
-    "Socket_185",
+    "Socket_186",
     "Socket_187",
+    "Socket_188",
     "Socket_189",
-    "Socket_190",
+    "Socket_191",
     "Socket_192",
+    "Socket_193",
     "Socket_194",
     "Socket_196",
-    "Socket_197",
     "Socket_198",
     "Socket_199",
     "Socket_201",
-    "Socket_202",
     "Socket_203",
     "Socket_204",
+    "Socket_205",
     "Socket_206",
+    "Socket_207",
+    "Socket_208",
+    "Socket_210",
+    "Socket_211",
+    "Socket_212",
+    "Socket_213",
+    "Socket_215",
+    "Socket_217",
+    "Socket_218",
+    "Socket_219",
+    "Socket_220",
+    "Socket_222",
+    "Socket_223",
+    "Socket_224",
+    "Socket_225",
+    "Socket_227",
     "__extend__"
    ],
    "parent": "[Animation]",
@@ -5521,7 +6112,7 @@
    "label": "",
    "location": [
     -960,
-    -40
+    -80
    ],
    "mute": false,
    "name": "Group Input (Lines)",
@@ -5691,21 +6282,38 @@
     "Socket_182",
     "Socket_183",
     "Socket_184",
-    "Socket_185",
+    "Socket_186",
     "Socket_187",
+    "Socket_188",
     "Socket_189",
-    "Socket_190",
+    "Socket_191",
     "Socket_192",
+    "Socket_193",
     "Socket_194",
     "Socket_196",
-    "Socket_197",
     "Socket_198",
     "Socket_199",
     "Socket_201",
-    "Socket_202",
     "Socket_203",
     "Socket_204",
+    "Socket_205",
     "Socket_206",
+    "Socket_207",
+    "Socket_208",
+    "Socket_210",
+    "Socket_211",
+    "Socket_212",
+    "Socket_213",
+    "Socket_215",
+    "Socket_217",
+    "Socket_218",
+    "Socket_219",
+    "Socket_220",
+    "Socket_222",
+    "Socket_223",
+    "Socket_224",
+    "Socket_225",
+    "Socket_227",
     "__extend__"
    ],
    "parent": "[Text]",
@@ -5717,8 +6325,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -60,
-    -40
+    -40,
+    20
    ],
    "mute": false,
    "name": "Group Input (Mesh)",
@@ -5888,21 +6496,38 @@
     "Socket_182",
     "Socket_183",
     "Socket_184",
-    "Socket_185",
+    "Socket_186",
     "Socket_187",
+    "Socket_188",
     "Socket_189",
-    "Socket_190",
+    "Socket_191",
     "Socket_192",
+    "Socket_193",
     "Socket_194",
     "Socket_196",
-    "Socket_197",
     "Socket_198",
     "Socket_199",
     "Socket_201",
-    "Socket_202",
     "Socket_203",
     "Socket_204",
+    "Socket_205",
     "Socket_206",
+    "Socket_207",
+    "Socket_208",
+    "Socket_210",
+    "Socket_211",
+    "Socket_212",
+    "Socket_213",
+    "Socket_215",
+    "Socket_217",
+    "Socket_218",
+    "Socket_219",
+    "Socket_220",
+    "Socket_222",
+    "Socket_223",
+    "Socket_224",
+    "Socket_225",
+    "Socket_227",
     "__extend__"
    ],
    "parent": "[Mesh]",
@@ -5915,7 +6540,7 @@
    "label": "",
    "location": [
     -760,
-    -240
+    -280
    ],
    "mute": false,
    "name": "Group Input (Typography)",
@@ -6085,21 +6710,38 @@
     "Socket_182",
     "Socket_183",
     "Socket_184",
-    "Socket_185",
+    "Socket_186",
     "Socket_187",
+    "Socket_188",
     "Socket_189",
-    "Socket_190",
+    "Socket_191",
     "Socket_192",
+    "Socket_193",
     "Socket_194",
     "Socket_196",
-    "Socket_197",
     "Socket_198",
     "Socket_199",
     "Socket_201",
-    "Socket_202",
     "Socket_203",
     "Socket_204",
+    "Socket_205",
     "Socket_206",
+    "Socket_207",
+    "Socket_208",
+    "Socket_210",
+    "Socket_211",
+    "Socket_212",
+    "Socket_213",
+    "Socket_215",
+    "Socket_217",
+    "Socket_218",
+    "Socket_219",
+    "Socket_220",
+    "Socket_222",
+    "Socket_223",
+    "Socket_224",
+    "Socket_225",
+    "Socket_227",
     "__extend__"
    ],
    "parent": "[Text]",
@@ -6109,7 +6751,7 @@
    "hide": false,
    "idname": "NodeGroupOutput",
    "inputs": {
-    "Socket_207": {
+    "Socket_228": {
      "linked": true,
      "name": "Geometry"
     },
@@ -6119,8 +6761,8 @@
    },
    "label": "",
    "location": [
-    1300,
-    120
+    1340,
+    180
    ],
    "mute": false,
    "name": "Group Output",
@@ -6155,7 +6797,7 @@
    "label": "Lines Join",
    "location": [
     -780,
-    -40
+    -80
    ],
    "mute": false,
    "name": "Lines Join",
@@ -6762,8 +7404,8 @@
    },
    "label": "Mesh Generation",
    "location": [
-    200,
-    80
+    220,
+    140
    ],
    "mute": false,
    "name": "Mesh Generation",
@@ -6778,6 +7420,31 @@
     }
    },
    "width": 320.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -160,
+    59
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
   },
   {
    "hide": false,
@@ -6835,7 +7502,7 @@
    "label": "Text Source",
    "location": [
     -540,
-    -20
+    -140
    ],
    "mute": false,
    "name": "Text Source",

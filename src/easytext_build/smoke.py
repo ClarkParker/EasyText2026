@@ -93,6 +93,81 @@ def main() -> int:
         if attr not in anim_attrs:
             errors.append(f"animation: attribute {attr} missing on the mesh")
 
+    # engine: order and stagger mode, selector, direction In and Out, every easing family
+    from .groups import et_animation
+
+    def set_animation(**overrides):
+        for name, value in {**base, **overrides}.items():
+            group_socket(anim, name.replace("_", " ")).default_value = value
+        pmod.node_group = pmod.node_group
+        panel.update_tag()
+
+    def letter_weights(frame):
+        """et_weight of the first point of every letter, by character index."""
+        bpy.context.scene.frame_set(frame)
+        depsgraph.update()
+        geo = panel.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry alive while reading
+        emesh = geo.mesh
+        chars = [d.value for d in emesh.attributes["et_char_index"].data]
+        values = [d.value for d in emesh.attributes["et_weight"].data]
+        per_letter = {}
+        for char, value in zip(chars, values, strict=True):
+            if char >= 0:
+                per_letter.setdefault(char, value)
+        return per_letter
+
+    base = dict(
+        Animate=True,
+        Start=1,
+        Duration=24,
+        Stagger=0.0,
+        Stagger_Mode="Frames per Element",
+        Order="Left to Right",
+        Basis="Letters",
+        Easing="Linear",
+        Ease_Direction="In",
+        Direction="In",
+        Loop="Once",
+        Selector=False,
+        Falloff="None",
+        Hide_Before_Start=False,
+    )
+    set_animation(Order="Center Out", Stagger_Mode="Total Frames", Stagger=40.0)
+    weights = letter_weights(21)
+    first, last = min(weights), max(weights)
+    middle = min(weights, key=lambda c: abs(c - (first + last) / 2))
+    print(
+        f"[smoke] engine: Center Out, Total Frames 40, frame 21: weight first {weights[first]:.2f}, "
+        f"middle {weights[middle]:.2f}, last {weights[last]:.2f}"
+    )
+    if not (weights[middle] < weights[first] - 0.3 and weights[middle] < weights[last] - 0.3):
+        errors.append("engine: with Center Out the middle letter is not ahead of the outer ones")
+    set_animation(Selector=True, Range_Start=0.0, Range_End=0.5, Range_Offset=0.0, Shape="Square", Amount=1.0)
+    weights = letter_weights(13)
+    print(
+        f"[smoke] engine: Selector Square 0..0.5, frame 13: weight first {weights[first]:.2f}, last {weights[last]:.2f}"
+    )
+    if abs(weights[first] - 0.5) > 0.06 or abs(weights[last]) > 1e-4:
+        errors.append("engine: the selector does not limit the motion to the first half")
+    set_animation(Direction="In and Out", Out_Start=60, Out_Length=1.0)
+    rest, gone = letter_weights(40)[first], letter_weights(100)[first]
+    print(f"[smoke] engine: In and Out, frame 40 weight {rest:.2f}, frame 100 weight {gone:.2f}")
+    if abs(rest) > 1e-4 or abs(gone - 1.0) > 1e-4:
+        errors.append("engine: In and Out does not rest between entrance and exit or does not leave")
+    bad = []
+    for easing in et_animation.EASINGS:
+        set_animation(Ease_Direction="Out", Easing=easing)
+        start, mid, end = (letter_weights(frame)[first] for frame in (1, 13, 30))
+        if not (abs(start - 1.0) < 0.02 and abs(end) < 0.02 and -0.4 < mid < 1.4 and mid == mid):
+            bad.append(f"{easing} ({start:.2f}, {mid:.2f}, {end:.2f})")
+    print(
+        f"[smoke] engine: {len(et_animation.EASINGS)} easing families checked at frames 1, 13, 30; "
+        f"wrong: {bad or 'none'}"
+    )
+    if bad:
+        errors.append("engine: easing families out of range: " + ", ".join(bad))
+    set_animation()
+
     # layers: Layer 1 = Every Nth Letter (N = 2) with a material paints front and back of every second letter
     from . import rigs
 

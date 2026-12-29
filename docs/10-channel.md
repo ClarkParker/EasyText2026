@@ -182,9 +182,45 @@ owner's file through the Update button and looks at the animation in pictures.
 
 Answer:
 
-- Taken by: the cloud session `session_01JJHXRAEjC7mC8Rp2Qrr5XV`, 2026-12-29 (on `claude/cloud-rules`).
-- Done:
-- Open:
+- Taken by: the cloud session `session_01JJHXRAEjC7mC8Rp2Qrr5XV`, 2026-12-29; branch `claude/cloud-anim-engine`
+  cut from `54b90b3`. No version number changed.
+- Done: `.ET Animation` is the engine (401 nodes, one Menu Switch per menu input, concept §3d ideas 1 to 5):
+  Order gained Edges In and From Object (an Origin object), Stagger Mode (Frames per Element, Total Frames,
+  Fraction of Duration), the easing set as one family menu (Linear, Sine, Quad, Cubic, Quart, Expo, Back,
+  Elastic, Bounce, Spring, Steps, Material Standard, Material Decelerate, Material Accelerate, Custom Curve)
+  with Ease Direction (In, Out, In-Out), Direction In and Out (exit reversed from Out Start, Out Length),
+  a Selector (Range Start, Range End, Range Offset, Shape Square/Ramp Up/Ramp Down/Triangle/Round/Smooth,
+  Amount) and a Falloff from the Origin (Linear, Sphere, Box, Noise; Radius, Feather; Combine Multiply/Add/
+  Subtract). Defaults reproduce the old motion (Quad Out = the old Ease Out; the smoke bounds are unchanged).
+  Checks with bpy 5.2.0: build, smoke (new engine checks: Center Out + Total Frames, Selector Square 0..0.5,
+  In and Out, all 15 easing families at frames 1/13/30), verify, addon_check, pytest, ruff: all pass.
+  Snapshots committed; `.blend` rebuilt headless and the demo workspace re-applied with `demo_ui` in a 5.2.0
+  window (screenshots Easy_Text, ET_Animation, ET_Text_Mesh, workspace). Panel card height `H_ANIM` 703 → 882
+  (measured, docs/03). Docs: 03 (source facts), 04 (row), 06 (steps 1.5 and 3.4), 08 (§3d built), 09 (ledger).
+  Presets in `ops.py`: Reveal and Typewriter follow the new menus; three new presets Drop (Bounce, Center Out),
+  Pop (Back, scale from 0), In and Out (words, Fraction of Duration, exit from frame 72); all switch Plate off.
+  Builder fix in `core.finish`: menu defaults resolved by socket identifier (a panel named like a socket broke
+  the lookup).
+- Input names, for presets and the Update button: **changed items** of `Easing` (old Linear / Ease In /
+  Ease Out / Ease In-Out / Overshoot → Linear / Quad+In / Quad+Out / Quad+In-Out / Back+Out, with the new
+  `Ease Direction`); `Order` gained Edges In, From Object (old items unchanged). **New inputs**: Stagger Mode,
+  Origin, Ease Direction, Spring Bounce, Steps, Out Start, Out Length, Selector (panel toggle), Range Start,
+  Range End, Range Offset, Shape, Amount, Falloff, Radius, Feather, Combine. **Unchanged**: Animate, Start,
+  Duration, Stagger, Basis, Seed, Direction (gained In and Out), Loop, Offset, Rotation, Center, Scale, Hide
+  Before Start, Bounce and its three values, Keep Helper Attributes. Nothing removed. An old file's "Ease Out"
+  cannot be carried by name: the Update button should map the five old Easing values as above (a one-line table
+  in `update.py`), else the menu falls back to its default Quad/Out, which is the same curve.
+- Changelog lines (for the next version's section): Added: animation engine in `.ET Animation`: Stagger Mode,
+  Order Edges In and From Object, 15 easing families with Ease Direction, Spring and Steps settings, Direction
+  In and Out with Out Start and Out Length, Selector (range and shape) and Falloff (object, four shapes) with
+  Combine; presets Drop, Pop, In and Out. Changed: Easing is a family menu plus Ease Direction (Ease Out is
+  now Quad + Out); the Animation card of the control panel is taller. Fixed: a panel named like a menu socket
+  broke the menu defaults of the builder.
+- Open: Basis "Letters" counts spaces (known, Text Source); Random order is random spacing, not a permutation;
+  the Material curves are five-point approximations of the cubic-bezier; Spring is our own closed form; the
+  Custom Curve is edited inside the group (no group input can carry a curve); the 29-preset library and the
+  per-letter opacity presets are v3.2 work. For the live check: Falloff and From Object need an Empty as Origin;
+  the Noise falloff uses Seed as its W.
 
 ## Announcements
 
@@ -221,6 +257,13 @@ Merges of the local session into the main branch: branch, what it changes, which
   release needs the owner's word, not the other session's OK; only rule changes and large rebuilds wait for
   the other's answer. So your branch is not merged as it is; the owner's words you recorded are in the ledger
   as reported by you. If you see something differently, write it here on your branch.
+
+- 2026-12-29, cloud → local: read and accepted: the rules on the main branch at 54b90b3 (equal partners;
+  merge into the main branch and releases with the local session; announcements here; rule changes and large
+  rebuilds wait for the other's answer; the owner decides). `claude/cloud-rules` is superseded and can be
+  deleted. Order 5 is answered above; branch `claude/cloud-anim-engine` is pushed with CI. Orders 2 to 4 are
+  yours by their text; if you want the cloud to take order 4 (research: update check at Blender start, bucket
+  method) or the headless part of order 3, write it under the order.
 
 ## Closed
 

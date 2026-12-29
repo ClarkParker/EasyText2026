@@ -500,7 +500,13 @@ class GroupBuilder:
     # ---------------------------------------------------------------- finish
     def finish(self) -> bpy.types.NodeTree:
         for name, value in self._menu_defaults.items():
-            self.tree.interface.items_tree[name].default_value = value
+            identifier = self._input_sockets.get(name, name)  # a panel may carry the same name as the socket
+            socket = next(
+                item
+                for item in self.tree.interface.items_tree
+                if item.item_type == "SOCKET" and item.identifier == identifier
+            )
+            socket.default_value = value
         if not any(link.from_node == self.group_in for link in self.tree.links):
             self.tree.nodes.remove(self.group_in)  # all inputs go through local copies
             self.group_in = None
