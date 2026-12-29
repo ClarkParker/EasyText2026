@@ -3,6 +3,28 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.6 - 2026-12-29
+
+A file made with an older version can be brought to the installed one. Built with Blender 5.2.0 LTS, checked in
+5.2.0 and 5.3.1.
+
+Added
+
+- **Update** in the sidebar. A text whose node groups come from an older version shows a box with the button
+  "Update to <version>". It replaces the Easy Text node groups of the file with the ones of the installed
+  add-on. Texts, values, materials and fonts stay: values are carried over by input name, on the modifier and on
+  the control panel; inputs that are new start at their defaults. One step of Undo brings the old state back.
+- Every node group carries the version that built it (`et_version`). Groups from before 3.0.6 have no such
+  mark and count as older.
+
+Known limits
+
+- The update does not start when Easy Text inputs have keyframes or drivers; it says so and changes nothing.
+- A node tree of your own that contains Easy Text groups keeps the old groups, renamed with ".old".
+- Changes made inside the Easy Text groups themselves are replaced with the groups.
+- Otherwise as in 3.0.5: marks at very wide bevels, the euro sign, the plate's shading, the empty material slot,
+  the material slots of a text, the layers shown as plain inputs.
+
 ## 3.0.5 - 2026-12-29
 
 The main line and the released line in one version. Built with Blender 5.2.0 LTS, checked in 5.2.0 and 5.3.1.

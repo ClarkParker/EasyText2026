@@ -24,6 +24,7 @@ CI fails if the snapshots do not match the code.
 python -m easytext_build.build
 python -m easytext_build.smoke
 python -m easytext_build.verify
+python -m easytext_build.update_check
 pytest
 ruff check .
 ```
@@ -34,6 +35,12 @@ caps inside 0..1, no U jump inside the band. It replaces an earlier scratch scri
 
 The smoke test loads the built file, checks that no node was loaded as `NodeUndefined`,
 attaches the test group as a modifier to an object and evaluates it.
+
+`update_check` runs the add-on's update path (`extension/easy_text/update.py`) on files with old node groups:
+a text with its values on the modifier, one on the control panel, a node tree of the user that contains an Easy
+Text group, and the cases that must stop. By default the fresh build without its version stamp plays the old
+version. Before a release also run it against the real old versions: unpack `assets/easytext_v3.blend` from
+older add-on zips and name the files in `EASYTEXT_OLD_ASSETS` (separated like `PATH`).
 
 ### Releases
 
@@ -142,6 +149,20 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   ET Text Mesh from the bundled file.
 - Appending a node group with `bpy.data.libraries.load(path, link=False)` brings its sub-groups, materials and
   fonts along; the add-on appends on first use and sets a fake user.
+- Update path (`update.py`, 3.0.6), measured between 3.0.4 and 3.0.6: a new input shifts the identifiers of
+  the inputs after it (46 of 66 moved), and a modifier keeps its values by identifier. Assigning the new group
+  alone therefore shuffles the values (Margin X took the value of Plate Width) and leaves stale values on new
+  inputs. So the update reads every value by name first, assigns the group, writes by name and sets inputs the
+  old group did not have to the values of a fresh modifier. On the control panel the same goes by node name and
+  input name.
+- `libraries.load(..., reuse_local_id=True)`, as `assets.ensure_group` uses it, hands back groups appended
+  earlier from the same file path, which after an add-on update are the old ones. The update loads without it,
+  after renaming the old groups, so the new ones arrive under their own names.
+- F-curve paths of modifier inputs read `modifiers["Easy Text"].properties.inputs.Socket_7.value`, of a panel
+  value `nodes["Text Settings"].inputs[5].default_value`: both break when identifiers or the input order move.
+  The update does not rewrite them yet and stops instead (see Known limits in `CHANGELOG.md`).
+- Reading an asset file with `libraries.load`, even only for its names, leaves an empty library entry in
+  `bpy.data.libraries`; the update removes the ones it caused.
 
 ### Edge profiles (found while building .ET Profile, prototype branch claude/proto-profiles)
 

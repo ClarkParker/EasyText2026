@@ -122,6 +122,7 @@ Users with a node editor assemble the groups directly.
 | `easy_text/ops.py` | Operators: create_text, set_font (search popup over system fonts), load_font, preset, set_menu/open_menu, add_light_rig, add_camera_orbit, fit_camera, apply_mesh. |
 | `easy_text/fonts.py` | Font folders per OS plus Blender's own, cached list, load with `bpy.data.fonts.load`. |
 | `easy_text/assets.py` | Append node groups from the bundled `assets/easytext_v3.blend` on first use. |
+| `easy_text/update.py` | Update path for files made with an older version: `is_outdated` compares the group's `et_version` stamp with the add-on's version, `update_file` replaces the file's Easy Text groups with the bundled ones and carries the values over by name (modifier inputs, control-panel nodes); the file's own materials, fonts and note texts stay. Operator `easytext.update_groups`, offered in the sidebar when the active text's groups are older. |
 | `easy_text/rigs.py` | Camera orbit, camera fit, light rig objects, modifier input helpers; also used by the demo build. |
 | `blender_manifest.toml` | Extension manifest (5.2, GPL-3.0-or-later code, CC0 assets, files permission for fonts). |
 

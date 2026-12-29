@@ -44,9 +44,25 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 - The owner allowed this merge to go from the PC straight to `claude/lucid-babbage-9b3k4k` (go-ahead in
   chat, 2026-12-29). The rule for local sessions in `CLAUDE.md` is unchanged.
 
-Still open from 3.0.4: the plate's smooth shading near the rim, the euro sign of the built-in font (both in
-docs/06, Known limits), and that a file made with an older version keeps its old node groups: the add-on reuses
-groups of the same name, so a new version reaches an existing file only by replacing the groups in it.
+Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
+docs/06, Known limits).
+
+State 3.0.6 (2026-12-29): the update path for files made with an older version, built on the owner's PC on
+the owner's word (branch `claude/local-update-button-3.0.6`). A file keeps the node groups it was made with,
+because the add-on reuses groups of the same name. `extension/easy_text/update.py` replaces the Easy Text groups
+of a file with the bundled ones and carries the values over by name; the sidebar offers it as "Update to
+<version>" when the groups of the active text are older (`et_version` stamp, set by the build since 3.0.6).
+
+- Checked in 5.2.0 and 5.3.1 with the same results: `update_check` (in CI with the fresh build as the old
+  version; on the PC also against the asset files of 3.0.4 and 3.0.5); files made with the installed 3.0.4 and
+  3.0.5 add-ons, then updated with the installed 3.0.6 (every value kept by name, the 114 inputs that are new
+  since 3.0.4 at their defaults, closed meshes, light rig, an updated text gives the same mesh as a new text
+  with the same values, save and open again); in a window the box in the sidebar, the click, Undo and Redo;
+  a copy of the owner's own 3.0.2 file (66 values, same mesh). The check fails for three deliberately broken
+  updaters. Protocols, pictures and scripts stay on the PC in `dist/test-3.0.6/`.
+- Limits, each a stop or a report (`CHANGELOG.md`): keyframes or drivers on Easy Text inputs stop the update
+  (the F-curve paths are not rewritten yet); a node tree of the user that contains Easy Text groups keeps the
+  old ones, renamed ".old".
 
 ## 2. Local setup on the PC
 

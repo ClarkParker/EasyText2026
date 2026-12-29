@@ -11,6 +11,7 @@ from collections.abc import Iterable
 
 import bpy
 
+from . import __version__
 from . import catalog as catalog_mod
 
 SOCKET_ALIASES = {
@@ -45,6 +46,7 @@ COLLAPSED_H = 32.0
 REROUTE_SIZE = 16.0
 GROUP_INPUT_COLOR = (0.510, 0.208, 0.298)  # theme Input class colour, as used by Blender's Essentials
 SOCKET_MAP_KEY = "et_sockets"  # ID property on every built group: input name -> socket identifier
+VERSION_KEY = "et_version"  # ID property on every built group: the version that built it (the add-on's update path)
 COMPACT_TYPES = {
     "ShaderNodeMath",
     "ShaderNodeVectorMath",
@@ -496,6 +498,7 @@ class GroupBuilder:
         for node in self.tree.nodes:
             node.select = False  # a saved file should not open with every node highlighted
         self.tree[SOCKET_MAP_KEY] = dict(self._input_sockets)  # logical names survive panel-toggle renames
+        self.tree[VERSION_KEY] = __version__
         if self.catalog is not None:
             self.tree.asset_mark()
             self.tree.asset_data.catalog_id = self.catalog.uuid

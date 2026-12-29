@@ -6,13 +6,17 @@ overall); the owner does no git by hand; backups before touching anything on the
 
 ## Now
 
+- [x] **3.0.6 built on the owner's PC** (branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
+      Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
+      Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
+      wiring of a user's own tree that contains Easy Text groups.
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
       3.0.5 is the merge made on the owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line
       (control panel theme and layout, sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0,
       checked in 5.2.0 and 5.3.1 (`docs/07-handover.md` §1).
 - [ ] Known defects after 3.0.5 (`CHANGELOG.md`, Known limits): plate shading under glossy light, euro sign
       with Even-Odd, empty material slot, marks at very wide bevels, material slots do not follow a changed
-      material, no update path for old files.
+      material.
 - [ ] Owner's wishes from the local session (2026-12-28 and 29), not started: an update check at Blender start
       from the GitHub zip (its key stays on the PC, never in the repository or the zip); dialogs and GUI helpers
       after the functions (research report on the PC under `dist/research/reports/`); a control interface
@@ -53,7 +57,7 @@ overall); the owner does no git by hand; backups before touching anything on the
 - [ ] v3.2 Motion and flow: selectors, text on path, kinetic preset library, counters, CSV/render queue,
       keyframe helpers, draft mode and benchmarks.
 - [ ] v3.3 Type: font browser, family index and filters, favourites, missing-glyph warning and licence check,
-      shaping pipeline prototype; update path for old files before any public release.
+      shaping pipeline prototype. (The update path for old files is built: 3.0.6.)
 
 ## Guard rails added 2026-12-28
 

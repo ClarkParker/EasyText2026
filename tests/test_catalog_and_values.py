@@ -1,6 +1,17 @@
 import json
+import pathlib
+import tomllib
 
+import easytext_build
 from easytext_build import catalog, values
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_one_version_in_its_three_places():
+    manifest = tomllib.loads((ROOT / "extension" / "easy_text" / "blender_manifest.toml").read_text("utf-8"))
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))
+    assert manifest["version"] == project["project"]["version"] == easytext_build.__version__
 
 
 def test_catalog_renders_version_and_all_entries():

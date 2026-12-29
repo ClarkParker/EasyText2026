@@ -8,7 +8,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import assets, fonts, rigs
+from . import assets, fonts, rigs, update
 
 PRESETS = {
     # identifier: (label, description, {input name: value})
@@ -297,6 +297,37 @@ class EASYTEXT_OT_apply_mesh(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class EASYTEXT_OT_update_groups(bpy.types.Operator):
+    """Replace the Easy Text node groups of this file with the installed version; texts, values and materials stay"""
+
+    bl_idname = "easytext.update_groups"
+    bl_label = "Update Node Groups"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, _context):
+        try:
+            report = update.update_file()
+        except update.UpToDate as exc:
+            self.report({"INFO"}, str(exc))
+            return {"CANCELLED"}
+        except update.UpdateError as exc:  # nothing was changed
+            self.report({"ERROR"}, str(exc))
+            return {"CANCELLED"}
+        except Exception as exc:  # stopped halfway: finish, so that Undo brings the file back
+            self.report({"ERROR"}, f"Update stopped ({exc}). Undo with Ctrl+Z")
+            return {"FINISHED"}
+        text = f"Easy Text {report['version']}: {report['groups']} node groups updated, {report['carried']} values kept"
+        notes = []
+        if report["lost"]:
+            more = " ..." if len(report["lost"]) > 5 else ""
+            notes.append(f"not carried over: {', '.join(report['lost'][:5])}{more}")
+            print("[Easy Text] values not carried over:", *report["lost"], sep="\n  ")
+        if report["kept"]:
+            notes.append(f"old groups still used by: {', '.join(report['kept'][:5])}")
+        self.report({"WARNING"} if notes else {"INFO"}, "; ".join([text, *notes]))
+        return {"FINISHED"}
+
+
 CLASSES = (
     EASYTEXT_OT_create_text,
     EASYTEXT_OT_set_font,
@@ -306,4 +337,5 @@ CLASSES = (
     EASYTEXT_OT_add_camera_orbit,
     EASYTEXT_OT_fit_camera,
     EASYTEXT_OT_apply_mesh,
+    EASYTEXT_OT_update_groups,
 )
