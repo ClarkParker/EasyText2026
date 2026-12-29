@@ -432,6 +432,103 @@ with `urllib`, a 10 s timeout, the online-access guard, the `network` permission
 Not closed by any bucket: a live test in 5.2.0 and 5.3.1; updating an enabled add-on in a running session;
 whether CI can run the generator; whether GitHub's `latest` skips pre-releases as the API does.
 
+## 3f. Research round 5: the owner's recreation guide, checked and extended (2026-12-29)
+
+**Question (owner's ask, ledger in docs/09).** The owner's file `docs/reference/owner/blender-technical-recreation-guide.md`
+(829 lines, 8 chapters: text looks, textures, structures, motion maths, particles, destruction, audio and lights,
+node architecture) proposes features and techniques. Which hold for Blender 5.2 LTS, what is incomplete or
+outdated, and which ideas of the same kind fit Easy Text better?
+
+**Method.** Six buckets, each by its own worker on a cheap model from one brief: 1 text geometry, bevel and fill;
+2 text reveals and presets; 3 looks and materials; 4 motion maths and audio; 5 scene dressing, lights, camera and
+finish; 6 node architecture and the add-on. Hits 13 / 20 / 22 / 18 / 23 / 19 = 115 from 156 distinct URLs; 2 URLs
+appear in two buckets, so the rule (search again when duplicates outnumber distinct hits) did not call for a second
+round. 45 sections of the guide were checked against the 5.2 manual and the Blender source at tag v5.2.0 (paths in
+the reports). Reports: `docs/reference/research-round5/bucket1..6*.md`, cross-bucket comparison `comparison.md`.
+developer.blender.org, projects.blender.org and Superhive refused every fetch (403); nothing was run in Blender.
+
+**The guide, checked (45 sections).** About a third is right as written, half is right but incomplete for 5.2 or
+for a live node tree, and six points are outdated or wrong:
+
+- Wrong or outdated: 1.3 "Blender 5.0 Array Node" (Array is an Essentials node-group asset and modifier, not a
+  node); 1.4 bevel by curve normals (5.2 has Mesh Bevel; the method has no overlap limit); 2.4 reading an
+  instance attribute in the shader (needs type Instancer, or Realize); 4.5 hex tiles by Triangulate plus Dual
+  Mesh (skewed hexagons; shift every other row first); 7.1 and 7.2 audio by baked F-curves and legacy particles
+  (5.2 has Sample Sound Frequencies); 8.3 "For Each Element processes islands in parallel" (the manual says it
+  is slower for small elements) and a feature list that stops at 5.0.
+- Incomplete, with the missing piece found: 1.2 starter rig lacks Fill Curve `Group ID` (letters that touch
+  weld); 1.5 distance-to-outline ridges need vertices on the medial axis; 1.7 and 1.12 morphing needs equal
+  point counts over all curves of a word, not per spline, and Distribute Points on Faces has no count input;
+  1.9 LED ticker lacks pitch snapping; 1.1 and 1.10 glow and chrome need the 5.x compositor Glare and a view
+  transform other than AgX, and anisotropy is Cycles only; 2.1 and 2.3 textures must use a stored rest position
+  and a named attribute, not Object coordinates or Object Info colour; 2.9 edge damage by Boolean would destroy
+  the quad bevel and UV band; 4.3, 4.6, 4.7 loops need whole cycles; 4.8 Float Curve starts clipped to 0..1;
+  4.11 plexus is O(N²) (use Index of Nearest); 5.5 SDF Grid Boolean has no smooth radius input (use Fillet);
+  7.3 light nodes are Cycles only and `use_nodes` is obsolete; 1.8 and 3.11 Remesh or SDF destroy the text's
+  topology and UVs.
+- Right as written: 1.6 (manual clean-up, not transferable to nodes), 1.11, 1.13, 2.2, 2.5, 4.1, 4.2, 4.4, 4.9,
+  5.1 to 5.3, 5.6, 5.7, 6.1 to 6.3, 6.5, 6.6, 6.8, 6.9, 8.1. Low value for a title tool: 5.4 crowds CSV, 6.4
+  bullet holes, 2.8 knitting, 6.7 cloth tearing (unverified).
+
+**Findings about the repository itself (all six reports were asked to look).**
+
+- `.ET Animation` removes every `et_*` attribute at the end unless Keep Helper Attributes is on, so a material
+  that reads letter index, face group or weight gets zeros. This blocks the layer system (L1 to L5) and every
+  weight-driven look. Fix: names outside the wildcard (`etm_*`) or a narrower removal (bucket 3, bucket 4).
+- Engine: Loop mode clamps time at 0 before Fraction, so delayed letters stand still in the first cycle; Bounce
+  loops only when speed × length is whole; Random order draws one float per letter, which gives uneven gaps
+  (bucket 4). Fixes are a day's work each and belong to the next engine order.
+- Fill Curve has a `Group ID` input that `.ET Solid` did not use, so letters that touch at a point welded into
+  one solid (buckets 1 and 6). Fixed the same day in order 9 (`et_solid.py`: Group ID = `et_char_index`, weld
+  per letter, attributes read by index), together with the contour orientation that N-gons mode needs.
+- `rigs.py` and `et_light_rig.py` use fixed watts and distances (bucket 5); docs/03 still shows the old
+  `p['value']` access for modifier inputs (bucket 6, 5.2: `modifier.properties.inputs.<identifier>.value`).
+
+**Patterns across the buckets (the tree).** 1 The letter stays known through the whole pipeline, mesh and shader.
+2 Stateless motion first; simulation is a separate class with a bake flag. 3 A look is zones × layers plus the
+scene's finish (compositor, view transform, render settings). 4 Everything scales from the text's bounds. 5 EEVEE
+and Cycles differ on the showpiece features, so presets carry an engine badge and a fallback. 6 The UI moves into
+the node group (gizmos, greyed inputs, warnings, multi-line text field). 7 No CC0 text-specific assets exist;
+Easy Text builds its presets and takes only numbers and images from CC0. 8 Volumes and remeshing are optional
+looks with a cross-fade back to the built mesh, never the modelling path.
+
+**Best ideas overall**, ranked by value against effort (S a day, M a week, L a release; buckets in brackets):
+
+| # | Idea | Effort | Goes to |
+|---|---|---|---|
+| 1 | Fill Curve `Group ID` per letter, letter-aware weld, contour orientation (done, order 9) | S | 3.0.x |
+| 2 | Look attribute contract outside `et_*`: zone, letter, word, line, 0..1 along word and up letter, weight, rest position, edge and cavity masks; four packed attributes plus zone and UVMap, under EEVEE's limit of 14 [3] | S | base of the layer system, v3.3 |
+| 3 | Stateless preset class: 16 reveal and exit presets that only consume the weight (typewriter, write-on outline, wipe, dissolve with glowing edge, flip, scramble, scatter, pixel build, echo trail, word morph, melt, shatter, liquid reveal, roots growth, LED ticker, puff), batch-render safe [2]; a second class "needs bake" (embers, sand, springs, vacuum wrap) with a Bake button [2, 4] | S to M each | the 29-preset library, v3.2 |
+| 4 | Engine: exact loops and the Loop-mode fix, retiming block (hold, stutter, strobe, ping-pong, speed), true random order by rank, follow-through by evaluating the easing at t − lag per channel [4] | S | next engine order |
+| 5 | Audio drive by Sample Sound Frequencies: band by rank, time cascade, no baking [4, 6] | M | v3.2 or later (decision 4) |
+| 6 | Finish presets: colour mode switch (AgX / PBR Neutral / Standard), transparent overlay with the glow in alpha, viewport compositor on when a glow preset is applied, Draft / Final quality [5] | S each | v3.1 |
+| 7 | Studio that scales from the text: rig distance and watts from the bounds, cyclorama, key-to-fill ratio as one slider, reflection cards camera-invisible and linked to the text [5] | M | v3.1 |
+| 8 | UI from the node group: gizmo handles for Depth, Bevel Width, plate margin and falloff; sidebar greys idle inputs by `is_input_used` and lists node warnings; `UILayout.textbox` for the headline field [6] | S to M | design track §3b |
+| 9 | Word morph by sampling all curves of a word (`use_all_curves`), growth by Shortest Edge Paths Total Cost [2] | M | preset library |
+| 10 | Rest-position texturing and weight-driven materials: emissive rim = bevel zone × weight, neon ignite with per-letter flicker, two-tone tube, one "ET Tint" material with a colour mode menu [3] | M | layer system |
+| 11 | Levels: Repeat Zone of extrude-and-inset rings with width per vertex from `et_bevel_limit`; copies as followers at t − k·lag [1, 4] | M | Levels (owner's wish) |
+| 12 | Measure `execution_time` in smoke; only if the mesh stage dominates, move clean, limit and bevel before Realize Glyphs so repeated letters cost once [1, 6] | S, then M to L | after measuring |
+| 13 | Camera move set: push-in, pull-out, orbit loop, dolly zoom, parallax, rack focus, one lens field and one duration [5] | M | rigs |
+| 14 | Circular and path text in nodes (rigid or bend) with a looping offset [2, 5] | M | layout |
+
+Parked: SDF "soft" and liquid looks (destroy topology; optional only), plexus and cymatics (looks with a point
+budget), XPBD cloth and collisions, knitting, fuzz with real fibres, bullet holes, crowds. Not adopted: anything
+GPL or paid as code; the guide's Remesh steps on the text.
+
+**What happens with the guide.** It stays as the owner's reference under `docs/reference/owner/`. Its sound
+recipes feed the preset library through the table above; its corrected sections are listed here, not edited in
+the file (the owner's copy on the PC is the original).
+
+**Open decisions for the owner (questions).**
+
+1. Look attributes: rename to `etm_*` so they survive the cleanup, or keep `et_*` and narrow the removal to the
+   engine's helpers? (Either is a small change; it decides the layer system's data contract.)
+2. Two preset classes, stateless and "needs bake", with the second hidden from the CSV batch render unless baked:
+   acceptable?
+3. A second pass on the thin spots (audio-driven text in nodes, gizmo nodes in shipped tools, handwriting with
+   single-line fonts): now, or when those features are scheduled?
+4. Audio drive in v3.2 with the preset library, or later?
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?

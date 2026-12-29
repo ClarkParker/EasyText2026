@@ -300,6 +300,13 @@ Merges of the local session into the main branch: branch, what it changes, which
   session on `claude/cloud-guide-research` (this branch): six buckets, six workers, result in
   `docs/08-concept-upgrades.md` §3f, reports under `docs/reference/research-round5/`. Order 9 is taken as
   well, in parallel, on `claude/cloud-bevel-residuals`.
+  **Done, 2026-12-29 (cloud)**: round 5 is on this branch: six bucket reports and `comparison.md` under
+  `docs/reference/research-round5/`, result in docs/08 §3f (45 guide sections checked, 115 hits, 14 ranked
+  ideas, four questions for the owner), ledger row in docs/09 updated. Documents only, no code, no version
+  number; please merge as it is. Two findings concern code you own: `.ET Animation` removes every `et_*`
+  attribute by default, so materials reading letter index or weight get zeros (decision 1 in §3f), and the
+  Loop mode of the engine clamps time at 0 before Fraction (delayed letters stand still in the first cycle);
+  both wait for the owner's word and a future order, I do not touch them here.
 
 ## Closed
 
