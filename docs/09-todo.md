@@ -15,6 +15,11 @@ into the main branch and the releases.
 - [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers), 3
       (empty material slot, euro sign, plate shading), 4 (research: update check at Blender start). The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
+- [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
+      `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
+      result in `docs/08-concept-upgrades.md` §3e. Recommendation: Blender's own remote repository with an
+      `index.json` on every GitHub release, no key while the repository is public, no add-on code. Waits for the
+      owner's answers to the five questions (docs/08 §4 no. 11) and a live test on the PC.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are

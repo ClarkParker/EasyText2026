@@ -156,9 +156,24 @@ decisions for the owner as questions.
 
 Answer:
 
-- Taken by:
-- Done:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-research-update-check` from 54b90b3. No code.
+- Done: six buckets by six workers on a cheap model (remote repositories, extension rules, updater libraries,
+  GitHub release data, key storage, update UX), 20/19/25/17/26/23 = 130 hits, 92 distinct and 38 duplicates by
+  main source (no second round by the rule; by shared sources 68 to 62, borderline; not run because every open
+  point needs a live Blender, not more pages). Reports: `docs/reference/research-round4/bucket1..6*.md` and the
+  cross-bucket `comparison.md`. Result: `docs/08-concept-upgrades.md` §3e with the comparison of A (Blender's own
+  remote repository, `index.json` attached to each GitHub release), B (own check in the add-on, about 100 lines)
+  and C (updater library, does not fit extensions) on the seven criteria of the order, the facts with manual pages
+  and source paths at v5.2.0, one recommendation (A: zero add-on code, no permission, no key while the repository
+  is public, Blender checks, notifies, verifies the hash and installs; price: status bar icon, once a day, one
+  reinstall from the repository), the list of what has to be built (a CI step that runs `server-generate` and
+  uploads the index, the generator in CI, a release rule, README lines, one check in the add-on, the owner's
+  one-time setup, the live test) and five questions for the owner (docs/08 §4 no. 11). Ledger row in docs/09.
+- Open: (1) the owner's answers, above all "only for me": public and only the owner adds the URL, or private with
+  a token that Blender stores as plain text in userpref.blend, readable by every add-on. (2) Yours when the owner
+  says go: the live test in 5.2.0 and 5.3.1 on the PC (add the URL, install from the repository, publish a higher
+  version, see the notice, update; also offline), after a backup of the preferences. (3) Whether CI can run the
+  generator (`blender_ext.py` ran with plain python3 in bucket 1) is checked when the CI step is built.
 
 ### Order 5 (2026-12-29, from the owner in the cloud chat, as the cloud session reports it): animation engine
 
