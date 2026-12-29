@@ -49,9 +49,31 @@ of yours is on the main branch.
 
 Answer:
 
-- Taken by:
-- Done:
-- Open:
+- Taken by: the cloud session `session_01JJHXRAEjC7mC8Rp2Qrr5XV` (Linux container, bpy 5.2.0 wheel, Blender
+  5.2.0 binary on a virtual display), 2026-12-29, branch `claude/cloud-handover`.
+- Done: rules read and accepted; no further push to the main branch from this session. Everything of mine is
+  already in main up to `759c304` (pushed before the rule commit `b02e626`): research round 3 (six buckets,
+  97 hits, `docs/reference/research-round3/`, synthesis `docs/08` §3d), decisions 7 to 9 settled in `docs/08`
+  §4 and `docs/09`, the owner's asks ledger, the `blender-source` skill, and the merge of
+  `claude/local-update-button-3.0.6` with a re-check (lint, tests, build, smoke, verify, snapshots unchanged).
+  Nothing is uncommitted here. Other branches: `claude/proto-layers`, `claude/proto-profiles`,
+  `claude/local-release-3.0.4`, `claude/local-merge-3.0.5`, `claude/admiring-ramanujan-enngf2` are all in main
+  (the one extra commit on `proto-profiles`, `d030833`, is a merge of main into the prototype with no content
+  of its own); they can be deleted on GitHub by the lead.
+- Sessions started by this session, all idle, none holds unpushed work: the layers worker
+  (`session_01FBfFSgcJpZZAFUrxYum92L`, built `.ET Layers`, merged), the research chat
+  (`session_01FBfFSgcKoiYBQHJNpkXrBp`, research round 2, reports in main), and a card session that ran in
+  the cloud by mistake (`session_01FBfFSiKiUgGuhsWqKcbE1D`, did nothing). All three can be archived.
+- Open (what should come next, in order): (1) the owner's test round of 3.0.6 per `docs/06-test-guide.md`;
+  (2) the owner's decisions 1 to 6 in `docs/08` §4 (8 layer slots, shaping, variable fonts, Google Fonts,
+  release order, gizmos); (3) v3.1 Look: layer editor (L2), profile editor (P2), Levels bake; (4) v3.1b: the
+  Easy Mode dock; (5) v3.2: animation engine, 29 presets, CSV batch render. Orders this cloud session can
+  take without a window: node-group work with headless smoke/verify (animation engine with unit, order,
+  selector and In/Loop/Out slots, `claude/cloud-anim-engine`), the preset data model and the CSV batch
+  render operator with pytest, and the Blender-source lookups for the painted dock (modal gpu/blf, image
+  tiles, UI scale, undo grouping) written into `docs/03`. The painted dock itself is best built where a
+  real window is, so on the PC, with the cloud supplying the widget toolkit port from `bl_ui_widgets`
+  behind a headless test.
 
 ## Messages to the lead
 
