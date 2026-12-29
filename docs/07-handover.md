@@ -68,6 +68,11 @@ of a file with the bundled ones and carries the values over by name; the sidebar
   the click, Undo and Redo; a copy of the owner's own 3.0.2 file (66 values, same mesh). The check fails for
   twelve deliberately broken updaters and passes for the real one. Protocols, pictures and scripts stay on the
   PC in `dist/test-3.0.6/`.
+- Released 2026-12-29 on the owner's word: tag `v3.0.6` on b02e626, set from the PC; CI built and published
+  `easy_text-3.0.6.zip` (510,846 bytes, sha256 60379ce6…94e12). The published zip was downloaded and checked:
+  its files equal the tag, and in new empty profiles of 5.2.0 and 5.3.1 it passes the same add-on tests as the
+  local build (files made with 3.0.4 and 3.0.5 updated, Create Text, sidebar, rigs, a copy of the owner's 3.0.2
+  file). It is the add-on now installed in the owner's Blender 5.3.1.
 - Limits, each a stop or a line in the report (`CHANGELOG.md`): keyframes or drivers that use Easy Text inputs
   stop the update (the F-curve paths are not rewritten yet); a node tree of the user that contains Easy Text
   groups keeps the old ones, renamed ".old"; numbered copies of the groups are left as they are; an edited note
@@ -189,6 +194,10 @@ the PC.
   not talk to each other. Any instruction that names the community one is outdated; only the official one applies.
 - A card started in the cloud cannot do the live check. Start it "on my machine" in the Claude app.
 - Blender 5.3 writes files that 5.2 cannot open: keep the 5.2 copies, save test files under new names.
+- A test profile (`BLENDER_USER_RESOURCES=<folder>`) must exist before Blender starts: with a folder that is not
+  there, Blender 5.2.0 and 5.3.1 read the owner's real profile instead (seen 2026-12-29: the owner's add-ons
+  loaded, one of them rewrote its own version file; the extension itself still went to the test folder).
+  Create the folder first and check that the log names no path under `AppData`.
 - The PC's tool shells cannot ask for a GitHub sign-in (`GCM_INTERACTIVE=never`). The first push of a machine
   must run in a terminal the owner sees: Git Credential Manager opens its window, the owner signs in, and later
   pushes work from the tool shell.

@@ -8,13 +8,13 @@ PC leads and is the only one that writes the main branch; work for other session
 
 ## Now
 
-- [x] **3.0.6 built on the owner's PC** (branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
+- [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
       fixed, each has a case in `update_check`, a second review found nothing blocking. Merged into main by the
       cloud session on 2026-12-29 (lint, 4 tests, build, smoke, verify all pass with bpy 5.2.0; snapshots
-      unchanged). Release: tag `v3.0.6`, set from the PC on the owner's word (local chat, 2026-12-29); CI
-      publishes the zip.
+      unchanged). Released from the PC on the owner's word (local chat, 2026-12-29): tag `v3.0.6`; the
+      published zip was tested in empty profiles of 5.2.0 and 5.3.1 and is installed in the owner's Blender.
       Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
       wiring of a user's own tree that contains Easy Text groups; update numbered copies of the groups.
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
@@ -129,7 +129,7 @@ written down, so another session carried it as open. From now on this table is t
 | The name "Easy Text" is the owner's: on BlenderKit since July 2022, before the Superhive add-on (cloud, 12-29) | docs/08 §3d, §4.7; docs/01 | settled, name stays |
 | Easy Mode as a dock in the current window first, Studio window later as an option (cloud, 12-29, "Beide annehmen") | docs/08 §2, §3b, §4.8 | decided, built in v3.1b |
 | v3.2 carries the 29-preset library and the CSV batch render together (cloud, 12-29, "Beide annehmen") | docs/08 §2, §4.9 | decided, built in v3.2 |
-| Update button: bring a file made with an older version to the installed one (local chat, 12-29) | `extension/easy_text/update.py`, CHANGELOG 3.0.6, docs/03 | built and checked on the PC (3.0.6); not merged, not released |
+| Update button: bring a file made with an older version to the installed one (local chat, 12-29) | `extension/easy_text/update.py`, CHANGELOG 3.0.6, docs/03 | done: released as 3.0.6 (tag `v3.0.6`), installed in the owner's Blender |
 | With every new version the owner's own .blend is saved as a new file with the version in its name; the session does that itself (local chat, 12-29) | CLAUDE.md "Versions", "On the owner's computer" | rule, followed since 3.0.5 |
 | The local session tests a build itself (Blender on the PC, test copies) before it hands it over (local chat, 12-29) | docs/07 §5 | rule |
 | The local session may change layout and settings of the owner's Blender for its tests once the file is saved under the next version; the owner's layout is put back at the very end (local chat, 12-29) | snapshot on the PC: `dist/layout-snapshot-20261229/` | layout not changed so far; restore owed if it is |
