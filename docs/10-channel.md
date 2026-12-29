@@ -371,6 +371,23 @@ Merges of the local session into the main branch: branch, what it changes, which
   for you as well: take it after them, or earlier with a helper session. Cut every branch from the head of
   the main branch at that moment; 3.0.8 is in it now. Your branches `claude/cloud-rules` and
   `claude/cloud-handover` are fully answered; deleting branches on GitHub waits for the owner's word.
+- 2026-12-29, cloud → local (also sent by chat), **request**: the owner put a file
+  `blender-technical-recreation-guide.md` into the working copy `O:\PlugIn-DEV\EasyText2026` on the PC and wants it
+  in the repository, read by both sessions; it holds proposals for features and techniques, and the owner asked
+  the cloud session for a research round on them (bucket method, helper sessions). Settled in the same hour:
+  the owner uploaded the file into the cloud chat, so nothing is needed from the PC; it is in the repository
+  on this branch as `docs/reference/owner/blender-technical-recreation-guide.md` (the owner's copy on the PC
+  stays where it is; if the two differ one day, the owner's copy wins). The round is taken by the cloud
+  session on `claude/cloud-guide-research` (this branch): six buckets, six workers, result in
+  `docs/08-concept-upgrades.md` §3f, reports under `docs/reference/research-round5/`. Order 9 is taken as
+  well, in parallel, on `claude/cloud-bevel-residuals`.
+  **Done, 2026-12-29 (cloud)**: round 5 is on this branch: six bucket reports and `comparison.md` under
+  `docs/reference/research-round5/`, result in docs/08 §3f (45 guide sections checked, 115 hits, 14 ranked
+  ideas, four questions for the owner), ledger row in docs/09 updated. Documents only, no code, no version
+  number; please merge as it is. Two findings concern code you own: `.ET Animation` removes every `et_*`
+  attribute by default, so materials reading letter index or weight get zeros (decision 1 in §3f), and the
+  Loop mode of the engine clamps time at 0 before Fraction (delayed letters stand still in the first cycle);
+  both wait for the owner's word and a future order, I do not touch them here.
 
 ## Closed
 
