@@ -331,6 +331,10 @@ Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
   geometry, all of them for fields (they are cheap math). Pitfall met: a group panel that carries the same
   name as a menu socket ("Easing" panel and "Easing" input) made `items_tree[name]` return the panel; the
   builder now resolves menu defaults through the socket identifier (`core.finish`).
+- Old Easing options of 3.0.x and the engine's families (table `RENAMED_OPTIONS` in `update.py`, used by the Update
+  button): Ease In = Quad + In, Ease Out = Quad + Out (both t² and 1 − (1 − t)²), Ease In-Out = Smooth + In-Out
+  (the old node was Map Range SMOOTHSTEP, 3t² − 2t³; Smooth is the family 1.5a² − 0.5a³, whose In-Out is that
+  curve to the digit; Quad In-Out would differ by up to 0.037), Overshoot = Back + Out (same c1 and c3).
 - Easing constants after Penner, read in the easings.net source (GPL, maths only): Back c1 = 1.70158,
   c3 = c1 + 1; Elastic c4 = 2π/3; Bounce n1 = 7.5625, d1 = 2.75. Spring is our own closed form,
   `1 − e^(−6p)·cos(2π·(0.25 + 1.75·bounce)·p)` as the Out shape; all families are written as In and turned

@@ -76,6 +76,7 @@ MENU_DEFAULTS = (
 EASINGS = (
     "Linear",
     "Sine",
+    "Smooth",
     "Quad",
     "Cubic",
     "Quart",
@@ -404,6 +405,8 @@ def build():
         )[0]
         quad = g.math("MULTIPLY", a, a, name="Quad")[0]
         cubic = g.math("MULTIPLY", quad, a, name="Cubic")[0]
+        # Smooth: 1.5a² - 0.5a³, so that In-Out is the smoothstep 3p² - 2p³ (the "Ease In-Out" of 3.0.x)
+        smooth = g.math("MULTIPLY_ADD", quad, 1.5, g.math("MULTIPLY", cubic, -0.5, name="-0.5a³")[0], name="Smooth")[0]
         quart = g.math("MULTIPLY", quad, quad, name="Quart")[0]
         ten_a = g.math("MULTIPLY_ADD", a, 10.0, -10.0, name="10a - 10")[0]
         expo_raw = g.math("POWER", 2.0, ten_a, name="2^(10a-10)")[0]
@@ -480,6 +483,7 @@ def build():
             {
                 "Linear": a,
                 "Sine": sine,
+                "Smooth": smooth,
                 "Quad": quad,
                 "Cubic": cubic,
                 "Quart": quart,

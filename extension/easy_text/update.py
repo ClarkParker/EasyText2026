@@ -53,7 +53,7 @@ RENAMED_OPTIONS: dict[str, dict[str, tuple[str, dict[str, object]]]] = {
     "Easing": {  # the animation engine (after 3.0.7): the old curves are Quad and Back with a direction
         "Ease In": ("Quad", {"Ease Direction": "In"}),
         "Ease Out": ("Quad", {"Ease Direction": "Out"}),
-        "Ease In-Out": ("Quad", {"Ease Direction": "In-Out"}),
+        "Ease In-Out": ("Smooth", {"Ease Direction": "In-Out"}),  # the old curve was a smoothstep
         "Overshoot": ("Back", {"Ease Direction": "Out"}),
     },
 }

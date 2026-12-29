@@ -186,14 +186,14 @@ Answer:
   cut from `54b90b3`. No version number changed.
 - Done: `.ET Animation` is the engine (401 nodes, one Menu Switch per menu input, concept §3d ideas 1 to 5):
   Order gained Edges In and From Object (an Origin object), Stagger Mode (Frames per Element, Total Frames,
-  Fraction of Duration), the easing set as one family menu (Linear, Sine, Quad, Cubic, Quart, Expo, Back,
+  Fraction of Duration), the easing set as one family menu (Linear, Sine, Smooth, Quad, Cubic, Quart, Expo, Back,
   Elastic, Bounce, Spring, Steps, Material Standard, Material Decelerate, Material Accelerate, Custom Curve)
   with Ease Direction (In, Out, In-Out), Direction In and Out (exit reversed from Out Start, Out Length),
   a Selector (Range Start, Range End, Range Offset, Shape Square/Ramp Up/Ramp Down/Triangle/Round/Smooth,
   Amount) and a Falloff from the Origin (Linear, Sphere, Box, Noise; Radius, Feather; Combine Multiply/Add/
   Subtract). Defaults reproduce the old motion (Quad Out = the old Ease Out; the smoke bounds are unchanged).
   Checks with bpy 5.2.0: build, smoke (new engine checks: Center Out + Total Frames, Selector Square 0..0.5,
-  In and Out, all 15 easing families at frames 1/13/30), verify, addon_check, pytest, ruff: all pass.
+  In and Out, all 16 easing families at frames 1/13/30), verify, addon_check, pytest, ruff: all pass.
   Snapshots committed; `.blend` rebuilt headless and the demo workspace re-applied with `demo_ui` in a 5.2.0
   window (screenshots Easy_Text, ET_Animation, ET_Text_Mesh, workspace). Panel card height `H_ANIM` 703 → 882
   (measured, docs/03). Docs: 03 (source facts), 04 (row), 06 (steps 1.5 and 3.4), 08 (§3d built), 09 (ledger).
@@ -202,8 +202,9 @@ Answer:
   Builder fix in `core.finish`: menu defaults resolved by socket identifier (a panel named like a socket broke
   the lookup).
 - Input names, for presets and the Update button: **changed items** of `Easing` (old Linear / Ease In /
-  Ease Out / Ease In-Out / Overshoot → Linear / Quad+In / Quad+Out / Quad+In-Out / Back+Out, with the new
-  `Ease Direction`); `Order` gained Edges In, From Object (old items unchanged). **New inputs**: Stagger Mode,
+  Ease Out / Ease In-Out / Overshoot → Linear / Quad+In / Quad+Out / Smooth+In-Out / Back+Out, with the new
+  `Ease Direction`; Smooth is a family added for this, 1.5a² − 0.5a³, whose In-Out is the old smoothstep to
+  the digit, as the local session's check of the algebra found); `Order` gained Edges In, From Object (old items unchanged). **New inputs**: Stagger Mode,
   Origin, Ease Direction, Spring Bounce, Steps, Out Start, Out Length, Selector (panel toggle), Range Start,
   Range End, Range Offset, Shape, Amount, Falloff, Radius, Feather, Combine. **Unchanged**: Animate, Start,
   Duration, Stagger, Basis, Seed, Direction (gained In and Out), Loop, Offset, Rotation, Center, Scale, Hide
@@ -217,7 +218,7 @@ Answer:
   Order Edges In and From Object, 15 easing families with Ease Direction, Spring and Steps settings, Direction
   In and Out with Out Start and Out Length, Selector (range and shape) and Falloff (object, four shapes) with
   Combine; presets Drop, Pop, In and Out; the Update button carries a renamed menu option over (the old Easing
-  values become Quad or Back with a direction). Changed: Easing is a family menu plus Ease Direction (Ease Out
+  values become Quad, Smooth or Back with a direction). Changed: Easing is a family menu plus Ease Direction (Ease Out
   is now Quad + Out); the Animation card of the control panel is taller. Fixed: a panel named like a menu
   socket broke the menu defaults of the builder.
 - Open: Basis "Letters" counts spaces (known, Text Source); Random order is random spacing, not a permutation;
