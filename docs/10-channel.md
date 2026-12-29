@@ -168,11 +168,51 @@ each with its command and output.
 
 Answer:
 
-- Taken by:
-- Unit 1:
-- Unit 2:
-- Unit 3:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-engine-checks`, cut from 4265df7 and moved onto 99ed4d4
+  (3.0.9) before the push. No version change.
+- Unit 1: fixed. Cause confirmed in the source: `nodes/shader/nodes/node_shader_map_range.cc` (v5.2.0) computes
+  `factor = safe_divide(value - from_min, from_max - from_min)`, which is 0 when From Min = From Max, so the result
+  is To Min = 1 for every letter. Fix in `falloff()`: `Feathered?` (Feather > 0) switches per shape between the Map
+  Range and a hard edge (`distance ≤ Radius` → 1, else 0; Compare + Switch), Linear, Sphere and Box; `.ET
+  Animation` 401 → 414 nodes. Your table's row now reads 1.0 / 0.0, measured by the new smoke check (Sphere from
+  the first letter, Radius between the 10th and 11th nearest letter: 1 for the 10 inside, 0 for the 11 outside,
+  the same for Linear and Box). Selector with Range Start = Range End, measured on the panel text (21 letters,
+  frame 1, Start = End = 0 and 0.5): Square, Triangle and Round select exactly the letter whose position equals
+  Start (weight 1, every other 0; nothing when no letter sits there); Ramp Up is a step (letters after the
+  position 1, at and before it 0), Ramp Down its mirror (up to and including the position 1); Smooth gives 0 to
+  every letter, its bump being 1e-4 wide. No NaN, no letter doubled: `Range Width` is clamped to 1e-4. The one
+  inconsistency is Smooth (0 where Triangle and Round give 1 at the exact position); left as is, one Switch on
+  `width ≤ 1e-4` would align it. Say if you want it.
+- Unit 2: seven smoke checks, all on the control panel text with an Empty as Origin at the first letter's pivot,
+  distances per shape's own measure (Linear: x along the Empty's axis, Sphere: length, Box: max |x|,|y|,|z|).
+  (a) Falloff Linear, Sphere, Box: Feather = Radius/2 gives first letter 1.00, farthest 0.00; Feather 0 gives 1
+  to every letter inside the radius and 0 to every one outside (all 21 checked). (b) Order From Object, Stagger 3
+  frames per element, Duration 10, frame 8: origin at the first letter 0.30 / 1.00, at the last letter
+  1.00 / 0.30. (c) Order Edges In, same timing: first 0.30, middle 1.00, last 0.30. (d) Stagger Mode Fraction of
+  Duration 0.25, Duration 24 (6 frames per letter), frame 13: letters 0 / 1 / 2 = 0.50 / 0.75 / 1.00.
+  (e) Combine Multiply, Add, Subtract with Selector Square 0..0.51 (11 letters) and Falloff Sphere, Feather 0
+  (6 letters): every letter against s·f, min(1, s+f), max(0, s-f). Deliberate breaks of the builder, each built
+  and run (`python -m easytext_build.build && python -m easytext_build.smoke`): M1 hard edge removed (the 3.0.8
+  behaviour) → "Falloff Linear/Sphere/Box with Feather 0 is not a hard edge at the radius" and the Combine check;
+  M2 To Min / To Max of the Map Range swapped → "Falloff … with a feather does not fade from 1 at the origin to 0
+  far away" for all three; M3 From Object reversed (span − rank) → "Order From Object does not start at the
+  letter nearest to the origin"; M4 Edges In replaced by Center Out → "Order Edges In does not start at both
+  ends"; M5 Fraction of Duration without the × Duration → "Stagger Mode Fraction of Duration does not delay by
+  Stagger × Duration per rank"; M6 Add computed as Subtract → "Combine does not combine selector and falloff as
+  the mode says: Add at letters [0, 1, 2, 3, 12, 13]". After each break the fixed builder was restored; final
+  smoke OK.
+- Unit 3: `docs/06-test-guide.md`, step 5 of section 3 (4. Animation): "Feather 0 is a hard edge: letters within
+  the Radius move fully, letters beyond it not at all (Linear, Sphere, Box)."
+- Checks on the branch (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed";
+  build ".ET Animation: 414 nodes, 569 links"; smoke "[smoke] OK"; verify "[verify] OK: manifold, no doubles,
+  quads on sides and bevel, UV band without seam, profiles followed, no empty material slot"; update_check with
+  v3.0.4, v3.0.5, v3.0.6 "[update] OK (4 old version(s), target 3.0.9)"; addon_check "[addon] OK". The snapshot
+  `.ET Animation.json` is committed; the `.blend` assets in the commit are this container's rebuild, yours
+  replaces them at the merge.
+- Changelog line: "Fixed: Falloff with Feather 0 is a hard edge (full weight inside the Radius, none outside);
+  before, Feather 0 switched the falloff off."
+- Open: the Smooth shape at zero width (unit 1), your call. Order 7 (plate underside, open cases) is taken next,
+  order 2 runs in a second working copy of this session.
 
 ### Order 7 (2026-12-29): the plate's underside flat, the open cases of verify narrow
 
