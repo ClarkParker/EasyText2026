@@ -58,10 +58,15 @@ overall); the owner does no git by hand; backups before touching anything on the
 - [ ] **Neon sign (new wish 2026-12-29, "for a later extension")**: tubes along the letter outlines with ends
       bent to the wall, stands on every Nth point, a sagging wire between the letters. Recorded only: no version
       assigned, nothing built. Outline and open points in `docs/reference/neon-sign-generator.md`.
-- [ ] v3.1b Design track: image tiles for fonts and presets, Studio window (viewport + settings), slim sidebar,
-      node-editor preview, painted branded surface; gizmos and Asset Shelf open.
-- [ ] v3.2 Motion and flow: selectors, text on path, kinetic preset library, counters, CSV/render queue,
-      keyframe helpers, draft mode and benchmarks.
+- [ ] v3.1b Design track: **Easy Mode dock** in the current window (right, about 360 px, five sections Style /
+      Shape / Material / Motion / Render, gallery first, hover previews, Esc restores; concept §3d idea 7), image
+      tiles for fonts and presets, slim sidebar with the big button, node-editor preview, painted branded
+      surface; the second Studio window, gizmos and Asset Shelf stay options.
+- [ ] v3.2 Motion and flow: **animation engine** (unit letter/word/line, order separate from selector, stagger
+      Step/Total/Overlap, In/Loop/Out slots, Lottie-style range selector plus spatial falloffs, easing set with
+      Penner, Material tokens, Spring, Steps, custom curve), the **29-preset library** (bucket 6 table), text on
+      path, counters and generators, **CSV list → batch render** with automatic file names, format presets
+      16:9 / 1:1 / 9:16 with safe areas, draft/final switch, auto-fit of long names; benchmarks.
 - [ ] v3.3 Type: font browser, family index and filters, favourites, missing-glyph warning and licence check,
       shaping pipeline prototype; update path for old files before any public release.
 
@@ -116,6 +121,8 @@ written down, so another session carried it as open. From now on this table is t
 | Easy Mode: big button opens a painted overlay with previews, curves, diagrams and renders; the panel stays the deep UI; "a real GUI of our own" (cloud, 12-29; asked earlier, lost in chat) | docs/08 §3b "Easy Mode" | recorded, decided; built in v3.1b |
 | Bucket research method is the standing rule for every deep search (cloud, 12-29) | CLAUDE.md | rule |
 | The name "Easy Text" is the owner's: on BlenderKit since July 2022, before the Superhive add-on (cloud, 12-29) | docs/08 §3d, §4.7; docs/01 | settled, name stays |
+| Easy Mode as a dock in the current window first, Studio window later as an option (cloud, 12-29, "Beide annehmen") | docs/08 §2, §3b, §4.8 | decided, built in v3.1b |
+| v3.2 carries the 29-preset library and the CSV batch render together (cloud, 12-29, "Beide annehmen") | docs/08 §2, §4.9 | decided, built in v3.2 |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.
@@ -130,8 +137,8 @@ not recorded anywhere; the owner or the local session adds it here.
 6. Studio window with live viewport as the main dialog (decided for now); gizmos and Asset Shelf later?
 8. Name: settled 2026-12-29. The owner's "Easy Text Geometry Node" has been on BlenderKit since July 2022, before
    the Superhive add-on; the name stays (concept §3d, §4.7).
-9. Easy Mode as a dock in the current window (research proposal) or as the second Studio window? (concept §4.8)
-10. v3.2 scope: 29 presets and CSV batch render together, or batch render in v3.3? (concept §4.9)
+9. Settled 2026-12-29: Easy Mode first as a dock in the current window; the Studio window stays an option.
+10. Settled 2026-12-29: v3.2 carries the 29 presets and the CSV batch render together.
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
    to main from the PC with the owner's go-ahead. Whether that becomes the standing rule in `CLAUDE.md` is

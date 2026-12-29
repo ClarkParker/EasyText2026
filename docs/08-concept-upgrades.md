@@ -95,8 +95,8 @@ first).
 | Release | Theme | Content | Why first |
 |---|---|---|---|
 | v3.1 Look | materials, edges, variants | L1–L5, P1–P3, V1–V2, M1, A4 | the owner's explicit wishes (layer system, profile editor, copies), all reachable with existing nodes |
-| v3.1b Design | how it is operated | tiles for fonts and presets, Studio window, slim sidebar, then node-editor preview (see 3b) | the owner's verdict on the sidebar; previews are the biggest visible gain |
-| v3.2 Motion and flow | animation and data | M2–M5, A1–A3, A5 | turns fixed presets into a system, closes the gap to MoText and After Effects |
+| v3.1b Design | how it is operated | Easy Mode dock in the current window (§3d idea 7), tiles for fonts and presets, slim sidebar, then node-editor preview; a second Studio window stays an option (see 3b) | the owner's verdict on the sidebar; previews are the biggest visible gain |
+| v3.2 Motion and flow | animation and data | animation engine with selectors and In/Loop/Out (§3d ideas 1–5), the 29-preset library, M2–M5, A1–A3, A5, CSV list → batch render with format presets and draft/final (§3d idea 8) | turns fixed presets into a system, closes the gap to MoText and After Effects; batch render is the studios' first need |
 | v3.3 Type | fonts | F1–F4, then F5 as a prototype; update path | browser and index are add-on work; shaping is the one item with real risk |
 
 Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3.3 ≈ 2 medium + 2 small + 1 large.
@@ -157,7 +157,8 @@ button "Easy Mode"** opens a real overlay painted by the add-on (gpu/blf, see br
 for a beginner, previews for every setting that has a look (tiles with rendered thumbnails), curves and diagrams
 where a number is hard to picture (easing curves, timing of the letters, edge profiles), and rendered previews
 of the result. The Studio window above and this overlay are one thing: the painted surface, shown over a 3D
-viewport area, in its own window or in the current one. The owner asked for this earlier in chat and it had not
+viewport area. Settled 2026-12-29: first as a dock in the current window (research round 3, bucket 5); the
+second window stays an option. The owner asked for this earlier in chat and it had not
 been written down in these words; this paragraph is the record. Research round 3, bucket 5, collects the UI
 patterns it follows.
 
@@ -335,7 +336,7 @@ Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks
    stay open for discussion.
 7. (from round 3) Name: settled. The owner published "Easy Text Geometry Node" on BlenderKit in July 2022, before
    the Superhive add-on of the same name; the name stays (§3d).
-8. (from round 3) Easy Mode form: a dock in the current window (research proposal, simpler, viewport stays the
-   preview) or the second "Studio" window (earlier decision)? Proposal: dock first, window as an option later.
-9. (from round 3) Scope of v3.2: the 29-preset library and the CSV batch render both in v3.2, or presets first
-   and batch render in v3.3? Proposal: both in v3.2, batch render as the add-on half.
+8. (from round 3) Easy Mode form: settled 2026-12-29. A dock in the current window first (the viewport stays the
+   preview); the second "Studio" window stays an option for later.
+9. (from round 3) Scope of v3.2: settled 2026-12-29. The 29-preset library and the CSV batch render both go into
+   v3.2, batch render as the add-on half.
