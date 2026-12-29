@@ -245,3 +245,13 @@ of Realize Instances (default off, same result). Files saved by 5.3 do not open 
 - **Blender 5.2.0 vs 5.2.2:** 5.2.0 does not carry the font and material defaults of the group interface over into the modifier inputs ("Font not specified"), 5.2.2 does. Therefore all datablock inputs go through `GroupBuilder.fallback()` (Compare "Is None" + Switch with node default). The build is pinned to `bpy==5.2.0` so that the files correspond exactly to the lowest target version (5.2.2 writes file subversion 45, 5.2.0 reads 44).
 - **Datablocks referenced only as a socket default** (font, materials) need `use_fake_user = True`, otherwise they are missing after saving.
 - **Node groups without users** are discarded on saving; set the asset mark or `use_fake_user`.
+
+## Source of truth: the Blender source
+
+The owner's GitHub mirror of Blender (`github.com/blender/blender`) is the reference for every node and API
+fact: a sparse clone of the folders `source/blender/nodes`, `source/blender/makesrna/intern`, `scripts/startup`,
+`scripts/modules` and `doc/python_api` at tag `v5.2.0` (29 MB). Commands, paths and the citing rule are in the
+project skill `.claude/skills/blender-source/SKILL.md`. First lookup (v5.2.0, `node_geo_mesh_bevel.cc`): Mesh
+Bevel declares, besides the four end offsets and Offset, a Miter switch, Spread and the menu Affect Kind; its
+output propagates all input attributes. Miter and Spread are not used by `.ET Bevel` yet; worth a look against
+the corner limit of 3.0.4.

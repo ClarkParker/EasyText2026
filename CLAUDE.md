@@ -2,7 +2,9 @@
 
 - Everything in the repository is English: code, names, labels, node groups, docs, commits. Chat with the owner
   may be German.
-- Blender 5.2 LTS is the target; research and API facts must be about 5.2 (see docs/03-development.md).
+- Blender 5.2 LTS is the target; research and API facts must be about 5.2 (see docs/03-development.md). Facts
+  about nodes and the Python API are looked up in the Blender source at tag `v5.2.0` (skill
+  `.claude/skills/blender-source/SKILL.md`), not taken from memory, and recorded in docs/03 with path and tag.
 - The node groups are generated from `src/easytext_build/`; never edit `assets/*.blend` by hand. Rebuild with
   `python -m easytext_build.build`, check with `smoke` and `verify`, keep the snapshots committed.
 
