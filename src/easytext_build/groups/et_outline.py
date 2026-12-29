@@ -46,6 +46,56 @@ def build():
         )[0]
         poly = g.node("GeometryNodeResampleCurve", "To Polyline", inputs={"Curve": with_res, "Mode": "Evaluated"})[0]
 
+    with g.frame("Orientation"):
+        # Fill Curve in N-gons mode (5.2.0) drops the holes of a glyph whose outer contour runs clockwise with
+        # counter-clockwise holes, the TrueType way (DejaVu, FreeSans: O, B, a, e, 8 come out as filled discs
+        # with the hole's edges loose), while the built-in font's way, counter-clockwise outer contours, works.
+        # A glyph with contours of both turns whose area sum is negative (holes turn against a clockwise
+        # outer contour) is reversed as a whole (order 9): outer contours counter-clockwise, holes clockwise.
+        # A glyph whose contours all turn the same way has no holes to lose and keeps its turn, so the
+        # built-in font's euro sign (three clockwise outlines that cross) fills as before.
+        index = g.node("GeometryNodeInputIndex", "Point Index")[0]
+        position = g.node("GeometryNodeInputPosition", "Point Position")[0]
+        next_pt = g.node("GeometryNodeOffsetPointInCurve", "Next in Loop", inputs={"Point Index": index, "Offset": 1})
+        p_next = g.sample_index(poly, position, next_pt["Point Index"], data_type="FLOAT_VECTOR", name="Next Position")[
+            0
+        ]
+        cross_z = g.separate_xyz(g.vmath("CROSS_PRODUCT", position, p_next, name="Cross")[0], name="Cross XYZ")["Z"]
+        letter = g.named("et_char_index", "INT", name="Letter")["Attribute"]
+        contour = g.node(
+            "GeometryNodeFieldOnDomain",
+            "Contour of Point",
+            props={"data_type": "INT", "domain": "CURVE"},
+            inputs={"Value": g.node("GeometryNodeInputIndex", "Contour Index")[0]},
+        )[0]
+        contour_area = g.node(
+            "GeometryNodeAccumulateField",
+            "Contour Signed Area",
+            props={"data_type": "FLOAT", "domain": "POINT"},
+            inputs={"Value": cross_z, "Group ID": contour},
+        )["Total"]
+        glyph_area = g.node(
+            "GeometryNodeAccumulateField",
+            "Glyph Signed Area",
+            props={"data_type": "FLOAT", "domain": "POINT"},
+            inputs={"Value": cross_z, "Group ID": letter},
+        )["Total"]
+        counter_area = g.node(
+            "GeometryNodeAccumulateField",
+            "Counter-Clockwise Area",
+            props={"data_type": "FLOAT", "domain": "POINT"},
+            inputs={"Value": g.math("MAXIMUM", contour_area, 0.0, name="Positive Part")[0], "Group ID": letter},
+        )["Total"]
+        clockwise = g.boolean(
+            "AND",
+            g.compare("LESS_THAN", glyph_area, 0.0, name="Clockwise Glyph")[0],
+            g.compare("GREATER_THAN", counter_area, 0.0, name="Has Opposite Turn")[0],
+            name="Clockwise with Holes",
+        )[0]
+        poly = g.node("GeometryNodeReverseCurve", "Counter-Clockwise", inputs={"Curve": poly, "Selection": clockwise})[
+            0
+        ]
+
     with g.frame("Simplify"):
         gi = g.inputs("Simplify")
         index = g.node("GeometryNodeInputIndex", "Index")[0]

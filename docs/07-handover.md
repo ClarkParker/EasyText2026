@@ -256,6 +256,15 @@ the channel as an order or a request, on its branch.
 - PowerShell strips the double quotes of inline Python handed to an exe (`python -c $code`). The version bump of
   3.0.5 failed that way and one build ran under the old number. Put such a script in a file or a Bash heredoc
   and read the three version lines back before building.
+- Fill Curve in N-gons mode loses the holes of a glyph whose outer contour runs clockwise (every TrueType font:
+  Arial, DejaVu, Blender's own woff2 fonts), while the built-in font's glyphs run the other way. A text in a
+  system font looked right in `verify` because the checks ran on the built-in font. Since order 9 the outline
+  group reverses such glyphs and `verify` has a case with a font from Blender's datafiles; a new check on glyph
+  geometry needs a system-font case from the start.
+- `verify.cutting_pairs` counts faces of one letter that cut each other; letters that touch or overlap are left
+  out since order 9. A letter with a counter next to its stem (b, d, p, q in DejaVu, FreeMono, FreeSerif) still
+  shows a few pairs from Bevel Width 0.02 on: the N-gon cap is split into two faces along the stem, and the
+  thin one folds at the bevel (order 9, point 3; cause and smallest case in the channel answer).
 - 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
   with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
   not delete them.
