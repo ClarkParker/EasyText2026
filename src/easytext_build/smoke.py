@@ -166,6 +166,141 @@ def main() -> int:
     )
     if bad:
         errors.append("engine: easing families out of range: " + ", ".join(bad))
+
+    # order 6: falloff from an object, with a feather and with Feather 0 (hard edge), the orders From Object and
+    # Edges In, the stagger mode Fraction of Duration, and Combine Add / Subtract with the selector on
+    def letter_pivots():
+        bpy.context.scene.frame_set(1)
+        depsgraph.update()
+        geo = panel.evaluated_get(depsgraph).evaluated_geometry()
+        emesh = geo.mesh
+        chars = [d.value for d in emesh.attributes["et_char_index"].data]
+        pivots = [d.vector.copy() for d in emesh.attributes["et_pivot"].data]
+        per_letter = {}
+        for char, pivot in zip(chars, pivots, strict=True):
+            if char >= 0:
+                per_letter.setdefault(char, pivot)
+        return per_letter
+
+    def near(value, expected, tolerance=0.02):
+        return abs(value - expected) <= tolerance
+
+    set_animation()
+    pivots = letter_pivots()
+    letters = sorted(pivots)
+    origin = bpy.data.objects.new("smoke origin", None)
+    bpy.context.scene.collection.objects.link(origin)
+    origin.location = pivots[letters[0]]  # at the first letter: its distance is 0
+    group_socket(anim, "Origin").default_value = origin
+    rel = {c: pivots[c] - pivots[letters[0]] for c in letters}
+    metrics = {  # the distance each falloff shape measures (the Empty is not rotated: its X axis is X)
+        "Linear": {c: rel[c].x for c in letters},
+        "Sphere": {c: rel[c].length for c in letters},
+        "Box": {c: max(abs(rel[c].x), abs(rel[c].y), abs(rel[c].z)) for c in letters},
+    }
+
+    def radius_between(metric, k):
+        """A radius between the k-th and the (k+1)-th nearest letter, so no letter sits on the edge."""
+        ordered = sorted(metric.values())
+        return (ordered[k] + ordered[k + 1]) / 2
+
+    for shape, metric in metrics.items():
+        radius = radius_between(metric, len(letters) // 2 - 1)
+        far = max(letters, key=metric.get)
+        inside = {c for c in letters if metric[c] <= radius}
+        set_animation(Falloff=shape, Radius=radius, Feather=radius / 2, Combine="Multiply")
+        soft = letter_weights(1)
+        set_animation(Falloff=shape, Radius=radius, Feather=0.0, Combine="Multiply")
+        hard = letter_weights(1)
+        wrong = [c for c in letters if not near(hard[c], 1.0 if c in inside else 0.0, 1e-4)]
+        print(
+            f"[smoke] engine: Falloff {shape} from the first letter, Radius {radius:.2f}: Feather {radius / 2:.2f}"
+            f" gives first {soft[letters[0]]:.2f}, farthest {soft[far]:.2f}; Feather 0 gives 1 to the {len(inside)}"
+            f" letters inside and 0 to the {len(letters) - len(inside)} outside, wrong: {wrong or 'none'}"
+        )
+        if not (near(soft[letters[0]], 1.0) and near(soft[far], 0.0)):
+            errors.append(f"engine: Falloff {shape} with a feather does not fade from 1 at the origin to 0 far away")
+        if wrong:
+            errors.append(f"engine: Falloff {shape} with Feather 0 is not a hard edge at the radius")
+    # From Object: the nearest letter starts first; Stagger 3 frames per element, Duration 10, frame 8 -> 0.3
+    set_animation(Order="From Object", Stagger=3.0, Duration=10)
+    by_object = letter_weights(8)
+    origin.location = pivots[letters[-1]]
+    panel.update_tag()
+    reversed_by_object = letter_weights(8)
+    origin.location = pivots[letters[0]]
+    panel.update_tag()
+    print(
+        f"[smoke] engine: Order From Object, Stagger 3, Duration 10, frame 8: origin at the first letter"
+        f" {by_object[letters[0]]:.2f} / {by_object[letters[-1]]:.2f}, at the last letter"
+        f" {reversed_by_object[letters[0]]:.2f} / {reversed_by_object[letters[-1]]:.2f}"
+    )
+    if not (
+        near(by_object[letters[0]], 0.3)
+        and near(by_object[letters[-1]], 1.0)
+        and near(reversed_by_object[letters[-1]], 0.3)
+        and near(reversed_by_object[letters[0]], 1.0)
+    ):
+        errors.append("engine: Order From Object does not start at the letter nearest to the origin")
+    # Edges In: both ends start first, the middle last
+    set_animation(Order="Edges In", Stagger=3.0, Duration=10)
+    edges_in = letter_weights(8)
+    middle = letters[len(letters) // 2]
+    print(
+        f"[smoke] engine: Order Edges In, same timing, frame 8: first {edges_in[letters[0]]:.2f},"
+        f" middle {edges_in[middle]:.2f}, last {edges_in[letters[-1]]:.2f}"
+    )
+    if not (near(edges_in[letters[0]], 0.3) and near(edges_in[letters[-1]], 0.3) and near(edges_in[middle], 1.0)):
+        errors.append("engine: Order Edges In does not start at both ends")
+    # Fraction of Duration: Stagger 0.25 of Duration 24 = 6 frames per letter; frame 13 -> 0.5, 0.75, 1.0
+    set_animation(Stagger_Mode="Fraction of Duration", Stagger=0.25, Duration=24)
+    fraction = letter_weights(13)
+    print(
+        f"[smoke] engine: Stagger Fraction of Duration 0.25, Duration 24, frame 13: letters 0 / 1 / 2 ="
+        f" {fraction[letters[0]]:.2f} / {fraction[letters[1]]:.2f} / {fraction[letters[2]]:.2f}"
+    )
+    if not (near(fraction[letters[0]], 0.5) and near(fraction[letters[1]], 0.75) and near(fraction[letters[2]], 1.0)):
+        errors.append("engine: Stagger Mode Fraction of Duration does not delay by Stagger × Duration per rank")
+    # Combine with the selector on: Square over the first half of the order, Sphere (Feather 0) over the nearest
+    # quarter; every letter against the formula of its mode
+    sphere = metrics["Sphere"]
+    radius = radius_between(sphere, len(letters) // 4)
+    span = max(letters[-1], 1)
+    selected = {c for c in letters if c / span <= 0.51}
+    inside = {c for c in letters if sphere[c] <= radius}
+    formula = {
+        "Multiply": lambda s, f: s * f,
+        "Add": lambda s, f: min(1.0, s + f),
+        "Subtract": lambda s, f: max(0.0, s - f),
+    }
+    wrong_modes = []
+    for mode, rule in formula.items():
+        set_animation(
+            Selector=True,
+            Range_Start=0.0,
+            Range_End=0.51,
+            Range_Offset=0.0,
+            Shape="Square",
+            Amount=1.0,
+            Falloff="Sphere",
+            Radius=radius,
+            Feather=0.0,
+            Combine=mode,
+        )
+        w = letter_weights(1)
+        bad = [c for c in letters if not near(w[c], rule(float(c in selected), float(c in inside)), 1e-4)]
+        if bad:
+            wrong_modes.append(f"{mode} at letters {bad}")
+    print(
+        f"[smoke] engine: Combine with Selector Square 0..0.51 ({len(selected)} letters) and Falloff Sphere, Feather"
+        f" 0 ({len(inside)} letters), frame 1: Multiply, Add, Subtract against their formula, wrong:"
+        f" {wrong_modes or 'none'}"
+    )
+    if wrong_modes:
+        errors.append(
+            "engine: Combine does not combine selector and falloff as the mode says: " + "; ".join(wrong_modes)
+        )
+    group_socket(anim, "Origin").default_value = None
     set_animation()
 
     # layers: Layer 1 = Every Nth Letter (N = 2) with a material paints front and back of every second letter
