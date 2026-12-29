@@ -2,9 +2,9 @@
 
 Updated 2026-12-29. Owner's standing rules: everything in the repo, nothing lost; research before building
 ("don't reinvent the wheel", bucket method: 5 buckets × 10 good hits, compare, dedupe, repeat until 10 good hits
-overall); the owner does no git by hand; backups before touching anything on the PC; the local session on the
-PC leads and is the only one that writes the main branch; work for other sessions goes through
-`docs/10-channel.md`.
+overall); the owner does no git by hand; backups before touching anything on the PC; the two sessions (local on
+the PC, cloud) are equal partners and agree through `docs/10-channel.md`; the local session makes the merges
+into the main branch and the releases.
 
 ## Now
 
@@ -13,8 +13,8 @@ PC leads and is the only one that writes the main branch; work for other session
       5.2.0 and 5.3.1, `addon_check` holds the case in CI. On the main branch; not released: the tag `v3.0.7`
       waits for the owner's word.
 - [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers), 3
-      (empty material slot, euro sign, plate shading), 4 (research: update check at Blender start). The lead
-      checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
+      (empty material slot, euro sign, plate shading), 4 (research: update check at Blender start). The local
+      session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
@@ -141,12 +141,13 @@ written down, so another session carried it as open. From now on this table is t
 | The local session tests a build itself (Blender on the PC, test copies) before it hands it over (local chat, 12-29) | docs/07 §5 | rule |
 | The local session may change layout and settings of the owner's Blender for its tests once the file is saved under the next version; the owner's layout is put back at the very end (local chat, 12-29) | snapshot on the PC: `dist/layout-snapshot-20261229/` | layout not changed so far; restore owed if it is |
 | Delegation in the local session goes through the orchestrate skill (local chat, 12-29) | - | rule for the local session |
-| Who leads: the local session on the PC, the cloud sessions do not write the main branch (local chat, 12-29: asked and confirmed) | CLAUDE.md "Where every session starts", docs/07 §4 and §6 | rule since 2026-12-29 |
+| Who leads: the local session on the PC, the cloud sessions do not write the main branch (local chat, 12-29: asked and confirmed) | CLAUDE.md "Where every session starts", docs/07 §4 and §6 | replaced the same evening by the row below |
+| Equal partners with one writer: "nur nach Absprache würde ich sagen.. oder willst du führen?", then "Ja, so eintragen" to the local session's proposal (local chat, 12-29 evening): orders and requests in both directions, neither overrules, the owner decides a disagreement; an announcement in the channel before every merge; the local session merges and releases; small fixes go in with the announcement, rule changes and large rebuilds wait for the other session's answer | CLAUDE.md "Where every session starts", `docs/10-channel.md` | rule since 2026-12-29 evening |
 | What another session is to take over is written into the repository, through a channel (local chat, 12-29) | `docs/10-channel.md`, CLAUDE.md | rule; order 1 (handover) answered and closed 2026-12-29; orders 2 to 4 open |
 | Work for the cloud sessions while the local session fixes defects (local chat, 12-29) | `docs/10-channel.md`, orders 2 to 4: update carries keyframes over, three node-group defects, research for the update check at start | orders written; open until a session takes them |
-| Reported by the cloud session, not heard in the local chat (branch `claude/cloud-rules`, 4316e90, 12-29): the owner said in the cloud chat "ihr seid gleichberechtigt"; that session proposes rules in which it merges into the main branch again and rule changes and releases need the other session's OK | `docs/10-channel.md` "Messages to the lead" | open: contradicts the lead rule the owner confirmed in the local chat; the owner decides, asked 12-29 |
+| Reported by the cloud session, not heard in the local chat (branch `claude/cloud-rules`, 4316e90, 12-29): the owner said in the cloud chat "ihr seid gleichberechtigt"; that session proposes rules in which it merges into the main branch again and rule changes and releases need the other session's OK | `docs/10-channel.md` "Messages to the lead" | settled by the owner in the local chat the same evening (row "Equal partners with one writer"): partners yes; the cloud session merging into the main branch and the other session's OK for a release no |
 | Animation engine next, built by the cloud session (cloud chat, 12-29, as that session reports) | `docs/10-channel.md` order 5, branch `claude/cloud-anim-engine` | taken by the cloud session |
-| The lead keeps giving the cloud sessions orders; their orchestrator asks the lead the same way when it needs help (local chat, 12-29) | `docs/10-channel.md` "How it works" | rule |
+| The local session keeps giving the cloud sessions orders; their orchestrator asks the local session the same way when it needs help (local chat, 12-29) | `docs/10-channel.md` "How it works" | rule |
 | Defect: after the Sign preset the plate is not always removed when another preset is chosen (local chat, 12-29) | `extension/easy_text/ops.py` (PRESETS), `src/easytext_build/addon_check.py`, CHANGELOG 3.0.7 | fixed in 3.0.7: reproduced with 3.0.6 (Headline removed it, Reveal, Typewriter and Bounce left it), now every preset but Sign switches the plate off; installed in the owner's Blender |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
@@ -169,7 +170,8 @@ not recorded anywhere; the owner or the local session adds it here.
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
    to main from the PC with the owner's go-ahead. Settled 2026-12-29: the local session on the PC leads and is
-   the only one that writes the main branch (`CLAUDE.md`); the channel is `docs/10-channel.md`.
+   the only one that writes the main branch (`CLAUDE.md`); the channel is `docs/10-channel.md`. Amended the
+   same evening: equal partners that agree through the channel, the local session merges and releases.
 
 ## Done (for the record)
 

@@ -32,22 +32,28 @@ the repository, not in chat: a card or message only has to say which part to do.
   `docs/09-todo.md` (section "Owner's asks, ledger") in the same session, before the work on it starts, with
   its status. A later session checks that ledger, not the chat history.
 
-- **Who leads (owner's decision, 2026-12-29): the local session on the owner's PC.** Only it writes the main
-  branch `claude/lucid-babbage-9b3k4k` and only it pushes tags: it merges the other sessions' branches, builds
-  with Blender 5.2, tests in 5.2 and 5.3 on the PC and releases on the owner's word. Every other session works
-  on its own branch and never pushes to the main branch.
+- **Two sessions, equal partners, one writer (owner's decision, 2026-12-29).** The local session on the owner's
+  PC and the cloud session work as partners: orders and requests go in both directions through
+  `docs/10-channel.md`, neither overrules the other, and where they disagree the owner decides. What is to
+  land in the main branch `claude/lucid-babbage-9b3k4k` is announced in the channel first (branch, what it
+  changes, which checks ran). The merge itself and every release (tag) are made by the local session, after
+  its own build with Blender 5.2 and its tests in 5.2 and 5.3 on the PC: git cannot merge the `.blend`
+  assets, and only the PC has the real Blender. A small fix of the local session goes in with its
+  announcement. A change to the rules (this file, the channel) or a large rebuild waits for the other
+  session's answer in the channel; without an answer the owner decides. A release stays on the owner's word.
+  No other session pushes to the main branch or pushes a tag.
 - **The channel between the sessions is `docs/10-channel.md`.** Sessions cannot read each other's chats. What
-  another session is to take over, the lead writes there as an order; the answer is written there too, on that
-  session's own branch. Every session reads the channel right after this file, when it starts and after every
-  `git fetch`, before it does anything else.
+  one session wants from the other, it writes there as an order or a request; the answer is written there
+  too, on the answering session's own branch. Every session reads the channel right after this file, when it
+  starts and after every `git fetch`, before it does anything else.
 
-- **Local session on the owner's PC** (Windows, drive `O:`, folder `PlugIn-DEV`, Blender 5.3 open): it leads. It
-  works on `claude/local-<topic>`, checks live as in `docs/07-handover.md` §5 and brings a checked state with
-  green CI into the main branch (fast-forward or merge, never a force-push).
+- **Local session on the owner's PC** (Windows, drive `O:`, folder `PlugIn-DEV`, Blender 5.3 open): it works on
+  `claude/local-<topic>`, checks live as in `docs/07-handover.md` §5 and is the one that brings a checked
+  state with green CI into the main branch (fast-forward or merge, never a force-push) and releases.
 - **Cloud session** (Linux container, `/home/user`, no `PlugIn-DEV`): it cannot reach Blender or the PC's files;
-  it does not clone or guess there. It takes its work from the channel, pushes to its own branch
-  `claude/cloud-<topic>` and writes its answer into the channel on that branch; the lead merges
-  (`docs/07-handover.md` §6).
+  it does not clone or guess there. It takes its work from the channel and from the owner's chat, pushes to
+  its own branch `claude/cloud-<topic>` and writes its answer, its announcement or its own request into the
+  channel on that branch; the local session merges (`docs/07-handover.md` §6).
 - Expectations per test step: `docs/06-test-guide.md`. Pitfalls already met: `docs/07-handover.md` §7.
 
 ## On the owner's computer (local sessions, Remote Control)
@@ -69,6 +75,6 @@ the repository, not in chat: a card or message only has to say which part to do.
 - The owner does no git by hand. The local session therefore keeps the repository in sync itself: `git fetch`
   when it starts and before it builds, with a look at the channel and at the other sessions' branches
   (`claude/cloud-*`); commit its results as it goes; push its work to its own branch `claude/local-<topic>`
-  and, once it is checked and CI is green, bring it into the main branch `claude/lucid-babbage-9b3k4k` (never
-  force-push, never rewrite its history). It merges another session's branch only after it has rebuilt and
-  re-verified it on the PC. Say in one line what was pushed.
+  and, once it is checked, CI is green and it is announced in the channel, bring it into the main branch
+  `claude/lucid-babbage-9b3k4k` (never force-push, never rewrite its history). It merges another session's
+  branch only after it has rebuilt and re-verified it on the PC. Say in one line what was pushed.

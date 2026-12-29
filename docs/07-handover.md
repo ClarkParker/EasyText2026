@@ -42,7 +42,8 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
   limits); following a changed material needs a handler or a button, and neither is built without the owner's
   word.
 - The owner allowed this merge to go from the PC straight to `claude/lucid-babbage-9b3k4k` (go-ahead in
-  chat, 2026-12-29). Since the same day that is the standing rule: the local session leads (`CLAUDE.md`).
+  chat, 2026-12-29). Since the same day the standing rule is: the local session makes the merges and the releases, announced in
+  the channel (`CLAUDE.md`).
 
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
@@ -137,8 +138,9 @@ See `CLAUDE.md`: back up before changing or deleting anything outside the tracke
 `<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy.
 The owner does no git by hand: fetch when you start and read the channel (`docs/10-channel.md`), commit as you
 go, push your work to your own branch `claude/local-<topic>`, bring a checked state with green CI into the main
-branch yourself and say in one line what was pushed. The local session leads; the other sessions get their
-work through the channel and push only their own branches.
+branch yourself and say in one line what was pushed. The two sessions are equal partners and
+agree through the channel; the local session makes the merges and the releases, the other sessions push only
+their own branches.
 Repository in English, chat in German.
 
 ## 5. Live check on the PC (a local session does this, step by step)
@@ -191,7 +193,8 @@ main branch, take an order that is for it and work on its own branch `claude/clo
 with the bpy wheel it checks there (lint, tests, `python -m easytext_build.build`, `smoke`, `verify`, the
 snapshots), writes its answer into the channel on that branch and pushes the branch. It does not push to
 `claude/lucid-babbage-9b3k4k` and pushes no tag: the local session merges after its own rebuild and checks on
-the PC.
+the PC. What it needs from the local session (a check in a real window, a picture, a merge) it writes into
+the channel as an order or a request, on its branch.
 
 ## 7. Pitfalls seen so far
 
