@@ -48,6 +48,13 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.13 (2026-12-29): channel order 9 of the cloud session, merged by the local session after its own
+rebuild: Fill Curve fills every letter alone (`.ET Solid`, Group ID = `et_char_index`), so letters that touch
+or overlap stay separate solids; `.ET Outline Clean` turns glyphs round whose contours run the TrueType way.
+Checked on the PC beyond the repository's checks: the mesh of 3.0.12 and 3.0.13 compared face by face in five
+fonts, the bevel sweep in four fonts with the times, pictures of a script font and of "www.wxyz.vw"
+(`dist/test-3.0.13/`). One thing reads differently on the PC than in the container: see §7, holes.
+
 State 3.0.12 (2026-12-29): channel orders 7, 2 and 8 of the cloud session, merged by the local session after
 its own rebuild: the plate's underside is flat with Relief on (`.ET Plate`, Set Position "Flatten Bottom");
 the Update button carries keyframes and drivers over (`_Carry` in `extension/easy_text/update.py`,
@@ -259,7 +266,13 @@ the channel as an order or a request, on its branch.
 - Fill Curve in N-gons mode loses the holes of a glyph whose outer contour runs clockwise (every TrueType font:
   Arial, DejaVu, Blender's own woff2 fonts), while the built-in font's glyphs run the other way. A text in a
   system font looked right in `verify` because the checks ran on the built-in font. Since order 9 the outline
-  group reverses such glyphs and `verify` has a case with a font from Blender's datafiles; a new check on glyph
+  group reverses such glyphs and `verify` has a case with a font from Blender's datafiles (note of the local
+  session, 2026-12-29: this was seen with the bpy 5.2.0 module in the cloud container only. On the PC, in
+  Blender 5.2.0 LTS and 5.3.1 for Windows, the 3.0.12 groups keep the holes of Arial, Times New Roman, Impact,
+  Segoe UI and DejaVuSansMono.woff2: 12 front faces for "OBae8", no loose edge, the cap area equal to the
+  triangle fill, and the new `verify` cases for holes pass on the 3.0.12 asset. So a check that passes in
+  the container does not prove the same in the released Blender, and the other way round; what differs
+  between the two builds is not known yet); a new check on glyph
   geometry needs a system-font case from the start.
 - `verify.cutting_pairs` counts faces of one letter that cut each other; letters that touch or overlap are left
   out since order 9. A letter with a counter next to its stem (b, d, p, q in DejaVu, FreeMono, FreeSerif) still

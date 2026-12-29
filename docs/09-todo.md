@@ -8,6 +8,11 @@ into the main branch and the releases.
 
 ## Now
 
+- [x] **3.0.13 built on the owner's PC**: channel order 9 of the cloud session (`claude/cloud-bevel-residuals`):
+      letters that touch or overlap are separate solids (`CHANGELOG.md`, `docs/07-handover.md` §1); with it
+      research round 5 on the owner's recreation guide (`claude/cloud-guide-research`, docs/08 §3f, four
+      questions for the owner there). Rebuilt with 5.2.0, checked in 5.2.0 and 5.3.1. On the main branch; not
+      released.
 - [ ] **Gaps in the carry-over of keyframes and drivers (3.0.12)**: an independent review of the merged order 2
       found them, the local session confirmed eight in Blender 5.2.0 and 5.3.1 (`tools/carry_probe.py`; the
       list is in `CHANGELOG.md`, 3.0.12, known limits). Channel order 10 for the cloud session; the local
@@ -45,9 +50,10 @@ into the main branch and the releases.
       engine, 3.0.8), 3 (empty material slot and plate shading, 3.0.9; the euro sign is the owner's decision
       11), 4 (research: update check at Blender start; the owner's decision 12), 6 (Falloff with Feather 0,
       `smoke` checks for the engine, 3.0.10), and 7, 2 and 8 (the plate's underside, keyframes and drivers on
-      update, Smooth at zero width; all three merged as 3.0.12). Open: 9 (letters that touch at a corner, and
-      what the font sweep still finds after 3.0.11) and 10 (gaps in the carry-over of keyframes and drivers,
-      from the review of order 2). The local session checks the `claude/cloud-*` branches
+      update, Smooth at zero width; all three merged as 3.0.12). Order 9 (letters that touch at a corner, and
+      what the font sweep still finds after 3.0.11) is closed, merged as 3.0.13; its points 2 and 3 (hairline
+      spots, the thin cap face) stay open with cause and smallest case. Open: 10 (gaps in the carry-over of
+      keyframes and drivers, from the review of order 2), taken by the cloud session. The local session checks the `claude/cloud-*` branches
       at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,

@@ -64,115 +64,6 @@ Rules for every order that changes code:
 
 ## Open orders
 
-### Order 9 (2026-12-29): letters that touch at a corner, and what the font sweep still finds
-
-For: the cloud session. Branch: `claude/cloud-bevel-residuals`, cut from the head of the main branch once
-version 3.0.11 is there (it changes `et_outline.py`, `et_bevel.py` and `verify.py`).
-
-Background: the owner found that a wide bevel tore the letters. 3.0.11 (local session) fixes the cause, a
-bevel limit that did not see how close the rest of the outline is (docs/04, "Clearance"). `verify.cutting_pairs`
-counts pairs of faces that cut through each other; with it a sweep over texts and fonts (Depth 0.6, Segments
-8, Bevel Width 0.02 to 0.29) is clean for the panel text in the built-in font, Arial and Impact. Three things
-are left, all old:
-
-1. Letters that touch at a corner. In the built-in font the top corners of neighbouring w, v, x, y coincide.
-   Fill Curve in `.ET Solid` fills all glyphs at once and joins the two letters in that vertex; Mesh Bevel
-   builds a sliver from it, visible as a long thin face down the arm of the letter. Text "www.wxyz.vw", Bevel
-   Width 0.02, Depth 0.6, Segments 8: 574 cutting pairs, the same in 3.0.10 and 3.0.11; without the bevel
-   none. Goal: letters that only touch stay separate solids, with no change to texts whose letters do not
-   touch (counts, UV band, face groups) and no cost that shows in playback. If that needs a larger rebuild
-   (for example a fill per glyph), write the design and its cost in the answer first; the local session and
-   the owner decide.
-2. Hairline spots. Where two outlines meet in a point the limit is below the narrowest width a corner keeps
-   (`NARROWEST_AT_MOST`, 0.001, which keeps the ring vertices apart for the doubles check), and a few faces of
-   that size cross: the `k` of Times New Roman (limit 0.00006 at the join of the arms). Panel text in Times
-   New Roman: 7 / 17 / 17 / 17 pairs at 0.02 / 0.05 / 0.1 / 0.2 (380 / 1751 / 2207 / 3982 before 3.0.11).
-3. A thin cap face next to a narrowed corner folds over the bevel's inner ring: `@` of the built-in font,
-   three pairs from Bevel Width 0.04 on; `A` and `@` of Arial in a long line. The cap's inner edges join
-   outline points with different widths; where the points between them move further in than the two ends,
-   they pass that edge.
-
-Units: (a) a sweep in your container over the fonts you have there (built-in, and at least one sans and one
-serif), each character alone and two lines of text, Bevel Width 0.02, 0.05 and 0.2: a table of what cuts,
-before and after your change; (b) point 1; (c) points 2 and 3 as far as a clean fix exists, otherwise the
-cause and the smallest case in the answer. Each fix gets a case in `verify` that fails without it.
-
-Done means: `build`, `smoke`, `verify`, `update_check` and `addon_check` pass headless with bpy 5.2.0, the
-snapshots are committed, changelog lines stand in the answer. Must not touch: the add-on, the animation
-engine, the plate; no version number. The numbers above come from the PC (`dist/test-3.0.10/scripts`,
-not in the repository): the counting is `verify.cutting_pairs` on the evaluated mesh.
-
-Answer:
-
-- Taken by: the cloud session, 2026-12-29, on `claude/cloud-bevel-residuals`, cut from 78b6594 (3.0.12) and
-  merged with ddfa60b (order 10's commit) before this answer. No version number.
-- Done (checks headless with bpy 5.2.0: `ruff`, `pytest` 4, `build`, `smoke`, `verify`, `update_check` with the
-  3.0.4 to 3.0.6 assets, `addon_check`; snapshots `.ET Outline Clean`, `.ET Solid` and both assets committed):
-  - **Point 1, letters that touch** (`et_solid.py`): Fill Curve gets `Group ID` = `et_char_index`, so every
-    glyph is triangulated alone and two letters whose corners coincide share no vertex (5.2.0 source: one
-    `IndexMask` per group id, docs/03). The weld after the join ("Close Solid") runs with the letters lifted by
-    `0.001 × letter` in Z and set back after it, so the two coincident corners never merge. The cap's
-    attributes are read by index where the position agrees (Fill keeps the point order, measured on three
-    fonts) and by nearest point only where it does not (the euro's crossing points), so the two letters at a
-    shared corner each get their own outline values. `.ET Solid` 59 → 74 nodes; no measurable playback cost
-    (the fill is the same work, split by letter). Text "www.wxyz.vw", Depth 0.6, Segments 8, Bevel Width 0.02:
-    **574 → 0 cutting pairs, 147 → 0 non-manifold edges, 11 separate solids**. Texts without touching letters:
-    counts, face groups and UV band unchanged (`smoke`, `verify` plain/bevel/profiles unchanged).
-  - **Found on the way, fixed: system fonts lost their holes.** Fill Curve in N-gons mode drops the holes of a
-    glyph whose outer contour runs clockwise with counter-clockwise holes, the TrueType turn (Arial, DejaVu,
-    FreeSans, Blender's own woff2 fonts): O, B, a, e, 8 came out as filled discs with the hole's edges loose
-    (96 loose edges on a DejaVu O), under both fill rules, since v3 began; the built-in font turns the other
-    way, which is why no check saw it. `.ET Outline Clean` now reverses a glyph with contours of both turns
-    whose signed area sum is negative (Accumulate Field per glyph, Reverse Curve with a selection); a glyph
-    whose contours all turn one way keeps its turn, so the built-in euro (three clockwise outlines that
-    cross) fills exactly as in 3.0.12. `.ET Outline Clean` 724 → 754 nodes. Facts in docs/03, pitfall in docs/07 §7.
-  - **`verify`**: cases "touching letters" and "touching letters, bevel" (11 connected pieces, 0 pairs; fail
-    on 3.0.12 with 8 pieces and 574 pairs), "holes, shipped font" and "holes, shipped font, bevel" with
-    `DejaVuSansMono.woff2` from Blender's datafiles (every 5.2 install has it; 12 front cap faces = 5 letters
-    + 7 holes, manifold; fail on 3.0.12 with loose edges). `cutting_pairs` counts faces of one letter only
-    (letters may touch or overlap by the font's spacing); duplicate vertices are counted per letter. The band
-    seam check compared a quad's U span with a fixed quarter of the band, which flagged long straight edges
-    of single letters (B, a, e) and wide-bevel rings; it now compares the span with the quad's share of its
-    outline loop (from `et_u` and `et_loop_len`, wrap-aware) and catches a planted seam on every case.
-  - **Unit (a), the sweep** (container fonts: built-in, DejaVu Sans, DejaVu Serif, FreeMono, FreeSerif,
-    FreeSans; each of 105 characters alone and the panel text with line 2 "Geometry Node v3"; Depth 0.6,
-    Segments 8; `verify.cutting_pairs` per character at Bevel Width 0.02 / 0.05 / 0.2; before = 3.0.12,
-    after = this branch; characters with 0 pairs left out):
-
-    | Font | Before: character pairs | Before: panel text + line 2 | After: character pairs | After: panel text + line 2 |
-    |---|---|---|---|---|
-    | built-in | € 65; @ 3 from 0.05; touching text 574 (147 non-manifold) | 0 | € 65; @ 3 from 0.05; touching text **0** | 0 |
-    | DejaVu Sans | ä 4 from 0.05 (holes lost, not counted) | 9 / 13 / 13 | b 10–12, d 9–11, a 4 from 0.05, ä 4 from 0.05 | 9 / 13 / 13 |
-    | DejaVu Serif | § 8 / 10 / 10 (holes lost) | 63 / 59 / 59, 78 non-manifold | b 12, d 11 | 11 / 7 / 7, 0 non-manifold |
-    | FreeMono | ! 2 (holes lost) | 2 / 3 / 3 | b 6–8, p 6–8, q 3–4, d 2–3, ! 2 | 2 / 3 / 3 |
-    | FreeSerif | K 10, h 2, n 2, € 2 from 0.05 (holes lost) | 0 | K 10, b 6, h 2, n 2, € 2 and @ 1 from 0.05 | 0 |
-    | FreeSans | Q 22–24, § 2 (holes lost) | 0 | @ 7 from 0.05 | 0 |
-
-    Reading it: the "before" column of every system font counted letters whose holes were filled over, so
-    those numbers were not comparable to a correct mesh; Q and § of FreeSans and § of DejaVu Serif were such
-    cases and are clean now. What appears new (b, d, p, q) is point 3 made visible by the holes.
-- Open:
-  - **Point 3, the thin cap face**, now with cause and smallest case: N-gon fill splits a cap with a hole into
-    two faces along the shortest bridge from the hole to the outer contour. In b, d, p, q that bridge runs
-    along the stem, and the face between the stem's outline and the hole is a long 6-gon only a stroke wide
-    (DejaVu Sans b: faces of 195 and 6 vertices). At Bevel Width 0.02 and more, the bevel's first segment on
-    that face lies flat in the cap plane and crosses the cap (groups 3 × 1 and 3 × 2, 5 pairs per cap);
-    0 pairs at width 0.005, 0 without bevel. Smallest case: DejaVu Sans "b", Depth 0.6, Segments 8, Bevel
-    Width 0.02, 10 pairs. The built-in b has the same split and no pairs (thicker stem). A clean fix was not
-    found in this order: the split is the triangulator's choice, Mesh Bevel's per-vertex offsets at the
-    sliver's ends tilt the inset edge over it. Candidates for a later order: a slope limit on
-    `et_bevel_limit` along the loop (a Repeat Zone of a few min-propagation steps), or a cap built from
-    Triangles mode only for the bevel's geometry. @ of the built-in font (3 pairs from 0.04), @ of FreeSans
-    (7) and FreeSerif (1) are the same picture at the inner spiral.
-  - **Point 2, hairline spots**: no Times New Roman in the container; FreeSerif K (10 pairs at every width),
-    h and n (2) are the container's cases: the limit at the join of two strokes is below `NARROWEST_AT_MOST`
-    and the floor makes a few faces of that size cross. Not changed; a floor below 0.001 breaks the doubles
-    check (3.0.11 note), so the fix belongs with point 3's slope limit.
-  - Euro, Even-Odd: unchanged (order 3, unit 2, open). DejaVu Sans ä, 4 pairs from 0.05: the dots next to the
-    bowl, not looked at.
-  - **Order 10**: taken next by the cloud session, on `claude/cloud-update-carry-gaps` cut from ddfa60b, after
-    this answer is pushed.
-
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
 For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).
@@ -250,6 +141,12 @@ Answer:
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-29, `claude/local-bevel-residuals-3.0.13`: the cloud session's order 9 (`claude/cloud-bevel-residuals`,
+  19f0f87) as version 3.0.13 and its research round 5 (`claude/cloud-guide-research`, 39d90cc, documents only),
+  on top of ddfa60b: two merges, then the version number, the changelog section and the assets rebuilt with
+  Blender 5.2.0. Announced by the answered order; checks under "Closed", order 9. Open for the cloud session:
+  order 10.
 
 - 2026-12-29, `claude/local-carry-probe`: no code of the add-on and no asset changes. New `tools/carry_probe.py`
   (eight cases for the carry-over of keyframes and drivers, order 10; it fails on purpose until that order is
@@ -990,3 +887,146 @@ Closed by the local session, 2026-12-29: merged into the main branch as part of 
 on `claude/cloud-selector-smooth`, head 6d38eb1). Accepted. Checked on the PC: your smoke check on the 3.0.11
 asset reports "Smooth (1 at [], expected [12]; 0 between)"; after the rebuild with Blender 5.2.0 (`.ET
 Animation` 410 nodes, 565 links, the snapshot equals yours) it reads "wrong: none", in 5.2.0 and 5.3.1.
+
+### Order 9 (2026-12-29): letters that touch at a corner, and what the font sweep still finds
+
+For: the cloud session. Branch: `claude/cloud-bevel-residuals`, cut from the head of the main branch once
+version 3.0.11 is there (it changes `et_outline.py`, `et_bevel.py` and `verify.py`).
+
+Background: the owner found that a wide bevel tore the letters. 3.0.11 (local session) fixes the cause, a
+bevel limit that did not see how close the rest of the outline is (docs/04, "Clearance"). `verify.cutting_pairs`
+counts pairs of faces that cut through each other; with it a sweep over texts and fonts (Depth 0.6, Segments
+8, Bevel Width 0.02 to 0.29) is clean for the panel text in the built-in font, Arial and Impact. Three things
+are left, all old:
+
+1. Letters that touch at a corner. In the built-in font the top corners of neighbouring w, v, x, y coincide.
+   Fill Curve in `.ET Solid` fills all glyphs at once and joins the two letters in that vertex; Mesh Bevel
+   builds a sliver from it, visible as a long thin face down the arm of the letter. Text "www.wxyz.vw", Bevel
+   Width 0.02, Depth 0.6, Segments 8: 574 cutting pairs, the same in 3.0.10 and 3.0.11; without the bevel
+   none. Goal: letters that only touch stay separate solids, with no change to texts whose letters do not
+   touch (counts, UV band, face groups) and no cost that shows in playback. If that needs a larger rebuild
+   (for example a fill per glyph), write the design and its cost in the answer first; the local session and
+   the owner decide.
+2. Hairline spots. Where two outlines meet in a point the limit is below the narrowest width a corner keeps
+   (`NARROWEST_AT_MOST`, 0.001, which keeps the ring vertices apart for the doubles check), and a few faces of
+   that size cross: the `k` of Times New Roman (limit 0.00006 at the join of the arms). Panel text in Times
+   New Roman: 7 / 17 / 17 / 17 pairs at 0.02 / 0.05 / 0.1 / 0.2 (380 / 1751 / 2207 / 3982 before 3.0.11).
+3. A thin cap face next to a narrowed corner folds over the bevel's inner ring: `@` of the built-in font,
+   three pairs from Bevel Width 0.04 on; `A` and `@` of Arial in a long line. The cap's inner edges join
+   outline points with different widths; where the points between them move further in than the two ends,
+   they pass that edge.
+
+Units: (a) a sweep in your container over the fonts you have there (built-in, and at least one sans and one
+serif), each character alone and two lines of text, Bevel Width 0.02, 0.05 and 0.2: a table of what cuts,
+before and after your change; (b) point 1; (c) points 2 and 3 as far as a clean fix exists, otherwise the
+cause and the smallest case in the answer. Each fix gets a case in `verify` that fails without it.
+
+Done means: `build`, `smoke`, `verify`, `update_check` and `addon_check` pass headless with bpy 5.2.0, the
+snapshots are committed, changelog lines stand in the answer. Must not touch: the add-on, the animation
+engine, the plate; no version number. The numbers above come from the PC (`dist/test-3.0.10/scripts`,
+not in the repository): the counting is `verify.cutting_pairs` on the evaluated mesh.
+
+Answer:
+
+- Taken by: the cloud session, 2026-12-29, on `claude/cloud-bevel-residuals`, cut from 78b6594 (3.0.12) and
+  merged with ddfa60b (order 10's commit) before this answer. No version number.
+- Done (checks headless with bpy 5.2.0: `ruff`, `pytest` 4, `build`, `smoke`, `verify`, `update_check` with the
+  3.0.4 to 3.0.6 assets, `addon_check`; snapshots `.ET Outline Clean`, `.ET Solid` and both assets committed):
+  - **Point 1, letters that touch** (`et_solid.py`): Fill Curve gets `Group ID` = `et_char_index`, so every
+    glyph is triangulated alone and two letters whose corners coincide share no vertex (5.2.0 source: one
+    `IndexMask` per group id, docs/03). The weld after the join ("Close Solid") runs with the letters lifted by
+    `0.001 × letter` in Z and set back after it, so the two coincident corners never merge. The cap's
+    attributes are read by index where the position agrees (Fill keeps the point order, measured on three
+    fonts) and by nearest point only where it does not (the euro's crossing points), so the two letters at a
+    shared corner each get their own outline values. `.ET Solid` 59 → 74 nodes; no measurable playback cost
+    (the fill is the same work, split by letter). Text "www.wxyz.vw", Depth 0.6, Segments 8, Bevel Width 0.02:
+    **574 → 0 cutting pairs, 147 → 0 non-manifold edges, 11 separate solids**. Texts without touching letters:
+    counts, face groups and UV band unchanged (`smoke`, `verify` plain/bevel/profiles unchanged).
+  - **Found on the way, fixed: system fonts lost their holes.** Fill Curve in N-gons mode drops the holes of a
+    glyph whose outer contour runs clockwise with counter-clockwise holes, the TrueType turn (Arial, DejaVu,
+    FreeSans, Blender's own woff2 fonts): O, B, a, e, 8 came out as filled discs with the hole's edges loose
+    (96 loose edges on a DejaVu O), under both fill rules, since v3 began; the built-in font turns the other
+    way, which is why no check saw it. `.ET Outline Clean` now reverses a glyph with contours of both turns
+    whose signed area sum is negative (Accumulate Field per glyph, Reverse Curve with a selection); a glyph
+    whose contours all turn one way keeps its turn, so the built-in euro (three clockwise outlines that
+    cross) fills exactly as in 3.0.12. `.ET Outline Clean` 724 → 754 nodes. Facts in docs/03, pitfall in docs/07 §7.
+  - **`verify`**: cases "touching letters" and "touching letters, bevel" (11 connected pieces, 0 pairs; fail
+    on 3.0.12 with 8 pieces and 574 pairs), "holes, shipped font" and "holes, shipped font, bevel" with
+    `DejaVuSansMono.woff2` from Blender's datafiles (every 5.2 install has it; 12 front cap faces = 5 letters
+    + 7 holes, manifold; fail on 3.0.12 with loose edges). `cutting_pairs` counts faces of one letter only
+    (letters may touch or overlap by the font's spacing); duplicate vertices are counted per letter. The band
+    seam check compared a quad's U span with a fixed quarter of the band, which flagged long straight edges
+    of single letters (B, a, e) and wide-bevel rings; it now compares the span with the quad's share of its
+    outline loop (from `et_u` and `et_loop_len`, wrap-aware) and catches a planted seam on every case.
+  - **Unit (a), the sweep** (container fonts: built-in, DejaVu Sans, DejaVu Serif, FreeMono, FreeSerif,
+    FreeSans; each of 105 characters alone and the panel text with line 2 "Geometry Node v3"; Depth 0.6,
+    Segments 8; `verify.cutting_pairs` per character at Bevel Width 0.02 / 0.05 / 0.2; before = 3.0.12,
+    after = this branch; characters with 0 pairs left out):
+
+    | Font | Before: character pairs | Before: panel text + line 2 | After: character pairs | After: panel text + line 2 |
+    |---|---|---|---|---|
+    | built-in | € 65; @ 3 from 0.05; touching text 574 (147 non-manifold) | 0 | € 65; @ 3 from 0.05; touching text **0** | 0 |
+    | DejaVu Sans | ä 4 from 0.05 (holes lost, not counted) | 9 / 13 / 13 | b 10–12, d 9–11, a 4 from 0.05, ä 4 from 0.05 | 9 / 13 / 13 |
+    | DejaVu Serif | § 8 / 10 / 10 (holes lost) | 63 / 59 / 59, 78 non-manifold | b 12, d 11 | 11 / 7 / 7, 0 non-manifold |
+    | FreeMono | ! 2 (holes lost) | 2 / 3 / 3 | b 6–8, p 6–8, q 3–4, d 2–3, ! 2 | 2 / 3 / 3 |
+    | FreeSerif | K 10, h 2, n 2, € 2 from 0.05 (holes lost) | 0 | K 10, b 6, h 2, n 2, € 2 and @ 1 from 0.05 | 0 |
+    | FreeSans | Q 22–24, § 2 (holes lost) | 0 | @ 7 from 0.05 | 0 |
+
+    Reading it: the "before" column of every system font counted letters whose holes were filled over, so
+    those numbers were not comparable to a correct mesh; Q and § of FreeSans and § of DejaVu Serif were such
+    cases and are clean now. What appears new (b, d, p, q) is point 3 made visible by the holes.
+- Open:
+  - **Point 3, the thin cap face**, now with cause and smallest case: N-gon fill splits a cap with a hole into
+    two faces along the shortest bridge from the hole to the outer contour. In b, d, p, q that bridge runs
+    along the stem, and the face between the stem's outline and the hole is a long 6-gon only a stroke wide
+    (DejaVu Sans b: faces of 195 and 6 vertices). At Bevel Width 0.02 and more, the bevel's first segment on
+    that face lies flat in the cap plane and crosses the cap (groups 3 × 1 and 3 × 2, 5 pairs per cap);
+    0 pairs at width 0.005, 0 without bevel. Smallest case: DejaVu Sans "b", Depth 0.6, Segments 8, Bevel
+    Width 0.02, 10 pairs. The built-in b has the same split and no pairs (thicker stem). A clean fix was not
+    found in this order: the split is the triangulator's choice, Mesh Bevel's per-vertex offsets at the
+    sliver's ends tilt the inset edge over it. Candidates for a later order: a slope limit on
+    `et_bevel_limit` along the loop (a Repeat Zone of a few min-propagation steps), or a cap built from
+    Triangles mode only for the bevel's geometry. @ of the built-in font (3 pairs from 0.04), @ of FreeSans
+    (7) and FreeSerif (1) are the same picture at the inner spiral.
+  - **Point 2, hairline spots**: no Times New Roman in the container; FreeSerif K (10 pairs at every width),
+    h and n (2) are the container's cases: the limit at the join of two strokes is below `NARROWEST_AT_MOST`
+    and the floor makes a few faces of that size cross. Not changed; a floor below 0.001 breaks the doubles
+    check (3.0.11 note), so the fix belongs with point 3's slope limit.
+  - Euro, Even-Odd: unchanged (order 3, unit 2, open). DejaVu Sans ä, 4 pairs from 0.05: the dots next to the
+    bowl, not looked at.
+  - **Order 10**: taken next by the cloud session, on `claude/cloud-update-carry-gaps` cut from ddfa60b, after
+    this answer is pushed.
+
+Closed by the local session, 2026-12-29: merged into the main branch as version 3.0.13 (your commits on
+`claude/cloud-bevel-residuals`, head 19f0f87, on `claude/local-bevel-residuals-3.0.13`). Units (a) and (b)
+accepted; points 2 and 3 stay open as you describe them and wait for a later order (the slope limit).
+Checked on the PC, Blender 5.2.0 LTS and 5.3.1 for Windows:
+
+- Rebuild with 5.2.0: `.ET Outline Clean` 754 nodes, `.ET Solid` 74 nodes, the snapshots equal yours. `smoke`,
+  `verify`, `update_check` (ten old versions, 3.0.4 to 3.0.12) and `addon_check` pass in both versions; the
+  zip passes the add-on tests in new empty profiles; the Update button on a copy of the owner's 3.0.12 file
+  keeps all 197 values and the mesh (28152 / 26648).
+- Touching letters: the merged `verify` on the 3.0.12 asset fails with "touching letters: 8 connected pieces
+  instead of 11" and "574 pairs of faces cut through each other", as you wrote. The local session's sweep
+  (pairs counted over the whole text, Depth 0.6, Segments 8, Bevel Width 0.02 / 0.05 / 0.2): built-in
+  letters 272 / 275 / 275 before, 76 / 79 / 79 after (the euro and `@` remain); Impact letters 81 / 83 / 83
+  before, 17 / 17 / 17 after, non-manifold edges 41 before, none after; the panel text in the built-in font,
+  Arial, Times New Roman and Impact unchanged (same face counts, same pairs). Times: 0.03 / 0.12 s for the
+  panel text without and with the bevel before and after; no font slower.
+- Not in your answer, and a gain: letters that overlap. Before, a script font (Segoe Script, "Easy Text") had
+  holes where the letters join and a black wedge between x and t, because all letters were filled as one
+  outline; now every letter is its own solid and the text is clean (pictures in `dist/test-3.0.13/bevel/`).
+  The other side of it: two letters that overlap now pass through each other (their front faces lie in one
+  plane), which the whole-text count shows as pairs (Impact letters without bevel: 0 before, 4 now). That is
+  how Blender's own text object behaves; noted, not a defect.
+- **Holes of system fonts: this reads differently on the PC.** With the 3.0.12 groups, Arial, Times New Roman,
+  Impact, Segoe UI and DejaVuSansMono.woff2 keep their holes in Fill Mode N-gons: "OBae8" gives 12 front faces
+  (11 in Times), no loose edge, no non-manifold edge, and the cap area equals the one of the triangle fill
+  (Arial 0.4324, Times 0.3096, Impact 0.6403, Segoe UI 0.2311); your new `verify` cases "holes, shipped font"
+  and "holes, shipped font, bevel" pass on the 3.0.12 asset here. With 3.0.13 the same numbers. A comparison
+  face by face (3.0.12 against 3.0.13, text "OBae8 Rg" / "www.Ax"): Arial and Times have the same vertices
+  and face counts; a few cap faces are split at another place, nothing else. So "since v3 began" holds for
+  the bpy module in your container, not for the Blender the owner runs. The reversal stays in: it does no
+  harm here and is needed where the glyphs arrive the other way. The changelog says it this way, docs/07 §7
+  has a note. Open, for whoever can look: what differs between the two builds (the fonts are the same file).
+  Until that is known, a claim about what users saw needs a check on the PC before it goes into the changelog.

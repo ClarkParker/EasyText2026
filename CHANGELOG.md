@@ -3,6 +3,39 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.13 - 2026-12-29
+
+Channel order 9 of the cloud session, merged on the owner's PC, rebuilt with Blender 5.2.0 LTS and checked
+there in 5.2.0 and 5.3.1.
+
+Fixed
+
+- Letters that touch or overlap are separate solids. Before, all letters were filled at once: neighbours whose
+  corners coincide ("www" in the built-in font) were joined in that point and the bevel made a sliver there,
+  and letters that overlap (a script font, tight spacing) got a hole where they overlap. "www.wxyz.vw" with
+  Bevel Width 0.02: 574 pairs of faces that cut through each other before, none now. Segoe Script "Easy Text":
+  the black wedge between x and t and the holes at the joins are gone. A text whose letters neither touch nor
+  overlap is unchanged (panel text in the built-in font, Arial, Times New Roman, Impact: same vertices, same
+  face counts) and takes the same time.
+- In the cloud session's container (the bpy 5.2.0 module on Linux) letters of system fonts lost their holes
+  with Fill Mode N-gons; the outline group now turns such glyphs round. On the owner's PC (Blender 5.2.0 LTS
+  and 5.3.1 for Windows) the holes were never lost: Arial, Times New Roman, Impact, Segoe UI and Blender's
+  DejaVuSansMono.woff2 read the same before and after.
+
+Changed
+
+- `verify`: new cases for touching letters and for holes with a font from Blender's datafiles; faces that cut
+  through each other are counted within one letter; the UV band's seam check compares a quad's span with its
+  share of the outline loop.
+
+Known limits
+
+- The gaps in the carry-over of keyframes and drivers on update, as in 3.0.12 (channel order 10).
+- A thin cap face next to a hole can fold over the bevel (b, d, p, q of some fonts from Bevel Width 0.02; `@`),
+  and hairline spots where two strokes meet in a point (Times New Roman: 7 / 17 / 17 pairs for the panel text
+  at 0.02 / 0.05 / 0.2). Cause and smallest case are in channel order 9; not visible at normal size.
+- The euro sign of the built-in font with Fill Rule Even-Odd, as before.
+
 ## 3.0.12 - 2026-12-29
 
 Three orders of the cloud session (channel orders 7, 2 and 8), merged on the owner's PC, rebuilt with Blender
