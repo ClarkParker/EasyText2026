@@ -123,6 +123,12 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   the plane and stays smooth, and the rim points are never raised, so the sharp edge is level. `verify.check_plate`
   holds it: corner normals of the flat top within 1 degree of the face normal, one normal per shared vertex of
   the rim bevel.
+- Underside (order 7, unit 1): the bottom is the flipped copy of the top, and with Relief on that copy carried the
+  bump, so the relief showed on the back (343 vertices between -0.2 and -0.15 in the default case). Fix: Set
+  Position puts every point of the copy back on the top plane (z = -Gap) before Extrude Down, so the underside
+  is flat at -Gap - Thickness; the rim points lie on that plane already, so the sides stay closed and the mesh
+  manifold. Same vertex and face counts as before (the flat bottom keeps the relief grid's faces). `verify`
+  checks every plate case: the vertices of the faces that look down lie on one height.
 - Material slots (order 3, unit 1; source at tag v5.2.0):
   - `nodes/geometry/nodes/node_geo_set_material.cc`, `assign_material_to_id_geometry`: with a partial selection
     on a geometry without slots it first adds an empty slot (`BKE_id_material_eval_ensure_default_slot`), then

@@ -172,10 +172,12 @@ def check_materials(label: str, mesh) -> list[str]:
     return problems
 
 
-def check_plate(label: str, mesh, top_z: float) -> list[str]:
+def check_plate(label: str, mesh, top_z: float, bottom_z: float) -> list[str]:
     """Plate shading (order 3, unit 3): the corners of the flat top (the plane at `top_z` = -Gap) follow the face
     normal (within 1 degree), and the rim bevel stays smooth (one normal per shared vertex). Faces next to the
-    relief are left out: the relief rises above the top plane and is meant to shade smoothly into it."""
+    relief are left out: the relief rises above the top plane and is meant to shade smoothly into it.
+    Underside (order 7, unit 1): every vertex of a face that looks down lies on the plane `bottom_z`
+    = -Gap - Thickness, with Relief on as well (before, the relief showed on the bottom)."""
     import math
 
     from mathutils import Vector
@@ -220,9 +222,20 @@ def check_plate(label: str, mesh, top_z: float) -> list[str]:
     )
     if split:
         problems.append(f"{label}: the rim bevel is split at {split} of {len(by_vertex)} shared vertices")
+    # the underside: every face that looks down at all (the side walls are level, the top and the bevel look up)
+    down = [poly for poly in plate if poly.normal.z < -0.02]
+    heights = sorted({verts[i].co.z for poly in down for i in poly.vertices})
+    if not down:
+        problems.append(f"{label}: no underside faces")
+    elif heights[0] < bottom_z - 1e-6 or heights[-1] > bottom_z + 1e-6:
+        problems.append(
+            f"{label}: the underside spans z {heights[0]:.3f} to {heights[-1]:.3f} instead of lying flat at "
+            f"{bottom_z:.3f} ({len(heights)} heights on {len(down)} faces)"
+        )
     print(
         f"[verify]   {label}: {len(flat)} flat top faces, worst corner tilt {math.degrees(worst):.2f} degrees, "
-        f"{len(bevel)} rim bevel faces smooth at {len(by_vertex) - split} of {len(by_vertex)} shared vertices"
+        f"{len(bevel)} rim bevel faces smooth at {len(by_vertex) - split} of {len(by_vertex)} shared vertices, "
+        f"{len(down)} underside faces on {len(heights)} height(s)"
     )
     return problems
 
@@ -323,7 +336,9 @@ def main() -> int:
     for rule in ("Even-Odd", "Non-Zero"):
         cases[f"euro, {rule.lower()}"] = {"Text": "€", "Fill Rule": rule, "Bevel": False}
         cases[f"euro, {rule.lower()}, bevel"] = {"Text": "€", "Fill Rule": rule, "Bevel": True, "Bevel Width": 0.01}
-    open_cases = {"euro, even-odd", "euro, even-odd, bevel"}  # reported, not failing: decision of the owner
+    # One finding per case is reported, not failing, because the owner decides it (order 3, unit 2); every other
+    # finding on these cases (an empty slot, a double, a loose part) fails as on any case (order 7, unit 2).
+    open_findings = {"euro, even-odd": "non-manifold edges", "euro, even-odd, bevel": "non-manifold edges"}
     problems: list[str] = []
     walls = None
     for label, settings in cases.items():
@@ -333,12 +348,14 @@ def main() -> int:
             problems.append(f"{label}: no mesh")
             continue
         found = check_mesh(label, mesh, closed_only=label.startswith("euro")) + check_materials(label, mesh)
-        if label.startswith("plate"):
-            found += check_plate(label, mesh, top_z=-settings.get("Gap", 0.0))
-        if label in open_cases:
+        if label.startswith("plate") or label.endswith("plate"):
+            gap = settings.get("Gap", 0.0)
+            found += check_plate(label, mesh, top_z=-gap, bottom_z=-gap - settings.get("Thickness", 0.2))
+        if label in open_findings:
             for line in found:
-                print(f"[verify]   open (order 3, unit 2): {line}")
-            found = []
+                if open_findings[label] in line:
+                    print(f"[verify]   open (order 3, unit 2): {line}")
+            found = [line for line in found if open_findings[label] not in line]
         if label == "plain":
             walls = wall_tree(mesh)
         if label.endswith(" profile") and not found and walls is not None:

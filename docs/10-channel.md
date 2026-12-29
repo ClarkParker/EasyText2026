@@ -197,10 +197,31 @@ deliberate break (an empty slot on the euro case) that now fails.
 
 Answer:
 
-- Taken by:
-- Unit 1:
-- Unit 2:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-plate-underside`, cut from 99ed4d4 (3.0.9). No version
+  change.
+- Unit 1: flat. In the Body frame of `.ET Plate` a Set Position ("Flatten Bottom") puts every point of the flipped
+  copy back on the top plane (z = -Gap) before Extrude Down; `.ET Plate` 294 → 299 nodes. `verify.check_plate`
+  gained the underside: every vertex of a plate face that looks down (normal z < -0.02) lies at -Gap - Thickness
+  within 1e-6; it now runs on all four plate cases (also "control panel, plate"). On the 3.0.9 assets the new
+  check fails: "plate, relief: the underside spans z -0.200 to -0.150 instead of lying flat at -0.200 (1695
+  heights on 4220 faces)"; on the rebuild it passes, "4220 underside faces on 1 height(s)". Counts unchanged:
+  plate 1186/669, plate relief 10116/10243, plate bevel layer 5210/4693, control panel plate 12636/11103; the
+  flat bottom keeps the relief grid's faces. Sides closed, manifold (check_mesh on every case).
+- Unit 2: `open_cases` became `open_findings` = {case: wording}: on "euro, even-odd" and "euro, even-odd, bevel"
+  only a finding that contains "non-manifold edges" is printed as open and dropped; every other finding fails as
+  on any case. Break: the new verify on the 3.0.8 assets (493823e, before the slot fix) fails with "euro,
+  even-odd: empty material slot at [3] in ['ET Front', 'ET Side', 'ET Bevel', None]" (and the bevel case the
+  same) while "8 non-manifold edges of 862" stays open; the old verify dropped the slot finding there.
+- Checks on the branch (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed";
+  build ".ET Plate: 299 nodes, 375 links"; smoke "[smoke] OK"; verify "[verify] OK: manifold, no doubles, quads
+  on sides and bevel, UV band without seam, profiles followed, no empty material slot"; update_check with
+  v3.0.4–v3.0.6 "[update] OK (4 old version(s), target 3.0.9)"; addon_check "[addon] OK". Snapshot `.ET Plate.json`
+  committed; the `.blend` assets in the commit are this container's rebuild, yours replaces them at the merge.
+  docs/03 (Plate) has the bullet.
+- Changelog lines: "Fixed: with Relief on, the underside of the plate is flat (it carried the relief shape)."
+  "Changed: `verify` checks the plate's underside on every plate case; on the euro cases only the non-manifold
+  finding is open, everything else fails." The known-limits line of 3.0.9 on the underside can go.
+- Open: none. Order 2 is in work on `claude/cloud-update-keyframes`.
 
 ## Announcements
 
