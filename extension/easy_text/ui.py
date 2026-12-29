@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, ops, rigs
+from . import assets, ops, rigs, update
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -126,6 +126,13 @@ class EASYTEXT_PT_text(bpy.types.Panel):
             layout.label(text="Or select an Easy Text object.", icon="INFO")
             return
         layout.label(text=ob.name, icon="OUTLINER_OB_FONT")
+        if update.built(mod.node_group) and update.is_outdated(mod.node_group):
+            built = update.group_version(mod.node_group)
+            box = layout.box()
+            box.label(text=f"Node groups from {built}" if built else "Older node groups", icon="INFO")
+            box.operator(
+                ops.EASYTEXT_OT_update_groups.bl_idname, text=f"Update to {update.addon_version()}", icon="FILE_REFRESH"
+            )
         font = None
         try:
             font = rigs.get_modifier_input(mod, "Font")

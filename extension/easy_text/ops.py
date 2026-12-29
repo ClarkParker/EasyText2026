@@ -8,7 +8,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import assets, fonts, rigs
+from . import assets, fonts, rigs, update
 
 PRESETS = {
     # identifier: (label, description, {input name: value})
@@ -113,7 +113,7 @@ class EASYTEXT_OT_create_text(bpy.types.Operator):
     def execute(self, context):
         try:
             tree = assets.ensure_group(assets.PANEL_GROUP if self.control_panel else assets.TEXT_GROUP)
-        except (FileNotFoundError, KeyError) as exc:
+        except (FileNotFoundError, KeyError, assets.OtherVersion) as exc:
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
         mesh = bpy.data.meshes.new("Easy Text")
@@ -222,7 +222,7 @@ class EASYTEXT_OT_add_light_rig(bpy.types.Operator):
             return {"CANCELLED"}
         try:
             assets.ensure_group(assets.LIGHT_RIG_GROUP)
-        except (FileNotFoundError, KeyError) as exc:
+        except (FileNotFoundError, KeyError, assets.OtherVersion) as exc:
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
         rigs.add_light_rig(context.scene, ob)
@@ -297,6 +297,41 @@ class EASYTEXT_OT_apply_mesh(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class EASYTEXT_OT_update_groups(bpy.types.Operator):
+    """Replace the Easy Text node groups of this file with the installed version; texts, values and materials stay"""
+
+    bl_idname = "easytext.update_groups"
+    bl_label = "Update Node Groups"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, _context):
+        try:
+            report = update.update_file()
+        except update.UpToDate as exc:
+            self.report({"INFO"}, str(exc))
+            return {"CANCELLED"}
+        except update.UpdateError as exc:  # nothing was changed
+            self.report({"ERROR"}, str(exc))
+            return {"CANCELLED"}
+        except Exception as exc:  # stopped halfway: finish, so that Undo brings the file back
+            self.report({"ERROR"}, f"Update stopped ({exc}). Undo with Ctrl+Z")
+            return {"FINISHED"}
+        text = f"Easy Text {report['version']}: {report['groups']} node groups updated, {report['carried']} values kept"
+        if report["notes"]:  # nothing is lost: the old wording is in the Text Editor
+            text += f", {len(report['notes'])} old notes kept as texts"
+        warnings = []
+        if report["lost"]:
+            more = " ..." if len(report["lost"]) > 5 else ""
+            warnings.append(f"not carried over: {', '.join(report['lost'][:5])}{more}")
+            print("[Easy Text] not carried over:", *report["lost"], sep="\n  ")
+        if report["kept"]:
+            warnings.append(f"old groups still used by: {', '.join(report['kept'][:5])}")
+        if report["copies"]:
+            warnings.append(f"copies left as they are: {', '.join(report['copies'][:5])}")
+        self.report({"WARNING"} if warnings else {"INFO"}, "; ".join([text, *warnings]))
+        return {"FINISHED"}
+
+
 CLASSES = (
     EASYTEXT_OT_create_text,
     EASYTEXT_OT_set_font,
@@ -306,4 +341,5 @@ CLASSES = (
     EASYTEXT_OT_add_camera_orbit,
     EASYTEXT_OT_fit_camera,
     EASYTEXT_OT_apply_mesh,
+    EASYTEXT_OT_update_groups,
 )

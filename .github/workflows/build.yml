@@ -33,6 +33,14 @@ jobs:
         run: python -m easytext_build.smoke
       - name: Mesh quality
         run: python -m easytext_build.verify
+      - name: Update path of the add-on
+        # Against the build itself and against the asset files of two released versions (their inputs differ).
+        run: |
+          git fetch --depth 1 origin refs/tags/v3.0.4:refs/tags/v3.0.4 refs/tags/v3.0.5:refs/tags/v3.0.5
+          mkdir -p /tmp/old/3.0.4 /tmp/old/3.0.5
+          git show v3.0.4:assets/easytext_v3.blend > /tmp/old/3.0.4/easytext_v3.blend
+          git show v3.0.5:assets/easytext_v3.blend > /tmp/old/3.0.5/easytext_v3.blend
+          EASYTEXT_OLD_ASSETS=/tmp/old/3.0.4/easytext_v3.blend:/tmp/old/3.0.5/easytext_v3.blend python -m easytext_build.update_check
       - name: Snapshots must be committed
         run: git diff --exit-code -- assets/snapshots assets/blender_assets.cats.txt
       - name: Package the add-on

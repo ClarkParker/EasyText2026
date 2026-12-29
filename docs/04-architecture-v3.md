@@ -121,7 +121,8 @@ Users with a node editor assemble the groups directly.
 | `easy_text/ui.py` | Sidebar tab "Easy Text": main panel drawn from the node group interface (panels, toggles, menus as dropdowns, ID searches), font row, presets, camera and light, export. For a text on the `Easy Text` control panel the same drawing runs over the panel's four group nodes (one section per card, values are the node sockets). |
 | `easy_text/ops.py` | Operators: create_text, set_font (search popup over system fonts), load_font, preset, set_menu/open_menu, add_light_rig, add_camera_orbit, fit_camera, apply_mesh. |
 | `easy_text/fonts.py` | Font folders per OS plus Blender's own, cached list, load with `bpy.data.fonts.load`. |
-| `easy_text/assets.py` | Append node groups from the bundled `assets/easytext_v3.blend` on first use. |
+| `easy_text/assets.py` | Append node groups from the bundled `assets/easytext_v3.blend` on first use and share what comes in with the file's own data (sub-groups of the same version, materials, font, notes); raises `OtherVersion` instead of mixing versions. Version helpers: `built` (the group carries the socket map), `group_version`, `is_outdated`. |
+| `easy_text/update.py` | Update path for files made with an older version: `update_file` replaces the file's Easy Text groups (built by Easy Text, under their own names) with the bundled ones and carries the values over by name (modifier inputs, control-panel nodes); materials stay in their places, fonts stay, a note the user wrote into is kept as a text. Stops before the first change when keyframes or drivers use Easy Text inputs. Operator `easytext.update_groups`, offered in the sidebar when the groups of the active text are older. |
 | `easy_text/rigs.py` | Camera orbit, camera fit, light rig objects, modifier input helpers; also used by the demo build. |
 | `blender_manifest.toml` | Extension manifest (5.2, GPL-3.0-or-later code, CC0 assets, files permission for fonts). |
 

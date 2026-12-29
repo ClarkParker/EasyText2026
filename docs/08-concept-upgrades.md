@@ -283,7 +283,12 @@ are what a round 3b would target, if wanted.
 6. **Look presets and a gallery** (B1, B2, B5): one tile sets bevel profile + materials per zone + light rig +
    camera together. Most DCCs offer only bevel presets; Apple Motion is the one tool with full one-click looks,
    so a gallery of looks is the clearest way to stand out. Materials per zone (front, bevel, side, back, plate)
-   are already ours through the layers.
+   are already ours through the layers. **Preset browser (owner's addition, 2026-12-29):** the gallery is one
+   browser component with previews that opens at the fitting place with the fitting presets, through an icon
+   next to the setting: fonts next to the text field, looks at the top of the Easy Mode dock, profiles next
+   to the bevel, materials next to each layer, motion next to the animation, light and camera in Render. The
+   same browser also opens from the node-editor panel and the sidebar (icon buttons), so every surface
+   reaches the same presets with the same thumbnails.
 7. **Easy Mode overlay, concrete** (B5, matches §3b): a dock on the right, about 360 px at UI scale 1, so the
    live viewport stays the big preview; header with text field, Undo, Close; five sections visited in any
    order: Style (look tiles 156 × 110, two per row), Shape (depth, profile tiles 72 × 72 drawn as cross

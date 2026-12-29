@@ -6,13 +6,21 @@ overall); the owner does no git by hand; backups before touching anything on the
 
 ## Now
 
+- [x] **3.0.6 built on the owner's PC** (branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
+      Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
+      An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
+      fixed, each has a case in `update_check`, a second review found nothing blocking. Merged into main by the
+      cloud session on 2026-12-29 (lint, 4 tests, build, smoke, verify all pass with bpy 5.2.0; snapshots
+      unchanged). Not released: the tag `v3.0.6` is the owner's call, set from the PC after the test round.
+      Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
+      wiring of a user's own tree that contains Easy Text groups; update numbered copies of the groups.
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
       3.0.5 is the merge made on the owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line
       (control panel theme and layout, sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0,
       checked in 5.2.0 and 5.3.1 (`docs/07-handover.md` §1).
 - [ ] Known defects after 3.0.5 (`CHANGELOG.md`, Known limits): plate shading under glossy light, euro sign
       with Even-Odd, empty material slot, marks at very wide bevels, material slots do not follow a changed
-      material, no update path for old files.
+      material.
 - [ ] Owner's wishes from the local session (2026-12-28 and 29), not started: an update check at Blender start
       from the GitHub zip (its key stays on the PC, never in the repository or the zip); dialogs and GUI helpers
       after the functions (research report on the PC under `dist/research/reports/`); a control interface
@@ -22,11 +30,6 @@ overall); the owner does no git by hand; backups before touching anything on the
       main (lint, tests, build, smoke, verify: all pass) and fast-forwarded the docs commit `4c4ef41`. The
       card "local check (current rules)" is superseded by this work. Earlier local session left
       `O:/PlugIn-DEV/EasyText_v2.1_backup` and `dist/easytext_v3_demo_test.blend` (list, do not delete).
-- [ ] **3.0.6 in progress on the PC** (branch `claude/local-update-button-3.0.6`, 2c9d8bc, not merged): an Update
-      button for files made with an older version (`extension/easy_text/update.py`, `update_check.py`, a CI step).
-      The local session's own review found five blocking findings (renamed material replaced, a user's own tree
-      named "Easy Text" deleted, edited notes deleted, drivers and NLA strips not carried, wrong offers); it fixes
-      them before anything is installed. The cloud session merges only a green head.
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
       Owner's rule: finish the whole state first, then one test round, tests kept to a minimum.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
@@ -68,7 +71,7 @@ overall); the owner does no git by hand; backups before touching anything on the
       path, counters and generators, **CSV list → batch render** with automatic file names, format presets
       16:9 / 1:1 / 9:16 with safe areas, draft/final switch, auto-fit of long names; benchmarks.
 - [ ] v3.3 Type: font browser, family index and filters, favourites, missing-glyph warning and licence check,
-      shaping pipeline prototype; update path for old files before any public release.
+      shaping pipeline prototype. (The update path for old files is built: 3.0.6.)
 
 ## Guard rails added 2026-12-28
 
@@ -123,6 +126,13 @@ written down, so another session carried it as open. From now on this table is t
 | The name "Easy Text" is the owner's: on BlenderKit since July 2022, before the Superhive add-on (cloud, 12-29) | docs/08 §3d, §4.7; docs/01 | settled, name stays |
 | Easy Mode as a dock in the current window first, Studio window later as an option (cloud, 12-29, "Beide annehmen") | docs/08 §2, §3b, §4.8 | decided, built in v3.1b |
 | v3.2 carries the 29-preset library and the CSV batch render together (cloud, 12-29, "Beide annehmen") | docs/08 §2, §4.9 | decided, built in v3.2 |
+| Update button: bring a file made with an older version to the installed one (local chat, 12-29) | `extension/easy_text/update.py`, CHANGELOG 3.0.6, docs/03 | built and checked on the PC (3.0.6); not merged, not released |
+| With every new version the owner's own .blend is saved as a new file with the version in its name; the session does that itself (local chat, 12-29) | CLAUDE.md "Versions", "On the owner's computer" | rule, followed since 3.0.5 |
+| The local session tests a build itself (Blender on the PC, test copies) before it hands it over (local chat, 12-29) | docs/07 §5 | rule |
+| The local session may change layout and settings of the owner's Blender for its tests once the file is saved under the next version; the owner's layout is put back at the very end (local chat, 12-29) | snapshot on the PC: `dist/layout-snapshot-20261229/` | layout not changed so far; restore owed if it is |
+| Delegation in the local session goes through the orchestrate skill (local chat, 12-29) | - | rule for the local session |
+| Who leads: the owner wants the local session on the PC to lead again (local chat, 12-29) | CLAUDE.md "Where every session starts" (unchanged so far) | open: the owner decides what changes (who merges into main, who releases) |
+| Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.

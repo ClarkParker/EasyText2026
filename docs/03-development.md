@@ -24,6 +24,7 @@ CI fails if the snapshots do not match the code.
 python -m easytext_build.build
 python -m easytext_build.smoke
 python -m easytext_build.verify
+python -m easytext_build.update_check
 pytest
 ruff check .
 ```
@@ -34,6 +35,16 @@ caps inside 0..1, no U jump inside the band. It replaces an earlier scratch scri
 
 The smoke test loads the built file, checks that no node was loaded as `NodeUndefined`,
 attaches the test group as a modifier to an object and evaluates it.
+
+`update_check` runs the add-on's update path (`extension/easy_text/update.py`) on files with old node groups:
+a text with its values on the modifier (one bundled material renamed), one on the control panel (the user wrote
+into a note), a node tree of the user with an Easy Text name that contains an Easy Text group, the cases that
+must stop (keyframes, NLA strips, unassigned actions, drivers that read an input, a newer group, an unreadable
+asset file) and a new text before and after the update. By default the fresh build without its version stamp
+plays the old version; there the socket identifiers are the same, so real old versions are named in
+`EASYTEXT_OLD_ASSETS` (asset files, separated like `PATH`). CI takes them from the tags `v3.0.4` and `v3.0.5`
+(`git show v3.0.4:assets/easytext_v3.blend`). When the update code changes, also run a mutation test: break
+one rule of the updater at a time and see the check fail (`dist/test-3.0.6/scripts/mutation.py` on the PC).
 
 ### Releases
 
@@ -142,6 +153,45 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   ET Text Mesh from the bundled file.
 - Appending a node group with `bpy.data.libraries.load(path, link=False)` brings its sub-groups, materials and
   fonts along; the add-on appends on first use and sets a fake user.
+- Update path (`update.py`, 3.0.6), measured between 3.0.4 and 3.0.6: a new input shifts the identifiers of
+  the inputs after it (46 of 66 moved), and a modifier keeps its values by identifier. Assigning the new group
+  alone therefore shuffles the values (Margin X took the value of Plate Width) and leaves stale values on new
+  inputs. So the update reads every value by name first, assigns the group, writes by name and sets inputs the
+  old group did not have to the values of a fresh modifier. On the control panel the same goes by node name and
+  input name.
+- `libraries.load(..., reuse_local_id=True)` hands back groups appended earlier from the same file path, which
+  after an add-on update are the old ones: until 3.0.5 a new control panel in a file with an older ET Text Mesh
+  was wired to the old sub-groups and gave an empty text, and after an update it doubled five sub-groups
+  (`.ET Solid.001` ...). Since 3.0.6 nothing loads with it. `assets.ensure_group` appends plainly and then
+  shares by its own rule: a sub-group that came in under a numbered name gives way to the file's group of that
+  name if the same version built it, otherwise the call is undone and raises `OtherVersion`. The update renames
+  the old groups first, so the new ones arrive under their own names.
+- What makes a group "ours": it carries the socket map `et_sockets` (every group since 3.0.0 does) and the name
+  the build gave it. The name alone is not enough: a tree of the user called "Easy Text" was replaced by the
+  first version of the update.
+- Materials are referenced by the groups, not by name: the defaults of the material inputs and the material
+  sockets of nodes. A material that the user renamed arrives a second time under its old name. The update maps
+  such a copy onto the material of the file that held more than half of the places the old groups had for it,
+  empty places included; a name match is only the fallback. Without the majority a material that the user
+  picked on one panel node (a value, carried over later) became the default of every text when the bundled
+  one was gone. After an append the materials have no fake user: one that loses its last place would be gone
+  on the next save, so the update gives it a fake user and names it in the report. That is judged after the
+  values are back in their places: before, a material picked on the panel was reported as lost.
+- A frame's note text counts as a user of the text; an appended note has no fake user. Whether the user wrote
+  into a note cannot be seen from the text, so the build stamps every note with the digest of its wording
+  (`et_digest`). The update replaces a note whose wording matches its digest and keeps any other as a text.
+- F-curve paths of modifier inputs read `modifiers["Easy Text"].properties.inputs.Socket_7.value`, of a panel
+  value `nodes["Text Settings"].inputs[5].default_value`: both break when identifiers or the input order move.
+  The update does not rewrite them yet and stops instead (see Known limits in `CHANGELOG.md`). A path can name
+  the modifier or give its index (`modifiers["Easy Text"]`, `modifiers[0]`); both are matched. The check reads
+  every action of the file (`bpy.data.actions`), not the object's animation data: an action in an NLA strip,
+  inside a meta strip or without a user holds the same paths. A driver elsewhere can read an input through a
+  variable's `targets[].id` and `data_path`. `ActionSlot.users()` can be out of date in a script (it still
+  named the object after its NLA track was removed), so it only serves to leave out actions of other objects.
+- Reading an asset file with `libraries.load`, even only for its names, leaves an empty library entry in
+  `bpy.data.libraries`; the update and `ensure_group` remove the ones they caused.
+- `bpy.ops.wm.read_factory_settings` switches the add-ons of the profile off: a test script that needs the
+  installed add-on must not call it.
 
 ### Edge profiles (found while building .ET Profile, prototype branch claude/proto-profiles)
 

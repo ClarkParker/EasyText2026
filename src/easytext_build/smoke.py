@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import sys
 
-from . import paths
+from . import __version__, paths
+from .core import DIGEST_KEY, VERSION_KEY
 from .groups import registry
 
 
@@ -24,6 +26,11 @@ def main() -> int:
                 errors.append(f"{name}: undefined node {node.name!r}")
         if tree.asset_data is None and not name.startswith("."):
             errors.append(f"{name}: not marked as asset")
+        if tree.get(VERSION_KEY) != __version__:  # the add-on's update path reads it
+            errors.append(f"{name}: version stamp {tree.get(VERSION_KEY)!r}, expected {__version__!r}")
+    for text in bpy.data.texts:  # the update path tells an edited note by it
+        if text.get(DIGEST_KEY) != hashlib.sha256(text.as_string().encode("utf-8")).hexdigest():
+            errors.append(f"note {text.name!r}: the digest does not match its wording")
 
     mesh = bpy.data.meshes.new("smoke")
     obj = bpy.data.objects.new("smoke", mesh)
