@@ -22,7 +22,13 @@ overall); the owner does no git by hand; backups before touching anything on the
       main (lint, tests, build, smoke, verify: all pass) and fast-forwarded the docs commit `4c4ef41`. The
       card "local check (current rules)" is superseded by this work. Earlier local session left
       `O:/PlugIn-DEV/EasyText_v2.1_backup` and `dist/easytext_v3_demo_test.blend` (list, do not delete).
+- [ ] **3.0.6 in progress on the PC** (branch `claude/local-update-button-3.0.6`, 2c9d8bc, not merged): an Update
+      button for files made with an older version (`extension/easy_text/update.py`, `update_check.py`, a CI step).
+      The local session's own review found five blocking findings (renamed material replaced, a user's own tree
+      named "Easy Text" deleted, edited notes deleted, drivers and NLA strips not carried, wrong offers); it fixes
+      them before anything is installed. The cloud session merges only a green head.
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
+      Owner's rule: finish the whole state first, then one test round, tests kept to a minimum.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
       `docs/reference/research-round2/`.
 - [x] `claude/proto-layers` (material layer engine) merged into main, re-verified (smoke, verify, lint, tests);
@@ -68,6 +74,43 @@ overall); the owner does no git by hand; backups before touching anything on the
 - The work itself (style, font, levels, copies, materials, animation) lives in the painted Studio surface: big
   preview, big controls, complete.
 - Node-editor control panel stays the second full UI (v2.1 principle).
+
+## Owner's asks, ledger (2026-12-29: every wish from the chats, where it lives, status)
+
+Why: a point from the local chat ("DD", an autocorrect for "UI", the colour theme) was clarified there and never
+written down, so another session carried it as open. From now on this table is the record (rule in CLAUDE.md).
+
+| Ask (owner, chat, date) | Where it lives | Status |
+|---|---|---|
+| v3 for Blender 5.2 LTS, files stay 5.2, owner tests in 5.3 (cloud, 12-27) | CLAUDE.md, docs/03, docs/07 | done, 3.0.5 checked in 5.2.0 and 5.3.1 |
+| Mesh topology and UV map are the main reason (cloud) | verify.py, CI | done, checked on every build |
+| Two deliverables: node-only .blend and add-on with sidebar (cloud) | assets/, extension/, release v3.0.5 | done |
+| GUI like v2.1: group nodes as panels, frames, ASCII headings `-=\| … \|=-`, four line fields (cloud, 12-28) | et_easy_text.py, docs/05 | done |
+| UI colour theme (local chat, 12-28, the "DD" point): clarified with the local session | style.py: Blender's default theme greys, selection blue as the only accent; the v2.1 teal/red/purple palette retired | done; owner confirms the look in the test round |
+| Typography options; later font browser, filters, favourites (cloud) | docs/08 F1–F5, v3.3 | partly (font, spacing, text box, alignment done; rest planned) |
+| Easy animation with light and camera (cloud) | .ET Animation, ET Light Rig, camera orbit | done |
+| Everything English, human-readable names, everything in the repo (cloud) | CLAUDE.md | rule |
+| Research facts about 5.2 only (cloud) | CLAUDE.md, docs/03 | rule |
+| Cheap models for sub-work; sub-chats not on Fable; hand long chats over via the repo (cloud, 12-28) | docs/07 §8 | rule |
+| Finish everything first, then one test round, minimal tests (cloud, 12-28) | this file, "Now" | rule |
+| Owner does no git by hand; sessions pull and push; local → `claude/local-<topic>` (cloud, 12-28) | CLAUDE.md | rule |
+| Backups before touching anything in PlugIn-DEV; never overwrite the owner's .blend files (cloud, 12-28) | CLAUDE.md | rule |
+| Right-repository check before every commit or push (cloud, 12-28) | CLAUDE.md, docs/07 §5 | rule |
+| Version rule: last number +1 every build, same number in three places (local chat, 12-28) | CLAUDE.md | rule, followed since 3.0.1 |
+| Sidebar looks cheap: main settings in a window with graphics and previews, sidebar only deep config, big button on top (cloud, 12-28) | docs/08 §3b, this file "UI split" | decided, not built (v3.1b) |
+| Branding: own colours, frames, textures on the Studio surface (cloud, 12-28) | docs/08 §3b branding | decided, not built (v3.1b) |
+| Levels: stacked copies, inset/outset, depth, scale from centre, own profile/material/image; profile library and editor (cloud, 12-28) | docs/08 P4, this file | decided (pyclipper), not built (v3.1 Look) |
+| Material layers like Blender's slots, assign materials individually (cloud, 12-28) | `.ET Layers`, docs/08 L1–L5 | built in 3.0.5; layer UI (L2) open |
+| Research by buckets, repeat until 10 good hits; distribute to agents and chats (cloud, 12-28) | this file header, docs/08 §3c, docs/reference/research-round2 | done for round 2; rule |
+| A to-do list so nothing gets lost (cloud, 12-28) | this file | done |
+| Update check at Blender start from the GitHub zip, key stays on the PC (local chat, 12-28/29) | this file "Now" | not started (3.0.6 is the update of old files, a different thing) |
+| Dialogs and GUI helpers after the functions; a control interface closer to v2.1 last of all (local chat, 12-29) | this file "Now" | recorded, not started |
+| Neon sign for a later extension (local chat, 12-29) | docs/reference/neon-sign-generator.md | recorded, no version |
+| Known defects to fix: plate shading, euro sign, empty material slot, wide-bevel marks, slots not following a changed material (local chat, 12-29) | CHANGELOG Known limits, this file "Now" | open |
+| Local check of the earlier local work, rated ok or bad (cloud, 12-29) | docs/07 §1 cloud re-check, main 0567ccc | done, rated ok; review found no important issues |
+
+Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
+not recorded anywhere; the owner or the local session adds it here.
 
 ## Open decisions for the owner
 
