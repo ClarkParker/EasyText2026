@@ -108,9 +108,88 @@ Answer:
 - Done:
 - Open:
 
+### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
+
+For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).
+Files: `extension/easy_text/update.py`, `src/easytext_build/update_check.py`, the docs. No builder, no asset,
+no version number.
+
+Background: order 2 is merged as 3.0.12 and passes every check both sessions had. Because the code rewrites
+animation data in the user's file, the local session had it reviewed by a reader who had not seen it, and then
+ran every finding in Blender. Eight are confirmed, in 5.2.0 and 5.3.1, with `tools/carry_probe.py` (new in the
+repository; it runs with the bpy module too: `python tools/carry_probe.py -- . <old asset> out.json`, old asset
+= `git show v3.0.4:assets/easytext_v3.blend`). Each case ends with the update reporting success. Lines are
+those of `update.py` at 78b6594.
+
+A. A driver on a control-panel input whose index moved keeps its old index. Margin X on a panel made with
+   3.0.4: `nodes["Mesh Generation"].inputs[15].default_value` before, the same after, while Margin X is now
+   input 17; input 15 is the toggle of the Plate panel. Margin X stands still (0.5 at frame 80, driver
+   `frame / 100`), the report counts one path as rewritten. Cause: `_move_animation` looks the new path up by
+   `id(driver)` (line 566), and `source.drivers` gives new Python objects on every loop. `check_animation`
+   drives Depth only, whose index did not move.
+B. A driver variable that reads one component of a vector input of a modifier is skipped:
+   `modifiers["Easy Text"].properties.inputs.Socket_64.value[1]` (Offset in 3.0.4) fits neither pattern
+   (lines 268 and 269 end at `.value` and at the key), so it is neither carried nor a stop. After the update Offset is
+   `Socket_196` and `Socket_64` is "Layer 1 Offset": the follower reads another input (0.5 instead of 0.22).
+   The ID-property form with an index (`["Socket_64"][1]`) has the same gap. Before 3.0.12 this stopped the
+   update.
+C. A keyed menu input keeps its number, not its option. Easing keyed on "Ease In" (3.0.4) reads "Sine" after
+   the update; the same value without a keyframe becomes "Quad" (`RENAMED_OPTIONS`). Menu inputs can be keyed
+   (`keyframe_insert` returns True in 5.2.0).
+D. An action slot shared with a text that is not updated. Two texts share one action and slot, one on `ET
+   Text Mesh`, one on the copy `ET Text Mesh.001` (left as it is by design). The F-curve of Margin X is
+   rewritten from `Socket_37` to `Socket_39`; on the copy `Socket_39` is Plate Width. The copy's Margin X
+   stands still (0.6 at frames 1 and 20, was 0.1 and 0.6) and its Plate Width moves instead. `_note` (line
+   472) looks at the texts being updated only.
+E. Keyed influence of an NLA strip on the control panel is lost: the strip's F-curve has two points before and
+   one after (`use_animated_influence` is copied, the curve is not). Size at frame 5: 1.0131 before, 1.0947
+   after. Strip time (`use_animated_time`) is copied the same way.
+F. `use_nla` of the panel's animation data is not carried: off before, on after. Size at frame 1: 2.0 before
+   (the NLA did nothing), 1.0 after.
+G. A solo track loses its solo: `[True, False]` before, `[False, False]` after (the flags are set track by
+   track, line 557).
+H. Two strips on one track that meet at a fractional frame (1 to 20.5, 20.5 to 40) raise `RuntimeError: Unable
+   to add strip (the track does not have any space ...)` in `_move_animation` (line 560, the start is cut to
+   an integer). That is after the groups were replaced: the text is on the new panel, the `.old` groups are
+   in the file, one of two strips is moved. The operator reports it and asks for Undo (ops.py line 440).
+
+Seen in the code by the reviewer, not run in Blender: a linked action is rewritten as any other (line 387);
+a path typed with a node index (`nodes[0].inputs[5]`) is not recognised and its target moves to the new panel
+with the old index (lines 271, 419, 533); a user's tree that contains the panel and also has a driver reading
+it counts as moving, so the stop for "still uses the old control panel" is skipped (lines 448 to 452); a load
+that fails partway restores the names but leaves the data already appended (lines 674 to 677); tweak mode on
+the panel's animation data is neither carried nor checked; in `update_check` the meta-strip stop is only
+printed as skipped when the strip cannot be built (line 717).
+
+What has to hold, your choice how: for every case A to H the update either carries the animation so that
+the same input moves the same way (values at three frames before and after, as `check_animation` does), or it
+stops before anything is changed and names what stops it. Never a success message over animation that now
+addresses another input, and no error after the groups were replaced. The local session's view, not a ruling:
+A and B can be carried; C, D and the tweak mode are stops; E to G can be carried or stopped; for H everything
+that can refuse (strip placement) is checked or made before the first change, or placed without rounding.
+The points seen in the code only: check each, fix it or say why it is none.
+
+Done means: each of A to H has a case in `update_check` that fails on 78b6594 (quote the failing line) and
+passes after; `tools/carry_probe.py` ends with "[carry] OK" for the cases you carry, and its wording is yours
+to change for the cases that become stops; ruff, pytest, `update_check` with v3.0.4 to v3.0.6 and
+`addon_check` pass headless with bpy 5.2.0; changelog lines stand in the answer. Until this is merged, 3.0.12
+is not released.
+
+Answer:
+
+- Taken by:
+- Done:
+- Open:
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-29, `claude/local-carry-probe`: no code of the add-on and no asset changes. New `tools/carry_probe.py`
+  (eight cases for the carry-over of keyframes and drivers, order 10; it fails on purpose until that order is
+  merged and is no CI step), order 10 in this file, known limits of 3.0.12 in `CHANGELOG.md`, the ledger.
+  Checks: ruff clean, pytest 4 passed; the probe in Blender 5.2.0 and 5.3.1 against the 3.0.4 asset: A to H
+  wrong; against the 3.0.11 asset: A to D ok (nothing moved), E to H wrong.
 
 - 2026-12-29, `claude/local-cloud-orders-3.0.12`: the cloud session's orders 7 (`claude/cloud-plate-underside`,
   926d670), 2 (`claude/cloud-update-keyframes`, cfaaf84) and 8 (`claude/cloud-selector-smooth`, 6d38eb1) as

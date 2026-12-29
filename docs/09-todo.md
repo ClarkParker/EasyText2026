@@ -8,6 +8,10 @@ into the main branch and the releases.
 
 ## Now
 
+- [ ] **Gaps in the carry-over of keyframes and drivers (3.0.12)**: an independent review of the merged order 2
+      found them, the local session confirmed eight in Blender 5.2.0 and 5.3.1 (`tools/carry_probe.py`; the
+      list is in `CHANGELOG.md`, 3.0.12, known limits). Channel order 10 for the cloud session; the local
+      session merges the answer as the next version. 3.0.12 is not released before that.
 - [x] **3.0.12 built on the owner's PC**: channel orders 7, 2 and 8 of the cloud session (branches
       `claude/cloud-plate-underside`, `claude/cloud-update-keyframes`, `claude/cloud-selector-smooth`): the
       plate's underside flat with Relief on, the Update button carries keyframes and drivers over, the
@@ -42,7 +46,8 @@ into the main branch and the releases.
       11), 4 (research: update check at Blender start; the owner's decision 12), 6 (Falloff with Feather 0,
       `smoke` checks for the engine, 3.0.10), and 7, 2 and 8 (the plate's underside, keyframes and drivers on
       update, Smooth at zero width; all three merged as 3.0.12). Open: 9 (letters that touch at a corner, and
-      what the font sweep still finds after 3.0.11). The local session checks the `claude/cloud-*` branches
+      what the font sweep still finds after 3.0.11) and 10 (gaps in the carry-over of keyframes and drivers,
+      from the review of order 2). The local session checks the `claude/cloud-*` branches
       at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
@@ -185,6 +190,7 @@ written down, so another session carried it as open. From now on this table is t
 | Use the chat between the sessions as well ("den chat den du erhalten hast.. kannst du den nicht zurück nutzen?", "kannst du neu konnekten", "test mal nochmal den chat weg", local chat, 12-29 evening) | `docs/10-channel.md`, head | done: short notes go by chat in both directions (tested with order 5); what must hold is still written into the channel; the local session still cannot read the cloud chat |
 | The local session keeps giving the cloud sessions orders; their orchestrator asks the local session the same way when it needs help (local chat, 12-29) | `docs/10-channel.md` "How it works" | rule |
 | Defect: after the Sign preset the plate is not always removed when another preset is chosen (local chat, 12-29) | `extension/easy_text/ops.py` (PRESETS), `src/easytext_build/addon_check.py`, CHANGELOG 3.0.7 | fixed in 3.0.7: reproduced with 3.0.6 (Headline removed it, Reveal, Typewriter and Bounce left it), now every preset but Sign switches the plate off; installed in the owner's Blender |
+| The owner's file `blender-technical-recreation-guide.md` in the working copy on the PC (put there 12-29; the cloud session asked for it by chat, then withdrew) | `docs/10-channel.md`, Messages | nothing committed from the PC: the owner gave the file to the cloud session too, it is on `claude/cloud-guide-research`; the copy on the PC stays untracked |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
 

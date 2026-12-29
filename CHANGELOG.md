@@ -33,6 +33,17 @@ Known limits
 
 - Letters that touch at a corner ("www" in the built-in font) and hairline spots under a wide bevel, as in
   3.0.11 (channel order 9). The euro sign of the built-in font with Fill Rule Even-Odd, as before.
+- The carry-over of keyframes and drivers has gaps, found by a review after the merge and confirmed in Blender
+  5.2.0 and 5.3.1 (`tools/carry_probe.py`, channel order 10). In each of them the update reports success:
+  a driver on a control-panel input whose position moved since the file's version then drives another input
+  (Margin X of a 3.0.4 file: the Plate toggle); a driver that reads one component of a vector input of a
+  modifier is not carried; a keyed menu input keeps its number, not its option (Easing "Ease In" becomes
+  "Sine"); an action shared with a text on a numbered copy of the groups is rewritten for both; on the control
+  panel's own NLA, keyed strip influence, the NLA's on/off switch and a solo track are not carried, and two
+  strips that meet at a fractional frame stop the update halfway (Undo brings the file back). Not affected:
+  keyframes on inputs of the modifier or the control panel and drivers on modifier inputs, which is what the
+  checks cover; a file whose version has the same inputs as the installed one (3.0.11 to 3.0.12) for the
+  first four.
 
 ## 3.0.11 - 2026-12-29
 
