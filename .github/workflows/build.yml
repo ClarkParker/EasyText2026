@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+# Read-only by default; only the release job below asks for more.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -66,7 +70,7 @@ jobs:
       - name: Release notes from the changelog
         run: |
           awk -v v="${GITHUB_REF_NAME#v}" '/^## / { on = ($2 == v); next } on' CHANGELOG.md > notes.md
-          test -s notes.md
+          grep -q '[^[:space:]]' notes.md
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}

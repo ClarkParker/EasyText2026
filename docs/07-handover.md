@@ -24,6 +24,12 @@ the plate's smooth shading near the rim, the euro sign of the built-in font (bot
 and that a file made with an older version keeps its old node groups: the add-on reuses groups of the same
 name, so a new version reaches an existing file only by replacing the groups in it.
 
+A review of the release commit left four points for 3.0.5 (they change the add-on, so not under the number
+3.0.4): `rigs._value_holder` falls back to a node socket on any tree, it should do so only on the `Easy Text`
+panel; a panel toggle that is wired leaves its sidebar section without a title (`ui._draw_items`); the material
+slots of a new text are a snapshot and do not follow a changed material input; `tools/blender_run.py` prints
+a failed module but still ends with exit code 0.
+
 Merging `claude/local-release-3.0.4` into `claude/lucid-babbage-9b3k4k` is not a text merge. Main got
 `.ET Profile` and `.ET Layers` after `fa55edb`, and both sides rebuilt the bevel:
 
