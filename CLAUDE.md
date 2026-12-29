@@ -16,6 +16,18 @@
   also names the zip), `pyproject.toml` (`version`) and `src/easytext_build/__init__.py` (`__version__`).
 - Test copies for the owner carry the number in their file name, for example `dist/easytext_v3.0.1_demo.blend`.
 
+## Where every session starts
+
+This file is read by every Claude Code session on this repository, wherever it runs. The plan itself lives in
+the repository, not in chat: a card or message only has to say which part to do.
+
+- **Local session on the owner's PC** (Windows, drive `O:`, folder `PlugIn-DEV`, Blender 5.3 open): do the live
+  check in `docs/07-handover.md` §5, step by step, and push the results to `claude/local-<topic>`.
+- **Cloud session** (Linux container, `/home/user`, no `PlugIn-DEV`): it cannot reach Blender or the PC's files;
+  it does not clone or guess there. It merges `claude/local-*` branches into `claude/lucid-babbage-9b3k4k`,
+  rebuilds and re-verifies (`docs/07-handover.md` §6).
+- Expectations per test step: `docs/06-test-guide.md`. Pitfalls already met: `docs/07-handover.md` §7.
+
 ## On the owner's computer (local sessions, Remote Control)
 
 - Before deleting or changing any file outside this repository's tracked files (the owner's own .blend files,
@@ -28,4 +40,12 @@
   Blender Lab, port 9876 on that computer; setup in docs/07-handover.md). Read-only inspection first (addon
   status, scene info, pictures); ask before opening another file or changing the scene when unsaved work may
   be lost. The owner tests in Blender 5.3: never save their 5.2 files in place from 5.3.
-- Do not commit or push from the owner's computer without saying so.
+- **Right repository check before any commit or push**: `git remote -v` must show
+  `github.com/ClarkParker/EasyText2026` (origin) and `git branch --show-current` the intended branch. If the
+  working copy points elsewhere (another remote, a fork, a copy an earlier session made), stop, do not push, and
+  report the remote URL and path to the owner. Never run `git remote set-url`, never push to another repository.
+- The owner does no git by hand. A local session therefore keeps the repository in sync itself: `git pull`
+  on the working branch when it starts and before it builds; commit its results as it goes; at the end of every
+  piece of work push to its own branch `claude/local-<topic>` (never force-push, never rewrite the main branch)
+  and say in one line what was pushed. The cloud session merges local branches into
+  `claude/lucid-babbage-9b3k4k`, rebuilds and re-verifies; afterwards the local session pulls again.

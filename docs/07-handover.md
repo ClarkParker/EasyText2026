@@ -8,7 +8,7 @@ copy) and the local tooling below.
 
 | Deliverable | Where | Verified how |
 |---|---|---|
-| Node asset library (13 groups: ET Text Mesh, Easy Text control panel, ET Light Rig, 10 internal) | `assets/easytext_v3.blend` | build, smoke, verify (manifold, no doubles, quads, UV band) |
+| Node asset library (15 groups: ET Text Mesh, Easy Text control panel, ET Light Rig, 12 internal) | `assets/easytext_v3.blend` | build, smoke, verify (manifold, no doubles, quads, UV band) |
 | Demo scene: text on a plate, per-letter animation, camera orbit, light rig, workspace "Easy Text" | `assets/easytext_v3_demo.blend` | real Blender 5.2.0 window on a virtual display, screenshots in `docs/screenshots/` |
 | Add-on with sidebar tab "Easy Text" | `extension/easy_text/`, zip via `python -m easytext_build.package` (CI artifact `easy_text-addon`) | installed into an empty 5.2.0 config with `extension install-file`, operators run, sidebar drawn |
 | Docs | `docs/01…06`, `docs/reference/`, `README.md`, `CLAUDE.md` | |
@@ -16,39 +16,33 @@ copy) and the local tooling below.
 Open items: the owner's own test round (`docs/06-test-guide.md`), kerning/shaping (v3.1), feedback-driven UI
 tweaks.
 
-State 3.0.4 (2026-12-29): branch `claude/local-release-3.0.4` (cut from `fa55edb`), tag `v3.0.4`, released
-by CI from the tag (`CHANGELOG.md`; docs/03, "Releases"). The bevel no longer folds at sharp corners
-(`et_bevel_limit`), and the plate rim is clean with Relief on (grid top). Tested in 5.2.0 and 5.3.1 with
-identical numbers; protocols and pictures stay on the owner's PC in `dist/test-3.0.4/`. Found and left open:
-the plate's smooth shading near the rim, the euro sign of the built-in font (both in docs/06, Known limits),
-and that a file made with an older version keeps its old node groups: the add-on reuses groups of the same
-name, so a new version reaches an existing file only by replacing the groups in it.
+State 3.0.4 (2026-12-29): tag `v3.0.4`, released by CI from the tag (`CHANGELOG.md`; docs/03, "Releases");
+branch `claude/local-release-3.0.4`. The bevel no longer folds at sharp corners (`et_bevel_limit`), and the
+plate rim is clean with Relief on (grid top).
 
-A review of the release commit left four points for 3.0.5 (they change the add-on, so not under the number
-3.0.4): `rigs._value_holder` falls back to a node socket on any tree, it should do so only on the `Easy Text`
-panel; a panel toggle that is wired leaves its sidebar section without a title (`ui._draw_items`); the material
-slots of a new text are a snapshot and do not follow a changed material input; `tools/blender_run.py` prints
-a failed module but still ends with exit code 0.
+State 3.0.5 (2026-12-29): the released line and main (`.ET Profile`, `.ET Layers`) merged on the owner's PC,
+built with 5.2.0, checked in 5.2.0 and 5.3.1 with the same results; protocols and test scripts stay on the PC
+in `dist/test-3.0.5/`. Not tagged or released: that is the owner's call.
 
-Merging `claude/local-release-3.0.4` into `claude/lucid-babbage-9b3k4k` is not a text merge. Main got
-`.ET Profile` and `.ET Layers` after `fa55edb`, and both sides rebuilt the bevel:
+- `.ET Bevel`: main's two passes (front loop, back loop with the mirrored profile) and profile inputs; each
+  edge end takes the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a
+  twentieth of the radius).
+- `.ET Text UV` and `verify.py` measure positions in that width and keep V in units of the radius (docs/03,
+  "Edge profiles", last point). The limited corners are checked like all others.
+- Fold scan, every character alone: the counts of 3.0.4 hold for all six profile presets, front and back
+  (1 of 102 at Bevel Width 0.01, 4 at 0.02). Plate check, add-on, sidebar, rigs and export as in 3.0.4; edge
+  profiles (also a custom curve) and a layer work through the add-on on both kinds of text.
+- Of the four review points of 3.0.4 three are fixed: `rigs._value_holder` falls back to a node socket only
+  on the `Easy Text` panel, a wired panel toggle leaves the title in the sidebar, `tools/blender_run.py` ends
+  with exit code 1 on a failed module. Open: the material slots of a new text are a snapshot (docs/06, Known
+  limits); following a changed material needs a handler or a button, and neither is built without the owner's
+  word.
+- The owner allowed this merge to go from the PC straight to `claude/lucid-babbage-9b3k4k` (go-ahead in
+  chat, 2026-12-29). The rule for local sessions in `CLAUDE.md` is unchanged.
 
-- `et_bevel.py`. Here: one Mesh Bevel whose four end offsets differ per edge end,
-  `max(min(r, et_bevel_limit at that vertex), 0.05 * r)` (Start offsets from Vertex Index 1, End offsets from
-  Vertex Index 2). Main: two Mesh Bevel nodes (front loop, back ring) with the profile curve, all four end
-  offsets set to the one width `r_clamped`. Wanted: main's two passes and profile inputs, with the end offsets
-  of both nodes taken from the limit as here. `et_outline.py` and `et_solid.py` (limit computed and carried to
-  the mesh) and `et_plate.py` changed only here.
-- `et_uv.py` (main) takes band V from one radius for the whole mesh (`r * length`). With the limit the width
-  differs from corner to corner, so V needs the width that was applied there.
-- `verify.py` (main), `check_profile`: expects the ring levels `k / SEGMENTS` exactly and band V equal to the
-  arc length at `RADIUS`, with 5 % of the corners allowed off the profile. Where the limit narrows the bevel,
-  these checks must measure against the applied width.
-- `et_easy_text.py`, `et_mesh_generation.py`: here layout, labels, colours (`style.py`) and material slots;
-  main added Profile Type, Profile Curve and the layer inputs. `CLAUDE.md`: keep main's session rules and the
-  "Versions" section of this branch.
-- Generated files (`assets/*.blend`, `assets/snapshots/*.json`, `docs/screenshots/*.png`): take either side,
-  then rebuild. The merged state is a new version (3.0.5); main still carries 3.0.0 in the manifest.
+Still open from 3.0.4: the plate's smooth shading near the rim, the euro sign of the built-in font (both in
+docs/06, Known limits), and that a file made with an older version keeps its old node groups: the add-on reuses
+groups of the same name, so a new version reaches an existing file only by replacing the groups in it.
 
 ## 2. Local setup on the PC
 
@@ -98,13 +92,86 @@ owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner sav
 ## 4. Rules on the owner's computer
 
 See `CLAUDE.md`: back up before changing or deleting anything outside the tracked files (copy to
-`<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy, no
-commit or push without saying so. Repository in English, chat in German.
+`<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy.
+The owner does no git by hand: pull when you start, commit as you go, push your results to your own branch
+`claude/local-<topic>` and say so in one line; the cloud session merges and re-verifies, then you pull again.
+Repository in English, chat in German.
 
-## 5. First things to do live
+## 5. Live check on the PC (a local session does this, step by step)
 
-1. `get_addon_status`, `get_scene_info` through the bridge; stop and say so if port 9876 does not answer.
-2. Open `assets/easytext_v3_demo.blend` (ask first if other work is open), run the logic of `tools/report.py`,
-   `look` at frames 1 and 30 (material and rendered).
-3. Install `dist/easy_text-<version>.zip` if the add-on is not enabled; Create Text, presets, rigs.
-4. Report in German, short, with pictures; collect the owner's findings against `docs/06-test-guide.md`.
+The card or chat message that starts a local session only needs to say "do the live check"; the steps are here.
+Chat in German, repository in English.
+
+0. **Working copy.** Before anything is committed or pushed anywhere: `git remote -v` must show
+   `github.com/ClarkParker/EasyText2026`; if not, stop and report the remote and path (see CLAUDE.md).
+   Look in `PlugIn-DEV` (drive `O:`) and its parent for an existing clone (`pyproject.toml`,
+   `src/easytext_build`, `extension/easy_text`). List what is there (clone, backups, extra files, uncommitted
+   changes) without deleting anything; older Easy Text material (v2.1 .blend files, earlier clones) is listed,
+   not touched. Reuse the clone: `git fetch origin`, back up or stash local changes with a note, check out
+   `claude/lucid-babbage-9b3k4k`, `git pull`. Clone only if nothing exists:
+   `git clone https://github.com/ClarkParker/EasyText2026 -b claude/lucid-babbage-9b3k4k O:/PlugIn-DEV/EasyText2026`.
+1. **Bridge.** Set up §3 if needed (`uv`, the `blender_mcp` clone with `uv sync`, "Allow Online Access", add-on
+   *MCP* by Blender Lab showing "Server is running"). Then addon status and scene info (settings, modifiers,
+   materials). If port 9876 does not answer, say exactly that and stop; do not guess.
+2. **Which file is open?** If it is not `assets/easytext_v3_demo.blend` from the working copy, ask before opening
+   anything (unsaved work). Note the real Blender version; from 5.3 never save the 5.2 files in place.
+3. **Report.** Run the logic of `tools/report.py` through the bridge and relay it: Blender version, workspace,
+   add-on state, node groups, undefined nodes, modifier warnings, evaluated mesh counts and attributes, material
+   slots, light rig instances, camera constraints, fonts.
+4. **Pictures.** Camera view, material shading and then rendered (max 512 px), at frames 1 and 30: letters arrive
+   one after the other on a rounded plate, lit by the three rig lights; the plate stays still. Compare with
+   `docs/screenshots/workspace.png`. Pictures worth keeping go to `docs/screenshots/local/` (viewport render
+   written to PNG through bpy).
+5. **Add-on.** Is `easy_text` enabled (a module like `bl_ext.user_default.easy_text` in
+   `bpy.context.preferences.addons`)? If not: install `dist/easy_text-<version>.zip` via Preferences → Get Extensions →
+   Install from Disk (build it with `python -m easytext_build.package` if `dist/` is missing; needs the bpy wheel,
+   see README "Building"). If enabled, in a new scene or after asking: `bpy.ops.easytext.create_text()`, presets
+   SIGN and REVEAL via `bpy.ops.easytext.preset(preset=...)`, light rig and camera orbit, picture.
+6. **Mesh quality.** `python -m easytext_build.verify` in the working copy if the bpy wheel is installed; otherwise
+   the same checks through the bridge on the evaluated mesh: every edge in two faces, no duplicate vertices, quads
+   in face groups 0 and 3, UVMap on corners, cap UVs inside 0..1.
+7. **Push.** Commit what is worth keeping (report text, pictures under `docs/screenshots/local/`, small fixes;
+   never the owner's .blend files, never `dist/`) and push to `claude/local-<topic>`, e.g.
+   `git push -u origin claude/local-check-pc`. Never push to or rewrite `claude/lucid-babbage-9b3k4k`. Say in one
+   line what was pushed.
+8. **Report** in German, short, pictures inline: what works, what does not, what was found in the local folder.
+   Expectations per step: `docs/06-test-guide.md`.
+
+## 6. Cloud session: merging local work
+
+A cloud session (Linux container, `/home/user`, no `PlugIn-DEV`) cannot reach Blender or the PC's files, however
+the card is worded. It does not clone there, does not start the bridge, and does not stand in for the live check
+with guesses; it says so in one line and does its own job: `git fetch origin`, merge each `claude/local-*` branch
+into `claude/lucid-babbage-9b3k4k`, rebuild (`python -m easytext_build.build`), `smoke`, `verify`, keep the
+snapshots, push, and say what was merged. The local session then pulls again.
+
+## 7. Pitfalls seen so far
+
+- Two different MCP add-ons share port 9876: the official *MCP* by Blender Lab (what the owner has; bridge
+  `uv ... run blender-mcp` from `.mcp.json`) and the community *MCP for Blender* (`uvx mcp-for-blender`). They do
+  not talk to each other. Any instruction that names the community one is outdated; only the official one applies.
+- A card started in the cloud cannot do the live check. Start it "on my machine" in the Claude app.
+- Blender 5.3 writes files that 5.2 cannot open: keep the 5.2 copies, save test files under new names.
+- The PC's tool shells cannot ask for a GitHub sign-in (`GCM_INTERACTIVE=never`). The first push of a machine
+  must run in a terminal the owner sees: Git Credential Manager opens its window, the owner signs in, and later
+  pushes work from the tool shell.
+- PowerShell strips the double quotes of inline Python handed to an exe (`python -c $code`). The version bump of
+  3.0.5 failed that way and one build ran under the old number. Put such a script in a file or a Bash heredoc
+  and read the three version lines back before building.
+- 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
+  with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
+  not delete them.
+
+## 8. Starting a fresh session (any kind) without losing anything
+
+Chats get long; nothing of value lives in them. A new session on `claude/lucid-babbage-9b3k4k` is up to speed
+after reading, in this order: `CLAUDE.md` (rules), `docs/09-todo.md` (what is open, decided, done),
+`docs/08-concept-upgrades.md` (the plan and the research picks), `docs/03-development.md` (5.2 pitfalls),
+and this file (local setup and live check). Research raw material is under `docs/reference/`, helper scripts
+under `tools/`, the build under `src/easytext_build/` (README "Building" for the bpy wheel and the real Blender
+under Xvfb). Before closing a session: push, update `docs/09-todo.md`, and note in-flight branches there.
+
+Model choice for helper sessions (owner's rule, 2026-12-28): research and collection on the cheapest tier
+(Sonnet); building from a complete brief on Sonnet first, Opus if it fails twice; judging, merging and
+re-verifying in the steering session. Prototype sessions must get the model set explicitly at creation, they
+inherit the steering session's model otherwise.

@@ -88,6 +88,24 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   bevel shade across the whole top under glossy light. With Relief on the same shows only in the band, uneven
   in the corners. A support loop just inside the rim would confine it in both cases.
 
+### Layers (found while prototyping .ET Layers, branch claude/proto-layers)
+
+- A menu socket of the group interface may feed only one Menu Switch: linked to a second one, the socket's items
+  become empty (a conflict between two enum definitions). So `.ET Layers` turns the rule menu into an integer with
+  one Menu Switch and makes the per-rule choices with Index Switch nodes (`core.index_switch`), one for the element
+  index (letter, word or line) and one for the result (every letter, Nth, range, random).
+- Point attributes read in the face context of Set Material or Store Named Attribute are averaged per face by
+  Blender; for `et_char_index`, `et_word_index` and `et_line_index` that is exact because every face of a glyph
+  shares one index (checked: no face with mixed indices in the test texts). No Sample Index needed.
+- The plate has `et_char_index` -1 but no word or line index of its own, so after the join it reads 0 for those.
+  Decided: the rule applies to letters only; plate faces are painted whenever the slot's Plate checkbox is on
+  (`is_plate OR picked`).
+- Integer Math (`FunctionNodeIntegerMath`, inputs `Value`/`Value_001`, FLOORED_MODULO) keeps the modulo exact and
+  negative-safe; Compare with data type INT takes plain `A`/`B`.
+- Eight Set Material + Store Named Attribute stages cost nothing measurable on a text mesh (3.5k faces: 33 ms with
+  all eight layers on vs 30 ms off, headless 5.2.0). The interface is the cost: ET Text Mesh grows to 178 inputs in
+  27 panels, all still visible in the modifier (hiding comes with the layer UI, L2).
+
 ### Rigs (found while building ET Light Rig and the camera orbit)
 
 - Geometry Nodes instances of Light objects (Object Info with As Instance → Instance on Points) render as lights:
@@ -124,6 +142,47 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   ET Text Mesh from the bundled file.
 - Appending a node group with `bpy.data.libraries.load(path, link=False)` brings its sub-groups, materials and
   fonts along; the add-on appends on first use and sets a fake user.
+
+### Edge profiles (found while building .ET Profile, prototype branch claude/proto-profiles)
+
+Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `verify.py` rely on every point.
+
+- **Mesh Bevel Profile input:** an empty geometry leaves the Shape behaviour untouched; a curve replaces Shape. The
+  curve lives in the unit square and runs from (0, 1) to (1, 0): a straight line is a chamfer, a quarter circle
+  about (0, 0) the convex round, about (1, 1) the cove. Blender snaps the two ends but does not normalise the
+  interior, so `.ET Profile` scales custom curves to the unit square itself.
+- **Placement:** profile point (x, y) lands at the inner point plus r (x along the cap normal, y along the wall
+  normal). The profile therefore starts on the wall (0, 1) and ends on the cap (1, 0); a vertex's distance to the
+  cap is r (1 - x), to the wall r (1 - y). The direction is taken from the geometry, the point order is irrelevant.
+- **Sampling:** the curve is resampled evenly by length to Segments + 1 points. Corners of a step profile stay sharp
+  only when Segments is a multiple of the step count (Step: 4, Double Step: 8); `.ET Profile` rounds Segments up.
+- **Front and back loops run in opposite directions,** so an asymmetric profile (Ogee, Custom) comes out mirrored
+  on the back cap when one Mesh Bevel does both loops. `.ET Bevel` bevels the front loop (Face Set Boundaries of the
+  front faces) with the profile and the back loop with the mirrored profile (positions swapped, curve reversed).
+- **One Menu Switch per menu socket:** a second Menu Switch linked to the same group menu input invalidates every
+  link to it (`is_valid` False, empty enum items). `.ET Profile` selects the curve with a single Menu Switch and
+  carries per-preset facts (length, segment multiple, flags) as a point attribute on each curve, read back after the
+  switch with Attribute Statistic.
+- **Bound Box pads curves by their point radius** (1.0 on curve objects): set the radius to 0 before measuring.
+- **Band V at outline corners:** `.ET Text UV` locates a bevel vertex by its distance to the cap plane and, where
+  the profile runs parallel to the wall axis (the treads of Step and Double Step, the inflection of the Ogee), by
+  its distance to the wall *plane* of the un-bevelled solid: the nearest wall point from Geometry Proximity,
+  projected onto the wall normal from Sample Nearest Surface. The plain distance to the finite wall face is too
+  long at concave outline corners (the perpendicular foot lies beyond the face). At sharp convex corners Mesh Bevel
+  clamps the offset, so a few ring vertices sit closer to the walls than the profile says; their band V follows
+  their actual position along the profile. Vertices of the patches Mesh Bevel builds at outline corners lie between
+  the ring levels and get a nearest-point V. `verify.py` counts both kinds and requires band V to be exact on every
+  other bevel corner.
+- **Narrowed bevel (3.0.5):** where `.ET Bevel` narrows the bevel (`et_bevel_limit`), the ring vertices sit at the
+  profile's cap and wall distances times the width of that vertex, not times r. Measured on 5.2.0, default text,
+  Bevel Width 0.02, Chamfer and Step: all 5030 vertices lie on a ring level in units of their own width, 4618 in
+  units of r; Mesh Bevel copies `et_bevel_limit` to the vertices it creates. `.ET Text UV` and `verify.py`
+  therefore measure positions in that width (`corner_width` in `et_bevel.py`), keep V in units of r and spread
+  the wall between the two bevels over the same V range everywhere, so the band stays a rectangle. `verify.py`
+  checks those corners like all others: per profile no corner in patches, 44 to 92 of 16096 at clamped corners
+  (172 to 300 before, with one radius for the whole mesh), 1664 on a narrowed bevel.
+- **nodebpy layout** aborts on `.ET Text UV` with an assertion in its stack contraction although the tree is
+  acyclic; `GroupBuilder._arrange` falls back to the block layout for that tree.
 
 ### Demo file: window layout and screenshots
 

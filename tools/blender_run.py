@@ -8,8 +8,9 @@ Blender 5.2 LTS brings Python 3.13 and bpy; only nodebpy is missing. Install it 
     blender --factory-startup -p 60 60 1920 1080 --python tools/blender_run.py -- demo_ui   (needs a window)
     blender -b --factory-startup --python tools/blender_run.py -- package
 
-Every module's exit code is printed. A build without nodebpy would silently use the simple fallback layout
-inside the pipeline groups, so its absence is reported before anything runs.
+Every module's exit code is printed, and Blender ends with exit code 1 if one of them failed. A build without
+nodebpy would silently use the simple fallback layout inside the pipeline groups, so its absence is reported
+before anything runs.
 """
 
 import importlib
@@ -31,6 +32,7 @@ try:
 except ImportError as exc:
     print(f"[run] nodebpy NOT available ({exc}): the pipeline groups get the fallback layout")
 
+failed = []
 for name in modules:
     try:
         code = importlib.import_module(f"easytext_build.{name}").main()
@@ -40,3 +42,9 @@ for name in modules:
         traceback.print_exc()
         code = "FAILED"
     print(f"[run] {name}: exit {code}")
+    if code not in (0, None):
+        failed.append(name)
+
+if failed:  # only then: a module that opens a window (demo_ui) keeps running after this script
+    print(f"[run] FAILED: {', '.join(failed)}")
+    sys.exit(1)

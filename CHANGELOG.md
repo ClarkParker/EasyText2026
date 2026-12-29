@@ -3,6 +3,37 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.5 - 2026-12-29
+
+The main line and the released line in one version. Built with Blender 5.2.0 LTS, checked in 5.2.0 and 5.3.1.
+
+Added
+
+- Edge profiles for the bevel: Profile Type with Round, Chamfer, Cove, Ogee, Step, Double Step and Custom
+  (a curve object as Profile Curve). The UV band follows the profile.
+- Layers: eight material layers, each with a material, the faces it paints (front, back, side, bevel, plate)
+  and a rule for the letters (every letter; every Nth letter, word or line; a letter or word range; random).
+
+Changed
+
+- The bevel limit of 3.0.4 works with every edge profile and on both bevels, front and back. The fold counts
+  of 3.0.4 hold for all six presets: 1 of 102 characters at Bevel Width 0.01, 4 at 0.02.
+- The UV band is exact where the bevel is narrowed: every ring of the bevel is one V line along the contour.
+
+Fixed
+
+- A sidebar section whose switch is fed by a node wire keeps its title.
+- Setting an unknown input on a text raises an error instead of writing into the nodes of another tree.
+- `tools/blender_run.py` ends with exit code 1 when a module failed.
+
+Known limits
+
+- As in 3.0.4: marks at very wide bevels, the euro sign, the plate's shading, the empty material slot, and old
+  files keep their old node groups.
+- The material slots of a text object are filled when the text is made. A material changed later reaches the
+  evaluated mesh, but the object's slot list still shows the first one.
+- Layers: the eight slots show as plain inputs (no layer editor yet); the letter count includes spaces.
+
 ## 3.0.4 - 2026-12-29
 
 First published release. Built with Blender 5.2.0 LTS, checked in 5.2.0 and 5.3.1.

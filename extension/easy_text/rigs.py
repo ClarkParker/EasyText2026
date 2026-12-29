@@ -17,6 +17,7 @@ from mathutils import Vector
 __all__ = (
     "LIGHTS",
     "LIGHT_RIG_GROUP",
+    "PANEL_GROUP",
     "SOCKET_MAP_KEY",
     "set_modifier_input",
     "get_modifier_input",
@@ -36,6 +37,7 @@ LIGHTS = {  # name: (type, energy, size)
     "Rim": ("AREA", 300.0, 2.0),
 }
 LIGHT_RIG_GROUP = "ET Light Rig"
+PANEL_GROUP = "Easy Text"  # the control panel: its values sit on its group nodes, not on the modifier
 SOURCES_COLLECTION = "Easy Text Light Sources"
 
 
@@ -73,10 +75,13 @@ def panel_socket(tree: bpy.types.NodeTree, name: str) -> bpy.types.NodeSocket:
 
 
 def _value_holder(mod: bpy.types.Modifier, name: str):
-    """Where the value of input `name` lives: the modifier's input slot, or the node socket of a control panel."""
+    """Where the value of input `name` lives: the modifier's input slot or, on the control panel only, the node
+    socket of the panel. Any other tree raises KeyError for an unknown name instead of writing into its nodes."""
     try:
         return input_slot(mod, name), "value"
     except KeyError:
+        if mod.node_group.name != PANEL_GROUP:
+            raise
         return panel_socket(mod.node_group, name), "default_value"
 
 

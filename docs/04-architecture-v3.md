@@ -14,7 +14,8 @@ Join lines (.ET Lines Join) → String to Curves → store instance index → Re
 → store contour length (et_u), loop length (et_loop_len) and the widest bevel per point (et_bevel_limit)
 → Fill Curve (Mode/Fill Rule) → normals to +Z → Front Material → fetch attributes via Sample Nearest
 → back side (Flip) + Extrude (Faces) → Join → Merge by Distance   [et_face_group: 0 side, 1 front, 2 back, 3 bevel]
-→ Mesh Bevel on face-group boundary edges (offset per edge end = min(radius, et_bevel_limit)) → new faces = group 3
+→ Mesh Bevel on face-group boundary edges, front loop then back loop, with the edge profile (.ET Profile);
+   offset per edge end = max(min(radius, et_bevel_limit), radius / 20) → new faces = group 3
 → UVMap (Face Corner, 2D): cap faces planar from XY, band from U = et_u (unfolded by loop length at the seam quad)
    and V(z) = arc length across back bevel, side, front bevel; scaling normalized to the text box or in meters
 → Side/Bevel materials via selection → Shade Smooth + hard edges by angle → remove et_* attributes (optional)
@@ -25,9 +26,11 @@ Bevel limit (3.0.4): Mesh Bevel has no clamp, so `.ET Outline Clean` works out p
 bevel fits and `.ET Bevel` narrows the bevel there. Three limits, the smallest wins: the corner itself (the two
 edges at a convex corner must not be used up), the stroke (rays across to the opposite outline, less than half
 the way), and notches (a sharp inner corner facing another one, measured with rays along and ahead). The bevel
-therefore tapers towards tight spots instead of folding.
+therefore tapers towards tight spots instead of folding. Since 3.0.5 both bevel passes (front and back loop)
+and every edge profile use that width (`corner_width` in `et_bevel.py`), and `.ET Text UV` measures in it.
 
-Known limits: measured on the built-in font, each character alone (`dist/test-3.0.4`): at Bevel Width 0.01 no
+Known limits: measured on the built-in font, each character alone (`dist/test-3.0.4`; in 3.0.5 the same counts
+for all six profile presets, front and back, `dist/test-3.0.5`): at Bevel Width 0.01 no
 character folds except the euro sign; at 0.02 small marks remain on `!`, `?`, `r`; at 0.04, twice the width
 of the Sign preset, 22 of 102 characters still show marks (worst `?`). The euro sign of the built-in font is three
 overlapping outlines: with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed (a small fold
@@ -79,15 +82,17 @@ remain unchanged.
 |---|---|---|---|
 | `Easy Text` | Easy Text | 1 (built) | Control panel in the node editor, the v3 of the v2.1 GUI: four settings nodes with every control as a widget (Text Lines, Text Settings, Mesh Generation, Animation) on cards (Text Input, Font Settings, Mesh Settings, Animation, Result), an Export note and a Tips card; layout and colours in `05-node-layout.md`. |
 | `ET Text Mesh` | Text | 1 (built) | Main modifier for the properties editor: inputs as panels (Text, Typography, Outline, Shape, Material, UV, Output); inside the same three nodes as the panel. From Phase 2 an animation panel with preset menu. |
-| `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish; inputs in panels (Outline, Shape with Bevel switch, Material, UV switch, Output). |
+| `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish, Plate, Layers; inputs in panels (Shape with Bevel switch, Material, UV switch, Plate, Layers, Outline). |
 | `.ET Text Source` | internal | 1 (built) | "Text Settings" on the panel: String to Curves with the options in panels (Font, Alignment, Spacing, Text Box), `et_char_index`, "No text" warning. |
 | `.ET Lines Join` | internal | 1 (built) | 4 string inputs → one string with Line Break, empty lines skipped. |
 | `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`; `et_bevel_limit`, the widest bevel that does not fold at each point (corner, stroke and notch limits). |
 | `.ET Solid` | internal | 1 (built) | Fill (Mode/Fill Rule) → front material → attribute transfer → back copy + extrude → merge; `et_face_group`. |
-| `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth and, per edge end, to `et_bevel_limit`; face-set boundary edges, Mesh Bevel, bevel face group, "limited" warning. |
-| `.ET Text UV` | internal | 1 (built) | `UVMap`: planar caps, continuous band for sides and bevel (U = contour length, V = arc length); bypass toggle. |
+| `.ET Profile` | internal | 3 (built) | Edge profile of the bevel as a curve in the unit square: Round (Mesh Bevel's own arc, no curve), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object; also its mirror for the back loop, its length and the segment count (rounded up for the step presets). |
+| `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth and, per edge end, to the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a twentieth of the radius); two Mesh Bevel passes on the face-set boundary edges, front loop and back loop (mirrored profile), with the profile from `.ET Profile`; bevel face group, "limited" warning. |
+| `.ET Text UV` | internal | 1 (built) | `UVMap`: planar caps, continuous band for sides and bevel (U = contour length, V = arc length along the edge profile). Positions are measured in the bevel width of each vertex, so every ring stays one V line where the bevel is narrowed; bypass toggle. |
 | `.ET Finish` | internal | 1 (built) | Side/bevel materials, Shade Smooth by Angle. |
 | `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on an even grid; a band of triangles joins the grid to the rim, and the rim itself stays flat), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. |
+| `.ET Layers` | internal | 3 (prototype, branch `claude/proto-layers`) | "Layers" panel: eight fixed material slots, each with material, face targets (front, back, side, bevel, plate), a rule (Every Letter / Every Nth Letter, Word, Line / Letter Range / Word Range / Random) and its parameters; one Set Material per slot, higher slot wins; `et_layer` on faces (1..8, -1 none). Runs after the plate join, before the animation. |
 | `.ET Animation` | internal | 2 (built) | "Animation" on the panel: local time per letter/word/line (Start, Duration, Stagger, Order, Loop), easing, direction In/Out, move/rotate/scale around the glyph, word, line or text pivot, Hide Before Start, Bounce; removes the `et_*` helpers unless kept. |
 | `ET Time` | Animators | 2 | Frame (default input SCENE_FRAME), Start, Duration, Stagger, Order (Index/Random/Reverse/From Center), Easing menu, Loop/Ping-Pong → `et_time`. |
 | `ET Select Range` | Selectors | 2 | AE model: Start/End/Offset, Unit (Percent/Index), Basis (Character/Word/Line), Shape, Ease, Random + Seed, Mode → `et_weight`. |
@@ -133,7 +138,7 @@ Outline
   Resolution, Simplify, Fill Mode, Fill Rule
 Shape
   Depth (planned: linear gizmo)
-  Bevel [panel toggle]: Bevel Width, Segments, Profile
+  Bevel [panel toggle]: Bevel Width, Segments, Profile, Profile Type, Profile Curve
   Smooth Angle
 Material
   Front Material, Side Material, Bevel Material

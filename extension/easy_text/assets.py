@@ -6,9 +6,10 @@ import pathlib
 
 import bpy
 
+from .rigs import PANEL_GROUP  # the control panel inside the node editor
+
 ASSET_FILE = pathlib.Path(__file__).parent / "assets" / "easytext_v3.blend"
 TEXT_GROUP = "ET Text Mesh"  # inputs as modifier panels, for the sidebar
-PANEL_GROUP = "Easy Text"  # the control panel inside the node editor
 LIGHT_RIG_GROUP = "ET Light Rig"
 TEXT_GROUPS = (TEXT_GROUP, PANEL_GROUP)
 

@@ -11,7 +11,7 @@ bottom edge. Short steps are stacked, so the block stays compact:
     2. Font Settings      (export note)                    Tips
 
 A card grows with its node when a folded panel is opened, so nothing may sit in the way: the room under
-Mesh Generation is for Plate and Outline, and the export note at the bottom of that card is a frame, which a
+Mesh Generation is for Plate, Layers and Outline, and the export note at the bottom of that card is a frame, which a
 node covers instead of colliding with it.
 
 Style elements, all drawn by Blender 5.2 itself (frames, nodes, reroutes, wires):
@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from .. import catalog, materials, style
 from ..core import GroupBuilder, NodeRef, builtin_font, group_socket, heading
-from . import et_animation, et_lines_join, et_mesh_generation, et_text_source
+from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_text_source
 
 NAME = "Easy Text"
 TITLE = "Easy Text Geometry Node 3"
@@ -165,12 +165,17 @@ def build():
 
         # ---------------------------------------------------------- 3. mesh
         with _card(g, 1, "3. Mesh Settings", TOP, BOTTOM) as card:
-            # the export note sits at the bottom; the room above it is for the folded Plate and Outline panels
+            # the export note sits at the bottom; the room above it is for the folded Plate, Layers and Outline panels
             box = (X[1], BOTTOM + FOOT + EXPORT_H)
             style.note(g.tree, "Export Note", EXPORT, (WIDE_W, EXPORT_H), box, parent=card, label="Export")
             mesh = _panel_node(g, et_mesh_generation, "Mesh Generation", WIDE_W, {"Curves": glyph_wire})
             group_socket(mesh.node, "Bevel").default_value = True  # the good-looking default
-            for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd")):
+            for name, value in (
+                ("Fill Mode", "N-gons"),
+                ("Fill Rule", "Even-Odd"),
+                ("Profile Type", "Round"),
+                *et_layers.MENU_DEFAULTS,
+            ):
                 mesh.node.inputs[name].default_value = value
             for name, mat in (
                 ("Front Material", "ET Front"),

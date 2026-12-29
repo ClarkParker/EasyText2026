@@ -64,6 +64,9 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
   bevels on thin strokes can still leave small marks: at Bevel Width 0.02 on `!`, `?` and `r` of the built-in
   font, more at 0.04.
 - The euro sign of the built-in font needs Fill Rule "Non-Zero"; with "Even-Odd" its mesh is not closed.
+- The material slots of a text object are filled when the text is made. A material changed later (modifier,
+  sidebar or node editor) reaches the evaluated mesh and the mesh copy of Export, but the object's own slot
+  list still shows the first one.
 - Under glossy light the flat top of the plate shades unevenly near the rim (with Relief off across the whole
   top). Open, see docs/03-development.md, Plate.
 - The control-panel tree has no modifier inputs by design: its values sit on the panel's nodes, so all texts

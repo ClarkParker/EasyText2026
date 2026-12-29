@@ -75,9 +75,9 @@ def _draw_items(layout, resolve, items, prefix: str) -> None:
             children = list(item.interface_items)
             toggle = next((c for c in children if c.item_type == "SOCKET" and c.is_panel_toggle), None)
             header, body = layout.panel(f"{prefix}{item.name}", default_closed=item.default_closed)
-            if toggle is not None:
+            if toggle is not None and resolve(toggle) is not None:
                 _draw_socket(header, resolve, toggle, text=_plain(item.name))
-            else:
+            else:  # no toggle, or one without a value here (fed by a wire): the title alone
                 header.label(text=_plain(item.name))
             if body is not None:
                 _draw_items(

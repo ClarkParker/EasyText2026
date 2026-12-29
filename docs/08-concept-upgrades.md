@@ -1,0 +1,238 @@
+# Concept: upgrades after the first test round (v3.1 – v3.3)
+
+Research method (2026-12-28): five buckets, one agent each, ten candidates per bucket with build path, effort,
+value and sources; the five reports are kept under `docs/reference/research-upgrades/`. From each bucket the five
+best were chosen below. Two facts the reports hinged on were re-measured here with bpy 5.2.0:
+
+- Mesh Bevel has a geometry input **Profile** next to Shape (verified 5.2.0). `.ET Bevel` wires only Shape today,
+  so custom edge profiles are a node change, not a new algorithm.
+- Kerning in String to Curves **works** for the builtin font and for a loaded font (Inter): the gap of the pair
+  "AV" is clearly smaller than "AH" (measured). What is missing is OpenType shaping: ligatures, Arabic joining,
+  Indic reordering, right-to-left order (agent measurement, 5.2.6 and 5.3.1). Missing glyphs: 5.2 drops them
+  silently, 5.3 falls back to other fonts.
+
+Everything here is a proposal; nothing is built yet. Blender 5.2 LTS stays the target, 5.3 is covered.
+
+## 1. The 25 picks
+
+### Bucket 1 — Automation
+
+| # | Pick | What the user gets | How | Effort |
+|---|---|---|---|---|
+| A1 | Live counter / timer text | Count-up, countdown, timecode, percent, price that animate themselves | GN: Text Source menu "Number"; Scene Time → Map Range → Value to String / Format String → String to Curves | M |
+| A2 | CSV/JSON import | One styled text per data row (name tags, lower thirds, credits), same look | Add-on: ImportHelper, copy of the active text per row, inputs set by column name | M |
+| A3 | Variant render queue | One button renders a still or animation per row/variant, files named after the row | Add-on: modal loop over variants, set inputs, render, restore | M |
+| A4 | User presets | Save, load, share own looks and animations; scopes All / Look / Animation | Add-on: JSON of all inputs by name (`et_sockets`), presets folder in `extension_path_user`, UI list | S |
+| A5 | Keyframe and driver helpers | Key any input from the sidebar; "Start = current frame"; one controller drives many texts | Add-on: `keyframe_insert('modifiers[..].properties.inputs.<id>.value')`, `driver_add`; string inputs cannot be driven | S |
+
+Dropped: text list for subtitles (niche), batch stagger and text formatting nodes (fold into A4/A1), text along a
+curve (taken as B5-3).
+
+### Bucket 2 — Font control, selection, search
+
+| # | Pick | What the user gets | How | Effort |
+|---|---|---|---|---|
+| F1 | Visual font browser | Thumbnails of every installed font, ideally with the own text, in a grid | Add-on: `blf` + `blf.bind_imbuf` renders previews without GPU, PNG cache by path+mtime, `bpy.utils.previews`, `template_icon_view`, lazy via timer | M |
+| F2 | Family/style index with filters | "Inter → Bold Italic", filter serif/sans/mono, weight, language coverage | fontTools (MIT, pure-Python wheel) name IDs 16/17, OS/2 weight/class, PANOSE, cmap; cached JSON index | M |
+| F3 | Favourites, recent, own folders | The fonts in use are one click away; extra font folders in preferences | Add-on preferences + JSON in `extension_path_user`, star toggle, previous/next buttons | S |
+| F4 | Missing-glyph warning, pack and licence check | Letters no longer vanish silently; .blend opens on another PC; embedding limits visible | fontTools cmap vs text; `VectorFont.pack()`; OS/2 fsType and licence name ID 13; warn, never block | S |
+| F5 | OpenType shaping pipeline (stretch) | Ligatures, Arabic, Hebrew, Indic correct | uharfbuzz (Apache-2.0, abi3 wheels) shapes, fontTools pens give outlines, written as curves + et_* attributes by the add-on (baked, not live in the modifier); existing mesh stages consume them | L |
+
+Dropped: variable-font sliders (static instances via fontTools later), per-word bold/italic (needs F5 to be
+correct), Google Fonts download (network permission, API key, upkeep).
+
+### Bucket 3 — Variants and edge profiles
+
+| # | Pick | What the user gets | How | Effort |
+|---|---|---|---|---|
+| P1 | Edge profile presets | Chamfer, round, cove, step, double step, plus "from curve object" | New `.ET Profile`: preset curves built in nodes, Menu Switch into Mesh Bevel **Profile**; UV band V follows the profile's arc length. Prototype on branch `claude/proto-profiles` (see docs/03-development.md "Edge profiles") | M |
+| P2 | Profile editor in the sidebar | Draw any edge profile by hand, like the Bevel modifier's widget | Hidden helper object with a Bevel modifier (`profile_type` CUSTOM) as host for `template_curveprofile`; "Apply" samples the curve into a poly curve read by Object Info | M |
+| P3 | Separate front and back bevel | Rich front edge, small or no back edge | Boundary selection split by position Z; two Mesh Bevel nodes; face groups and UV adapted | M |
+| V1 | "Make Variant" button | One click: independent second text next to the original, same node group | Add-on: `object.copy()` (inputs stay independent), "Variants" collection, placed beside via bounds | S |
+| V2 | Variations generator | A grid of N variants with font, size, depth, bevel, preset, materials varied, reproducible by seed | Add-on operator with redo panel: count, columns, seed, per-parameter ranges; `random.Random(seed)` | M |
+
+Dropped: contact sheet and variant manager (after V2), array copies inside one object (an effect, later).
+
+**Added 2026-12-28 on the owner's wish, P4 "Levels"**: stacked copies of the text inside one object. Each level
+is an inset or outset of the outline (e.g. innermost smallest, growing outward, or the reverse), shifted in depth
+(forward or back), scaled from a common centre, with its own edge profile, material and optional image/texture;
+a large profile library and the profile editor (P1/P2) serve every level. The hard part is a clean 2D outline
+offset (self-intersections, corners); candidates are a polygon-offset library as a wheel (Clipper-type), the SDF
+route in nodes, or a native curve-offset node if 5.2/5.3 has one. Research round 2 settles which (bucket 3).
+Benchmarks: Element 3D "bevel copies" (up to five per shape, own material each), C4D MoText caps.
+
+### Bucket 4 — Multi-material layer system
+
+| # | Pick | What the user gets | How | Effort |
+|---|---|---|---|---|
+| L1 | Layer engine `.ET Layers` | Up to 8 rule-based materials on top of front/side/bevel/plate, top layer wins | Fixed 8 slots (enabled, material, face targets, rule, parameters), one Set Material per layer; placed before `.ET Animation` while et_* attributes exist; inputs hidden from the modifier panel | M |
+| L2 | Layer stack UI | Add, remove, reorder, toggle, name layers like material slots, with one help line per rule | `Object.easytext.layers` CollectionProperty + UIList (eye, material picker, summary), +/−/up/down/duplicate; update callbacks write the slot inputs | M |
+| L3 | Rules | Letter / word / line / range / every Nth / random with seed; face targets front, back, side, bevel, plate | Named Attribute + Menu Switch + modulo/Compare, Random Value with ID and seed; evaluated on faces | S |
+| L4 | Colour and gradient layer | Endless per-letter colours with one material: gradient along the text, random hue, two-tone | Store `et_color` per face (kept through cleanup), material "ET Tint" reads it via the Attribute node; Color Ramp for gradients | M |
+| L5 | Layer presets | Gold rim, Two-tone words, Rainbow, Alternating: one click, teaches the system | JSON of the layer collection; materials appended by name from the asset file; reuses the presets panel | S |
+
+Dropped: glyph rule "all A" (fragile index mapping), front inlay (new geometry, L), click picking (later).
+
+### Bucket 5 — Motion and quality (benchmarks: MoText, After Effects, Houdini, Element 3D)
+
+| # | Pick | What the user gets | How | Effort |
+|---|---|---|---|---|
+| M1 | Fade and colour per letter | Opacity and colour follow the letter's own time; the most basic title effect still missing | `.ET Animation` stores `et_alpha` / `et_color` from the existing weight; materials read them (Attribute node → Alpha / Base Color); test EEVEE and Cycles transparency | S |
+| M2 | Selectors | Range (start/end/offset/shape), Field (falloff around an Empty), Wiggly (noise over time) decide which letters move and how much | New `.ET Selectors`: one weight per element multiplied into the transform; plain nodes (Map Range, distance to object, Noise Texture) | M |
+| M3 | Text on path | Letters follow a curve object with per-letter orientation, animatable offset, "keep upright" | Object input "Path": per glyph pivot x + offset → Sample Curve → rigid rotate around pivot; plate off or following | M |
+| M4 | Kinetic preset library | Pick finished motions from thumbnails: In + Hold + Out together, spring/back easings | Second timing block in `.ET Animation` (In and Out at once), presets as JSON with preview icons rendered at build time, "Save preset" (shares A4) | M |
+| M5 | Draft mode and benchmarks | Smooth playback with paragraphs | "Viewport Quality" switch (Is Viewport → lower resolution and segments), Bake node before animation with bake/clear operators, timing benchmark in `verify` (100/500/2000 characters) | S/M |
+
+Dropped: typewriter cursor and scramble (fold into M4 presets later), stroke/outline/shadow geometry (overlaps
+L1, true offset is hard), animated glTF/FBX export (later), one-click studio (partly exists).
+
+Cross-cutting, before any public release: **update path for node assets in users' files** (version property per
+group, "Update Easy Text in this file" operator: append new groups, `user_remap`, restore inputs by name, backup
+first).
+
+## 2. Release plan
+
+| Release | Theme | Content | Why first |
+|---|---|---|---|
+| v3.1 Look | materials, edges, variants | L1–L5, P1–P3, V1–V2, M1, A4 | the owner's explicit wishes (layer system, profile editor, copies), all reachable with existing nodes |
+| v3.1b Design | how it is operated | tiles for fonts and presets, Studio window, slim sidebar, then node-editor preview (see 3b) | the owner's verdict on the sidebar; previews are the biggest visible gain |
+| v3.2 Motion and flow | animation and data | M2–M5, A1–A3, A5 | turns fixed presets into a system, closes the gap to MoText and After Effects |
+| v3.3 Type | fonts | F1–F4, then F5 as a prototype; update path | browser and index are add-on work; shaping is the one item with real risk |
+
+Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3.3 ≈ 2 medium + 2 small + 1 large.
+
+## 3. What changes in the architecture
+
+- New groups: `.ET Layers` (8 slots), `.ET Profile` (preset curves → Mesh Bevel Profile), `.ET Selectors`
+  (range/field/wiggle weight), `.ET Text Path` (optional stage before Mesh Generation).
+- `.ET Animation` gains outputs `et_alpha`, `et_color`, an In+Hold+Out timing block and spring/back easings.
+- New attributes in the contract: `et_alpha` (float), `et_color` (colour), `et_layer` (int, which layer won).
+- Add-on data model: `Object.easytext` PropertyGroup (layers, profile points, variant seed, presets in use),
+  mirrored into hidden modifier inputs so the node assets stay self-contained and the panel-tree users keep
+  working without the add-on.
+- Materials: "ET Tint" (reads `et_color`/`et_alpha`), layer preset materials, all CC0 in the asset file.
+- Extension: fontTools (MIT) and later uharfbuzz (Apache-2.0) as wheels; still no network permission.
+- Sidebar: new panels "Material Layers" (UIList), "Edge Profile", "Variants", "Fonts" (browser grid); the main
+  panel keeps drawing the node group inputs automatically.
+
+- **Wheels in the extension** (round 2): pyclipper for Levels (and possibly skia-pathops) ship as platform wheels in
+  `blender_manifest.toml`; keep every engine behind one function so it can be swapped.
+
+## 3b. Design track: how the tool is operated (decided 2026-12-28, alternatives kept for discussion)
+
+The owner's judgement: the sidebar looks cheap; the v2.1 way (a clean, well-arranged node tree as the control
+panel) is the heart, and the main settings deserve a proper dialog with graphics and previews. What Blender 5.2
+allows, measured against that wish:
+
+**Not possible in Blender's UI**: a live 3D viewport inside a popup dialog; HTML-like layouts; free placement of
+images; custom fonts or colours beyond the theme. Dialogs (props dialog, popover, menu) take the same widgets as
+panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
+
+**Decided direction (we follow this first)**
+
+1. **Node-editor control panel stays the main UI** (v2.1 principle, already built): sections as frames, settings as
+   group-node panels, ASCII headings. It gains a **live preview image** drawn into the node editor by a draw
+   handler (precedent: the "Node Preview" add-on paints thumbnails above shader nodes), re-rendered when inputs
+   change.
+2. **"Easy Text Studio" window**: one button opens a second Blender window with its own screen: a real 3D viewport
+   (material or rendered shading, framed on the text) next to the settings. A living viewport instead of a
+   pre-render, built from the same workspace tooling as the demo layout (`demo_ui.py`).
+3. **Image tiles instead of lists** everywhere a choice is visual: fonts (rendered with the user's own text),
+   presets, material layer styles, edge profiles. Drawn as icon grids like Blender's Matcap/HDRI pickers
+   (`template_icon_view`, `bpy.utils.previews`), usable in the Studio window, in popups and in the node-editor
+   preview. Fed by a small **preview render service** in the add-on: background timer, EEVEE or viewport render
+   of a tiny scene per tile, PNG cache on disk keyed by inputs, so every picker shows the same tiles.
+4. **Sidebar shrinks to essentials** (owner's rule): at the top one big button that opens the Studio; below it
+   only deep configuration that changes the workflow, not the look (folders, preview quality, render depth,
+   defaults), everything collapsed and explained in plain text. The work itself (style, font, levels, copies,
+   materials, animation) lives in the Studio surface with a big preview and big, complete controls. Blender's
+   native widgets cannot be restyled per add-on (not a switch anyone turned off: the theme is global by design),
+   which is why they are kept for the deep settings only.
+
+Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
+the node-editor preview, gizmos last.
+
+**Branding and a custom look: what Blender really allows (owner's question, 2026-12-28)**
+
+Blender's standard widgets cannot be restyled per add-on (no colours, fonts, borders or textures beyond the user's
+theme). But an add-on may **paint its own interface** into any editor region with the `gpu` module and `blf`:
+images and textures (`gpu.texture.from_image`), rounded panels, gradients, lines, and text in **its own font,
+size and colour** (`blf.load` of a bundled TTF). Interaction comes from a **modal operator** that receives mouse
+and keyboard events and hit-tests the painted widgets. This is proven ground: BlenderKit's asset bar, several
+hard-surface add-ons' HUDs and the GPL widget library `bl_ui_widgets` (buttons, sliders, panels, text boxes,
+drag) are built exactly this way. The cost is a small widget toolkit of our own (hover, drag, text input,
+tooltips, DPI scaling via `preferences.system.ui_scale`, redraw tags), roughly 2–3k lines, or that library as a
+base.
+
+Where that leads for the Studio window: a 3D viewport area with headers, gizmos and overlays switched off, and
+our **branded panel painted on top** (logo, own typeface, colour system, textured backgrounds, tile grids with
+rendered previews, rounded sliders). The Blender window chrome stays Blender's; everything inside the area is
+ours. The same painter can put a logo, status and a preview image into the node editor on top of the control
+panel. Custom icons in ordinary buttons are also possible (`bpy.utils.previews`), including the sidebar tab icon.
+
+Not sensible: changing Blender's C++ UI (a private build like K-Cycles could, but then the tool lives only in that
+build); a shipped theme (changes the user's whole Blender; at most an optional preset); Qt/PySide windows (huge
+platform wheels, event-loop glue, review risk) or a browser UI (a local web server, out of place in an extension).
+Decision for now: standard widgets for the long tail of settings, the painted branded surface for the Studio
+window and the tile pickers; the painter is an item of the design track after the tiles exist.
+
+**Alternatives kept for discussion (not chosen now)**
+
+- *Viewport gizmos*: interactive handles on the text itself (depth, bevel, spacing, plate margin dragged in 3D),
+  Blender's own tool-gizmo API (`Gizmo`/`GizmoGroup`). Highest perceived quality, highest effort; candidate for
+  after the design track.
+- *Asset Shelf (5.2)* at the bottom of the viewport: presets and layer styles as tiles directly in the viewport.
+  Cheap once the tiles exist; needs the presets to be assets.
+- *Pure popup dialogs* for the main settings (props dialog with tiles and sliders, no viewport): simpler than the
+  Studio window, but no live view; could serve as the quick-edit path from the sidebar.
+- *Properties-editor panel* under the modifier (same drawing as the sidebar): free, conventional, no gain in look.
+- *Node-editor only* (no add-on UI at all beyond the node panel): possible for the node-only deliverable; the
+  add-on then adds only pickers and the Studio window.
+- *Custom overlay HUD in the viewport* (draw handler with sliders painted by hand): possible, but reimplements
+  widgets and breaks with themes; not recommended.
+
+## 3c. Research round 2: reuse, not reinvent (2026-12-28)
+
+Five buckets, ten distinct hits each, by five agents; full reports with licences, dates and 5.x status under
+`docs/reference/research-round2/`. Fifty hits, no duplicates across buckets, so no repeat round was needed. The
+ten we take, one line each (licence; how we use it):
+
+| # | Pick | Licence | Use |
+|---|------|---------|-----|
+| 1 | **pyclipper** (Clipper polygon offset, wheels for Python 3.13 on all platforms; measured here: 17 glyph contours offset in under 4 ms in bpy 5.2) | MIT / BSL | engine for the **Levels** inset/outset, baked by the add-on into level curves; the nodes keep fill, depth, profile, material live |
+| 2 | **bl_ui_widgets** (GPL widget set drawn with gpu/blf: panel, button, slider, textbox, checkbox, tooltip, follows ui_scale) | GPL-3 | seed of our painted Studio surface; port to 5.x (no `bgl`, sRGB image shader) |
+| 3 | **BlenderKit asset bar** (image grid, thumbnail strip, tooltips, path→GPUTexture cache) | GPL-2+ (confirm) | image tiles in the Studio surface |
+| 4 | **TextHelper** font thumbnails (`imbuf` + `blf.bind_imbuf`, user sample text, PNG cache, timer queue; 5.2) | GPL-3 | font tiles with the user's own text |
+| 5 | **Node Peek** (persistent `blender -b` worker, JSON jobs, content-hash PNG cache, node-editor draw handler; v0.7, Dec 2026) | GPL-3 | preset/style tiles and the live preview image |
+| 6 | **Blender CurveProfile** (Bevel modifier's profile widget, `template_curveprofile`, presets) | part of Blender | profile **editor** on a hidden host modifier with Apply; presets read at runtime, never copied |
+| 7 | **Classical moulding canon + BOSL2 patterns** (ovolo, cavetto, cyma, scotia, torus, bead, chamfer, step, ogee) | PD / BSD pattern | our own **CC0 profile library** generated from code, 24–30 profiles with thumbnails |
+| 8 | **generic_ui_list.draw_ui_list** + material-slot UI pattern | part of Blender | layer stack list (add, remove, reorder, enable) for the deep-settings side |
+| 9 | **K-Tools preset manager pattern** (JSON import/export, safe attribute traversal, no exec) | GPL-3 | versioned JSON presets with PNG previews and migration chain |
+| 10 | **Asset Shelf API** (`bpy.types.AssetShelf`, pose library as reference) | part of Blender | later: looks shipped as real assets with catalogs, tiles in the viewport |
+
+Checked and set aside (with reason): Shapely/GEOS (works, heavier, LGPL part), skia-pathops (good for overlap
+cleanup of variable fonts, keep in mind), SDF offset in nodes (live but round-only and dense; optional "soft"
+style or preview), straight-skeleton libraries (robustness on dense glyphs unproven), Blender's `.py` presets
+(executable, unsafe to share), third-party moulding catalogues (no CC0 licence), commercial profile packs
+(benchmark only), Qt/browser UIs (out of place in an extension).
+
+Measured in this round (bpy 5.2.0 and 5.3.1): no native curve-offset node in 5.2 or 5.3; Grid to Mesh
+`Threshold` must be 0.0 after an SDF offset or the result is empty; SDF offset of a word costs 0.5 s at voxel
+0.01 and 3–4 s at 0.005 with 70k–460k faces.
+
+Consequence for the plan: **Levels become a baked add-on feature** (offset sliders re-run a millisecond bake,
+not keyframe-live) sitting on the existing node stages; the painted UI starts from bl_ui_widgets plus
+BlenderKit tiles; previews follow the Node Peek worker pattern; profiles are our own CC0 set edited with
+Blender's own widget. Benchmarks kept in view: Element 3D (bevel copies with Z offset, 30 bevel presets),
+Cinema 4D MoText caps, 3ds Max profile list.
+
+## 4. Decisions for the owner
+
+1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?
+2. OpenType shaping as a baked pipeline (the add-on writes the curves; changing the text re-bakes): acceptable
+   for complex scripts, or skip F5?
+3. Variable fonts: needed in v3.3 or later?
+4. Google Fonts download inside Blender (network permission, API key): wanted or not?
+5. Release order as above, v3.1 Look first, then the design track (v3.1b)?
+6. Design track: Studio window with a live viewport as the main dialog (decided for now); gizmos and Asset Shelf
+   stay open for discussion.

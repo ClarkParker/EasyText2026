@@ -1,11 +1,12 @@
 """Mesh generation ("Mesh Generation" on the control panel): glyph curves -> clean, export-ready mesh.
 
-Five stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish.
+Seven stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
+Plate, Layers.
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_outline, et_plate, et_solid, et_uv
+from . import et_bevel, et_finish, et_layers, et_outline, et_plate, et_profile, et_solid, et_uv
 
 NAME = ".ET Mesh Generation"
 MESH_INPUTS = (
@@ -18,6 +19,8 @@ MESH_INPUTS = (
     "Bevel Width",
     "Segments",
     "Profile",
+    "Profile Type",
+    "Profile Curve",
     "Smooth Angle",
     "Front Material",
     "Side Material",
@@ -26,6 +29,7 @@ MESH_INPUTS = (
     "Normalize to Text",
     "UV Scale",
     *et_plate.PLATE_INPUTS,
+    *et_layers.LAYER_INPUTS,
 )
 
 
@@ -54,7 +58,9 @@ def build():
                 description="Bevel width, at most half the depth.",
             )
             g.input("Segments", "int", 3, min=1, max=16, description="Bevel subdivisions.")
-            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="0.5 = round.")
+            g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR", description="Round: 0.5 = circular.")
+            g.input("Profile Type", "menu", description=et_profile.TYPE_DESCRIPTION)
+            g.input("Profile Curve", "object", description=et_profile.CURVE_DESCRIPTION)
         g.input(
             "Smooth Angle",
             "float",
@@ -77,6 +83,7 @@ def build():
         )
         g.input("UV Scale", "float", 1.0, min=0.0001, max=1000.0, description="Additional UV factor.")
     et_plate.declare_inputs(g, decorated=True)
+    et_layers.declare_inputs(g, decorated=True)
     with g.panel(heading("Outline"), description="Quality of the glyph outlines.", default_closed=True):
         g.input("Resolution", "int", 12, min=1, max=64, description="Points per curve segment.")
         g.input(
@@ -90,7 +97,7 @@ def build():
         g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
     g.output("Mesh", "geometry")
-    for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd")):
+    for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
         g.menu_default(name, value)
 
     # ------------------------------------------------------------------ Stages
@@ -115,7 +122,9 @@ def build():
         )["Mesh"]
 
     with g.frame("Bevel"):
-        gi = g.inputs("Bevel", "Bevel Width", "Segments", "Profile", "Depth", label="Bevel")
+        gi = g.inputs(
+            "Bevel", "Bevel Width", "Segments", "Profile", "Profile Type", "Profile Curve", "Depth", label="Bevel"
+        )
         bevel = g.group(
             et_bevel.NAME,
             inputs={
@@ -124,6 +133,8 @@ def build():
                 "Width": gi["Bevel Width"],
                 "Segments": gi["Segments"],
                 "Profile": gi["Profile"],
+                "Profile Type": gi["Profile Type"],
+                "Profile Curve": gi["Profile Curve"],
                 "Depth": gi["Depth"],
             },
         )
@@ -134,9 +145,13 @@ def build():
             et_uv.NAME,
             inputs={
                 "Mesh": bevel["Mesh"],
+                "Reference": solid,
                 "UV": gi["UV"],
                 "Depth": gi["Depth"],
                 "Radius": bevel["Radius"],
+                "Profile": bevel["Profile"],
+                "Profile Length": bevel["Profile Length"],
+                "Segments": bevel["Segments"],
                 "Normalize to Text": gi["Normalize to Text"],
                 "Scale": gi["UV Scale"],
             },
@@ -157,6 +172,12 @@ def build():
     with g.frame("Plate"):
         gi = g.inputs(*et_plate.PLATE_INPUTS, label="Plate")
         final = g.group(et_plate.NAME, inputs={"Mesh": final, **{name: gi[name] for name in et_plate.PLATE_INPUTS}})[
+            "Mesh"
+        ]
+
+    with g.frame("Layers"):
+        gi = g.inputs(*et_layers.LAYER_INPUTS, label="Layers")
+        final = g.group(et_layers.NAME, inputs={"Mesh": final, **{name: gi[name] for name in et_layers.LAYER_INPUTS}})[
             "Mesh"
         ]
     g.set_output("Mesh", final)
