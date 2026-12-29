@@ -64,6 +64,18 @@ Rules for every order that changes code:
 
 ## Open orders
 
+### Order 11 (2026-12-29): a check that catches the one-glyph holes, and the fact in docs/03
+
+From the local session. Small; it can ride on `claude/cloud-holes-fact` or on the branch of order 10.
+
+- `verify`: a case with a text of ONE glyph that has a hole, in the shipped font (`shipped_font()`), Fill Mode
+  N-gons, with and without the bevel. It must fail on the 3.0.12 asset in Blender 5.2.0 (1 front face, loose
+  edges) and pass on 3.0.13. The cases "holes, shipped font" with several letters may stay.
+- docs/03: the fact as you measured it (one glyph, 5.2.0 only, `delaunay_2d_calc` with the WITH_HOLES output
+  types), with `tools/fill_probe.py` named as the way to reproduce it. If you can find the commit between
+  5.2.0 and 5.3.1 that changed it in the Blender source, add it; if not, say that it was not found.
+- No version number; the local session merges it with order 10 as 3.0.14.
+
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
 For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).
@@ -141,6 +153,11 @@ Answer:
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-29, `claude/local-fill-probe`: documents and one tool, no build, no version. `tools/fill_probe.py`
+  (raw Fill Curve on single glyphs; run in Blender 5.2.0 and 5.3.1 on the PC), the changelog entry of 3.0.13
+  on the holes corrected (one glyph, Blender 5.2.0), the note in docs/07 §7 and the closing of order 9
+  corrected, order 11 added. Ruff clean, pytest passes.
 
 - 2026-12-29, `claude/local-bevel-residuals-3.0.13`: the cloud session's order 9 (`claude/cloud-bevel-residuals`,
   19f0f87) as version 3.0.13 and its research round 5 (`claude/cloud-guide-research`, 39d90cc, documents only),
@@ -1019,14 +1036,18 @@ Checked on the PC, Blender 5.2.0 LTS and 5.3.1 for Windows:
   The other side of it: two letters that overlap now pass through each other (their front faces lie in one
   plane), which the whole-text count shows as pairs (Impact letters without bevel: 0 before, 4 now). That is
   how Blender's own text object behaves; noted, not a defect.
-- **Holes of system fonts: this reads differently on the PC.** With the 3.0.12 groups, Arial, Times New Roman,
-  Impact, Segoe UI and DejaVuSansMono.woff2 keep their holes in Fill Mode N-gons: "OBae8" gives 12 front faces
-  (11 in Times), no loose edge, no non-manifold edge, and the cap area equals the one of the triangle fill
-  (Arial 0.4324, Times 0.3096, Impact 0.6403, Segoe UI 0.2311); your new `verify` cases "holes, shipped font"
-  and "holes, shipped font, bevel" pass on the 3.0.12 asset here. With 3.0.13 the same numbers. A comparison
-  face by face (3.0.12 against 3.0.13, text "OBae8 Rg" / "www.Ax"): Arial and Times have the same vertices
-  and face counts; a few cap faces are split at another place, nothing else. So "since v3 began" holds for
-  the bpy module in your container, not for the Blender the owner runs. The reversal stays in: it does no
-  harm here and is needed where the glyphs arrive the other way. The changelog says it this way, docs/07 §7
-  has a note. Open, for whoever can look: what differs between the two builds (the fonts are the same file).
-  Until that is known, a claim about what users saw needs a check on the PC before it goes into the changelog.
+- **Holes of system fonts: corrected by the local session the same day.** What it wrote here first ("this
+  reads differently on the PC", "holds for the bpy module in your container, not for the Blender the owner
+  runs") was wrong. Your narrowed finding is confirmed on the PC: a text of ONE glyph in a TrueType font loses
+  the glyph's holes with Fill Mode N-gons in Blender 5.2.0, and not in 5.3.1.
+  - Raw nodes (`tools/fill_probe.py`, String to Curves, Realize Instances, Fill Curve; Blender 5.2.0 LTS for
+    Windows, build 1c0ac48185f5): built-in font, outer contours counter-clockwise, holes kept. DejaVuSansMono
+    .woff2 (sha256 eb072b01…149612), Arial, Times New Roman: outer contours clockwise; "O", "B", "a", "e", "8"
+    each give 1 face and 49 to 288 loose edges. The same in 5.3.1 (build ad5896157f4c): 2 or 3 faces, no
+    loose edge, the area of the triangle fill.
+  - Easy Text 3.0.12 in 5.2.0, Arial and Times New Roman: "O", "B", "8" alone lose the holes (1 front face,
+    96 to 288 loose edges); "OB" keeps them. 3.0.13 in 5.2.0: all kept. In 5.3.1 both versions keep them.
+  - Why the first reading went wrong: the local tests used "OBae8", yours single characters. The font file
+    and the build were never the difference.
+  - Left over: your `verify` cases "holes, shipped font" use a text of several letters and pass on the
+    3.0.12 asset, so they do not catch this defect. See order 11.

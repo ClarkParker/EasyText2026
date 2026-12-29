@@ -266,13 +266,14 @@ the channel as an order or a request, on its branch.
 - Fill Curve in N-gons mode loses the holes of a glyph whose outer contour runs clockwise (every TrueType font:
   Arial, DejaVu, Blender's own woff2 fonts), while the built-in font's glyphs run the other way. A text in a
   system font looked right in `verify` because the checks ran on the built-in font. Since order 9 the outline
-  group reverses such glyphs and `verify` has a case with a font from Blender's datafiles (note of the local
-  session, 2026-12-29: this was seen with the bpy 5.2.0 module in the cloud container only. On the PC, in
-  Blender 5.2.0 LTS and 5.3.1 for Windows, the 3.0.12 groups keep the holes of Arial, Times New Roman, Impact,
-  Segoe UI and DejaVuSansMono.woff2: 12 front faces for "OBae8", no loose edge, the cap area equal to the
-  triangle fill, and the new `verify` cases for holes pass on the 3.0.12 asset. So a check that passes in
-  the container does not prove the same in the released Blender, and the other way round; what differs
-  between the two builds is not known yet); a new check on glyph
+  group reverses such glyphs and `verify` has a case with a font from Blender's datafiles (narrowed the same
+  day by both sessions: the holes are lost only when the text is ONE glyph, and only in Blender 5.2.0, not in
+  5.3.1; "OB" keeps them, "O" alone does not. The local session first read it as a difference between the
+  container and the PC, because its tests used the text "OBae8" and the cloud's used single characters: the
+  two builds behave the same. `tools/fill_probe.py` shows it with raw nodes, one glyph per run. The `verify`
+  cases for holes use a text of several letters and therefore pass on the 3.0.12 asset: they do not catch
+  the defect yet, see channel order 11. Lesson: when two sessions measure differently, compare the inputs of
+  the two tests before looking for a difference between the machines); a new check on glyph
   geometry needs a system-font case from the start.
 - `verify.cutting_pairs` counts faces of one letter that cut each other; letters that touch or overlap are left
   out since order 9. A letter with a counter next to its stem (b, d, p, q in DejaVu, FreeMono, FreeSerif) still

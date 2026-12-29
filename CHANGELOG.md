@@ -17,10 +17,11 @@ Fixed
   the black wedge between x and t and the holes at the joins are gone. A text whose letters neither touch nor
   overlap is unchanged (panel text in the built-in font, Arial, Times New Roman, Impact: same vertices, same
   face counts) and takes the same time.
-- In the cloud session's container (the bpy 5.2.0 module on Linux) letters of system fonts lost their holes
-  with Fill Mode N-gons; the outline group now turns such glyphs round. On the owner's PC (Blender 5.2.0 LTS
-  and 5.3.1 for Windows) the holes were never lost: Arial, Times New Roman, Impact, Segoe UI and Blender's
-  DejaVuSansMono.woff2 read the same before and after.
+- A text of one single letter in a TrueType font (Arial, Times New Roman, DejaVu) lost that letter's holes
+  with Fill Mode N-gons in Blender 5.2.0: "O", "B" or "8" alone came out as one closed face with loose edges.
+  The outline group now turns such glyphs round, and the holes stay. Texts of two or more letters were not
+  affected, and Blender 5.3.1 was not affected at all. Measured on the owner's PC and in the cloud session's
+  container with the same result (`tools/fill_probe.py` shows Blender's own behaviour without Easy Text).
 
 Changed
 
