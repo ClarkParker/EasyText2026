@@ -370,6 +370,17 @@ def build():
         top = g.node("GeometryNodeSetMaterial", "Set Plate Material", inputs={"Geometry": top, "Material": mat})[0]
         top = g.store(top, "plate_part", 1, domain="FACE", data_type="INT", name="Top Faces")[0]
         bottom = g.node("GeometryNodeFlipFaces", "Flip Bottom", inputs={"Mesh": top})[0]
+        # The copy carries the relief, so its points go back to the top plane before the extrusion (order 7): the
+        # underside is flat at -Gap - Thickness. The rim points sit on that plane already, so the sides stay closed.
+        bottom_xy = g.separate_xyz(g.node("GeometryNodeInputPosition", "Bottom Position")[0], name="Bottom XYZ")
+        bottom = g.node(
+            "GeometryNodeSetPosition",
+            "Flatten Bottom",
+            inputs={
+                "Geometry": bottom,
+                "Position": g.combine_xyz(bottom_xy["X"], bottom_xy["Y"], top_z, name="On Top Plane")[0],
+            },
+        )[0]
         bottom = g.store(bottom, "plate_part", 0, domain="FACE", data_type="INT", name="Bottom Faces")[0]
         extruded = g.node(
             "GeometryNodeExtrudeMesh",
