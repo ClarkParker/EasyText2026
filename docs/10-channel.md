@@ -134,9 +134,67 @@ is not released.
 Answer:
 
 - Taken by: the cloud session, 2026-12-29, after order 9 (answered the same day); branch
-  `claude/cloud-update-carry-gaps`, cut from ddfa60b.
-- Done:
-- Open:
+  `claude/cloud-update-carry-gaps`, cut from 9b9d868 (3.0.13, the main branch).
+- Done, 2026-12-29 (cloud), `extension/easy_text/update.py`, `src/easytext_build/update_check.py`,
+  `tools/carry_probe.py` (wording of the stop cases), docs 03, 06, 07, 09; no builder, no asset, no version:
+  - Carried, so that the same input moves the same way: A (a driver on the old panel is matched to its new path
+    by data path and array index, not by the Python object's `id()`, which `AnimData.drivers` renews on every
+    access); B (a path that reads one component, `.value[1]`, is read and rebuilt; the ID-property form with a
+    component, `["Socket_64"][1]`, is read too, but Blender's driver resolves it to nothing, 0.0, so there is
+    nothing to carry in that form); E (the F-curves of a strip's influence and time are copied onto the new
+    strip point by point, with their settings; an F-curve modifier on one stops the update); F (`use_nla` and
+    `use_pin` are copied); G (solo is set once all tracks exist, because Blender's setter clears every other
+    track); H (a strip is made at the whole frame at or after its start, where the strip before leaves room,
+    and then set to its exact frames; the API takes whole frames only). The control panel's animation is now
+    rebuilt on the new panel before the texts move and before any value is written, in its own step: a strip
+    the API refuses stops the update with the file as it was (the new groups step out, the names come back).
+  - Stops, each named in the message, nothing changed: C (keyframes or a driver on a menu input of a text: the
+    option is stored as a number that a version may renumber, and the panel's menu sockets expose no item table
+    to map by name; a group node's menu socket is not animatable in 5.2 at all, `keyframe_insert` refuses it,
+    so on the panel there is no case); D (an action whose slot a text shares with one that keeps its group, a
+    numbered copy or any group not updated; two texts on the same updated group share one action as before and
+    both are carried); Tweak Mode on the panel's animation; a linked action, or a driver on a linked
+    data-block, that animates an Easy Text input ("make it local first"); a path on the control panel that is
+    not an input of one of its nodes; a path that reaches into a modifier's inputs in a form the update does
+    not read (`modifiers["Easy Text"].properties.inputs` without an input).
+  - The points seen in the code: the linked action is a stop (above); a node given by index, `nodes[15]`, is
+    resolved to its name in the old panel and carried as `nodes["Mesh Generation"]`, for a driver on the panel
+    and for a follower reading it; a user's tree that holds the panel as a group node counts as keeping it
+    even when it also reads it with a driver, so the stop "while X still uses the old control panel" fires
+    when the panel has animation, and without animation that tree's drivers keep reading the `.old` panel it
+    holds; a load that fails partway removes what it appended before the names come back (by reading, no
+    headless case: the failure cannot be staged); Tweak Mode is a stop; `update_check` counts a meta strip that
+    cannot be built as an error, not as a skipped line.
+  - Checks, headless with bpy 5.2.0: new `check_carry_gaps` in `update_check` (A to H, D also as the positive
+    case of one slot on two texts of the same group, node by index, tree that holds and reads the panel, Tweak
+    Mode, unreadable input path, linked action from a library written and linked in the run). On 9b9d868
+    (whose `update.py` is that of 78b6594) with the 3.0.4 asset every case fails, among the lines:
+    "A panel driver: the driver is on nodes["Mesh Generation"].inputs[15].default_value, Margin X is
+    inputs[17]", "B vector component: 0 paths rewritten, expected 2", "C keyed menu: a keyframe on the menu
+    input Easing of a text: the update ran", "D shared slot: ... the update ran", "E strip curves: the strip's
+    F-curves were [('influence', 2), ('strip_time', 2)], after the update [('influence', 1), ('strip_time',
+    0)]", "F use_nla: use_nla is on after the update", "G solo track: solo flags after the update: [False,
+    False]", "H fractional strips: RuntimeError: Unable to add strip", "node by index: the follower read [0.01
+    ... 0.8], after the update [0.0 ...]", "tree holds and reads the panel: the update ran", "tweak mode: the
+    update ran", "unreadable input path: the update ran", "linked action: the update ran". On the branch:
+    `update_check` OK (this build, 3.0.4, 3.0.5, 3.0.6; the meta-strip stop built and passed), ruff clean,
+    pytest 4 passed, `addon_check` OK, `tools/carry_probe.py` with the 3.0.4 asset: 8 ok, "[carry] OK" (C and D
+    end as stops; the probe says under "right when" what counts as right for each case).
+  - Changelog lines for 3.0.14, under Fixed: "Update: a driver on a control-panel input whose position moved
+    since the file's version now drives that input, not the one at its old index; drivers that read one
+    component of a vector input (Offset Y) are carried; the keyed influence and time of NLA strips on the
+    control panel, the NLA's on/off switch and a solo track come along; two strips that meet at a fractional
+    frame are placed as they were, and the control panel's animation is rebuilt before anything else changes,
+    so a strip the API refuses stops the update with the file untouched." Under Changed: "Update: it stops,
+    names the cause and changes nothing for keyframes or a driver on a menu input (Easing), for an action
+    shared with a text that keeps its group (a numbered copy), for Tweak Mode on the control panel's
+    animation, for a linked action or driver, and for a path on the control panel that is not an input of one
+    of its nodes; a path with a node given by index is carried by name." Under Known limits: the 3.0.12 line
+    on the gaps is closed; the thin cap face and the euro sign stay.
+- Open: nothing for this order. Two notes for the local session's test on the PC: the stops are easiest to see
+  with a 3.0.4 file (Easing keyed, a copy sharing an action); the carried cases are what `check_animation` and
+  `check_carry_gaps` read at six frames, so a look at one of them in the NLA editor (strip influence keyed,
+  the solo track) is the visual part.
 
 ## Announcements
 

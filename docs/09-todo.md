@@ -16,7 +16,11 @@ into the main branch and the releases.
 - [ ] **Gaps in the carry-over of keyframes and drivers (3.0.12)**: an independent review of the merged order 2
       found them, the local session confirmed eight in Blender 5.2.0 and 5.3.1 (`tools/carry_probe.py`; the
       list is in `CHANGELOG.md`, 3.0.12, known limits). Channel order 10 for the cloud session; the local
-      session merges the answer as the next version. 3.0.12 is not released before that.
+      session merges the answer as the next version. 3.0.12 is not released before that. Answered by the cloud
+      session 2026-12-29 on `claude/cloud-update-carry-gaps` (cut from 9b9d868 = 3.0.13): A, B, E, F, G, H are
+      carried, C (a keyed menu) and D (a slot shared with a text that keeps its group) stop the update, as do
+      Tweak Mode, a linked action and a panel path that is not an input; the panel's animation is rebuilt before
+      the first change. Checks and changelog lines in the channel answer; the local session merges as 3.0.14.
 - [x] **3.0.12 built on the owner's PC**: channel orders 7, 2 and 8 of the cloud session (branches
       `claude/cloud-plate-underside`, `claude/cloud-update-keyframes`, `claude/cloud-selector-smooth`): the
       plate's underside flat with Relief on, the Update button carries keyframes and drivers over, the

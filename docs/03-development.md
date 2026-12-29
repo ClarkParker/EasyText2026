@@ -432,6 +432,39 @@ bpy 5.2.0 in the container):
   (`DejaVuSansMono.woff2`, `Inter.woff2`, Noto families); `bpy.data.fonts.load` reads them and String to Curves
   uses them, so `verify` has a TrueType-turn case on every machine.
 
+Looked up for order 10, the carry-over of animation on update (2026-12-29, tag `v5.2.0`, measured with bpy 5.2.0
+in the container):
+
+- `source/blender/makesrna/intern/rna_animation.cc`, `rna_NlaTrack_new`: `nla_tracks.new()` without `prev`
+  calls `BKE_nlatrack_new_tail`, so tracks copied in order keep their order. `AnimData` exposes `use_nla`,
+  `use_tweak_mode` and `use_pin`; `update.py` copies the first and the last and stops on Tweak Mode.
+- `rna_nla.cc`, `rna_NlaStrip_new`: `strips.new(name, start, action)` takes a whole frame; the strip gets the
+  action's length and `BKE_nlastrips_add_strip` refuses it when that range overlaps a strip of the track
+  ("Unable to add strip (the track does not have any space ...)"). `frame_start` and `frame_end` use
+  `rna_NlaStrip_start_frame_set` and `rna_NlaStrip_end_frame_set`, which clamp to the neighbouring strips and
+  accept a fraction, so a strip is made at the whole frame at or after its start and then set to its exact
+  frames (`frame_start_ui`, `frame_end_ui` are other setters that move the action range).
+- `rna_nla.cc`, `rna_NlaTrack_solo_set`: setting `is_solo` on a track first clears solo on every other track,
+  and setting it False also clears the flag on the animation data; so solo is set once, after all tracks are
+  copied. `rna_NlaStrip_animated_influence_set` and `BKE_nlastrip_validate_fcurves`: switching
+  `use_animated_influence` on creates the strip's `influence` F-curve with one key at the strip's start (the
+  same for `strip_time`); `NlaStrip.fcurves.find(data_path, index=...)` finds it, and its keyframes are then
+  copied point by point (`Keyframe`: `co`, `handle_left`, `handle_right`, the handle types, `interpolation`,
+  `easing`, `back`, `amplitude`, `period`, `type`; `FCurve`: `extrapolation`, `mute`, `hide`, `lock`,
+  `color_mode`, `color`, `auto_smoothing`; `keyframe_points.clear()` and `.add(n)` exist).
+- Python wrappers of RNA data are new objects on every access: two reads of `AnimData.drivers` give F-curves
+  with different `id()`, so a driver is matched by `(data_path, array_index)`, which is unique within one
+  animation data block (the cause of case A).
+- Menu inputs: on a modifier, the slot's RNA struct (named after the socket, `Socket_59`) carries the menu's
+  items as static enum items, so `slot.bl_rna.properties["value"].enum_items` gives (option, number), for
+  example Ease In = 3 in a 3.0.4 group; a keyframe on the slot stores the number. The interface socket and the
+  group node's menu socket expose no items (`enum_items` is empty), and the group node's menu socket is not
+  animatable (`keyframe_insert` raises "property default_value not animatable"). So the update cannot map a
+  keyed menu by name and stops on keyframes or a driver on a menu input.
+- A driver variable reads one component of a vector input through `...properties.inputs.Socket_64.value[1]`;
+  the ID-property form with a component, `modifiers["Easy Text"]["Socket_64"][1]`, resolves to nothing in a
+  driver (reads 0.0), so there is nothing to carry in that form.
+
 Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
 
 - `node_geo_input_scene_time.cc`: outputs `Seconds` and `Frame`. `node_geo_object_info.cc`: inputs Object,

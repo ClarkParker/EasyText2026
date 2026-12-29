@@ -97,7 +97,10 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
   on the control panel, in NLA strips and meta strips of a text, in actions without a user, drivers that read an
   input). It does not start, says so and changes nothing when an animated input's name is gone in the new
   version, when a meta or transition strip sits on the control panel's own animation (split it in the NLA
-  editor first) or when a node tree of your own still uses an animated control panel; a node tree of your own
+  editor first), when its animation is in Tweak Mode, when a menu input (Easing, Align X ...) has keyframes or
+  a driver (remove them and set the option after the update), when an action is shared with a text that keeps
+  its group (a numbered copy), when an action or a driver is linked from another file, or when a node tree of
+  your own still uses an animated control panel; a node tree of your own
   that contains Easy Text groups keeps the old groups, renamed with ".old"; numbered copies of Easy Text groups
   are left as they are; a note you wrote into, or an old note with a new wording, stays as a ".old" text;
   changes made inside the Easy Text groups are replaced with them.

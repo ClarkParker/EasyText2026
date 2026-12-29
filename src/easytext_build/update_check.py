@@ -714,7 +714,7 @@ def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
     if _meta_strip(ob, mod.node_group, strip_in_track):
         stopped("a meta strip on the control panel's animation", names_in_message=("meta",))
     else:
-        print(f"[update] {where}: a meta strip on the control panel's animation: not built headless, case skipped")
+        errors.append(f"{where}: no meta strip could be built headless")
 
     text_on(registry.MAIN)
     next(tree for tree in bpy.data.node_groups if tree.name.startswith("."))[VERSION_KEY] = "99.0.0"
@@ -733,6 +733,356 @@ def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
 
     text_on(registry.MAIN, paths.BLEND_FILE, False)
     stopped("groups of this version")
+
+
+def check_carry_gaps(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """The gaps in the carry-over of keyframes and drivers that an independent review found (channel order 10,
+    cases A to H and the points seen in the code). Each case either carries the animation so that the same input
+    moves the same way, or stops before anything is changed and names what stops it. Margin X and Offset are
+    inputs whose identifier and panel index moved between 3.0.4 and later versions."""
+    import bpy
+
+    update, rigs, assets = _addon()
+    frames = (1, 5, 15, 20, 50, 80)
+
+    def stopped(where: str, what: str, *names_in_message: str) -> bool:
+        """The update stops, names what stops it, and the file is as it was."""
+        names = _names()
+        try:
+            update.update_file(paths.BLEND_FILE)
+        except update.UpdateError as exc:
+            if _names() != names:
+                errors.append(f"{where}: {what}: stopped, but the file changed")
+            for name in names_in_message:
+                if name not in str(exc):
+                    errors.append(f"{where}: {what}: the message does not name {name!r}: {exc}")
+            print(f"[update] {where}: {what}: {exc}")
+            return True
+        errors.append(f"{where}: {what}: the update ran")
+        return False
+
+    def ran(where: str) -> dict | None:
+        try:
+            return update.update_file(paths.BLEND_FILE)
+        except update.UpdateError as exc:
+            errors.append(f"{where}: {exc}")
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{where}: {type(exc).__name__}: {exc}")
+        return None
+
+    def values(reader) -> list:
+        found = []
+        for frame in frames:
+            bpy.context.scene.frame_set(frame)
+            found.append(round(float(reader()), 4))
+        return found
+
+    def same(where: str, what: str, before: list, after: list) -> None:
+        if any(abs(a - b) > 1e-4 for a, b in zip(before, after, strict=True)):
+            errors.append(f"{where}: {what} read {before} at frames {frames}, after the update {after}")
+
+    def follower(name: str, source, data_path: str, id_type: str = "OBJECT"):
+        empty = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(empty)
+        driver = empty.driver_add("location", 0).driver
+        driver.expression = "v"
+        variable = driver.variables.new()
+        variable.name = "v"
+        variable.targets[0].id_type = id_type
+        variable.targets[0].id = source
+        variable.targets[0].data_path = data_path
+        return empty
+
+    def panel_text():
+        _start(old, [registry.PANEL], strip=strip)
+        panel = bpy.data.node_groups[registry.PANEL]
+        ob, mod = _text_object("text", panel)
+        return panel, ob, mod
+
+    def panel_with_strip():
+        panel, ob, mod = panel_text()
+        _keys(rigs.panel_socket(panel, "Size"), "default_value", ((1, 1.0), (20, 2.0)))
+        data = panel.animation_data
+        track = data.nla_tracks.new()
+        clip = track.strips.new("clip", 1, data.action)
+        data.action = None
+        return panel, ob, mod, data, track, clip
+
+    def size_of(ob):
+        return lambda: rigs.get_modifier_input(assets.text_modifier(ob), "Size")
+
+    # --- A: a driver on a control-panel input whose index moved
+    where = f"{label}, carry, A panel driver"
+    panel, ob, mod = panel_text()
+    rigs.panel_socket(panel, "Margin X").driver_add("default_value").driver.expression = "frame / 100"
+    before = values(lambda: rigs.get_modifier_input(mod, "Margin X"))
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        same(where, "Margin X", before, values(lambda: rigs.get_modifier_input(assets.text_modifier(ob), "Margin X")))
+        want = rigs.panel_socket(fresh, "Margin X").path_from_id("default_value")
+        got = [d.data_path for d in fresh.animation_data.drivers] if fresh.animation_data else []
+        if got != [want]:
+            errors.append(f"{where}: the driver is on {got}, Margin X is {want}")
+        print(f"[update] {where}: Margin X driven by frame / 100 reads {before} before and after; driver on {want}")
+
+    # --- B: driver variables that read one component of a vector input (the ID-property form with a component,
+    # `["Socket_64"][1]`, resolves to nothing in a driver: Blender reads 0.0 from it, so it is no case)
+    where = f"{label}, carry, B vector component"
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    ob, mod = _text_object("text", tree)
+    vectors = [
+        item.name
+        for item in tree.interface.items_tree
+        if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.socket_type == "NodeSocketVector"
+    ]
+    name = "Offset" if "Offset" in vectors else vectors[0]
+    slot = rigs.input_slot(mod, name)
+    slot.value = (0.25, 0.5, 0.75)
+    dotted = slot.path_from_id("value") + "[1]"
+    identifier = dotted.split(".inputs.")[1].split(".")[0]
+    third = dotted[:-3] + "[2]"
+    readers = {"y": follower("y", ob, dotted), "z": follower("z", ob, third)}
+    bpy.context.scene.frame_set(1)
+    before = {what: round(empty.location.x, 4) for what, empty in readers.items()}
+    if before != {"y": 0.5, "z": 0.75}:
+        errors.append(f"{where}: the followers do not read the components before the update: {before}")
+    report = ran(where)
+    if report is not None:
+        mod = assets.text_modifier(ob)
+        rigs.input_slot(mod, name).value = (0.11, 0.22, 0.33)
+        ob.update_tag()
+        bpy.context.scene.frame_set(2)
+        bpy.context.scene.frame_set(1)
+        after = {what: round(empty.location.x, 4) for what, empty in readers.items()}
+        if after != {"y": 0.22, "z": 0.33}:
+            errors.append(f"{where}: after the update and {name} set to (0.11, 0.22, 0.33) the followers read {after}")
+        new_identifier = rigs.input_slot(mod, name).path_from_id("value").split(".inputs.")[1].split(".")[0]
+        want = {"y": dotted.replace(identifier, new_identifier), "z": third.replace(identifier, new_identifier)}
+        got = {
+            what: empty.animation_data.drivers[0].driver.variables[0].targets[0].data_path
+            for what, empty in readers.items()
+        }
+        if got != want:
+            errors.append(f"{where}: the followers read {got}, the input is at {want}")
+        if report["animated"] != 2:
+            errors.append(f"{where}: {report['animated']} paths rewritten, expected 2")
+        print(f"[update] {where}: {name}[1] and [2] read by drivers: {before} before, {after} after new values")
+
+    # --- C: keyframes or a driver on a menu input stop the update
+    where = f"{label}, carry, C keyed menu"
+    _start(old, [registry.MAIN], strip=strip)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    slot = rigs.input_slot(mod, "Easing")
+    if not slot.keyframe_insert("value", frame=1):
+        errors.append(f"{where}: Easing could not be keyed")
+    stopped(where, "a keyframe on the menu input Easing of a text", "Easing", "menu")
+    _start(old, [registry.MAIN], strip=strip)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    rigs.input_slot(mod, "Easing").driver_add("value").driver.expression = "3"
+    stopped(where, "a driver on the menu input Easing of a text", "Easing", "menu")
+    panel, ob, mod = panel_text()
+    try:  # a menu socket of a group node is not animatable in 5.2: then there is no case on the control panel
+        rigs.panel_socket(panel, "Easing").keyframe_insert("default_value", frame=1)
+    except TypeError as exc:
+        print(f"[update] {where}: a menu input of the control panel: {exc}")
+    else:
+        stopped(where, "a keyframe on the menu input Easing of the control panel", "Easing", "menu")
+
+    # --- D: an action slot shared with a text that keeps its group stops; shared between two updated texts carries
+    where = f"{label}, carry, D shared slot"
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    ob, mod = _text_object("text", tree)
+    copy = tree.copy()
+    other, other_mod = _text_object("on copy", copy)
+    _keys(rigs.input_slot(mod, "Margin X"), "value", ((1, 0.1), (20, 0.6)))
+    data = other.animation_data_create()
+    data.action = ob.animation_data.action
+    data.action_slot = ob.animation_data.action_slot
+    before = values(lambda: rigs.get_modifier_input(other.modifiers[0], "Margin X"))
+    if stopped(where, "an action slot shared with a text on a numbered copy", copy.name):
+        same(
+            where,
+            "Margin X of the text on the copy",
+            before,
+            values(lambda: rigs.get_modifier_input(other.modifiers[0], "Margin X")),
+        )
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    first, first_mod = _text_object("first", tree)
+    second, second_mod = _text_object("second", tree)
+    _keys(rigs.input_slot(first_mod, "Margin X"), "value", ((1, 0.1), (20, 0.6)))
+    data = second.animation_data_create()
+    data.action = first.animation_data.action
+    data.action_slot = first.animation_data.action_slot
+    before = [
+        values(lambda: rigs.get_modifier_input(first_mod, "Margin X")),
+        values(lambda: rigs.get_modifier_input(second_mod, "Margin X")),
+    ]
+    if ran(where) is not None:
+        after = [
+            values(lambda: rigs.get_modifier_input(assets.text_modifier(first), "Margin X")),
+            values(lambda: rigs.get_modifier_input(assets.text_modifier(second), "Margin X")),
+        ]
+        same(where, "Margin X of the first text", before[0], after[0])
+        same(where, "Margin X of the second text", before[1], after[1])
+        print(
+            f"[update] {where}: one action slot on two texts of the same group: Margin X {before[0]} before and after"
+        )
+
+    # --- E: keyed influence and time of a strip on the control panel
+    where = f"{label}, carry, E strip curves"
+    panel, ob, mod, data, track, clip = panel_with_strip()
+    clip.use_animated_influence = True
+    clip.influence = 0.0
+    clip.keyframe_insert("influence", frame=1)
+    clip.influence = 1.0
+    clip.keyframe_insert("influence", frame=20)
+    clip.use_animated_time = True
+    clip.strip_time = 1.0
+    clip.keyframe_insert("strip_time", frame=1)
+    clip.strip_time = 10.0
+    clip.keyframe_insert("strip_time", frame=20)
+    curves_before = sorted((f.data_path, len(f.keyframe_points)) for f in clip.fcurves)
+    before = values(size_of(ob))
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        new_clip = fresh.animation_data.nla_tracks[0].strips[0]
+        curves_after = sorted((f.data_path, len(f.keyframe_points)) for f in new_clip.fcurves)
+        if curves_after != curves_before:
+            errors.append(f"{where}: the strip's F-curves were {curves_before}, after the update {curves_after}")
+        same(where, "Size under keyed influence and time", before, values(size_of(ob)))
+        print(f"[update] {where}: strip F-curves {curves_before} carried, Size {before} before and after")
+
+    # --- F: the NLA switched off on the control panel
+    where = f"{label}, carry, F use_nla"
+    panel, ob, mod, data, track, clip = panel_with_strip()
+    data.use_nla = False
+    before = values(size_of(ob))
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        if fresh.animation_data is None or fresh.animation_data.use_nla:
+            errors.append(f"{where}: use_nla is on after the update")
+        same(where, "Size with the NLA off", before, values(size_of(ob)))
+        print(f"[update] {where}: NLA off stays off, Size {before} before and after")
+
+    # --- G: a solo track among two
+    where = f"{label}, carry, G solo track"
+    panel, ob, mod, data, track, clip = panel_with_strip()
+    second_track = data.nla_tracks.new()
+    second_track.strips.new("second", 30, clip.action)
+    track.is_solo = True
+    before = values(size_of(ob))
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        solo = [t.is_solo for t in fresh.animation_data.nla_tracks]
+        if solo != [True, False]:
+            errors.append(f"{where}: solo flags after the update: {solo}")
+        same(where, "Size with a solo track", before, values(size_of(ob)))
+        print(f"[update] {where}: solo track kept, Size {before} before and after")
+
+    # --- H: two strips that meet at a fractional frame
+    where = f"{label}, carry, H fractional strips"
+    panel, ob, mod, data, track, clip = panel_with_strip()
+    clip.frame_end = 20.5
+    second_strip = track.strips.new("second", 21, clip.action)
+    second_strip.frame_start = 20.5
+    ranges_before = [(round(s.frame_start, 3), round(s.frame_end, 3)) for s in track.strips]
+    if ranges_before != [(1.0, 20.5), (20.5, 40.0)]:
+        errors.append(f"{where}: the case could not be built: {ranges_before}")
+    before = values(size_of(ob))
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        ranges_after = [
+            (round(s.frame_start, 3), round(s.frame_end, 3)) for t in fresh.animation_data.nla_tracks for s in t.strips
+        ]
+        if ranges_after != ranges_before:
+            errors.append(f"{where}: the strips were at {ranges_before}, after the update {ranges_after}")
+        if assets.group_version(assets.text_modifier(ob).node_group) != __version__:
+            errors.append(f"{where}: the text is not on the new control panel")
+        same(where, "Size across the strips", before, values(size_of(ob)))
+        print(f"[update] {where}: strips {ranges_before} placed as they were, Size {before} before and after")
+
+    # --- seen in the code: a node given by index in a panel path
+    where = f"{label}, carry, node by index"
+    panel, ob, mod = panel_text()
+    sock = rigs.panel_socket(panel, "Margin X")
+    by_name = sock.path_from_id("default_value")
+    node_name = by_name.split('"')[1]
+    index = list(panel.nodes).index(panel.nodes[node_name])
+    by_index = f"nodes[{index}]" + by_name[by_name.index("].") + 1 :]
+    panel.driver_add(by_index).driver.expression = "frame / 100"
+    reader = follower("reader", panel, by_index, "NODETREE")
+    before = values(lambda: rigs.get_modifier_input(mod, "Margin X"))
+    before_reader = values(lambda: reader.location.x)
+    if ran(where) is not None:
+        fresh = bpy.data.node_groups[registry.PANEL]
+        want = rigs.panel_socket(fresh, "Margin X").path_from_id("default_value")
+        got = [d.data_path for d in fresh.animation_data.drivers]
+        target = reader.animation_data.drivers[0].driver.variables[0].targets[0]
+        if got != [want] or target.data_path != want or target.id != fresh:
+            errors.append(
+                f"{where}: driver on {got}, follower reads {target.data_path} of {target.id}, Margin X is {want}"
+            )
+        same(where, "Margin X", before, values(lambda: rigs.get_modifier_input(assets.text_modifier(ob), "Margin X")))
+        same(where, "the follower", before_reader, values(lambda: reader.location.x))
+        print(f"[update] {where}: {by_index} on the control panel becomes {want}, driver and follower read the same")
+
+    # --- seen in the code: a user's tree that holds the panel and reads it with a driver keeps the old panel
+    where = f"{label}, carry, tree holds and reads the panel"
+    panel, ob, mod = panel_text()
+    _keys(rigs.panel_socket(panel, "Size"), "default_value", ((1, 1.0), (20, 2.0)))
+    mine = bpy.data.node_groups.new("Mine", "GeometryNodeTree")
+    group_node = mine.nodes.new("GeometryNodeGroup")
+    group_node.node_tree = panel
+    value_node = mine.nodes.new("ShaderNodeValue")
+    driver = mine.driver_add(value_node.outputs[0].path_from_id("default_value")).driver
+    driver.expression = "v"
+    variable = driver.variables.new()
+    variable.name = "v"
+    variable.targets[0].id_type = "NODETREE"
+    variable.targets[0].id = panel
+    variable.targets[0].data_path = rigs.panel_socket(panel, "Margin X").path_from_id("default_value")
+    stopped(where, "the panel's animation while a tree of the user holds the panel and reads it", "Mine")
+
+    # --- seen in the code: Tweak Mode on the control panel's animation
+    where = f"{label}, carry, tweak mode"
+    panel, ob, mod, data, track, clip = panel_with_strip()
+    track.select = True
+    clip.select = True
+    data.use_tweak_mode = True
+    if not data.use_tweak_mode:
+        errors.append(f"{where}: Tweak Mode could not be entered headless")
+    else:
+        stopped(where, "Tweak Mode on the control panel's animation", "Tweak Mode")
+
+    # --- seen in the code: a path that reaches into the inputs in a form the update does not read
+    where = f"{label}, carry, unreadable input path"
+    _start(old, [registry.MAIN], strip=strip)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    follower("reader", ob, f'modifiers["{mod.name}"].properties.inputs')
+    stopped(where, "a driver that reads the inputs of a text without naming one", "properties.inputs")
+
+    # --- seen in the code: a linked action
+    where = f"{label}, carry, linked action"
+    _start(old, [registry.MAIN], strip=strip)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    _keys(rigs.input_slot(mod, "Size"), "value", ((1, 1.0), (20, 2.0)))
+    action = ob.animation_data.action
+    action.name = "Linked Size"
+    with tempfile.TemporaryDirectory() as folder:
+        library = pathlib.Path(folder) / "library.blend"
+        bpy.data.libraries.write(str(library), {action}, fake_user=True)
+        ob.animation_data_clear()
+        bpy.data.actions.remove(action)
+        with bpy.data.libraries.load(str(library), link=True) as (_source, target):
+            target.actions = ["Linked Size"]
+        linked = bpy.data.actions["Linked Size"]
+        data = ob.animation_data_create()
+        data.action = linked
+        data.action_slot = linked.slots[0]
+        stopped(where, "a linked action on a text", "library.blend")
 
 
 def check_picked_material(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
@@ -914,6 +1264,7 @@ def main() -> int:
             check_own_tree,
             check_animation,
             check_stops,
+            check_carry_gaps,
             check_picked_material,
             check_create,
             check_motion,

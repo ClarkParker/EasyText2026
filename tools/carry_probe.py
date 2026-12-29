@@ -9,6 +9,11 @@
 panel index moved since then (Margin X, Offset, Easing). Every case builds an old file as `update_check` does,
 animates something, runs `update.update_file` and reads the result back. It changes nothing outside Blender's
 memory and the report file. Exit code 1 while a case reads wrong.
+
+Since order 10 (3.0.14) a case is right in one of two ways: the animation is carried and the same input moves
+the same way, or the update stops before anything changes and its message names what stops it. C (a keyed
+menu) and D (a slot shared with a text that keeps its group) are stops; the others are carried. The same cases
+run in `update_check` (`check_carry_gaps`), with the points the review saw in the code only.
 """
 
 import json
@@ -57,7 +62,7 @@ def run_update():
             "copies": report.get("copies"),
         }
     except update.UpdateError as exc:
-        return {"UpdateError": str(exc)[:300]}
+        return {"UpdateError": str(exc)[:400]}
     except Exception as exc:  # noqa: BLE001
         return {"raised": f"{type(exc).__name__}: {str(exc)[:300]}", "trace": traceback.format_exc()[-500:]}
 
@@ -76,6 +81,12 @@ def case(name):
 def panel_index(tree, name):
     sock = rigs.panel_socket(tree, name)
     return sock.path_from_id("default_value")
+
+
+def stopped_naming(report, *words) -> bool:
+    """True when the update stopped and its message names every word."""
+    message = report.get("UpdateError", "")
+    return bool(message) and all(word in message for word in words)
 
 
 @case("A panel driver on an input whose index moved (Margin X)")
@@ -213,7 +224,8 @@ def _c():
         "value after": slot.value,
         "report": report,
         "a value that is not keyed becomes": uc._renamed_to(name, before),
-        "wrong": slot.value != uc._renamed_to(name, before) and slot.value != before,
+        "right when": "the update stops and names the menu input, or the option reads as the renamed one",
+        "wrong": not stopped_naming(report, name) and slot.value != uc._renamed_to(name, before),
     }
 
 
@@ -260,7 +272,8 @@ def _d():
         "report": report,
         "Margin X of the text on the copy at frames 1 and 20 before": before,
         "after": after,
-        "wrong": after != before,
+        "right when": "the update stops and names the copy, or the text on the copy moves as before",
+        "wrong": after != before or (not stopped_naming(report, copy.name) and "UpdateError" in report),
     }
 
 
@@ -374,7 +387,10 @@ def _h():
         "groups after": [n for n in sorted(t.name for t in bpy.data.node_groups) if n not in names_before][:8],
         "text uses": assets.text_modifier(ob).node_group.name,
         "stamp of the text's group": assets.group_version(assets.text_modifier(ob).node_group),
-        "wrong": "raised" in report or ranges_after != ranges_before,
+        "right when": "both strips are where they were, or the update stopped before the groups were replaced",
+        "wrong": "raised" in report
+        or (ranges_after != ranges_before and not stopped_naming(report))
+        or ("UpdateError" in report and ranges_after != ranges_before),
     }
 
 

@@ -278,6 +278,19 @@ the channel as an order or a request, on its branch.
   out since order 9. A letter with a counter next to its stem (b, d, p, q in DejaVu, FreeMono, FreeSerif) still
   shows a few pairs from Bevel Width 0.02 on: the N-gon cap is split into two faces along the stem, and the
   thin one folds at the bevel (order 9, point 3; cause and smallest case in the channel answer).
+- `id()` of a bpy object is no key: every access to `AnimData.drivers` (or any RNA collection) hands out a new
+  Python wrapper. The carry-over of 3.0.12 matched a panel driver to its new path by `id()`, found nothing and
+  left the driver on its old index (order 10, case A). Match by what Blender keeps: data path and array index.
+- `NlaStrips.new()` takes whole frames and refuses a strip that overlaps the one before it. Rounding a start of
+  20.5 down to 20 lands on a strip that ends at 20.5 and raises after the groups were replaced (order 10,
+  case H). Make the strip at the whole frame at or after its start, then set `frame_start` and `frame_end` to
+  the exact values; and build the control panel's animation on the new panel before anything else changes,
+  so a refusal stops the update with the file as it was.
+- `NlaTrack.is_solo` clears solo on every other track when it is set, True or False; copying the flag track
+  by track leaves no solo at all (order 10, case G). Set it once, after all tracks exist.
+- A check that cannot build its case headless must say so as a failure, not as a line in the output: the
+  meta-strip stop in `update_check` was printed as skipped when the NLA operator did not run, and nobody read
+  it (order 10, point seen in the code). Now it is an error.
 - 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
   with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
   not delete them.
