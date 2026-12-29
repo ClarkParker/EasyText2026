@@ -108,6 +108,9 @@ written down, so another session carried it as open. From now on this table is t
 | Neon sign for a later extension (local chat, 12-29) | docs/reference/neon-sign-generator.md | recorded, no version |
 | Known defects to fix: plate shading, euro sign, empty material slot, wide-bevel marks, slots not following a changed material (local chat, 12-29) | CHANGELOG Known limits, this file "Now" | open |
 | Local check of the earlier local work, rated ok or bad (cloud, 12-29) | docs/07 §1 cloud re-check, main 0567ccc | done, rated ok; review found no important issues |
+| Research round 3: text tools in 3D beyond Blender, their functions and workings, effects and workflow needs of production companies, what makes it faster and better; many more animations, styles, presets, settings (cloud, 12-29) | `docs/reference/research-round3/` (6 buckets), synthesis in docs/08 | running (6 workers on Sonnet) |
+| Easy Mode: big button opens a painted overlay with previews, curves, diagrams and renders; the panel stays the deep UI; "a real GUI of our own" (cloud, 12-29; asked earlier, lost in chat) | docs/08 §3b "Easy Mode" | recorded, decided; built in v3.1b |
+| Bucket research method is the standing rule for every deep search (cloud, 12-29) | CLAUDE.md | rule |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.

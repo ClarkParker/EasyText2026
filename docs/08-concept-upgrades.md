@@ -152,6 +152,15 @@ panels: sliders, fields, dropdowns, icon grids, and images as rendered previews.
 Order inside the design track (between v3.1 and v3.2): tiles for fonts and presets + Studio window first, then
 the node-editor preview, gizmos last.
 
+**Easy Mode (the owner's words for it, 2026-12-29).** The node panel is the deep interface. Beside it a **big
+button "Easy Mode"** opens a real overlay painted by the add-on (gpu/blf, see branding below): large controls
+for a beginner, previews for every setting that has a look (tiles with rendered thumbnails), curves and diagrams
+where a number is hard to picture (easing curves, timing of the letters, edge profiles), and rendered previews
+of the result. The Studio window above and this overlay are one thing: the painted surface, shown over a 3D
+viewport area, in its own window or in the current one. The owner asked for this earlier in chat and it had not
+been written down in these words; this paragraph is the record. Research round 3, bucket 5, collects the UI
+patterns it follows.
+
 **Branding and a custom look: what Blender really allows (owner's question, 2026-12-28)**
 
 Blender's standard widgets cannot be restyled per add-on (no colours, fonts, borders or textures beyond the user's

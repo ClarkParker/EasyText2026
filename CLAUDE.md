@@ -23,6 +23,11 @@
 This file is read by every Claude Code session on this repository, wherever it runs. The plan itself lives in
 the repository, not in chat: a card or message only has to say which part to do.
 
+- **Research method (owner's rule, fixed 2026-12-29)**: every deep or special search runs in buckets: 5 or 6
+  buckets, at least 10 good hits each (good means chosen, not the first ten), each bucket by its own worker
+  on a cheap model. Then compare across buckets; when more hits are duplicates than distinct, search again
+  with new angles. Collect like a tree: hits → patterns per bucket → the best ideas overall, and write the
+  result into `docs/08-concept-upgrades.md` with the reports under `docs/reference/research-round<N>/`.
 - **Nothing stays in a chat.** Every wish, rule or decision the owner gives in chat goes into
   `docs/09-todo.md` (section "Owner's asks, ledger") in the same session, before the work on it starts, with
   its status. A later session checks that ledger, not the chat history.
