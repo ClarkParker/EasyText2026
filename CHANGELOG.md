@@ -3,6 +3,37 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.12 - 2026-12-29
+
+Three orders of the cloud session (channel orders 7, 2 and 8), merged on the owner's PC, rebuilt with Blender
+5.2.0 LTS and checked there in 5.2.0 and 5.3.1.
+
+Added
+
+- The Update button carries keyframes and drivers over. Inputs that are keyed (in the object's action, in an
+  NLA strip, inside a meta strip, in an action without a user) or driven, and drivers that read an input, keep
+  working after the update; the control panel's own animation moves to the new panel. Before, any keyframe or
+  driver on an Easy Text input stopped the update. It still stops, with the reason, for an animated input
+  whose name no longer exists, for a meta or transition strip on the control panel's own animation, and for
+  animation inside another Easy Text group.
+
+Fixed
+
+- With Relief on, the underside of the plate is flat (it carried the relief shape).
+- The Selector shape Smooth selects the letter at Range Start when Range Start = Range End, as Triangle and
+  Round do (it selected nothing); unchanged for any wider range.
+
+Changed
+
+- `verify` checks the plate's underside on every plate case; on the euro cases only the non-manifold finding
+  is open, everything else fails. `smoke` checks the six selector shapes at zero width. `update_check` runs
+  the animation cases for every old version.
+
+Known limits
+
+- Letters that touch at a corner ("www" in the built-in font) and hairline spots under a wide bevel, as in
+  3.0.11 (channel order 9). The euro sign of the built-in font with Fill Rule Even-Odd, as before.
+
 ## 3.0.11 - 2026-12-29
 
 A wide bevel no longer tears the letters. Found by the owner in the running Blender (Depth 0.6, Bevel Width
@@ -41,7 +72,7 @@ Known limits
   corner can fold over the bevel's inner ring (`@`). Times New Roman, panel text: 380 / 1751 / 2207 / 3982
   before, 7 / 17 / 17 / 17 now. Not visible at normal size; channel order 9 looks at them.
 - The euro sign of the built-in font with Fill Rule Even-Odd, the plate's underside with Relief (order 7) and
-  the selector shape Smooth at zero width (order 8) as in 3.0.10.
+  the selector shape Smooth at zero width (order 8) as in 3.0.10; both fixed in 3.0.12.
 
 ## 3.0.10 - 2026-12-29
 

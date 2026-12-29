@@ -48,6 +48,13 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.12 (2026-12-29): channel orders 7, 2 and 8 of the cloud session, merged by the local session after
+its own rebuild: the plate's underside is flat with Relief on (`.ET Plate`, Set Position "Flatten Bottom");
+the Update button carries keyframes and drivers over (`_Carry` in `extension/easy_text/update.py`,
+`check_animation` in `update_check`); the selector shape Smooth selects the letter at Start at zero width.
+The local session's own check of the update: `dist/test-3.0.12/scripts/keyframes_e2e.py` keys Depth and Size
+and drives Bevel Width on copies of older files and compares values and mesh extents at three frames.
+
 State 3.0.11 (2026-12-29): a wide bevel tore the letters (owner's report with Depth 0.6, Bevel Width 0.2; an
 old defect, the same with the groups of 3.0.6). `bevel_limit()` in `et_outline.py` got a fourth limit, the
 clearance to the rest of the outline (docs/04, "Clearance"); the floor of a limited corner is capped

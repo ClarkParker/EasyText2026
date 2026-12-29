@@ -8,6 +8,12 @@ into the main branch and the releases.
 
 ## Now
 
+- [x] **3.0.12 built on the owner's PC**: channel orders 7, 2 and 8 of the cloud session (branches
+      `claude/cloud-plate-underside`, `claude/cloud-update-keyframes`, `claude/cloud-selector-smooth`): the
+      plate's underside flat with Relief on, the Update button carries keyframes and drivers over, the
+      selector shape Smooth at zero width (`CHANGELOG.md`, `docs/07-handover.md` §1). Rebuilt with 5.2.0,
+      checked in 5.2.0 and 5.3.1; the update with keyed and driven inputs tested again on copies of older
+      files. On the main branch; not released.
 - [x] **3.0.11 built on the owner's PC**: a wide bevel no longer tears the letters (owner's report in the
       running Blender; `CHANGELOG.md`, `docs/07-handover.md` §1). Built with 5.2.0, checked in 5.2.0 and
       5.3.1, measured as pairs of faces that cut through each other before and after, with four fonts and
@@ -31,17 +37,13 @@ into the main branch and the releases.
       Bounce; every preset but Sign switches it off now (`CHANGELOG.md`, `docs/07-handover.md` §1). Checked in
       5.2.0 and 5.3.1, `addon_check` holds the case in CI. On the main branch; not released: the tag `v3.0.7`
       waits for the owner's word.
-- [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers; open,
-      next for the cloud session), 3 (empty material slot and plate shading: closed, merged as 3.0.9; the
-      euro sign is the owner's decision 11), 4 (research: update check at Blender start;
-      closed, merged; the owner's decision 12), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
-      with Feather 0, and `smoke` checks for the engine; closed, merged as 3.0.10), 7 (the plate's underside
-      flat with Relief on; the open cases of `verify` narrowed; answered on `claude/cloud-plate-underside`
-      926d670), 8 (the selector shape Smooth at zero width; answered on `claude/cloud-selector-smooth`
-      6d38eb1), 9 (letters that touch at a corner, and what the font sweep still finds after 3.0.11; open).
-      Order 2 is answered on `claude/cloud-update-keyframes` cfaaf84. Orders 7, 2 and 8 wait for the local
-      session's rebuild and merge, next after 3.0.11. The local
-      session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
+- [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: closed are 1 (hand-over), 5 (animation
+      engine, 3.0.8), 3 (empty material slot and plate shading, 3.0.9; the euro sign is the owner's decision
+      11), 4 (research: update check at Blender start; the owner's decision 12), 6 (Falloff with Feather 0,
+      `smoke` checks for the engine, 3.0.10), and 7, 2 and 8 (the plate's underside, keyframes and drivers on
+      update, Smooth at zero width; all three merged as 3.0.12). Open: 9 (letters that touch at a corner, and
+      what the font sweep still finds after 3.0.11). The local session checks the `claude/cloud-*` branches
+      at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
       result in `docs/08-concept-upgrades.md` §3e. Recommendation: Blender's own remote repository with an
@@ -54,8 +56,8 @@ into the main branch and the releases.
       cloud session on 2026-12-29 (lint, 4 tests, build, smoke, verify all pass with bpy 5.2.0; snapshots
       unchanged). Released from the PC on the owner's word (local chat, 2026-12-29): tag `v3.0.6`; the
       published zip was tested in empty profiles of 5.2.0 and 5.3.1 and is installed in the owner's Blender.
-      Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
-      wiring of a user's own tree that contains Easy Text groups; update numbered copies of the groups.
+      Next for the update path: carry the wiring of a user's own tree that contains Easy Text groups; update
+      numbered copies of the groups. (Keyframed and driven inputs are carried over since 3.0.12.)
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
       3.0.5 is the merge made on the owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line
       (control panel theme and layout, sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0,
