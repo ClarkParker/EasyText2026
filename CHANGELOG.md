@@ -3,6 +3,29 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.10 - 2026-12-29
+
+The falloff's hard edge (channel order 6). Fixed by the cloud session, rebuilt with Blender 5.2.0 LTS on the
+owner's PC and checked there in 5.2.0 and 5.3.1.
+
+Fixed
+
+- Falloff with Feather 0 is a hard edge: full weight inside the Radius, none outside (Linear, Sphere, Box).
+  Before, Feather 0 switched the falloff off and every letter moved.
+
+Changed
+
+- `smoke` checks the falloff (three shapes, with a feather and with Feather 0), Order "From Object" and
+  "Edges In", Stagger Mode "Fraction of Duration" and the three Combine modes.
+
+Known limits
+
+- Selector with Range Start = Range End: the shape Smooth selects nothing, where Triangle and Round select the
+  letter at that position.
+- With Relief on, the underside of the plate carries the relief shape (channel order 7: it becomes flat).
+- The euro sign with Fill Rule Even-Odd is not closed; the default fill rule is an open decision of the owner.
+- Otherwise as in 3.0.9.
+
 ## 3.0.9 - 2026-12-29
 
 Three defects in the node groups (channel order 3). Fixed by the cloud session, rebuilt with Blender 5.2.0

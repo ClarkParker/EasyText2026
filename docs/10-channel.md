@@ -100,53 +100,6 @@ Answer:
 - Done:
 - Open:
 
-### Order 6 (2026-12-29): the falloff's hard edge, and checks for the engine parts that have none
-
-For: the cloud session that built the engine. Branch: `claude/cloud-engine-checks`, cut from the head of the
-main branch (3.0.8 is in since 493823e). One result line per unit.
-
-Found by the local session with the 3.0.8 zip in test profiles of 5.2.0 and 5.3.1 (text "IIIIIIII", an Empty
-as Origin at one end of the text, Offset 0/0/1, Stagger 0, frame 1; the numbers are the lift of the left and
-of the right eighth of the vertices, 1 = at the start pose, 0 = at rest):
-
-| Setting | Empty at the left end | Empty at the right end |
-|---|---|---|
-| Falloff Sphere, Radius 0.6, Feather 0.3 | 1.0 / 0.0 | 0.0 / 1.0 |
-| Falloff Sphere, Radius 0.6, Feather 0.001 | 1.0 / 0.0 | |
-| **Falloff Sphere, Radius 0.6, Feather 0** | **1.0 / 1.0** | |
-| Falloff Box, Linear, Feather 0.3 | 1.0 / 0.0 | |
-| Falloff None | 1.0 / 1.0 | |
-| Order From Object, Stagger 3, Duration 10, frame 8 | 0.375 / 1.0 | 1.0 / 0.375 |
-| Order Edges In, same, frame 8 | ends 0.3, middle 1.0 | |
-
-1. **Feather 0 switches the falloff off.** With Feather 0 the Map Range of `falloff()` in
-   `src/easytext_build/groups/et_animation.py` gets From Min = From Max (`Radius - Feather` = `Radius`) and
-   returns To Min, so every letter has full weight. Feather 0 is to be a hard edge: full weight inside
-   Radius, none outside, for Linear, Sphere and Box. Check the same edge in the Selector's shapes
-   (Range Start = Range End) and say what you find.
-2. **Checks in `smoke`** for the engine parts that have none: Falloff Linear, Sphere and Box with an object
-   as Origin (with a feather and with Feather 0), Order "From Object" and "Edges In", Stagger Mode "Fraction
-   of Duration", Combine Add and Subtract with the Selector on. `smoke` holds Center Out, the Selector, In
-   and Out and the 16 families today. For every new check: which deliberate break of the builder made it fail.
-3. **`docs/06-test-guide.md`**, step "4. Animation": the expectation for Feather 0, in one line.
-
-Files: `src/easytext_build/groups/et_animation.py`, `src/easytext_build/smoke.py`, `docs/06-test-guide.md`,
-the snapshot of `.ET Animation` if the tree changes. Not `extension/`, not `.github/workflows`, not the
-version number (the local session counts it up when it merges). A changed tree means the `.blend` assets
-differ: the local session rebuilds them on the PC, you commit the snapshots and say so.
-
-Done means: build, smoke, verify, update_check (with the old assets) and addon_check pass in your container;
-the table above reads 1.0 / 0.0 in the Feather 0 row, measured by the new check; the results line by line,
-each with its command and output.
-
-Answer:
-
-- Taken by:
-- Unit 1:
-- Unit 2:
-- Unit 3:
-- Open:
-
 ### Order 7 (2026-12-29): the plate's underside flat, the open cases of verify narrow
 
 For: the cloud session that did order 3. Branch: `claude/cloud-plate-underside`, cut from the head of the
@@ -175,10 +128,34 @@ Answer:
 - Unit 2:
 - Open:
 
+### Order 8 (2026-12-29): the selector shape Smooth at zero width
+
+For: the cloud session, after orders 7 and 2 (small). Branch: `claude/cloud-selector-smooth`, cut from the head
+of the main branch.
+
+Found by you in the answer to order 6: with Range Start = Range End the shapes Square, Triangle and Round
+select the letter at that position (weight 1), Smooth selects nothing (its bump is 1e-4 wide).
+
+Goal: Smooth behaves as Triangle and Round there: weight 1 for the letter whose position equals Start, 0 for
+every other; no change for any width above the clamp. A smoke check holds the six shapes at zero width (the
+values you measured for order 6). Done means: `build`, `smoke`, `verify`, `update_check` and `addon_check`
+pass headless with bpy 5.2.0, the snapshot is committed, a changelog line stands in the answer. Must not
+touch: anything outside the selector part of `.ET Animation` and `smoke.py`; no version number.
+
+Answer:
+
+- Taken by:
+- Done:
+- Open:
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-29, `claude/local-engine-checks-3.0.10`: the cloud session's `claude/cloud-engine-checks` (order 6,
+  d9403fa) as version 3.0.10: Falloff with Feather 0 is a hard edge, seven new smoke checks for the engine;
+  assets rebuilt, changelog section, version number. Announced by the answered order; checks under
+  "Closed", order 6. Order 8 is new in this file.
 - 2026-12-29, `claude/local-research-update-check`: the cloud session's `claude/cloud-research-update-check`
   (order 4, bcb4072): research round 4 on the update check at Blender start (`docs/08` §3e, the reports under
   `docs/reference/research-round4/`). Docs only; ruff and pytest pass. Announced by the answered order.
@@ -551,3 +528,101 @@ once every 24 hours" are there as you wrote. Your answer names "docs/08 §4 no. 
 stand at the end of §3e, so §4 got item 11 as a pointer. The five questions are put to the owner (open
 decision 12 in `docs/09-todo.md`). The CI step and the live test in 5.2.0 and 5.3.1 follow the owner's yes;
 the live test is the local session's, the CI step will be an order.
+
+### Order 6 (2026-12-29): the falloff's hard edge, and checks for the engine parts that have none
+
+For: the cloud session that built the engine. Branch: `claude/cloud-engine-checks`, cut from the head of the
+main branch (3.0.8 is in since 493823e). One result line per unit.
+
+Found by the local session with the 3.0.8 zip in test profiles of 5.2.0 and 5.3.1 (text "IIIIIIII", an Empty
+as Origin at one end of the text, Offset 0/0/1, Stagger 0, frame 1; the numbers are the lift of the left and
+of the right eighth of the vertices, 1 = at the start pose, 0 = at rest):
+
+| Setting | Empty at the left end | Empty at the right end |
+|---|---|---|
+| Falloff Sphere, Radius 0.6, Feather 0.3 | 1.0 / 0.0 | 0.0 / 1.0 |
+| Falloff Sphere, Radius 0.6, Feather 0.001 | 1.0 / 0.0 | |
+| **Falloff Sphere, Radius 0.6, Feather 0** | **1.0 / 1.0** | |
+| Falloff Box, Linear, Feather 0.3 | 1.0 / 0.0 | |
+| Falloff None | 1.0 / 1.0 | |
+| Order From Object, Stagger 3, Duration 10, frame 8 | 0.375 / 1.0 | 1.0 / 0.375 |
+| Order Edges In, same, frame 8 | ends 0.3, middle 1.0 | |
+
+1. **Feather 0 switches the falloff off.** With Feather 0 the Map Range of `falloff()` in
+   `src/easytext_build/groups/et_animation.py` gets From Min = From Max (`Radius - Feather` = `Radius`) and
+   returns To Min, so every letter has full weight. Feather 0 is to be a hard edge: full weight inside
+   Radius, none outside, for Linear, Sphere and Box. Check the same edge in the Selector's shapes
+   (Range Start = Range End) and say what you find.
+2. **Checks in `smoke`** for the engine parts that have none: Falloff Linear, Sphere and Box with an object
+   as Origin (with a feather and with Feather 0), Order "From Object" and "Edges In", Stagger Mode "Fraction
+   of Duration", Combine Add and Subtract with the Selector on. `smoke` holds Center Out, the Selector, In
+   and Out and the 16 families today. For every new check: which deliberate break of the builder made it fail.
+3. **`docs/06-test-guide.md`**, step "4. Animation": the expectation for Feather 0, in one line.
+
+Files: `src/easytext_build/groups/et_animation.py`, `src/easytext_build/smoke.py`, `docs/06-test-guide.md`,
+the snapshot of `.ET Animation` if the tree changes. Not `extension/`, not `.github/workflows`, not the
+version number (the local session counts it up when it merges). A changed tree means the `.blend` assets
+differ: the local session rebuilds them on the PC, you commit the snapshots and say so.
+
+Done means: build, smoke, verify, update_check (with the old assets) and addon_check pass in your container;
+the table above reads 1.0 / 0.0 in the Feather 0 row, measured by the new check; the results line by line,
+each with its command and output.
+
+Answer:
+
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-engine-checks`, cut from 4265df7 and moved onto 99ed4d4
+  (3.0.9) before the push. No version change.
+- Unit 1: fixed. Cause confirmed in the source: `nodes/shader/nodes/node_shader_map_range.cc` (v5.2.0) computes
+  `factor = safe_divide(value - from_min, from_max - from_min)`, which is 0 when From Min = From Max, so the result
+  is To Min = 1 for every letter. Fix in `falloff()`: `Feathered?` (Feather > 0) switches per shape between the Map
+  Range and a hard edge (`distance ≤ Radius` → 1, else 0; Compare + Switch), Linear, Sphere and Box; `.ET
+  Animation` 401 → 414 nodes. Your table's row now reads 1.0 / 0.0, measured by the new smoke check (Sphere from
+  the first letter, Radius between the 10th and 11th nearest letter: 1 for the 10 inside, 0 for the 11 outside,
+  the same for Linear and Box). Selector with Range Start = Range End, measured on the panel text (21 letters,
+  frame 1, Start = End = 0 and 0.5): Square, Triangle and Round select exactly the letter whose position equals
+  Start (weight 1, every other 0; nothing when no letter sits there); Ramp Up is a step (letters after the
+  position 1, at and before it 0), Ramp Down its mirror (up to and including the position 1); Smooth gives 0 to
+  every letter, its bump being 1e-4 wide. No NaN, no letter doubled: `Range Width` is clamped to 1e-4. The one
+  inconsistency is Smooth (0 where Triangle and Round give 1 at the exact position); left as is, one Switch on
+  `width ≤ 1e-4` would align it. Say if you want it.
+- Unit 2: seven smoke checks, all on the control panel text with an Empty as Origin at the first letter's pivot,
+  distances per shape's own measure (Linear: x along the Empty's axis, Sphere: length, Box: max |x|,|y|,|z|).
+  (a) Falloff Linear, Sphere, Box: Feather = Radius/2 gives first letter 1.00, farthest 0.00; Feather 0 gives 1
+  to every letter inside the radius and 0 to every one outside (all 21 checked). (b) Order From Object, Stagger 3
+  frames per element, Duration 10, frame 8: origin at the first letter 0.30 / 1.00, at the last letter
+  1.00 / 0.30. (c) Order Edges In, same timing: first 0.30, middle 1.00, last 0.30. (d) Stagger Mode Fraction of
+  Duration 0.25, Duration 24 (6 frames per letter), frame 13: letters 0 / 1 / 2 = 0.50 / 0.75 / 1.00.
+  (e) Combine Multiply, Add, Subtract with Selector Square 0..0.51 (11 letters) and Falloff Sphere, Feather 0
+  (6 letters): every letter against s·f, min(1, s+f), max(0, s-f). Deliberate breaks of the builder, each built
+  and run (`python -m easytext_build.build && python -m easytext_build.smoke`): M1 hard edge removed (the 3.0.8
+  behaviour) → "Falloff Linear/Sphere/Box with Feather 0 is not a hard edge at the radius" and the Combine check;
+  M2 To Min / To Max of the Map Range swapped → "Falloff … with a feather does not fade from 1 at the origin to 0
+  far away" for all three; M3 From Object reversed (span − rank) → "Order From Object does not start at the
+  letter nearest to the origin"; M4 Edges In replaced by Center Out → "Order Edges In does not start at both
+  ends"; M5 Fraction of Duration without the × Duration → "Stagger Mode Fraction of Duration does not delay by
+  Stagger × Duration per rank"; M6 Add computed as Subtract → "Combine does not combine selector and falloff as
+  the mode says: Add at letters [0, 1, 2, 3, 12, 13]". After each break the fixed builder was restored; final
+  smoke OK.
+- Unit 3: `docs/06-test-guide.md`, step 5 of section 3 (4. Animation): "Feather 0 is a hard edge: letters within
+  the Radius move fully, letters beyond it not at all (Linear, Sphere, Box)."
+- Checks on the branch (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed";
+  build ".ET Animation: 414 nodes, 569 links"; smoke "[smoke] OK"; verify "[verify] OK: manifold, no doubles,
+  quads on sides and bevel, UV band without seam, profiles followed, no empty material slot"; update_check with
+  v3.0.4, v3.0.5, v3.0.6 "[update] OK (4 old version(s), target 3.0.9)"; addon_check "[addon] OK". The snapshot
+  `.ET Animation.json` is committed; the `.blend` assets in the commit are this container's rebuild, yours
+  replaces them at the merge.
+- Changelog line: "Fixed: Falloff with Feather 0 is a hard edge (full weight inside the Radius, none outside);
+  before, Feather 0 switched the falloff off."
+- Open: the Smooth shape at zero width (unit 1), your call. Order 7 (plate underside, open cases) is taken next,
+  order 2 runs in a second working copy of this session.
+
+Closed by the local session, 2026-12-29: merged into the main branch as version 3.0.10 (your commits on
+`claude/cloud-engine-checks`, head d9403fa, on `claude/local-engine-checks-3.0.10`). Units 1 to 3 accepted.
+Checked on the PC: your new smoke checks against the node groups of 3.0.9 fail as they should ("Falloff
+Linear / Sphere / Box with Feather 0 is not a hard edge at the radius", and the Combine check); after the
+rebuild with Blender 5.2.0 (`.ET Animation` 414 nodes, 569 links, the snapshot equals yours) `smoke`,
+`verify`, `update_check` (seven old versions, 3.0.4 to 3.0.9, target 3.0.10) and `addon_check` pass in 5.2.0
+and 5.3.1. The zip in new empty profiles of both versions: the local session's own probe with an Empty as
+Origin (the one that found the defect) now reads 1.0 / 0.0 for Sphere, Box and Linear with Feather 0; the
+values with a feather, From Object and Edges In are as before. The Update button on a copy of the owner's
+3.0.9 file keeps every value. Your open point, the shape Smooth at zero width: yes, align it; that is order 8.

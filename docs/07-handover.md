@@ -48,6 +48,12 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.10 (2026-12-29): channel order 6, fixed by the cloud session on `claude/cloud-engine-checks` and
+merged by the local session after its own rebuild. The local session had found, with an Empty as Origin in
+test profiles, that Falloff with Feather 0 did nothing (Map Range with From Min = From Max returns To Min);
+`falloff()` in `et_animation.py` now switches to a hard edge when Feather is 0, and `smoke` holds the falloff,
+the orders From Object and Edges In, Fraction of Duration and the Combine modes.
+
 State 3.0.9 (2026-12-29): three defects in the node groups, channel order 3, fixed by the cloud session on
 `claude/cloud-defects-nodes` and merged by the local session after its own rebuild. No text carries an empty
 material slot any more (`.ET Layers` skips a layer that is off; `.ET Plate` sets the material on every part

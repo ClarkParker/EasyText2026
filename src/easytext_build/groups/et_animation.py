@@ -583,14 +583,20 @@ def build():
     with g.frame("Falloff"):
         gi = g.inputs("Falloff", "Radius", "Feather", "Combine", "Seed", label="Falloff")
         inner = g.math("SUBTRACT", gi["Radius"], gi["Feather"], name="Radius - Feather")[0]
+        # Feather 0 is a hard edge. Map Range with From Min = From Max returns To Min for every value
+        # (safe_divide in node_shader_map_range.cc, v5.2.0), which gave every letter full weight (order 6).
+        feathered = g.compare("GREATER_THAN", gi["Feather"], 0.0, name="Feathered?")[0]
 
         def falloff(distance, label):
-            return g.node(
+            soft = g.node(
                 "ShaderNodeMapRange",
                 f"{label} Falloff",
                 props={"interpolation_type": "SMOOTHSTEP", "clamp": True},
                 inputs={"Value": distance, "From Min": inner, "From Max": gi["Radius"], "To Min": 1.0, "To Max": 0.0},
             )["Result"]
+            inside = g.compare("LESS_EQUAL", distance, gi["Radius"], name=f"{label} ≤ Radius")[0]
+            hard = g.switch("FLOAT", inside, 0.0, 1.0, name=f"{label} Hard Edge")[0]
+            return g.switch("FLOAT", feathered, hard, soft, name=f"{label} Weight")[0]
 
         noise = g.node(
             "ShaderNodeTexNoise",

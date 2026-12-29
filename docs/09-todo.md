@@ -8,6 +8,10 @@ into the main branch and the releases.
 
 ## Now
 
+- [x] **3.0.10 built on the owner's PC**: channel order 6 of the cloud session (branch
+      `claude/cloud-engine-checks`): Falloff with Feather 0 is a hard edge, `smoke` checks the engine parts
+      that had no check (`CHANGELOG.md`, `docs/07-handover.md` §1). Rebuilt with 5.2.0, checked in 5.2.0 and
+      5.3.1, the falloff measured again with an Empty as Origin. On the main branch; not released.
 - [x] **3.0.9 built on the owner's PC**: channel order 3 of the cloud session (branch
       `claude/cloud-defects-nodes`): no empty material slot, the plate's flat top shades evenly
       (`CHANGELOG.md`, `docs/07-handover.md` §1). Rebuilt with 5.2.0, checked in 5.2.0 and 5.3.1, the plate
@@ -27,9 +31,9 @@ into the main branch and the releases.
       next for the cloud session), 3 (empty material slot and plate shading: closed, merged as 3.0.9; the
       euro sign is the owner's decision 11), 4 (research: update check at Blender start;
       closed, merged; the owner's decision 12), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
-      with Feather 0 has no effect, and `smoke` checks for Falloff, From Object, Edges In, Fraction of
-      Duration, Combine; open, found by the local session's own test of 3.0.8 with an Origin object), 7 (the
-      plate's underside flat with Relief on; the open cases of `verify` narrowed; open). The local
+      with Feather 0, and `smoke` checks for the engine; closed, merged as 3.0.10), 7 (the plate's underside
+      flat with Relief on; the open cases of `verify` narrowed; taken on `claude/cloud-plate-underside`), 8
+      (the selector shape Smooth at zero width; open). Order 2 is taken on `claude/cloud-update-keyframes`. The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,

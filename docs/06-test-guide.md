@@ -28,6 +28,7 @@ viewport, and the K-Cycles build. That is what this round is for.
    it on, Range End 0.5, Shape Ramp Up: only the first half of the letters moves, fading in strength towards
    the middle; drag Range Offset to sweep the range. Add an Empty, set it as Origin, Order From Object: the
    letters nearest the Empty start first; Falloff Sphere with Radius 1 limits the motion to letters near it.
+   Feather 0 is a hard edge: letters within the Radius move fully, letters beyond it not at all (Linear, Sphere, Box).
    Direction In and Out with Out Start 72: the letters leave again from frame 72, reversed.
 
 Tell me: zoom level and node widths at opening, readability of the ASCII headings, anything that feels in the
