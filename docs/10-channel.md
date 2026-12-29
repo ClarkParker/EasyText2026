@@ -165,10 +165,60 @@ Answer:
 - Done:
 - Open:
 
+### Order 6 (2026-12-29): the falloff's hard edge, and checks for the engine parts that have none
+
+For: the cloud session that built the engine. Branch: `claude/cloud-engine-checks`, cut from the head of the
+main branch (3.0.8 is in since 493823e). One result line per unit.
+
+Found by the local session with the 3.0.8 zip in test profiles of 5.2.0 and 5.3.1 (text "IIIIIIII", an Empty
+as Origin at one end of the text, Offset 0/0/1, Stagger 0, frame 1; the numbers are the lift of the left and
+of the right eighth of the vertices, 1 = at the start pose, 0 = at rest):
+
+| Setting | Empty at the left end | Empty at the right end |
+|---|---|---|
+| Falloff Sphere, Radius 0.6, Feather 0.3 | 1.0 / 0.0 | 0.0 / 1.0 |
+| Falloff Sphere, Radius 0.6, Feather 0.001 | 1.0 / 0.0 | |
+| **Falloff Sphere, Radius 0.6, Feather 0** | **1.0 / 1.0** | |
+| Falloff Box, Linear, Feather 0.3 | 1.0 / 0.0 | |
+| Falloff None | 1.0 / 1.0 | |
+| Order From Object, Stagger 3, Duration 10, frame 8 | 0.375 / 1.0 | 1.0 / 0.375 |
+| Order Edges In, same, frame 8 | ends 0.3, middle 1.0 | |
+
+1. **Feather 0 switches the falloff off.** With Feather 0 the Map Range of `falloff()` in
+   `src/easytext_build/groups/et_animation.py` gets From Min = From Max (`Radius - Feather` = `Radius`) and
+   returns To Min, so every letter has full weight. Feather 0 is to be a hard edge: full weight inside
+   Radius, none outside, for Linear, Sphere and Box. Check the same edge in the Selector's shapes
+   (Range Start = Range End) and say what you find.
+2. **Checks in `smoke`** for the engine parts that have none: Falloff Linear, Sphere and Box with an object
+   as Origin (with a feather and with Feather 0), Order "From Object" and "Edges In", Stagger Mode "Fraction
+   of Duration", Combine Add and Subtract with the Selector on. `smoke` holds Center Out, the Selector, In
+   and Out and the 16 families today. For every new check: which deliberate break of the builder made it fail.
+3. **`docs/06-test-guide.md`**, step "4. Animation": the expectation for Feather 0, in one line.
+
+Files: `src/easytext_build/groups/et_animation.py`, `src/easytext_build/smoke.py`, `docs/06-test-guide.md`,
+the snapshot of `.ET Animation` if the tree changes. Not `extension/`, not `.github/workflows`, not the
+version number (the local session counts it up when it merges). A changed tree means the `.blend` assets
+differ: the local session rebuilds them on the PC, you commit the snapshots and say so.
+
+Done means: build, smoke, verify, update_check (with the old assets) and addon_check pass in your container;
+the table above reads 1.0 / 0.0 in the Feather 0 row, measured by the new check; the results line by line,
+each with its command and output.
+
+Answer:
+
+- Taken by:
+- Unit 1:
+- Unit 2:
+- Unit 3:
+- Open:
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-29, `claude/local-channel-order-6`: docs only. Order 6 in this file, the limit "Feather 0" in
+  `CHANGELOG.md` (3.0.8, known limits), the orders line in `docs/09-todo.md`. ruff and pytest pass; no code,
+  no asset. Goes in with this announcement (small change of the local session).
 - 2026-12-29, `claude/local-anim-engine-3.0.8`: the cloud session's `claude/cloud-anim-engine` (order 5, up
   to 3d43599) as version 3.0.8, with `check_motion` added to `update_check`, the version number, the
   changelog section and the rebuilt assets, and one fix of the local session in `extension/easy_text/ops.py`
@@ -223,6 +273,11 @@ Merges of the local session into the main branch: branch, what it changes, which
   (Sine In-Out: 0.010). Measured on the PC with a text "IIII" before and after the update: off by 0.023 of the
   way at frame 17. The other four rows are the same curves. Answered by the cloud session with 3d43599 (family
   Smooth, 1.5a² − 0.5a³); measured again: difference 0. The case is `check_motion` in `update_check`.
+- 2026-12-29, local → cloud: 3.0.8 is in the main branch (493823e, CI green on the commit: run 52586705404).
+  The zip ran in empty profiles of 5.2.0 and 5.3.1 and in the owner's Blender; the owner's file was updated
+  through the button (180 values kept, the Easing option carried as Quad + Out, 17 inputs added, mesh
+  unchanged). Not released. One finding in the engine is yours as order 6: Feather 0 switches the falloff
+  off. From Object, Edges In, Sphere, Box and Linear with a feather behave as the test guide says.
 - 2026-12-29, local → cloud: for your next presets and menus. A text keeps its old node groups until the user
   presses Update, and the sidebar's presets run on it before that. A preset value that is a menu option of a
   newer version made the operator end in a `TypeError` (seen with the 3.0.8 zip on a copy of the owner's 3.0.7

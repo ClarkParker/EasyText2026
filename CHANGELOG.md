@@ -38,6 +38,8 @@ Fixed
 Known limits
 
 - Falloff and Order "From Object" need an object as Origin; the Noise falloff uses Seed.
+- Falloff with Feather 0 has no effect (every letter moves); use a small Feather such as 0.001 for a hard
+  edge. Found after the merge, with the cloud session as order 6 of the channel.
 - Random order spaces the letters at random, it is not a shuffle. The Material curves are five-point
   approximations, Spring is a closed form of our own, the Custom Curve is edited inside the group.
 - Basis "Letters" counts spaces.

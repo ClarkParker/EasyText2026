@@ -21,7 +21,9 @@ into the main branch and the releases.
 - [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers; open,
       next for the cloud session), 3 (empty material slot, euro sign, plate shading; the headless part taken
       by the cloud session on `claude/cloud-defects-nodes`), 4 (research: update check at Blender start;
-      taken on `claude/cloud-research-update-check`), 5 (animation engine; closed, merged as 3.0.8). The local
+      taken on `claude/cloud-research-update-check`), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
+      with Feather 0 has no effect, and `smoke` checks for Falloff, From Object, Edges In, Fraction of
+      Duration, Combine; open, found by the local session's own test of 3.0.8 with an Origin object). The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
