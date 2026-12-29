@@ -126,7 +126,7 @@ class EASYTEXT_PT_text(bpy.types.Panel):
             layout.label(text="Or select an Easy Text object.", icon="INFO")
             return
         layout.label(text=ob.name, icon="OUTLINER_OB_FONT")
-        if mod.node_group.library is None and update.is_outdated(mod.node_group):
+        if update.built(mod.node_group) and update.is_outdated(mod.node_group):
             built = update.group_version(mod.node_group)
             box = layout.box()
             box.label(text=f"Node groups from {built}" if built else "Older node groups", icon="INFO")

@@ -53,8 +53,8 @@ wrong place.
 
 8. Open a file made with an older version and select its text. Expected: a box "Older node groups" (or
    "Node groups from <version>") with the button **Update to <version>**. After a click the box is gone, the
-   text looks as before, every value in the sidebar is the one you had set, and the new inputs of this version
-   are there. Ctrl+Z brings the old groups back.
+   text looks as before, every value in the sidebar is the one you had set, your materials are still on the
+   text, and the new inputs of this version are there. Ctrl+Z brings the old groups back.
 
 Tell me: missing controls, wrong order, labels you would name differently, anything that needs a tooltip.
 
@@ -74,9 +74,12 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
   list still shows the first one.
 - Under glossy light the flat top of the plate shades unevenly near the rim (with Relief off across the whole
   top). Open, see docs/03-development.md, Plate.
-- Update of an older file: it does not start when Easy Text inputs have keyframes or drivers (it says so and
+- Update of an older file: it does not start when keyframes or drivers use Easy Text inputs (it says so and
   changes nothing); a node tree of your own that contains Easy Text groups keeps the old groups, renamed with
-  ".old"; changes made inside the Easy Text groups are replaced with them.
+  ".old"; numbered copies of Easy Text groups are left as they are; a note you wrote into, or an old note with
+  a new wording, stays as a ".old" text; changes made inside the Easy Text groups are replaced with them.
+- In a file with older Easy Text groups, Create Text for a kind of text the file does not have yet (the control
+  panel next to a modifier text, or the other way round) is refused until the groups are updated.
 - The control-panel tree has no modifier inputs by design: its values sit on the panel's nodes, so all texts
   that use the panel share one set of values (also for presets and fonts from the sidebar). A text made with
   **Create Text** has its own values.

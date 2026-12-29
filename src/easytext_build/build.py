@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import sys
 
-from . import catalog, demo, paths, snapshot
+from . import catalog, core, demo, paths, snapshot
 from .groups import registry
 
 
@@ -19,6 +19,7 @@ def main() -> int:
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     trees = registry.build_all()
+    core.stamp_notes()
 
     paths.ASSET_DIR.mkdir(exist_ok=True)
     paths.SNAPSHOT_DIR.mkdir(exist_ok=True)

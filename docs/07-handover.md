@@ -53,16 +53,27 @@ because the add-on reuses groups of the same name. `extension/easy_text/update.p
 of a file with the bundled ones and carries the values over by name; the sidebar offers it as "Update to
 <version>" when the groups of the active text are older (`et_version` stamp, set by the build since 3.0.6).
 
-- Checked in 5.2.0 and 5.3.1 with the same results: `update_check` (in CI with the fresh build as the old
-  version; on the PC also against the asset files of 3.0.4 and 3.0.5); files made with the installed 3.0.4 and
-  3.0.5 add-ons, then updated with the installed 3.0.6 (every value kept by name, the 114 inputs that are new
-  since 3.0.4 at their defaults, closed meshes, light rig, an updated text gives the same mesh as a new text
-  with the same values, save and open again); in a window the box in the sidebar, the click, Undo and Redo;
-  a copy of the owner's own 3.0.2 file (66 values, same mesh). The check fails for three deliberately broken
-  updaters. Protocols, pictures and scripts stay on the PC in `dist/test-3.0.6/`.
-- Limits, each a stop or a report (`CHANGELOG.md`): keyframes or drivers on Easy Text inputs stop the update
-  (the F-curve paths are not rewritten yet); a node tree of the user that contains Easy Text groups keeps the
-  old ones, renamed ".old".
+- The first commit (2c9d8bc) went to an independent review before anything was installed. It found five ways
+  to lose the user's data: a renamed bundled material was replaced, a tree of the user named "Easy Text" was
+  deleted, drivers that read an input and keyframes in NLA meta strips slipped past the stop, a note the user
+  had written into was removed. All five are fixed and each has a case in `update_check`. A second review of
+  the fix found nothing blocking; its three smaller points are fixed too (a material picked on the panel was
+  reported as lost, it could become the default of other texts, a modifier addressed by its index).
+- Checked in 5.2.0 and 5.3.1 with the same results: `update_check` against the build without its stamp and the
+  asset files of 3.0.0, 3.0.2, 3.0.4 and 3.0.5 (in CI: the build and the assets of the tags `v3.0.4` and
+  `v3.0.5`); files made with the installed 3.0.4 and 3.0.5 add-ons, then updated with the installed 3.0.6
+  (every value kept by name, the 114 inputs that are new since 3.0.4 at their defaults, closed meshes, light
+  rig, an updated text gives the same mesh as a new text with the same values, save and open again); Create
+  Text in an empty file and in an old file before and after the update; in a window the box in the sidebar,
+  the click, Undo and Redo; a copy of the owner's own 3.0.2 file (66 values, same mesh). The check fails for
+  twelve deliberately broken updaters and passes for the real one. Protocols, pictures and scripts stay on the
+  PC in `dist/test-3.0.6/`.
+- Limits, each a stop or a line in the report (`CHANGELOG.md`): keyframes or drivers that use Easy Text inputs
+  stop the update (the F-curve paths are not rewritten yet); a node tree of the user that contains Easy Text
+  groups keeps the old ones, renamed ".old"; numbered copies of the groups are left as they are; an edited note
+  stays as a ".old" text; a bundled material the user removed comes back.
+- `assets.ensure_group` no longer loads with `reuse_local_id`: it shares the file's groups of the same version
+  itself and raises `OtherVersion` instead of wiring a new control panel to older sub-groups (`docs/03`).
 
 ## 2. Local setup on the PC
 

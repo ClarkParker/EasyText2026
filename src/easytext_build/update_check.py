@@ -1,5 +1,5 @@
 """Checks the update path of the add-on (extension/easy_text/update.py): a file with old node groups gets the
-built ones and every value stays on the input it belongs to.
+built ones, every value stays on the input it belongs to, and nothing of the user is lost.
 
 Run: python -m easytext_build.update_check
 
@@ -10,19 +10,22 @@ asset files (the `easytext_v3.blend` inside an older add-on zip) in the environm
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import importlib.util
 import os
 import pathlib
 import re
 import sys
+import tempfile
 
 from . import __version__, paths
-from .core import SOCKET_MAP_KEY, VERSION_KEY
+from .core import DIGEST_KEY, SOCKET_MAP_KEY, VERSION_KEY
 from .groups import registry
 
 LIGHT_RIG = "ET Light Rig"
 COPY_NAME = re.compile(r"\.\d{3}$")
+WORDS = "my own words"  # what the user writes into a note
 VALUES = {  # input name: a value far from its default
     "Text": "Update",
     "Line 1": "Update",
@@ -43,7 +46,8 @@ VALUES = {  # input name: a value far from its default
 
 
 def _addon():
-    """The add-on's modules `update` and `rigs`, loaded as a package from the working copy (nothing is registered)."""
+    """The add-on's modules `update`, `rigs` and `assets`, loaded as a package from the working copy (nothing is
+    registered). The add-on reads the built asset file."""
     if "easy_text" not in sys.modules:
         folder = paths.ROOT / "extension" / "easy_text"
         spec = importlib.util.spec_from_file_location(
@@ -52,7 +56,9 @@ def _addon():
         module = importlib.util.module_from_spec(spec)
         sys.modules["easy_text"] = module
         spec.loader.exec_module(module)
-    return importlib.import_module("easy_text.update"), importlib.import_module("easy_text.rigs")
+    assets = importlib.import_module("easy_text.assets")
+    assets.ASSET_FILE = paths.BLEND_FILE
+    return importlib.import_module("easy_text.update"), importlib.import_module("easy_text.rigs"), assets
 
 
 def _norm(value):
@@ -127,18 +133,32 @@ def _panel_values(tree) -> dict:
     return found
 
 
-def _mesh(ob, mod) -> tuple[int, int, list]:
+def _mesh(ob, mod) -> tuple[int, int, list, list]:
+    """(vertices, faces, node errors, material names) of the evaluated text."""
     import bpy
 
     depsgraph = bpy.context.evaluated_depsgraph_get()
     depsgraph.update()
     geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
     errors = [w.message for w in mod.node_warnings if w.type == "ERROR"]
-    return (len(geometry.mesh.vertices), len(geometry.mesh.polygons), errors) if geometry.mesh else (0, 0, errors)
+    if not geometry.mesh:
+        return 0, 0, errors, []
+    materials = sorted(material.name for material in geometry.mesh.materials if material is not None)
+    return len(geometry.mesh.vertices), len(geometry.mesh.polygons), errors, materials
+
+
+def _names() -> dict[str, list[str]]:
+    """The names of everything an update may touch, to show that a stop left the file alone."""
+    import bpy
+
+    kinds = ("node_groups", "materials", "fonts", "texts", "libraries", "actions", "objects")
+    names = {kind: sorted(item.name for item in getattr(bpy.data, kind)) for kind in kinds}
+    names["digests"] = sorted(f"{text.name}: {text.get(DIGEST_KEY)}" for text in bpy.data.texts)
+    return names
 
 
 def _file_state(errors: list[str], where: str, *, old_allowed: bool = False) -> None:
-    """After an update: only stamped groups, no leftovers of the append."""
+    """After an update: only stamped groups, no leftovers of the append, every built note with its digest."""
     import bpy
 
     for tree in bpy.data.node_groups:
@@ -147,12 +167,19 @@ def _file_state(errors: list[str], where: str, *, old_allowed: bool = False) -> 
                 errors.append(f"{where}: old group left behind: {tree.name}")
         elif tree.type == "GEOMETRY" and tree.get(SOCKET_MAP_KEY) is not None and tree.get(VERSION_KEY) != __version__:
             errors.append(f"{where}: {tree.name} has version stamp {tree.get(VERSION_KEY)!r}")
-    for kind in ("node_groups", "materials", "fonts"):
+    for kind in ("node_groups", "materials", "fonts") + (() if old_allowed else ("texts",)):
         copies = [item.name for item in getattr(bpy.data, kind) if COPY_NAME.search(item.name)]
         if copies:
             errors.append(f"{where}: copies left behind: {copies}")
+    for text in bpy.data.texts:
+        if not text.name.endswith(".old") and DIGEST_KEY in text and text[DIGEST_KEY] != _digest(text):
+            errors.append(f"{where}: note {text.name!r} does not have the wording of its digest")
     if len(bpy.data.libraries):
         errors.append(f"{where}: library entries left behind: {[lib.filepath for lib in bpy.data.libraries]}")
+
+
+def _digest(text) -> str:
+    return hashlib.sha256(text.as_string().encode("utf-8")).hexdigest()
 
 
 def _differences(before: dict, after: dict) -> list[str]:
@@ -160,21 +187,25 @@ def _differences(before: dict, after: dict) -> list[str]:
 
 
 def check_modifier(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
-    """A text with its values on the modifier (ET Text Mesh), next to a light rig."""
+    """A text with its values on the modifier (ET Text Mesh), next to a light rig. One bundled material carries
+    a mark of the user, another one a new name: both stay in their places."""
     import bpy
 
-    update, rigs = _addon()
+    update, rigs, _assets = _addon()
     where = f"{label}, modifier"
     _start(old, [registry.MAIN, LIGHT_RIG], strip=strip)
     own_material = bpy.data.materials.get("ET Front")
     if own_material is not None:
         own_material["mine"] = True  # the file's own material must survive the update
+    renamed = bpy.data.materials.get("ET Side")
+    if renamed is not None:
+        renamed.name = "My Side"
     ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
     rig = bpy.data.objects.new("rig", None)
     bpy.context.scene.collection.objects.link(rig)
     rig_mod = rig.modifiers.new("Light Rig", "NODES")
     rig_mod.node_group = bpy.data.node_groups[LIGHT_RIG]
-    done = _set(rigs, mod, {**VALUES, "Front Material": bpy.data.materials.new("my front")})
+    done = _set(rigs, mod, VALUES)
     before, mesh_before = _modifier_values(mod), _mesh(ob, mod)
     fonts_before = len(bpy.data.fonts)
 
@@ -202,10 +233,14 @@ def check_modifier(label: str, old: pathlib.Path, *, strip: bool, errors: list[s
         errors.append(f"{where}: mesh after {mesh_after}, a new text with the same values {mesh_reference}")
     if strip and mesh_after != mesh_before:
         errors.append(f"{where}: the same groups give another mesh: {mesh_before} became {mesh_after}")
-    if report["lost"] or report["kept"] or report["carried"] < len(before):
+    if report["lost"] or report["kept"] or report["copies"] or report["carried"] < len(before):
         errors.append(f"{where}: report {report}")
     if own_material is not None and not bpy.data.materials["ET Front"].get("mine"):
         errors.append(f"{where}: the file's own material ET Front was replaced")
+    if renamed is not None and ("My Side" not in mesh_before[3] or mesh_after[3] != mesh_before[3]):
+        errors.append(f"{where}: the text used the materials {mesh_before[3]}, now {mesh_after[3]}")
+    if renamed is not None and "ET Side" in bpy.data.materials:
+        errors.append(f"{where}: a new ET Side came in next to the renamed material")
     if len(bpy.data.fonts) != fonts_before:
         errors.append(f"{where}: {fonts_before} fonts became {len(bpy.data.fonts)}")
     bpy.data.objects.remove(reference_ob)
@@ -217,19 +252,27 @@ def check_modifier(label: str, old: pathlib.Path, *, strip: bool, errors: list[s
         pass
     print(
         f"[update] {where}: {done} values set, {len(before)} inputs kept by name, {len(added)} new at their defaults, "
-        f"mesh {mesh_before[0]} -> {mesh_after[0]} vertices, {report['groups']} groups replaced"
+        f"mesh {mesh_before[0]} -> {mesh_after[0]} vertices, materials {mesh_after[3]}, "
+        f"{report['groups']} groups replaced"
     )
 
 
 def check_panel(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
-    """A text on the control panel (Easy Text): the values sit on the panel's group nodes."""
+    """A text on the control panel (Easy Text): the values sit on the panel's group nodes. The user has written
+    into one of the panel's notes and picked a material of their own for the front."""
     import bpy
 
-    update, rigs = _addon()
+    update, rigs, _assets = _addon()
     where = f"{label}, control panel"
     _start(old, [registry.PANEL], strip=strip)
     ob, mod = _text_object("text", bpy.data.node_groups[registry.PANEL])
     done = _set(rigs, mod, VALUES)
+    brick = bpy.data.materials.new("Brick")
+    rigs.panel_socket(mod.node_group, "Front Material").default_value = brick
+    note = next((text for text in bpy.data.texts if text.name.startswith(f"{registry.PANEL} – ")), None)
+    note_name = note.name if note is not None else None
+    if note is not None:
+        note.write(f"\n{WORDS}")
     before, mesh_before = _panel_values(mod.node_group), _mesh(ob, mod)
 
     report = update.update_file(paths.BLEND_FILE)
@@ -242,8 +285,18 @@ def check_panel(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
         errors.append(f"{where}: mesh after the update {mesh_after}")
     if strip and mesh_after != mesh_before:
         errors.append(f"{where}: the same groups give another mesh: {mesh_before} became {mesh_after}")
-    if report["lost"] or report["kept"] or report["carried"] < len(before):
+    if report["lost"] or report["kept"] or report["copies"] or report["carried"] < len(before):
         errors.append(f"{where}: report {report}")
+    if "Brick" not in mesh_before[3] or mesh_after[3] != mesh_before[3] or brick.use_fake_user:
+        errors.append(
+            f"{where}: the text used the materials {mesh_before[3]}, now {mesh_after[3]}; "
+            f"Brick kept by a fake user: {brick.use_fake_user}"
+        )
+    written = [text.name for text in bpy.data.texts if WORDS in text.as_string()]
+    if note_name is not None and (len(written) != 1 or written[0] not in report["notes"]):
+        errors.append(f"{where}: the words in {note_name!r} are now in {written}, report {report['notes']}")
+    if note_name is not None and strip and report["notes"] != [f"{note_name}.old"]:
+        errors.append(f"{where}: only the edited note should be kept, report {report['notes']}")
     _file_state(errors, where)
     with bpy.data.libraries.load(str(paths.BLEND_FILE), link=False) as (_source, target):  # an untouched panel
         target.node_groups = [registry.PANEL]
@@ -256,23 +309,37 @@ def check_panel(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
     ]
     print(
         f"[update] {where}: {done} values set, {len(before)} inputs kept by name, {len(added)} new at their defaults, "
-        f"mesh {mesh_before[0]} -> {mesh_after[0]} vertices, {report['groups']} groups replaced"
+        f"mesh {mesh_before[0]} -> {mesh_after[0]} vertices, {report['groups']} groups replaced, "
+        f"old notes kept as texts: {len(report['notes'])}"
     )
 
 
 def check_own_tree(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
-    """A node tree of the user that contains an Easy Text group keeps the old groups, complete and renamed."""
+    """A node tree of the user that contains an Easy Text group keeps the old groups, complete and renamed. The
+    tree has the name of the control panel: the name alone does not make it an Easy Text group."""
     import bpy
 
-    update, _rigs = _addon()
+    update, _rigs, _assets = _addon()
     where = f"{label}, own node tree"
     _start(old, [registry.MAIN], strip=strip)
-    own = bpy.data.node_groups.new("My Tree", "GeometryNodeTree")
+    own = bpy.data.node_groups.new(registry.PANEL, "GeometryNodeTree")
+    own.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    own.interface.new_socket("Headline", in_out="INPUT", socket_type="NodeSocketString")
     node = own.nodes.new("GeometryNodeGroup")
     node.node_tree = bpy.data.node_groups[registry.MAIN]
+    own_ob, own_mod = _text_object("mine", own)
+    headline = next(item.identifier for item in own.interface.items_tree if item.name == "Headline")
+    getattr(own_mod.properties.inputs, headline).value = "HELLO"
     _ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    if update.built(own):
+        errors.append(f"{where}: the user's tree counts as an Easy Text group")
+
     report = update.update_file(paths.BLEND_FILE)
-    if node.node_tree is None or node.node_tree.name != registry.MAIN + ".old" or report["kept"] != ["My Tree"]:
+    if bpy.data.node_groups.get(registry.PANEL) != own or own_mod.node_group != own or len(own.nodes) != 1:
+        errors.append(f"{where}: the user's tree {registry.PANEL!r} was replaced")
+    elif getattr(own_mod.properties.inputs, headline).value != "HELLO":
+        errors.append(f"{where}: the value on the user's tree is gone")
+    if node.node_tree is None or node.node_tree.name != registry.MAIN + ".old" or report["kept"] != [own.name]:
         errors.append(f"{where}: the node uses {getattr(node.node_tree, 'name', None)}, report {report}")
     else:
         todo, seen = [node.node_tree], set()
@@ -289,40 +356,159 @@ def check_own_tree(label: str, old: pathlib.Path, *, strip: bool, errors: list[s
     if mod.node_group.name != registry.MAIN or mod.node_group.get(VERSION_KEY) != __version__:
         errors.append(f"{where}: the text still uses {mod.node_group.name}")
     _file_state(errors, where, old_allowed=True)
-    print(f"[update] {where}: the text is updated, 'My Tree' keeps {node.node_tree.name if node.node_tree else None}")
+    print(
+        f"[update] {where}: the text is updated, the user's {own.name!r} keeps {getattr(node.node_tree, 'name', None)}"
+    )
 
 
 def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
-    """Keyframes on Easy Text inputs stop the update before anything changes; so does a file that is up to date."""
+    """What the update cannot carry over stops it before anything changes; so does a file that is up to date."""
     import bpy
 
-    update, rigs = _addon()
+    update, rigs, _assets = _addon()
     where = f"{label}, stops"
 
-    def stopped(what: str) -> None:
-        names = sorted(tree.name for tree in bpy.data.node_groups)
+    def stopped(what: str, asset: pathlib.Path = paths.BLEND_FILE) -> None:
+        names = _names()
         try:
-            update.update_file(paths.BLEND_FILE)
+            update.update_file(asset)
         except update.UpdateError as exc:
-            if sorted(tree.name for tree in bpy.data.node_groups) != names or len(bpy.data.libraries):
+            if _names() != names:
                 errors.append(f"{where}: {what}: stopped, but the file changed")
             print(f"[update] {where}: {what}: {exc}")
         else:
             errors.append(f"{where}: {what}: the update ran")
 
-    _start(old, [registry.MAIN], strip=strip)
-    _ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    def text_on(group: str, asset: pathlib.Path = old, strip_stamp: bool = strip):
+        _start(asset, [group], strip=strip_stamp)
+        return _text_object("text", bpy.data.node_groups[group])
+
+    _ob, mod = text_on(registry.MAIN)
     rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
     stopped("keyframe on a modifier input")
 
-    _start(old, [registry.PANEL], strip=strip)
-    _ob, mod = _text_object("text", bpy.data.node_groups[registry.PANEL])
+    ob, mod = text_on(registry.MAIN)
+    rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
+    action = ob.animation_data.action
+    ob.animation_data.nla_tracks.new().strips.new("strip", 1, action)
+    ob.animation_data.action = None
+    stopped("keyframes in an NLA strip")
+
+    ob, mod = text_on(registry.MAIN)
+    rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
+    ob.animation_data.action.use_fake_user = True
+    ob.animation_data_clear()
+    stopped("keyframes in an action that is not assigned")
+
+    ob, mod = text_on(registry.MAIN)
+    follower = bpy.data.objects.new("follower", None)
+    bpy.context.scene.collection.objects.link(follower)
+    variable = follower.driver_add("location", 0).driver.variables.new()
+    variable.targets[0].id = ob
+    variable.targets[0].data_path = rigs.input_slot(mod, "Size").path_from_id("value")
+    stopped("driver that reads a modifier input")
+
+    ob, mod = text_on(registry.MAIN)
+    follower = bpy.data.objects.new("follower", None)
+    bpy.context.scene.collection.objects.link(follower)
+    variable = follower.driver_add("location", 0).driver.variables.new()
+    variable.targets[0].id = ob
+    by_name = rigs.input_slot(mod, "Size").path_from_id("value")
+    variable.targets[0].data_path = by_name.replace(f'modifiers["{mod.name}"]', "modifiers[0]")
+    if variable.targets[0].data_path == by_name:
+        errors.append(f"{where}: no index path could be made from {by_name}")
+    stopped("driver that reads a modifier input by the modifier's index")
+
+    _ob, mod = text_on(registry.PANEL)
     rigs.panel_socket(mod.node_group, "Size").keyframe_insert("default_value", frame=1)
     stopped("keyframe on the control panel")
 
-    _start(paths.BLEND_FILE, [registry.MAIN], strip=False)
-    _text_object("text", bpy.data.node_groups[registry.MAIN])
+    _ob, mod = text_on(registry.PANEL)
+    follower = bpy.data.objects.new("follower", None)
+    bpy.context.scene.collection.objects.link(follower)
+    variable = follower.driver_add("location", 0).driver.variables.new()
+    variable.targets[0].id_type = "NODETREE"
+    variable.targets[0].id = mod.node_group
+    variable.targets[0].data_path = rigs.panel_socket(mod.node_group, "Size").path_from_id("default_value")
+    stopped("driver that reads the control panel")
+
+    text_on(registry.MAIN)
+    next(tree for tree in bpy.data.node_groups if tree.name.startswith("."))[VERSION_KEY] = "99.0.0"
+    stopped("a group of a newer version")
+
+    text_on(registry.MAIN)
+    with tempfile.TemporaryDirectory() as folder:
+        broken = pathlib.Path(folder) / "broken.blend"
+        broken.write_bytes(paths.BLEND_FILE.read_bytes()[:4096])
+        stopped("an asset file that cannot be read", broken)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    lookalike = bpy.data.node_groups.new(registry.MAIN, "GeometryNodeTree")
+    _text_object("mine", lookalike)
+    stopped("only a group of the user with an Easy Text name")
+
+    text_on(registry.MAIN, paths.BLEND_FILE, False)
     stopped("groups of this version")
+
+
+def check_picked_material(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """The user has removed the bundled front material and picked one of their own on the control panel. The
+    other text must not get that material; the bundled one comes back with the new groups."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    where = f"{label}, picked material"
+    _start(old, [registry.MAIN, registry.PANEL], strip=strip)
+    front = bpy.data.materials.get("ET Front")
+    if front is None:
+        print(f"[update] {where}: skipped, this version has no ET Front")
+        return
+    bpy.data.materials.remove(front)
+    panel_ob, panel_mod = _text_object("panel text", bpy.data.node_groups[registry.PANEL])
+    plain_ob, plain_mod = _text_object("plain text", bpy.data.node_groups[registry.MAIN])
+    brick = bpy.data.materials.new("Brick")
+    rigs.panel_socket(panel_mod.node_group, "Front Material").default_value = brick
+    before = _mesh(panel_ob, panel_mod)[3], _mesh(plain_ob, plain_mod)[3]
+
+    report = update.update_file(paths.BLEND_FILE)
+    after = _mesh(panel_ob, panel_mod)[3], _mesh(plain_ob, plain_mod)[3]
+    if "Brick" not in before[0] or after[0] != before[0] or "Brick" in before[1] + after[1]:
+        errors.append(f"{where}: materials of the two texts {before}, after the update {after}")
+    if report["lost"] or brick.use_fake_user:
+        errors.append(f"{where}: report {report['lost']}, Brick kept by a fake user: {brick.use_fake_user}")
+    _file_state(errors, where)
+    print(f"[update] {where}: panel text {after[0]}, the other text {after[1]}")
+
+
+def check_create(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """A new text in a file with older groups: the add-on does not mix versions. After the update the new text
+    shares the groups of the file, without copies."""
+    import bpy
+
+    update, _rigs, assets = _addon()
+    where = f"{label}, new text"
+    _start(old, [registry.MAIN], strip=strip)
+    _text_object("text", bpy.data.node_groups[registry.MAIN])
+    names = _names()
+    try:
+        assets.ensure_group(registry.PANEL)
+        errors.append(f"{where}: the control panel of this version came in on top of the older groups")
+    except assets.OtherVersion as exc:
+        if _names() != names:
+            errors.append(f"{where}: refused, but the file changed")
+        print(f"[update] {where}: {exc}")
+
+    update.update_file(paths.BLEND_FILE)
+    groups = len(bpy.data.node_groups)
+    panel = assets.ensure_group(registry.PANEL)
+    ob, mod = _text_object("panel text", panel)
+    mesh = _mesh(ob, mod)
+    if mesh[0] == 0 or mesh[2]:
+        errors.append(f"{where}: the new text on the control panel gives {mesh}")
+    if len(bpy.data.node_groups) != groups + 1:
+        errors.append(f"{where}: {groups} groups became {len(bpy.data.node_groups)}, expected one more (the panel)")
+    _file_state(errors, where)
+    print(f"[update] {where}: after the update the control panel shares the file's {groups} groups, {mesh[0]} vertices")
 
 
 def main() -> int:
@@ -338,7 +524,7 @@ def main() -> int:
         sources.append((f"{path.parent.name}/{path.name}", path, False))
     errors: list[str] = []
     for label, path, strip in sources:
-        for check in (check_modifier, check_panel, check_own_tree, check_stops):
+        for check in (check_modifier, check_panel, check_own_tree, check_stops, check_picked_material, check_create):
             check(label, path, strip=strip, errors=errors)
     if errors:
         print("[update] FAILED:\n  " + "\n  ".join(errors))

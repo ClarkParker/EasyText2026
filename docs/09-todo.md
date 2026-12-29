@@ -8,8 +8,11 @@ overall); the owner does no git by hand; backups before touching anything on the
 
 - [x] **3.0.6 built on the owner's PC** (branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
+      An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
+      fixed, each has a case in `update_check`, a second review found nothing blocking. Not merged into main,
+      not released: the owner's call.
       Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
-      wiring of a user's own tree that contains Easy Text groups.
+      wiring of a user's own tree that contains Easy Text groups; update numbered copies of the groups.
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
       3.0.5 is the merge made on the owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line
       (control panel theme and layout, sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0,
@@ -26,11 +29,6 @@ overall); the owner does no git by hand; backups before touching anything on the
       main (lint, tests, build, smoke, verify: all pass) and fast-forwarded the docs commit `4c4ef41`. The
       card "local check (current rules)" is superseded by this work. Earlier local session left
       `O:/PlugIn-DEV/EasyText_v2.1_backup` and `dist/easytext_v3_demo_test.blend` (list, do not delete).
-- [ ] **3.0.6 in progress on the PC** (branch `claude/local-update-button-3.0.6`, 2c9d8bc, not merged): an Update
-      button for files made with an older version (`extension/easy_text/update.py`, `update_check.py`, a CI step).
-      The local session's own review found five blocking findings (renamed material replaced, a user's own tree
-      named "Easy Text" deleted, edited notes deleted, drivers and NLA strips not carried, wrong offers); it fixes
-      them before anything is installed. The cloud session merges only a green head.
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
       Owner's rule: finish the whole state first, then one test round, tests kept to a minimum.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
@@ -112,6 +110,12 @@ written down, so another session carried it as open. From now on this table is t
 | Neon sign for a later extension (local chat, 12-29) | docs/reference/neon-sign-generator.md | recorded, no version |
 | Known defects to fix: plate shading, euro sign, empty material slot, wide-bevel marks, slots not following a changed material (local chat, 12-29) | CHANGELOG Known limits, this file "Now" | open |
 | Local check of the earlier local work, rated ok or bad (cloud, 12-29) | docs/07 §1 cloud re-check, main 0567ccc | done, rated ok; review found no important issues |
+| Update button: bring a file made with an older version to the installed one (local chat, 12-29) | `extension/easy_text/update.py`, CHANGELOG 3.0.6, docs/03 | built and checked on the PC (3.0.6); not merged, not released |
+| With every new version the owner's own .blend is saved as a new file with the version in its name; the session does that itself (local chat, 12-29) | CLAUDE.md "Versions", "On the owner's computer" | rule, followed since 3.0.5 |
+| The local session tests a build itself (Blender on the PC, test copies) before it hands it over (local chat, 12-29) | docs/07 §5 | rule |
+| The local session may change layout and settings of the owner's Blender for its tests once the file is saved under the next version; the owner's layout is put back at the very end (local chat, 12-29) | snapshot on the PC: `dist/layout-snapshot-20261229/` | layout not changed so far; restore owed if it is |
+| Delegation in the local session goes through the orchestrate skill (local chat, 12-29) | - | rule for the local session |
+| Who leads: the owner wants the local session on the PC to lead again (local chat, 12-29) | CLAUDE.md "Where every session starts" (unchanged so far) | open: the owner decides what changes (who merges into main, who releases) |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.

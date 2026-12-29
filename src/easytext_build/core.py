@@ -7,6 +7,7 @@ local Group Input copies and asset marking. Everything else stays plain bpy.
 from __future__ import annotations
 
 import contextlib
+import hashlib
 from collections.abc import Iterable
 
 import bpy
@@ -47,6 +48,16 @@ REROUTE_SIZE = 16.0
 GROUP_INPUT_COLOR = (0.510, 0.208, 0.298)  # theme Input class colour, as used by Blender's Essentials
 SOCKET_MAP_KEY = "et_sockets"  # ID property on every built group: input name -> socket identifier
 VERSION_KEY = "et_version"  # ID property on every built group: the version that built it (the add-on's update path)
+DIGEST_KEY = "et_digest"  # ID property on every note text: the digest of its wording (the add-on reads it)
+
+
+def stamp_notes() -> None:
+    """Mark every text of the file with the digest of its wording. The add-on's update keeps a note whose
+    wording no longer matches its digest: the user wrote into it."""
+    for text in bpy.data.texts:
+        text[DIGEST_KEY] = hashlib.sha256(text.as_string().encode("utf-8")).hexdigest()
+
+
 COMPACT_TYPES = {
     "ShaderNodeMath",
     "ShaderNodeVectorMath",

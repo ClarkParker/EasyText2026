@@ -7,34 +7,43 @@ file and keeps what the user has set:
   identifiers move whenever a version adds an input (a plain swap of the group would shuffle the values).
 - A text on the Easy Text control panel has its values on the panel's group nodes. They are carried over by node
   name and input name.
-- The file's own materials, fonts and note texts stay; copies that come in with the new groups are mapped onto
-  them.
+- The file's own materials stay in their places, also under a new name; its fonts stay.
+- A note text stays if the user wrote into it: the new note takes its name and the old one is kept as a text
+  with the suffix ".old". A note from before 3.0.6 carries no digest of its wording and is kept the same way.
 
-Everything that can stop the update is checked before the first change: `UpdateError` means the file is as it
-was. Limits, each a stop or a report, never a silent loss:
+Only groups that the Easy Text build made are replaced (they carry the socket map), and only under the names
+the build gave them. Everything that can stop the update is checked before the first change: `UpdateError`
+means the file is as it was. Limits, each a stop or a line in the report, never a silent loss:
 
-- Keyframes or drivers on Easy Text inputs are not carried over yet: the update does not start.
+- Keyframes or drivers that use Easy Text inputs are not carried over yet: the update does not start.
 - A node tree of the user that contains Easy Text groups keeps the old groups, renamed with the suffix ".old".
-- Changes made inside the Easy Text groups themselves are replaced with the groups.
-
-Every built group carries the version that built it in the ID property `et_version` (since 3.0.6); a group
-without it is older."""
+- Copies of Easy Text groups (a numbered name) are left as they are.
+- Changes made inside the Easy Text groups themselves are replaced with the groups."""
 
 from __future__ import annotations
 
-import functools
+import collections
 import pathlib
-import re
-import tomllib
 from collections.abc import Iterator
 
 import bpy
 
 from . import assets, rigs
+from .assets import VERSION_KEY, addon_version, built, group_version, is_outdated
 
-VERSION_KEY = "et_version"  # ID property on every built group: the version that built it
+__all__ = [
+    "OLD_SUFFIX",
+    "VERSION_KEY",
+    "UpToDate",
+    "UpdateError",
+    "addon_version",
+    "built",
+    "group_version",
+    "is_outdated",
+    "update_file",
+]
+
 OLD_SUFFIX = ".old"
-_COPY_SUFFIX = re.compile(r"\.\d{3}$")  # the number Blender adds to a name that is taken
 _UI_USERS = (bpy.types.Screen, bpy.types.WorkSpace, bpy.types.WindowManager)
 
 
@@ -44,32 +53,6 @@ class UpdateError(RuntimeError):
 
 class UpToDate(UpdateError):
     """Nothing to do: the groups of the file are the ones of this add-on."""
-
-
-@functools.cache
-def addon_version() -> str:
-    """The version of this add-on, from its manifest (the node assets are built with the same number)."""
-    with open(pathlib.Path(__file__).parent / "blender_manifest.toml", "rb") as fh:
-        return tomllib.load(fh)["version"]
-
-
-def _key(version: str) -> tuple[int, ...]:
-    try:
-        return tuple(int(part) for part in version.split("."))
-    except ValueError:
-        return ()
-
-
-def group_version(tree: bpy.types.NodeTree) -> str | None:
-    """The version that built a group, or None for a group from before 3.0.6."""
-    stamp = tree.get(VERSION_KEY)
-    return stamp if isinstance(stamp, str) else None
-
-
-def is_outdated(tree: bpy.types.NodeTree) -> bool:
-    """True if an older version than this add-on built the group."""
-    stamp = group_version(tree)
-    return stamp is None or _key(stamp) < _key(addon_version())
 
 
 # ---------------------------------------------------------------------------------------------- values
@@ -171,66 +154,124 @@ def _apply_panel(tree: bpy.types.NodeTree, old: dict[tuple[str, str, int], tuple
     return carried, [f"{node}: {name}" for node, name, _occurrence in left]
 
 
+# ---------------------------------------------------------------------------------------------- materials
+
+
+def _material_places(tree: bpy.types.NodeTree) -> dict[tuple, bpy.types.Material | None]:
+    """{place: material or None} for every place in a group that can name a material: the defaults of its inputs
+    and the material inputs of its nodes that hold a value of their own."""
+    found: dict[tuple, bpy.types.Material | None] = {}
+    seen: dict[str, int] = {}
+    for item in tree.interface.items_tree:
+        if item.item_type != "SOCKET" or item.in_out != "INPUT" or item.socket_type != "NodeSocketMaterial":
+            continue
+        occurrence = seen.get(item.name, 0)
+        seen[item.name] = occurrence + 1
+        found[("input", item.name, occurrence)] = item.default_value
+    for node in tree.nodes:
+        seen = {}
+        for sock in node.inputs:
+            occurrence = seen.get(sock.name, 0)
+            seen[sock.name] = occurrence + 1
+            if sock.type == "MATERIAL" and not sock.is_linked:
+                found[(node.name, sock.name, occurrence)] = sock.default_value
+    return found
+
+
+def _keep_materials(before: dict[str, dict], new: dict[str, bpy.types.NodeTree], known: dict[str, set[int]]) -> None:
+    """A material of the file stays in its place, whatever its name is now: the copy that a new group brings for
+    that place gives way to it. The file's material must have held more than half of the places the old groups
+    had for the copy, empty ones included: one that the user picked on a single node (a value, carried over
+    later) does not become the default of all."""
+    votes: dict[bpy.types.Material, collections.Counter] = {}
+    for name, tree in new.items():
+        old_places = before.get(name, {})
+        for place, copy in _material_places(tree).items():
+            if copy is None or copy.session_uid in known["materials"] or place not in old_places:
+                continue
+            votes.setdefault(copy, collections.Counter())[old_places[place]] += 1
+    for copy, owners in votes.items():
+        own, count = owners.most_common(1)[0]
+        if own is not None and 2 * count > sum(owners.values()):
+            copy.user_remap(own)
+            bpy.data.materials.remove(copy)
+
+
 # ---------------------------------------------------------------------------------------------- checks
 
 
-def _fcurves(animation_data) -> Iterator[bpy.types.FCurve]:
-    """Every F-curve the animation of an ID uses: its action, its NLA strips and its drivers."""
-    if animation_data is None:
-        return
-    actions = [animation_data.action]
-    actions += [strip.action for track in animation_data.nla_tracks for strip in track.strips]
-    for action in actions:
-        if action is None:
-            continue
-        for layer in action.layers:
-            for strip in layer.strips:
-                for channelbag in getattr(strip, "channelbags", ()):
-                    yield from channelbag.fcurves
-    yield from animation_data.drivers
+def _all_ids() -> Iterator[bpy.types.ID]:
+    for name in dir(bpy.data):
+        collection = getattr(bpy.data, name, None)
+        if isinstance(collection, bpy.types.bpy_prop_collection):
+            yield from collection
+
+
+def _animation(owner: bpy.types.ID) -> Iterator[bpy.types.AnimData]:
+    """The animation data of a data-block and of the node tree embedded in it (a material's, a world's)."""
+    data = getattr(owner, "animation_data", None)
+    if data is not None:
+        yield data
+    tree = getattr(owner, "node_tree", None)
+    if tree is not None and getattr(tree, "is_embedded_data", False) and tree.animation_data is not None:
+        yield tree.animation_data
 
 
 def _animated(mods: list, old: list[bpy.types.NodeTree]) -> list[str]:
-    """Names of the objects and groups with keyframes or drivers on Easy Text inputs."""
-    found = []
+    """What animates Easy Text inputs or reads them: the names of the objects, groups and actions."""
+    found: set[str] = set()
+    old_uids = {tree.session_uid for tree in old}
+    paths: dict[int, list[str]] = {}  # object -> the data paths of the inputs of its Easy Text modifiers
     for ob, mod in mods:
-        prefix = f'modifiers["{bpy.utils.escape_identifier(mod.name)}"].properties.inputs.'
-        if any(fc.data_path.startswith(prefix) for fc in _fcurves(ob.animation_data)):
-            found.append(ob.name)
-    found += [tree.name for tree in old if next(_fcurves(tree.animation_data), None) is not None]
-    return sorted(set(found))
+        by_name = f'modifiers["{bpy.utils.escape_identifier(mod.name)}"]'
+        by_index = f"modifiers[{list(ob.modifiers).index(mod)}]"
+        paths.setdefault(ob.session_uid, []).extend(
+            address + rest for address in (by_name, by_index) for rest in (".properties.", "[")
+        )
+    every_path = tuple({path for group in paths.values() for path in group})
+
+    # Keyframes, in every action of the file: one in an NLA strip or without a user would animate other inputs
+    # the next time it plays.
+    for action in bpy.data.actions:
+        for layer in action.layers:
+            for strip in layer.strips:
+                for channelbag in getattr(strip, "channelbags", ()):
+                    hits = [f.data_path for f in channelbag.fcurves if f.data_path.startswith(every_path)]
+                    if not hits:
+                        continue
+                    slot = getattr(channelbag, "slot", None)
+                    users = list(slot.users()) if slot is not None else []
+                    mine = [
+                        user.name
+                        for user in users
+                        if any(hit.startswith(tuple(paths.get(user.session_uid, ()))) for hit in hits)
+                    ]
+                    if mine or not users:  # users that are all other objects: a modifier of theirs, same name
+                        found.update(mine or [f"action {action.name}"])
+    for tree in old:  # the values of the control panel are animated on the group itself
+        data = tree.animation_data
+        if data is not None and (data.action is not None or len(data.nla_tracks) or len(data.drivers)):
+            found.add(tree.name)
+
+    # Drivers, anywhere in the file: on an Easy Text input, or reading one.
+    for owner in _all_ids():
+        for data in _animation(owner):
+            for fcurve in data.drivers:
+                if fcurve.data_path.startswith(tuple(paths.get(owner.session_uid, ()))):
+                    found.add(owner.name)
+                for variable in fcurve.driver.variables:
+                    for target in variable.targets:
+                        source = target.id
+                        if source is None:
+                            continue
+                        if source.session_uid in old_uids or any(
+                            path in target.data_path for path in paths.get(source.session_uid, ())
+                        ):
+                            found.add(owner.name)
+    return sorted(found)
 
 
 # ---------------------------------------------------------------------------------------------- update
-
-
-def _new_ids(collection, known: set[int]) -> list[bpy.types.ID]:
-    return [item for item in collection if item.session_uid not in known]
-
-
-def _keep_own(collection, known: set[int], same) -> None:
-    """Map the copies that came in with the new groups onto the file's own data-blocks and remove the copies.
-    `same(copy, own)` decides whether a data-block of the file takes the place of a copy."""
-    own_ids = [item for item in collection if item.session_uid in known]
-    for copy in _new_ids(collection, known):
-        own = next((item for item in own_ids if same(copy, item)), None)
-        if own is not None:
-            copy.user_remap(own)
-            collection.remove(copy)
-
-
-def _same_name(copy: bpy.types.ID, own: bpy.types.ID) -> bool:
-    return own.name == _COPY_SUFFIX.sub("", copy.name)
-
-
-def _same_font(copy: bpy.types.VectorFont, own: bpy.types.VectorFont) -> bool:
-    if copy.filepath == "<builtin>" or own.filepath == "<builtin>":
-        return copy.filepath == own.filepath
-    return bpy.path.abspath(copy.filepath) == bpy.path.abspath(own.filepath)
-
-
-def _same_text(copy: bpy.types.Text, own: bpy.types.Text) -> bool:
-    return _same_name(copy, own) and copy.as_string() == own.as_string()
 
 
 def _used_by(item: bpy.types.ID) -> list[bpy.types.ID]:
@@ -257,37 +298,52 @@ def _still_needed(old: list[bpy.types.NodeTree]) -> tuple[set[int], list[str]]:
     return needed, sorted({user.name for found in outside.values() for user in found})
 
 
+def _unedited(note: bpy.types.Text) -> bool:
+    """True if a note still has the wording it was built with. A note from before 3.0.6 carries no digest: it
+    cannot be told from one the user wrote into."""
+    return note.get(assets.DIGEST_KEY) == assets.digest(note)
+
+
 def update_file(asset: pathlib.Path | str | None = None) -> dict:
     """Replace the Easy Text node groups of the open file with the ones in `asset` (the bundled file by default).
 
     Returns a report: `version`, `groups` (how many were replaced), `carried` (values carried over), `lost`
-    (values that could not be carried over) and `kept` (what still uses old groups). Raises `UpdateError`
-    before anything is changed."""
+    (what could not be carried over), `kept` (what still uses old groups), `notes` (old notes kept as texts)
+    and `copies` (older copies of Easy Text groups, left as they are). Raises `UpdateError` before anything is
+    changed."""
     libraries = {library.session_uid for library in bpy.data.libraries}
     try:
         return _update(pathlib.Path(asset or assets.ASSET_FILE))
     finally:
-        for library in _new_ids(bpy.data.libraries, libraries):
-            if not library.users_id:  # reading the asset file leaves an empty library entry behind
-                bpy.data.libraries.remove(library)
+        assets.drop_libraries(libraries)
 
 
 def _update(asset: pathlib.Path) -> dict:
     if not asset.exists():
         raise UpdateError(f"Easy Text asset file missing: {asset}")
-    with bpy.data.libraries.load(str(asset), link=False) as (source, _target):
-        asset_names = set(source.node_groups)
+    try:
+        with bpy.data.libraries.load(str(asset), link=False) as (source, _target):
+            asset_names = set(source.node_groups)
+    except (OSError, RuntimeError) as exc:
+        raise UpdateError(f"Could not read {asset.name}: {exc}") from exc
 
-    def is_ours(tree: bpy.types.NodeTree) -> bool:
-        return tree.library is None and tree.override_library is None and tree.name in asset_names
-
-    old = [tree for tree in bpy.data.node_groups if is_ours(tree)]
+    ours = [tree for tree in bpy.data.node_groups if built(tree)]
+    old = [tree for tree in ours if tree.name in asset_names]
+    copies = sorted(
+        tree.name
+        for tree in ours
+        if tree.name not in asset_names and assets.base_name(tree) in asset_names and is_outdated(tree)
+    )
+    left = f" (copies left as they are: {', '.join(copies)})" if copies else ""
     names = {tree.session_uid: tree.name for tree in old}
     top = sorted(name for name in names.values() if not name.startswith("."))
     if not top:
-        raise UpdateError("This file has no Easy Text node groups of its own")
+        raise UpdateError("This file has no Easy Text node groups of its own" + left)
+    newest = max((group_version(tree) for tree in old), key=assets.version_key)
+    if assets.version_key(newest) > assets.version_key(addon_version()):
+        raise UpdateError(f"This file has node groups of Easy Text {newest}: install that version of the add-on")
     if not any(is_outdated(tree) for tree in old):
-        raise UpToDate("The Easy Text node groups of this file are up to date")
+        raise UpToDate("The Easy Text node groups of this file are up to date" + left)
     old_uids = set(names)
     mods = [
         (ob, mod)
@@ -298,20 +354,21 @@ def _update(asset: pathlib.Path) -> dict:
     ]
     animated = _animated(mods, old)
     if animated:
-        raise UpdateError(f"Keyframes or drivers on Easy Text inputs are not carried over yet: {', '.join(animated)}")
+        raise UpdateError(
+            f"Keyframes or drivers use Easy Text inputs, which is not carried over yet: {', '.join(animated)}"
+        )
 
     modifier_values = [(ob, mod, names[mod.node_group.session_uid], _modifier_values(mod)) for ob, mod in mods]
     panel = next((tree for tree in old if tree.name == assets.PANEL_GROUP), None)
     panel_values = _panel_values(panel) if panel is not None else {}
-    known = {
-        kind: {item.session_uid for item in getattr(bpy.data, kind)}
-        for kind in ("node_groups", "materials", "fonts", "texts")
-    }
-    notes = set()  # note texts that only the old groups show: theirs to replace
+    places = {names[tree.session_uid]: _material_places(tree) for tree in old}
+    fake_users = {names[tree.session_uid]: tree.use_fake_user for tree in old}
+    known = assets.known_ids()
+    notes = []  # texts that only the old groups show
     for text in bpy.data.texts:
         users = _used_by(text)
         if users and all(user.session_uid in old_uids for user in users):
-            notes.add(text.session_uid)
+            notes.append(text)
 
     # The old groups step aside, so the new ones come in under their own names.
     for tree in old:
@@ -325,18 +382,18 @@ def _update(asset: pathlib.Path) -> dict:
         raise UpdateError(f"Could not read {asset.name}: {exc}") from exc
     new = {}
     for tree in old:
-        fresh = bpy.data.node_groups.get(names[tree.session_uid])
+        name = names[tree.session_uid]
+        fresh = bpy.data.node_groups.get(name)
         if fresh is not None and fresh.session_uid not in known["node_groups"]:
-            new[names[tree.session_uid]] = fresh
+            fresh.use_fake_user = fake_users[name]
+            new[name] = fresh
         else:  # the new version has no such group: the old one keeps its name
-            tree.name = names[tree.session_uid]
+            tree.name = name
 
-    # The file's own materials, fonts and note texts stay.
-    _keep_own(bpy.data.materials, known["materials"], _same_name)
-    _keep_own(bpy.data.fonts, known["fonts"], _same_font)
-    _keep_own(bpy.data.texts, known["texts"], _same_text)
-
+    _keep_materials(places, new, known)
+    assets.keep_own_data(known)
     carried, lost = 0, []
+
     fresh_values: dict[str, dict] = {}
     for ob, mod, name, values in modifier_values:
         if name not in new:
@@ -353,6 +410,16 @@ def _update(asset: pathlib.Path) -> dict:
         carried += count
         lost += missing
 
+    # With the values back: a material of the old groups that has no place any more stays in the file.
+    in_place = {material for tree in new.values() for material in _material_places(tree).values()}
+    for _ob, mod, name, _values in modifier_values:
+        if name in new:
+            in_place |= {v for v, _attribute in _modifier_values(mod).values() if isinstance(v, bpy.types.Material)}
+    for material in {material for name in new for material in places[name].values()}:
+        if material is not None and material not in in_place:
+            material.use_fake_user = True
+            lost.append(f"material {material.name}")
+
     window_manager = bpy.context.window_manager
     for window in window_manager.windows if window_manager is not None else ():
         for area in window.screen.areas:
@@ -364,10 +431,29 @@ def _update(asset: pathlib.Path) -> dict:
 
     needed, kept = _still_needed(old)
     bpy.data.batch_remove([tree for tree in old if tree.session_uid not in needed])
-    for copy in _new_ids(bpy.data.texts, known["texts"]):  # a note with a new wording takes the old note's name
-        name = _COPY_SUFFIX.sub("", copy.name)
-        note = bpy.data.texts.get(name)
-        if note is not None and note.session_uid in notes and not _used_by(note):
+
+    kept_notes = []
+    incoming = assets.arrivals("texts", known)
+    for note in notes:
+        if _used_by(note):
+            continue  # an old group that stays still shows it
+        name = note.name
+        successor = next((text for text in incoming if text.name != name and assets.base_name(text) == name), None)
+        if _unedited(note):
             bpy.data.texts.remove(note)
-            copy.name = name
-    return {"version": addon_version(), "groups": len(new), "carried": carried, "lost": lost, "kept": kept}
+        else:  # the user's words, or a note from before 3.0.6: it stays as a text
+            if successor is not None:
+                note.name = name + OLD_SUFFIX
+            note.use_fake_user = True
+            kept_notes.append(note.name)
+        if successor is not None:
+            successor.name = name
+    return {
+        "version": addon_version(),
+        "groups": len(new),
+        "carried": carried,
+        "lost": lost,
+        "kept": kept,
+        "notes": kept_notes,
+        "copies": copies,
+    }

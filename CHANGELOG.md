@@ -12,16 +12,33 @@ Added
 
 - **Update** in the sidebar. A text whose node groups come from an older version shows a box with the button
   "Update to <version>". It replaces the Easy Text node groups of the file with the ones of the installed
-  add-on. Texts, values, materials and fonts stay: values are carried over by input name, on the modifier and on
-  the control panel; inputs that are new start at their defaults. One step of Undo brings the old state back.
-- Every node group carries the version that built it (`et_version`). Groups from before 3.0.6 have no such
-  mark and count as older.
+  add-on. Texts, values and fonts stay: values are carried over by input name, on the modifier and on the
+  control panel; inputs that are new start at their defaults. Your materials stay in their places, also under
+  a new name. A note you wrote into is kept as a text with the suffix ".old" (Text Editor). One step of Undo
+  brings the old state back.
+- Every node group carries the version that built it (`et_version`), every note text the digest of its
+  wording (`et_digest`). Groups from before 3.0.6 have no such mark and count as older.
+
+Changed
+
+- Create Text and Add Light Rig share the node groups, materials, font and notes that the file already has,
+  without numbered copies. Groups are shared only between the same version: in a file with older Easy Text
+  groups a text of a kind the file does not have yet is refused with the hint to update first. Before, the new
+  control panel was wired to the old sub-groups and gave an empty text.
 
 Known limits
 
-- The update does not start when Easy Text inputs have keyframes or drivers; it says so and changes nothing.
-- A node tree of your own that contains Easy Text groups keeps the old groups, renamed with ".old".
+- The update does not start when keyframes or drivers use Easy Text inputs: on an input or reading one, also
+  in an NLA strip or in an action that is not assigned. It says so and changes nothing. Such a file cannot get
+  a text of a kind it does not have yet either, because that needs the update first.
+- A bundled material that you removed from the file comes back with the new groups.
+- Only node groups that the Easy Text build made are updated, under the names it gave them. A node tree of
+  your own that contains Easy Text groups keeps the old groups, renamed with ".old"; copies with a numbered
+  name are named in the report and left as they are.
+- A note from before 3.0.6 carries no digest: where this version words it differently, the old one is kept as
+  a ".old" text like an edited one.
 - Changes made inside the Easy Text groups themselves are replaced with the groups.
+- A file with node groups of a newer Easy Text is left alone: install that version.
 - Otherwise as in 3.0.5: marks at very wide bevels, the euro sign, the plate's shading, the empty material slot,
   the material slots of a text, the layers shown as plain inputs.
 
