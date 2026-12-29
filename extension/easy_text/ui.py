@@ -1,18 +1,32 @@
 """The Easy Text tab in the 3D viewport sidebar (N panel).
 
-The main panel draws the inputs of the ET Text Mesh modifier straight from its node group interface, so every
-input and panel of the node group appears here automatically, in the same order and grouping, with panel
-toggles in the headers. Each input is the RNA slot `mod.properties.inputs.<identifier>` whose `value` is typed
-(units, enums for menus, ID pointers), so `layout.prop` draws the right widget. On top of that: a font picker
-for system fonts, presets, scene rigs and export."""
+The main panel draws the inputs of a text straight from a node group interface, so every input and panel of
+the node group appears here automatically, in the same order and grouping, with panel toggles in the headers.
+
+- A text with the ET Text Mesh modifier: the interface is the modifier's group, each input is the RNA slot
+  `mod.properties.inputs.<identifier>` whose `value` is typed (units, enums for menus, ID pointers).
+- A text on the Easy Text control panel has no modifier inputs: its values sit on the panel's group nodes.
+  Each node gets a section named like its card; the interface is the node's group, each input is the node's
+  socket with its `default_value`. So the sidebar and the node editor show and change the same values.
+
+Either way `layout.prop` draws the right widget. On top of that: a font picker for system fonts, presets,
+scene rigs and export."""
 
 from __future__ import annotations
 
+import re
+
 import bpy
 
-from . import assets, ops
+from . import assets, ops, rigs
 
 CATEGORY = "Easy Text"
+DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
+
+
+def _plain(name: str) -> str:
+    """A title without its node-editor frame: '-=| Shape |=-' and '-- Bevel --' become 'Shape' and 'Bevel'."""
+    return DECORATION.sub("", name) or name
 
 
 def _top_level(tree: bpy.types.NodeTree) -> list:
@@ -20,34 +34,78 @@ def _top_level(tree: bpy.types.NodeTree) -> list:
     return [item for item in tree.interface.items_tree if item.parent is None or not item.parent.name]
 
 
-def _draw_socket(layout, inputs, item, *, text=None):
-    slot = getattr(inputs, item.identifier, None)
-    if slot is None:
+def _modifier_values(mod: bpy.types.NodesModifier):
+    """Finds the value of an interface item on a modifier: (RNA owner, property name) or None."""
+    inputs = mod.properties.inputs
+
+    def resolve(item):
+        slot = getattr(inputs, item.identifier, None)
+        return None if slot is None else (slot, "value")
+
+    return resolve
+
+
+def _node_values(node: bpy.types.Node):
+    """Finds the value of an interface item on a group node: its input socket, unless a wire feeds it."""
+    sockets = {sock.identifier: sock for sock in node.inputs}
+
+    def resolve(item):
+        sock = sockets.get(item.identifier)
+        if sock is None or not sock.enabled or sock.is_linked or sock.hide_value:
+            return None
+        return (sock, "default_value") if hasattr(sock, "default_value") else None
+
+    return resolve
+
+
+def _draw_socket(layout, resolve, item, *, text=None):
+    found = resolve(item)
+    if found is None:
         return
-    layout.prop(slot, "value", text=item.name if text is None else text)
+    owner, attribute = found
+    if getattr(owner, "is_inactive", False):  # a node socket without effect right now: grey, as on the node
+        layout = layout.row()
+        layout.active = False
+    layout.prop(owner, attribute, text=item.name if text is None else text)
 
 
-def _draw_items(layout, inputs, items, prefix: str) -> None:
+def _draw_items(layout, resolve, items, prefix: str) -> None:
     for item in items:
         if item.item_type == "PANEL":
             children = list(item.interface_items)
             toggle = next((c for c in children if c.item_type == "SOCKET" and c.is_panel_toggle), None)
             header, body = layout.panel(f"{prefix}{item.name}", default_closed=item.default_closed)
             if toggle is not None:
-                _draw_socket(header, inputs, toggle, text=item.name)
+                _draw_socket(header, resolve, toggle, text=_plain(item.name))
             else:
-                header.label(text=item.name)
+                header.label(text=_plain(item.name))
             if body is not None:
                 _draw_items(
-                    body.column(align=True), inputs, [c for c in children if c is not toggle], f"{prefix}{item.name}/"
+                    body.column(align=True), resolve, [c for c in children if c is not toggle], f"{prefix}{item.name}/"
                 )
         elif item.in_out == "INPUT" and not item.hide_in_modifier and not item.is_panel_toggle:
-            _draw_socket(layout, inputs, item)
+            _draw_socket(layout, resolve, item)
 
 
 def draw_modifier_inputs(layout, mod: bpy.types.NodesModifier) -> None:
     tree = mod.node_group
-    _draw_items(layout, mod.properties.inputs, _top_level(tree), f"easytext/{tree.name}/")
+    _draw_items(layout, _modifier_values(mod), _top_level(tree), f"easytext/{tree.name}/")
+
+
+def draw_panel_inputs(layout, tree: bpy.types.NodeTree) -> None:
+    """The group nodes of a control-panel tree, one section per card (the first one open)."""
+    first = True
+    for node in tree.nodes:
+        if node.type != "GROUP" or node.node_tree is None:
+            continue
+        card = node.parent
+        title = _plain(card.label) if card is not None and card.label else node.label or node.name
+        prefix = f"easytext/{tree.name}/{node.name}"
+        header, body = layout.panel(prefix, default_closed=not first)
+        header.label(text=title)
+        if body is not None:
+            _draw_items(body.column(align=True), _node_values(node), _top_level(node.node_tree), f"{prefix}/")
+        first = False
 
 
 class EASYTEXT_PT_text(bpy.types.Panel):
@@ -68,21 +126,18 @@ class EASYTEXT_PT_text(bpy.types.Panel):
             layout.label(text="Or select an Easy Text object.", icon="INFO")
             return
         layout.label(text=ob.name, icon="OUTLINER_OB_FONT")
-        if mod.node_group.name == assets.PANEL_GROUP:
-            layout.label(text="Controls are in the node editor.", icon="NODETREE")
-            layout.operator(ops.EASYTEXT_OT_create_text.bl_idname, text="New Text with Sidebar Controls")
-            return
         font = None
         try:
-            from . import rigs
-
             font = rigs.get_modifier_input(mod, "Font")
         except KeyError:
             pass
         row = layout.row(align=True)
         row.operator(ops.EASYTEXT_OT_set_font.bl_idname, text=font.name if font else "System Font", icon="FONT_DATA")
         row.operator(ops.EASYTEXT_OT_load_font.bl_idname, text="", icon="FILEBROWSER")
-        draw_modifier_inputs(layout, mod)
+        if mod.node_group.name == assets.PANEL_GROUP:
+            draw_panel_inputs(layout, mod.node_group)
+        else:
+            draw_modifier_inputs(layout, mod)
 
 
 class EASYTEXT_PT_presets(bpy.types.Panel):

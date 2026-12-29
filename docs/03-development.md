@@ -35,6 +35,13 @@ caps inside 0..1, no U jump inside the band. It replaces an earlier scratch scri
 The smoke test loads the built file, checks that no node was loaded as `NodeUndefined`,
 attaches the test group as a modifier to an object and evaluates it.
 
+### Releases
+
+A release is the tag `v<version>` on a commit whose build is green. The version's section goes into
+`CHANGELOG.md` first (heading `## <version> - <date>`). On the tag CI runs the whole build again, checks that the
+tag matches `version` in `blender_manifest.toml`, and publishes a GitHub release with the add-on zip and that
+section as its notes (job `release` in `.github/workflows/build.yml`). Nobody uploads a zip by hand.
+
 ### Group nodes as panels (found while building the Easy Text control panel)
 
 - A panel-toggle socket is renamed by Blender to its panel's name: the toggle of panel `-- Bevel --` is the
@@ -69,7 +76,17 @@ attaches the test group as a modifier to an object and evaluates it.
 - A temporary face attribute (`plate_part`) feeds Mesh Face Set Boundaries to pick the top rim for Mesh Bevel and
   is removed afterwards; Mesh Bevel needs all five offsets set (see Phase 1 pitfalls).
 - Geometry Proximity (target faces) against the text mesh gives the relief; Map Range with Smooth Step turns the
-  distance into the bump, Triangulate + Subdivide Mesh give the top enough vertices.
+  distance into the bump.
+- The relief top is an even Grid, not the subdivided cap (3.0.4): a top vertex nearer to the rim than the rim
+  bevel is wide folds the bevel, and a subdivided n-gon puts vertices anywhere. The grid stops a band short of
+  the rim (band = twice the rim bevel), cells that reach into a rounded corner are deleted (signed distance to
+  the rounded rectangle), and Fill Curve (Triangles, Even-Odd) over the rim loop plus the grid's border closes
+  the gap. The rim loop gets points a cell apart (Subdivide Curve), and rim points are not raised.
+- A rim bevel wider than three quarters of the corner radius folds in the corners; a radius at its maximum
+  leaves a 0.002 edge between two arcs (Fillet Curve, Limit Radius), which is welded before the bevel.
+- Smooth shading (open, found 3.0.4): with Relief off the top is one n-gon, and the tilted normals of the rim
+  bevel shade across the whole top under glossy light. With Relief on the same shows only in the band, uneven
+  in the corners. A support loop just inside the rim would confine it in both cases.
 
 ### Rigs (found while building ET Light Rig and the camera orbit)
 
@@ -101,7 +118,7 @@ attaches the test group as a modifier to an object and evaluates it.
   the panels in the "Item" tab instead.
 - Extensions: `blender --command extension validate <dir>` and `extension build` work headless with the real
   binary and check the manifest; the bpy wheel has no such command, CI zips with `easytext_build.package`.
-  End-to-end check used here: `blender -b --command extension install-file dist/easy_text-3.0.0.zip --repo
+  End-to-end check used here: `blender -b --command extension install-file dist/easy_text-<version>.zip --repo
   user_default --enable` into an empty `XDG_CONFIG_HOME`, then a `-b --python-expr` run confirms the module
   `bl_ext.user_default.easy_text` is enabled, the panel and operators are registered and Create Text appends
   ET Text Mesh from the bundled file.
@@ -155,6 +172,8 @@ of Realize Instances (default off, same result). Files saved by 5.3 do not open 
 ## Pitfalls in the 5.2 API (found while building ET Text Mesh)
 
 - **Mesh Bevel:** The inputs `Start Left Offset`, `Start Right Offset`, `End Left Offset`, `End Right Offset` have a default of 0.1 and override `Offset`. Without setting them explicitly, spikes appear at corners, non-manifold edges, and duplicate vertices with an odd segment count. With all five offsets set to the radius the result is clean. `Miter = True` on text outlines makes the geometry explode (faces with hundreds of corners).
+- **Mesh Bevel, offsets per edge end** (found by experiment, same in 5.2.0 and 5.3.1; there is no clamp-overlap input): `Start Left/Right Offset` belong to the edge's vertex 1 and `End Left/Right Offset` to its vertex 2 (`Edge Vertices` → `Vertex Index 1/2`); left and right of one end take the same value. A field read with Evaluate at Index at those two vertices narrows the bevel per point.
+- **Extrude Mesh, unlinked `Offset`:** an unlinked Offset socket means "along the normal" and ignores its `default_value`. A fixed direction must be linked, for example from Combine XYZ.
 - **Fill Curve** does not carry over point attributes of the curve. Transport via `Curve to Points` (property `mode = 'EVALUATED'`) → `Sample Nearest` (only mesh/point cloud as source) → `Sample Index`.
 - **Extrude Mesh** and **Mesh Bevel** copy vertex attributes to new vertices (no interpolation).
 - **Set Material** with a selection on a mesh that already carries `material_index` creates an empty slot 0. Set the first material without a selection directly after the Fill, then overwrite selectively.

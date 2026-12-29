@@ -16,6 +16,34 @@ copy) and the local tooling below.
 Open items: the owner's own test round (`docs/06-test-guide.md`), kerning/shaping (v3.1), feedback-driven UI
 tweaks.
 
+State 3.0.4 (2026-12-29): branch `claude/local-release-3.0.4` (cut from `fa55edb`), tag `v3.0.4`, released
+by CI from the tag (`CHANGELOG.md`; docs/03, "Releases"). The bevel no longer folds at sharp corners
+(`et_bevel_limit`), and the plate rim is clean with Relief on (grid top). Tested in 5.2.0 and 5.3.1 with
+identical numbers; protocols and pictures stay on the owner's PC in `dist/test-3.0.4/`. Found and left open:
+the plate's smooth shading near the rim, the euro sign of the built-in font (both in docs/06, Known limits),
+and that a file made with an older version keeps its old node groups: the add-on reuses groups of the same
+name, so a new version reaches an existing file only by replacing the groups in it.
+
+Merging `claude/local-release-3.0.4` into `claude/lucid-babbage-9b3k4k` is not a text merge. Main got
+`.ET Profile` and `.ET Layers` after `fa55edb`, and both sides rebuilt the bevel:
+
+- `et_bevel.py`. Here: one Mesh Bevel whose four end offsets differ per edge end,
+  `max(min(r, et_bevel_limit at that vertex), 0.05 * r)` (Start offsets from Vertex Index 1, End offsets from
+  Vertex Index 2). Main: two Mesh Bevel nodes (front loop, back ring) with the profile curve, all four end
+  offsets set to the one width `r_clamped`. Wanted: main's two passes and profile inputs, with the end offsets
+  of both nodes taken from the limit as here. `et_outline.py` and `et_solid.py` (limit computed and carried to
+  the mesh) and `et_plate.py` changed only here.
+- `et_uv.py` (main) takes band V from one radius for the whole mesh (`r * length`). With the limit the width
+  differs from corner to corner, so V needs the width that was applied there.
+- `verify.py` (main), `check_profile`: expects the ring levels `k / SEGMENTS` exactly and band V equal to the
+  arc length at `RADIUS`, with 5 % of the corners allowed off the profile. Where the limit narrows the bevel,
+  these checks must measure against the applied width.
+- `et_easy_text.py`, `et_mesh_generation.py`: here layout, labels, colours (`style.py`) and material slots;
+  main added Profile Type, Profile Curve and the layer inputs. `CLAUDE.md`: keep main's session rules and the
+  "Versions" section of this branch.
+- Generated files (`assets/*.blend`, `assets/snapshots/*.json`, `docs/screenshots/*.png`): take either side,
+  then rebuild. The merged state is a new version (3.0.5); main still carries 3.0.0 in the manifest.
+
 ## 2. Local setup on the PC
 
 ```bash
@@ -25,8 +53,13 @@ cd EasyText2026
 python -m venv .venv && .venv\Scripts\activate          # Python 3.13
 python -m pip install -e ".[dev,bpy]"                   # bpy 5.2.0 wheel, ~400 MB
 python -m easytext_build.build && python -m easytext_build.smoke && python -m easytext_build.verify
-python -m easytext_build.package                         # dist/easy_text-3.0.0.zip
+python -m easytext_build.package                         # dist/easy_text-<version>.zip
 ```
+
+Without Python on the PC (the state on 2026-12-28): an installed Blender 5.2 LTS does the same, see
+`tools/blender_run.py`. nodebpy goes once into `dist/build-deps` with Blender's own Python; then
+`blender -b --factory-startup --python tools/blender_run.py -- build smoke verify`, the same with `demo_ui`
+in a window, and with `package`. ruff and pytest do not run this way; CI runs them.
 
 ## 3. Reaching the running Blender (official Blender Lab "MCP" add-on)
 
@@ -67,5 +100,5 @@ commit or push without saying so. Repository in English, chat in German.
 1. `get_addon_status`, `get_scene_info` through the bridge; stop and say so if port 9876 does not answer.
 2. Open `assets/easytext_v3_demo.blend` (ask first if other work is open), run the logic of `tools/report.py`,
    `look` at frames 1 and 30 (material and rendered).
-3. Install `dist/easy_text-3.0.0.zip` if the add-on is not enabled; Create Text, presets, rigs.
+3. Install `dist/easy_text-<version>.zip` if the add-on is not enabled; Create Text, presets, rigs.
 4. Report in German, short, with pictures; collect the owner's findings against `docs/06-test-guide.md`.

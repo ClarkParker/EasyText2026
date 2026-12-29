@@ -1,8 +1,9 @@
 """Plate: a rounded base plate behind the text (the "Beveled Plate" of v2.1, rebuilt).
 
 Rounded rectangle sized from the text (or by hand) with thickness, a bevelled top rim and an optional relief:
-the plate top rises around the letters (Geometry Proximity on a subdivided top, bounded cost). The plate carries
-face group 4 and character index -1, so the animation leaves it alone; it has its own planar UVMap and material."""
+the plate top rises around the letters (Geometry Proximity on a subdivided top, bounded cost; a band without
+inner vertices along the rim leaves the rim bevel its room). The plate carries face group 4 and character
+index -1, so the animation leaves it alone; it has its own planar UVMap and material."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
@@ -41,7 +42,15 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
         g.input("Plate Height", "float", 3.0, min=0.01, max=1000.0, subtype="DISTANCE", description="When not fitted.")
         g.input("Corner Radius", "float", 0.3, min=0.0, max=100.0, subtype="DISTANCE")
         g.input("Thickness", "float", 0.2, min=0.001, max=100.0, subtype="DISTANCE")
-        g.input("Edge Bevel", "float", 0.05, min=0.0, max=10.0, subtype="DISTANCE", description="Top rim; 0 = off.")
+        g.input(
+            "Edge Bevel",
+            "float",
+            0.05,
+            min=0.0,
+            max=10.0,
+            subtype="DISTANCE",
+            description="Top rim; 0 = off. Stays below the thickness and the radius of rounded corners.",
+        )
         g.input(
             "Gap",
             "float",
@@ -55,7 +64,9 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
             g.input("Relief", "bool", False, panel_toggle=True)
             g.input("Relief Height", "float", 0.05, min=0.0, max=10.0, subtype="DISTANCE")
             g.input("Relief Width", "float", 0.3, min=0.001, max=100.0, subtype="DISTANCE", description="Reach.")
-            g.input("Relief Detail", "int", 3, min=1, max=6, description="Subdivision levels of the plate top.")
+            g.input(
+                "Relief Detail", "int", 3, min=1, max=6, description="Each level doubles the grid of the plate top."
+            )
         g.input("Plate Material", "material", materials.ensure("ET Plate"))
 
 
@@ -124,24 +135,170 @@ def build():
             "Round Corners",
             inputs={"Curve": rect, "Radius": radius, "Limit Radius": True, "Mode": "Poly", "Count": 8},
         )["Curve"]
+        # below a thousandth the corner counts as sharp: no arc, and the rim bevel keeps its full width
+        is_round = g.compare("GREATER_THAN", radius, 0.001, name="Corners Round")[0]
+        rounded = g.switch("GEOMETRY", is_round, rect, rounded, name="Plate Outline")[0]
         cap = g.node("GeometryNodeFillCurve", "Fill Plate", inputs={"Curve": rounded, "Mode": "N-gons"})["Mesh"]
+        # A radius at its maximum leaves 0.002 of straight side between two arcs, too short for the rim bevel:
+        # weld those two points, and the end is one clean half circle.
+        is_pill = g.compare("GREATER_THAN", gi["Corner Radius"], half_min, name="Radius at Maximum")[0]
+        cap = g.node(
+            "GeometryNodeMergeByDistance",
+            "Close Pill Ends",
+            inputs={"Geometry": cap, "Selection": is_pill, "Distance": 0.0025},
+        )[0]
         normal_z = g.separate_xyz(g.node("GeometryNodeInputNormal", "Normal")[0], name="Normal XYZ")["Z"]
         faces_down = g.compare("LESS_THAN", normal_z, 0.0, name="Faces Down")[0]
         cap = g.node("GeometryNodeFlipFaces", "Face +Z", inputs={"Mesh": cap, "Selection": faces_down})[0]
         top_z = g.math("MULTIPLY", gi["Gap"], -1.0, name="Top Z")[0]
-        top = g.node(
-            "GeometryNodeTransform",
-            "Place Plate",
-            inputs={"Geometry": cap, "Translation": g.combine_xyz(cx, cy, top_z, name="Plate Centre")[0]},
-        )[0]
+        centre = g.combine_xyz(cx, cy, top_z, name="Plate Centre")[0]
+        top = g.node("GeometryNodeTransform", "Place Plate", inputs={"Geometry": cap, "Translation": centre})[0]
 
     # ------------------------------------------------------------------ relief around the letters
-    with g.frame("Relief"):
-        gi = g.inputs("Mesh", "Relief", "Relief Height", "Relief Width", "Relief Detail", label="Relief")
-        fine = g.node("GeometryNodeTriangulate", "Triangulate", inputs={"Mesh": top})[0]
-        fine = g.node(
-            "GeometryNodeSubdivideMesh", "Subdivide Top", inputs={"Mesh": fine, "Level": gi["Relief Detail"]}
+    with g.frame("Relief Top"):
+        # The rim bevel needs room: a vertex of the top closer to the rim than the bevel is wide folds it. So
+        # the relief is an even grid that stops short of the rim, and a band of triangles without inner
+        # vertices closes the gap. The band's two sides are the rim and the grid's border, point for point.
+        gi = g.inputs("Edge Bevel", "Thickness", "Relief Detail", label="Relief Top")
+        rim_width = g.math(
+            "MINIMUM", gi["Edge Bevel"], g.math("MULTIPLY", gi["Thickness"], 0.45, name="Max Rim")[0], name="Rim"
         )[0]
+        # a rounded corner takes a bevel narrower than its radius; a sharp corner takes any
+        corner_room = g.switch(
+            "FLOAT", is_round, 1000.0, g.math("MULTIPLY", radius, 0.75, name="Corner Room")[0], name="Room or None"
+        )[0]
+        rim_width = g.math("MINIMUM", rim_width, corner_room, name="Rim in Corners")[0]
+        smaller = g.math("MINIMUM", width, height, name="Smaller Side")[0]
+        # Band width: twice the rim bevel. A plate too small for that gets a narrower band, and its rim bevel
+        # gives way.
+        wanted = g.math(
+            "MAXIMUM",
+            g.math("MULTIPLY", rim_width, 2.0, name="2 × Rim")[0],
+            g.math("MULTIPLY", smaller, 0.02, name="Least Band")[0],
+            name="Wanted Band",
+        )[0]
+        band = g.math("MINIMUM", wanted, g.math("MULTIPLY", smaller, 0.25, name="Most Band")[0], name="Band")[0]
+        rim_relief = g.math(
+            "MINIMUM", rim_width, g.math("DIVIDE", band, 2.0, name="Half Band")[0], name="Rim with Relief"
+        )[0]
+
+        inset = g.math("MULTIPLY", band, 2.0, name="2 × Band")[0]
+        inner_w = g.math("SUBTRACT", width, inset, name="Inner Width")[0]
+        inner_h = g.math("SUBTRACT", height, inset, name="Inner Height")[0]
+        # Relief Detail doubles the cells per level: 4 * 2^detail across the smaller side, square cells
+        cells = g.math(
+            "MULTIPLY",
+            g.math("ROUND", g.math("POWER", 2.0, gi["Relief Detail"], name="2^Detail")[0])[0],
+            4.0,
+            name="Cells",
+        )[0]
+        cell = g.math("DIVIDE", g.math("MINIMUM", inner_w, inner_h, name="Inner Smaller")[0], cells, name="Cell Size")[
+            0
+        ]
+
+        def vertices(length, name):
+            count = g.math("CEIL", g.math("DIVIDE", length, cell, name=f"{name} / Cell")[0], name=f"Cells {name}")[0]
+            return g.math(
+                "ADD", g.math("MINIMUM", count, 1500.0, name=f"Cells {name} Capped")[0], 1.0, name=f"Vertices {name}"
+            )[0]
+
+        grid = g.node(
+            "GeometryNodeMeshGrid",
+            "Relief Grid",
+            inputs={
+                "Size X": inner_w,
+                "Size Y": inner_h,
+                "Vertices X": vertices(inner_w, "X"),
+                "Vertices Y": vertices(inner_h, "Y"),
+            },
+        )["Mesh"]
+        # Rounded corners cut into the grid's rectangle: drop every cell with a corner nearer to the rim than
+        # the band is wide. What stays has a stepped border; the band takes that up.
+        # Signed distance to the rounded rectangle, below zero inside it (the grid's corners lie outside a
+        # plate with large radius, so an unsigned distance would keep them).
+        half = g.combine_xyz(
+            g.math("MULTIPLY", width, 0.5, name="Half Width")[0],
+            g.math("MULTIPLY", height, 0.5, name="Half Height")[0],
+            0.0,
+        )[0]
+        core = g.vmath("SUBTRACT", half, g.combine_xyz(radius, radius, 0.0, name="Radius XY")[0], name="Core")[0]
+        grid_position = g.node("GeometryNodeInputPosition", "Grid Position")[0]
+        past_core = g.vmath("SUBTRACT", g.vmath("ABSOLUTE", grid_position, name="Mirrored")[0], core, name="Past Core")[
+            0
+        ]
+        beyond = g.vmath("LENGTH", g.vmath("MAXIMUM", past_core, (0.0, 0.0, 0.0), name="Outside Part")[0])["Value"]
+        past = g.separate_xyz(past_core, name="Past Core XYZ")
+        within = g.math(
+            "MINIMUM", g.math("MAXIMUM", past["X"], past["Y"], name="Nearer Side")[0], 0.0, name="Inside Part"
+        )[0]
+        to_rim = g.math("SUBTRACT", g.math("ADD", beyond, within, name="To Core")[0], radius, name="Signed Distance")[0]
+        too_near = g.compare(
+            "GREATER_THAN",
+            to_rim,
+            g.math("MULTIPLY", band, -0.999, name="Band, a Hair Less")[0],
+            name="Too Near the Rim",
+        )[0]
+        # decided per point, then taken to the faces: above zero means at least one corner is too near
+        near_share = g.node(
+            "GeometryNodeFieldOnDomain",
+            "Near Corners",
+            props={"domain": "POINT", "data_type": "FLOAT"},
+            inputs={"Value": g.switch("FLOAT", too_near, 0.0, 1.0, name="Near as Number")[0]},
+        )["Value"]
+        grid = g.node(
+            "GeometryNodeDeleteGeometry",
+            "Cut Corners",
+            props={"domain": "FACE"},
+            inputs={"Geometry": grid, "Selection": g.compare("GREATER_THAN", near_share, 0.0, name="Cell Too Near")[0]},
+        )[0]
+        on_border = g.compare(
+            "EQUAL",
+            g.node("GeometryNodeInputMeshEdgeNeighbors", "Edge Neighbors")["Face Count"],
+            1,
+            data_type="INT",
+            name="Border Edge",
+        )[0]
+        grid_border = g.node("GeometryNodeMeshToCurve", "Grid Border", inputs={"Mesh": grid, "Selection": on_border})[
+            "Curve"
+        ]
+        rim_loop = g.node("GeometryNodeMeshToCurve", "Rim Loop", inputs={"Mesh": cap, "Selection": on_border})["Curve"]
+        # points along the straight sides too, a cell apart: the band's triangles stay short, and a relief
+        # that reaches the rim does not crease it
+        point = g.node("GeometryNodeInputIndex", "Rim Point")[0]
+        after = g.node("GeometryNodeOffsetPointInCurve", "Next Rim Point", inputs={"Point Index": point, "Offset": 1})
+        here = g.node("GeometryNodeInputPosition", "Rim Position")[0]
+        there = g.node(
+            "GeometryNodeFieldAtIndex",
+            "Next Rim Position",
+            props={"domain": "POINT", "data_type": "FLOAT_VECTOR"},
+            inputs={"Value": here, "Index": after["Point Index"]},
+        )["Value"]
+        side_length = g.vmath("DISTANCE", here, there, name="Side Length")["Value"]
+        cuts = g.math(
+            "MAXIMUM",
+            g.math("SUBTRACT", g.math("CEIL", g.math("DIVIDE", side_length, cell, name="Side / Cell")[0])[0], 1.0)[0],
+            0.0,
+            name="Cuts",
+        )[0]
+        rim_loop = g.node("GeometryNodeSubdivideCurve", "Rim Points", inputs={"Curve": rim_loop, "Cuts": cuts})["Curve"]
+        band_mesh = g.node(
+            "GeometryNodeFillCurve",
+            "Fill Band",
+            inputs={
+                "Curve": g.node(
+                    "GeometryNodeJoinGeometry", "Rim + Grid Border", inputs={"Geometry": [rim_loop, grid_border]}
+                )[0],
+                "Mode": "Triangles",
+                "Fill Rule": "Even-Odd",
+            },
+        )["Mesh"]
+        fine = g.node("GeometryNodeJoinGeometry", "Grid + Band", inputs={"Geometry": [grid, band_mesh]})[0]
+        fine = g.node("GeometryNodeMergeByDistance", "Weld Band", inputs={"Geometry": fine, "Distance": 0.00001})[0]
+        fine = g.node("GeometryNodeFlipFaces", "Relief Face +Z", inputs={"Mesh": fine, "Selection": faces_down})[0]
+        fine = g.node("GeometryNodeTransform", "Place Relief Top", inputs={"Geometry": fine, "Translation": centre})[0]
+
+    with g.frame("Relief"):
+        gi = g.inputs("Mesh", "Relief", "Relief Height", "Relief Width", label="Relief")
         distance = g.node(
             "GeometryNodeProximity",
             "Distance to Text",
@@ -160,10 +317,23 @@ def build():
                 "To Max": 0.0,
             },
         )["Result"]
+        # The rim itself stays flat, so the relief runs out across the band and the rim bevel has a level edge.
+        # Decided per edge and only then taken to the points: a point is on the rim if one of its edges is.
+        rim_share = g.node(
+            "GeometryNodeFieldOnDomain",
+            "Border Edges",
+            props={"domain": "EDGE", "data_type": "FLOAT"},
+            inputs={"Value": g.switch("FLOAT", on_border, 0.0, 1.0, name="Border as Number")[0]},
+        )["Value"]
+        off_rim = g.compare("LESS_EQUAL", rim_share, 0.0, name="Not on Rim")[0]
         raised = g.node(
             "GeometryNodeSetPosition",
             "Raise Top",
-            inputs={"Geometry": fine, "Offset": g.combine_xyz(0.0, 0.0, bump, name="Bump Offset")[0]},
+            inputs={
+                "Geometry": fine,
+                "Selection": off_rim,
+                "Offset": g.combine_xyz(0.0, 0.0, bump, name="Bump Offset")[0],
+            },
         )[0]
         top = g.switch("GEOMETRY", gi["Relief"], top, raised, name="Relief?")[0]
 
@@ -191,12 +361,10 @@ def build():
 
     # ------------------------------------------------------------------ bevelled top rim
     with g.frame("Rim"):
-        gi = g.inputs("Edge Bevel", "Thickness", label="Rim")
+        gi = g.inputs("Edge Bevel", "Relief", label="Rim")
         part = g.named("plate_part", "INT", name="Plate Part")["Attribute"]
         rim = g.node("GeometryNodeMeshFaceSetBoundaries", "Rim Edges", inputs={"Face Set": part})["Boundary Edges"]
-        r = g.math(
-            "MINIMUM", gi["Edge Bevel"], g.math("MULTIPLY", gi["Thickness"], 0.45, name="Max Rim")[0], name="Rim"
-        )[0]
+        r = g.switch("FLOAT", gi["Relief"], rim_width, rim_relief, name="Rim Width")[0]
         bevelled = g.node(
             "GeometryNodeMeshBevel",
             "Bevel Rim",

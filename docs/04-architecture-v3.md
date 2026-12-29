@@ -11,18 +11,27 @@ animation (selectors/animators) follows afterwards. Sections 2 to 4 still descri
 ```
 Join lines (.ET Lines Join) → String to Curves → store instance index → Realize
 → Set Spline Resolution → Resample (Evaluated) → delete collinear and duplicate points
-→ store contour length (et_u) and loop length (et_loop_len)
+→ store contour length (et_u), loop length (et_loop_len) and the widest bevel per point (et_bevel_limit)
 → Fill Curve (Mode/Fill Rule) → normals to +Z → Front Material → fetch attributes via Sample Nearest
 → back side (Flip) + Extrude (Faces) → Join → Merge by Distance   [et_face_group: 0 side, 1 front, 2 back, 3 bevel]
-→ Mesh Bevel on face-group boundary edges (all five offsets = radius) → new faces = group 3
+→ Mesh Bevel on face-group boundary edges (offset per edge end = min(radius, et_bevel_limit)) → new faces = group 3
 → UVMap (Face Corner, 2D): cap faces planar from XY, band from U = et_u (unfolded by loop length at the seam quad)
    and V(z) = arc length across back bevel, side, front bevel; scaling normalized to the text box or in meters
 → Side/Bevel materials via selection → Shade Smooth + hard edges by angle → remove et_* attributes (optional)
 → Warning nodes (empty text, bevel clamped)
 ```
 
-Known limits: bevel radius ≥ half the stroke width produces overlaps (like the Bevel modifier without clamp);
-overlapping glyphs fill each other out (Even-Odd); true quad cap faces are not included.
+Bevel limit (3.0.4): Mesh Bevel has no clamp, so `.ET Outline Clean` works out per outline point how wide a
+bevel fits and `.ET Bevel` narrows the bevel there. Three limits, the smallest wins: the corner itself (the two
+edges at a convex corner must not be used up), the stroke (rays across to the opposite outline, less than half
+the way), and notches (a sharp inner corner facing another one, measured with rays along and ahead). The bevel
+therefore tapers towards tight spots instead of folding.
+
+Known limits: measured on the built-in font, each character alone (`dist/test-3.0.4`): at Bevel Width 0.01 no
+character folds except the euro sign; at 0.02 small marks remain on `!`, `?`, `r`; at 0.04, twice the width
+of the Sign preset, 22 of 102 characters still show marks (worst `?`). The euro sign of the built-in font is three
+overlapping outlines: with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed (a small fold
+remains). Overlapping glyphs fill each other out (Even-Odd); true quad cap faces are not included.
 
 ## 1. Pipeline
 
@@ -68,17 +77,17 @@ remain unchanged.
 
 | Group | Catalog | Phase | Content |
 |---|---|---|---|
-| `Easy Text` | Easy Text | 1 (built) | Control panel in the node editor, the v3 of the v2.1 GUI: three settings nodes with every control as a widget (Text Lines, Text Settings, Mesh Generation) in the frames Text Input, Font Settings, Mesh Settings; a note with the export hint. |
+| `Easy Text` | Easy Text | 1 (built) | Control panel in the node editor, the v3 of the v2.1 GUI: four settings nodes with every control as a widget (Text Lines, Text Settings, Mesh Generation, Animation) on cards (Text Input, Font Settings, Mesh Settings, Animation, Result), an Export note and a Tips card; layout and colours in `05-node-layout.md`. |
 | `ET Text Mesh` | Text | 1 (built) | Main modifier for the properties editor: inputs as panels (Text, Typography, Outline, Shape, Material, UV, Output); inside the same three nodes as the panel. From Phase 2 an animation panel with preset menu. |
 | `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish; inputs in panels (Outline, Shape with Bevel switch, Material, UV switch, Output). |
 | `.ET Text Source` | internal | 1 (built) | "Text Settings" on the panel: String to Curves with the options in panels (Font, Alignment, Spacing, Text Box), `et_char_index`, "No text" warning. |
 | `.ET Lines Join` | internal | 1 (built) | 4 string inputs → one string with Line Break, empty lines skipped. |
-| `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`. |
+| `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`; `et_bevel_limit`, the widest bevel that does not fold at each point (corner, stroke and notch limits). |
 | `.ET Solid` | internal | 1 (built) | Fill (Mode/Fill Rule) → front material → attribute transfer → back copy + extrude → merge; `et_face_group`. |
-| `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth, face-set boundary edges, Mesh Bevel, bevel face group, "limited" warning. |
+| `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth and, per edge end, to `et_bevel_limit`; face-set boundary edges, Mesh Bevel, bevel face group, "limited" warning. |
 | `.ET Text UV` | internal | 1 (built) | `UVMap`: planar caps, continuous band for sides and bevel (U = contour length, V = arc length); bypass toggle. |
 | `.ET Finish` | internal | 1 (built) | Side/bevel materials, Shade Smooth by Angle. |
-| `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on a subdivided top), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. |
+| `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on an even grid; a band of triangles joins the grid to the rim, and the rim itself stays flat), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. |
 | `.ET Animation` | internal | 2 (built) | "Animation" on the panel: local time per letter/word/line (Start, Duration, Stagger, Order, Loop), easing, direction In/Out, move/rotate/scale around the glyph, word, line or text pivot, Hide Before Start, Bounce; removes the `et_*` helpers unless kept. |
 | `ET Time` | Animators | 2 | Frame (default input SCENE_FRAME), Start, Duration, Stagger, Order (Index/Random/Reverse/From Center), Easing menu, Loop/Ping-Pong → `et_time`. |
 | `ET Select Range` | Selectors | 2 | AE model: Start/End/Offset, Unit (Percent/Index), Basis (Character/Word/Line), Shape, Ease, Random + Seed, Mode → `et_weight`. |
@@ -104,7 +113,7 @@ Users with a node editor assemble the groups directly.
 
 | Part | Content |
 |---|---|
-| `easy_text/ui.py` | Sidebar tab "Easy Text": main panel drawn from the node group interface (panels, toggles, menus as dropdowns, ID searches), font row, presets, camera and light, export. |
+| `easy_text/ui.py` | Sidebar tab "Easy Text": main panel drawn from the node group interface (panels, toggles, menus as dropdowns, ID searches), font row, presets, camera and light, export. For a text on the `Easy Text` control panel the same drawing runs over the panel's four group nodes (one section per card, values are the node sockets). |
 | `easy_text/ops.py` | Operators: create_text, set_font (search popup over system fonts), load_font, preset, set_menu/open_menu, add_light_rig, add_camera_orbit, fit_camera, apply_mesh. |
 | `easy_text/fonts.py` | Font folders per OS plus Blender's own, cached list, load with `bpy.data.fonts.load`. |
 | `easy_text/assets.py` | Append node groups from the bundled `assets/easytext_v3.blend` on first use. |

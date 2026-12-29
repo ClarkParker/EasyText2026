@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from . import rigs
+from . import materials, rigs
 from .core import group_socket
 from .groups import registry
 
@@ -14,6 +14,8 @@ def populate_scene(scene) -> None:
 
     tree = bpy.data.node_groups[registry.PANEL]
     mesh = bpy.data.meshes.new("Easy Text")
+    for name in materials.SLOT_ORDER:  # slots, so the shader editor shows the materials of the text
+        mesh.materials.append(bpy.data.materials[name])
     text_ob = bpy.data.objects.new("Easy Text", mesh)
     scene.collection.objects.link(text_ob)
     mod = text_ob.modifiers.new("Easy Text", "NODES")

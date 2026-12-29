@@ -18,12 +18,13 @@ node layout rules: `docs/05-node-layout.md`.
    on top, the node editor with the control panel directly below, the properties editor on the modifier tab.
    A text object with the modifier, a camera and two area lights are set up.
 2. Two ways to operate the tool, same nodes inside:
-   - `Easy Text` (the demo): the control panel in the node editor, laid out like the v2.1 GUI and in the user's
-     order. Three settings nodes carry every control as a widget: **1. Text Input** (four line fields),
-     **2. Font Settings** (font, size, alignment, spacing, text box), **3. Mesh Settings** (shape with bevel
-     switch, materials, UV switch; plate and outline folded away) and **4. Animation** (timing, move, rotate,
-     scale, reveal, bounce; output folded away), a tip box under each, a note with the export hint. Four wires
-     with markers, nothing else to connect.
+   - `Easy Text` (the demo): the control panel in the node editor, in the user's order. Four settings nodes
+     carry every control as a widget: **1. Text Input** (four line fields), **2. Font Settings** (font, size,
+     alignment, spacing, text box), **3. Mesh Settings** (shape with bevel switch, materials, UV switch; plate
+     and outline folded away) and **4. Animation** (timing, move, rotate, scale, reveal, bounce; output folded
+     away). The steps are cards on one grid (Text Input above Font Settings), with an Export note in the Mesh
+     Settings card and a Tips card under the Result. Four wires with markers, nothing else to connect. The text
+     object carries its materials as slots, so the Shader Editor shows them, each with a short note.
    - `ET Text Mesh`: one node group with inputs as modifier panels: Text (4 lines), Typography (font socket, size,
      alignment, spacing, text box), Shape (depth, bevel, smooth angle), Material, UV, Animate, Outline, Output.
 3. For your own file: File → Append → `easytext_v3.blend` → NodeTree → `ET Text Mesh` or `Easy Text`.
@@ -54,14 +55,17 @@ Driven by the scene frame, no keyframes needed.
 
 ## The add-on (sidebar tab "Easy Text")
 
-`extension/easy_text` is a Blender 5.2 extension that bundles the node assets. Install the zip from the CI artifact
-`easy_text-addon` (or from `python -m easytext_build.package`) via Preferences → Get Extensions → Install from Disk.
+`extension/easy_text` is a Blender 5.2 extension that bundles the node assets. Install the zip of a release (the
+repository's Releases page; what changed is in `CHANGELOG.md`), of the CI artifact `easy_text-addon` or of
+`python -m easytext_build.package` via Preferences → Get Extensions → Install from Disk.
 In the 3D viewport sidebar (N) a tab **Easy Text** appears:
 
 - **Easy Text**: *Create Text* adds an upright text object with the ET Text Mesh modifier. With a text selected the
   panel shows every input of the node group as a widget, grouped exactly like the node group's panels (Text,
   Typography, Shape, Material, UV, Plate, Animate, Outline, Output), plus a **system font picker** (search popup
-  over the fonts installed on the computer) and a font-file loader.
+  over the fonts installed on the computer) and a font-file loader. For a text on the `Easy Text` control panel
+  the panel shows the four cards instead (1. Text Input, 2. Font Settings, 3. Mesh Settings, 4. Animation) with
+  the same controls and the same values as the node editor; presets and the font picker work on it too.
 - **Presets**: Headline, Sign (bevel + plate with relief), Reveal (letters rise and turn into place), Typewriter,
   Bounce.
 - **Camera and Light**: Add Light Rig (ET Light Rig with key, fill, rim), Add Camera Orbit, Fit Camera to Text,
@@ -69,7 +73,9 @@ In the 3D viewport sidebar (N) a tab **Easy Text** appears:
 - **Export**: a plain mesh copy with UVMap and material slots for File → Export.
 
 The panel never duplicates the node group: it reads the interface (`interface.items_tree`) and draws each input
-through `mod.properties.inputs`, so new inputs in the node group show up in the sidebar automatically.
+through `mod.properties.inputs`, so new inputs in the node group show up in the sidebar automatically. The control
+panel has no modifier inputs; there the values are the input sockets of its four group nodes, and every text
+that uses the panel shares them.
 
 ## Working in a running Blender (official Blender Lab "MCP" add-on)
 

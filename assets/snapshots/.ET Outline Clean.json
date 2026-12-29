@@ -95,10 +95,256 @@
  ],
  "links": [
   [
+   "1 + cos",
+   "Value",
+   "tan(turn / 2)",
+   "Value_001"
+  ],
+  [
+   "Across In",
+   "Hit Distance",
+   "Across In or None",
+   "True"
+  ],
+  [
+   "Across In",
+   "Is Hit",
+   "Across In or None",
+   "Switch"
+  ],
+  [
+   "Across In or None",
+   "Output",
+   "Stroke Thickness",
+   "Value"
+  ],
+  [
+   "Across Out",
+   "Hit Distance",
+   "Across Out or None",
+   "True"
+  ],
+  [
+   "Across Out",
+   "Is Hit",
+   "Across Out or None",
+   "Switch"
+  ],
+  [
+   "Across Out or None",
+   "Output",
+   "Stroke Thickness",
+   "Value_001"
+  ],
+  [
+   "Ahead",
+   "Hit Distance",
+   "Ahead or None",
+   "True"
+  ],
+  [
+   "Ahead",
+   "Is Hit",
+   "Ahead or None",
+   "Switch"
+  ],
+  [
+   "Ahead Limit",
+   "Value",
+   "Notch Limit",
+   "Value"
+  ],
+  [
+   "Ahead Usable",
+   "Value",
+   "Ahead Limit",
+   "Value"
+  ],
+  [
+   "Ahead or None",
+   "Output",
+   "Ahead Usable",
+   "Value"
+  ],
+  [
+   "Along In",
+   "Attribute",
+   "Along In Runs",
+   "Value_001"
+  ],
+  [
+   "Along In",
+   "Hit Distance",
+   "Along In or None",
+   "True"
+  ],
+  [
+   "Along In",
+   "Is Hit",
+   "Along In or None",
+   "Switch"
+  ],
+  [
+   "Along In Limit",
+   "Value",
+   "Lines Limit",
+   "Value"
+  ],
+  [
+   "Along In Runs",
+   "Value",
+   "Along In Speed",
+   "Value"
+  ],
+  [
+   "Along In Speed",
+   "Value",
+   "Along In Limit",
+   "Value_001"
+  ],
+  [
+   "Along In Usable",
+   "Value",
+   "Along In Limit",
+   "Value"
+  ],
+  [
+   "Along In or None",
+   "Output",
+   "Along In Usable",
+   "Value"
+  ],
+  [
+   "Along Out",
+   "Attribute",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Along Out",
+   "Hit Distance",
+   "Along Out or None",
+   "True"
+  ],
+  [
+   "Along Out",
+   "Is Hit",
+   "Along Out or None",
+   "Switch"
+  ],
+  [
+   "Along Out Limit",
+   "Value",
+   "Lines Limit",
+   "Value_001"
+  ],
+  [
+   "Along Out Runs",
+   "Value",
+   "Along Out Speed",
+   "Value"
+  ],
+  [
+   "Along Out Speed",
+   "Value",
+   "Along Out Limit",
+   "Value_001"
+  ],
+  [
+   "Along Out Usable",
+   "Value",
+   "Along Out Limit",
+   "Value"
+  ],
+  [
+   "Along Out or None",
+   "Output",
+   "Along Out Usable",
+   "Value"
+  ],
+  [
    "Arccos",
    "Value",
    "Turn Angle",
    "Value"
+  ],
+  [
+   "Area Term",
+   "Vector",
+   "Area XYZ",
+   "Vector"
+  ],
+  [
+   "Area XYZ",
+   "Z",
+   "Glyph Area",
+   "Value"
+  ],
+  [
+   "Beside In",
+   "Vector",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Beside In Step",
+   "Value",
+   "Vector Math.001",
+   "Scale"
+  ],
+  [
+   "Beside Out",
+   "Vector",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Beside Out Step",
+   "Value",
+   "Vector Math.002",
+   "Scale"
+  ],
+  [
+   "Between",
+   "Vector",
+   "Ahead",
+   "Ray Direction"
+  ],
+  [
+   "Between",
+   "Vector",
+   "Vector Math",
+   "Vector"
+  ],
+  [
+   "Bevel Limit",
+   "Output",
+   "Store et_bevel_limit",
+   "Value"
+  ],
+  [
+   "Both Ends",
+   "Value",
+   "Not Zero",
+   "Value"
+  ],
+  [
+   "Cap",
+   "Value",
+   "Edge In Limit",
+   "Value"
+  ],
+  [
+   "Cap",
+   "Value",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Character",
+   "Attribute",
+   "Glyph Area",
+   "Group Index"
   ],
   [
    "Clamp High",
@@ -111,6 +357,24 @@
    "Value",
    "Clamp High",
    "Value"
+  ],
+  [
+   "Convex",
+   "Result",
+   "Inner Corner",
+   "Boolean"
+  ],
+  [
+   "Convex",
+   "Result",
+   "Miter Run",
+   "Switch"
+  ],
+  [
+   "Convex",
+   "Result",
+   "Shortening",
+   "Switch"
   ],
   [
    "Delete Points",
@@ -143,10 +407,88 @@
    "Value"
   ],
   [
+   "Edge Dot",
+   "Value",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Edge In",
+   "Vector",
+   "Edge Dot",
+   "Vector"
+  ],
+  [
+   "Edge In",
+   "Vector",
+   "In Unit",
+   "Vector"
+  ],
+  [
+   "Edge In",
+   "Vector",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Edge In",
+   "Vector",
+   "Turn",
+   "Vector"
+  ],
+  [
+   "Edge In Limit",
+   "Value",
+   "Point Limit",
+   "Value"
+  ],
+  [
    "Edge Length",
    "Value",
-   "Reroute",
-   "Input"
+   "Is Duplicate",
+   "A"
+  ],
+  [
+   "Edge Out",
+   "Vector",
+   "Edge Dot",
+   "Vector_001"
+  ],
+  [
+   "Edge Out",
+   "Vector",
+   "Length Out",
+   "Vector"
+  ],
+  [
+   "Edge Out",
+   "Vector",
+   "Out Unit",
+   "Vector"
+  ],
+  [
+   "Edge Out",
+   "Vector",
+   "Turn",
+   "Vector_001"
+  ],
+  [
+   "Edge Out Limit",
+   "Value",
+   "Cap",
+   "Value"
+  ],
+  [
+   "Glyph Area",
+   "Total",
+   "Inside Is Left",
+   "Value"
+  ],
+  [
+   "Glyph Area",
+   "Total",
+   "Turn × Area",
+   "Value_001"
   ],
   [
    "Group Input (Curves, Resolution)",
@@ -167,10 +509,76 @@
    "B"
   ],
   [
+   "Half Stroke",
+   "Value",
+   "Stroke Limit",
+   "Value_001"
+  ],
+  [
+   "Has Both Edges",
+   "Boolean",
+   "Reroute.038",
+   "Input"
+  ],
+  [
    "Has Neighbours",
    "Boolean",
    "Remove Point",
    "Boolean_001"
+  ],
+  [
+   "In -Y",
+   "Value",
+   "In Left",
+   "X"
+  ],
+  [
+   "In Inward",
+   "Vector",
+   "Across In",
+   "Ray Direction"
+  ],
+  [
+   "In Inward",
+   "Vector",
+   "Normals Sum",
+   "Vector"
+  ],
+  [
+   "In Left",
+   "Vector",
+   "In Inward",
+   "Vector"
+  ],
+  [
+   "In Unit",
+   "Vector",
+   "Along In",
+   "Ray Direction"
+  ],
+  [
+   "In Unit",
+   "Vector",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "In Unit",
+   "Vector",
+   "Units Sum",
+   "Vector"
+  ],
+  [
+   "In XYZ",
+   "X",
+   "In Left",
+   "Y"
+  ],
+  [
+   "In XYZ",
+   "Y",
+   "In -Y",
+   "Value"
   ],
   [
    "Index",
@@ -185,6 +593,24 @@
    "Point Index"
   ],
   [
+   "Inner Corner",
+   "Boolean",
+   "Sharp Inner Corner",
+   "Boolean"
+  ],
+  [
+   "Inside Is Left",
+   "Value",
+   "In Inward",
+   "Scale"
+  ],
+  [
+   "Inside Is Left",
+   "Value",
+   "Out Inward",
+   "Scale"
+  ],
+  [
    "Is Duplicate",
    "Result",
    "Straight or Duplicate",
@@ -195,6 +621,96 @@
    "Result",
    "Straight or Duplicate",
    "Boolean"
+  ],
+  [
+   "Just Inside",
+   "Vector",
+   "Across In",
+   "Source Position"
+  ],
+  [
+   "Just Inside",
+   "Vector",
+   "Across Out",
+   "Source Position"
+  ],
+  [
+   "Just Inside",
+   "Vector",
+   "Ahead",
+   "Source Position"
+  ],
+  [
+   "Just Inside Step",
+   "Value",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Length In",
+   "Value",
+   "Shorter Edge",
+   "Value"
+  ],
+  [
+   "Length In",
+   "Value",
+   "|In| |Out|",
+   "Value"
+  ],
+  [
+   "Length Out",
+   "Value",
+   "Shorter Edge",
+   "Value_001"
+  ],
+  [
+   "Length Out",
+   "Value",
+   "Usable Length",
+   "Value"
+  ],
+  [
+   "Length Out",
+   "Value",
+   "|In| |Out|",
+   "Value_001"
+  ],
+  [
+   "Limit",
+   "Value",
+   "Bevel Limit",
+   "True"
+  ],
+  [
+   "Lines Limit",
+   "Value",
+   "Notch Limit",
+   "Value_001"
+  ],
+  [
+   "Math",
+   "Value",
+   "1 + cos",
+   "Value"
+  ],
+  [
+   "Math.001",
+   "Value",
+   "Run",
+   "Value"
+  ],
+  [
+   "Math.002",
+   "Value",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "Miter Run",
+   "Output",
+   "Store et_miter_run",
+   "Value"
   ],
   [
    "Next Point",
@@ -227,6 +743,210 @@
    "Vector_001"
   ],
   [
+   "Normals Sum",
+   "Vector",
+   "Between",
+   "Vector"
+  ],
+  [
+   "Not Zero",
+   "Value",
+   "Edge Out Limit",
+   "Value_001"
+  ],
+  [
+   "Notch Limit",
+   "Value",
+   "Notch or None",
+   "True"
+  ],
+  [
+   "Notch or None",
+   "Output",
+   "Limit",
+   "Value_001"
+  ],
+  [
+   "Out -Y",
+   "Value",
+   "Out Left",
+   "X"
+  ],
+  [
+   "Out Back",
+   "Vector",
+   "Along Out",
+   "Ray Direction"
+  ],
+  [
+   "Out Inward",
+   "Vector",
+   "Normals Sum",
+   "Vector_001"
+  ],
+  [
+   "Out Inward",
+   "Vector",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Out Left",
+   "Vector",
+   "Out Inward",
+   "Vector"
+  ],
+  [
+   "Out Unit",
+   "Vector",
+   "Out Back",
+   "Vector"
+  ],
+  [
+   "Out Unit",
+   "Vector",
+   "Out XYZ",
+   "Vector"
+  ],
+  [
+   "Out Unit",
+   "Vector",
+   "Units Sum",
+   "Vector_001"
+  ],
+  [
+   "Out XYZ",
+   "X",
+   "Out Left",
+   "Y"
+  ],
+  [
+   "Out XYZ",
+   "Y",
+   "Out -Y",
+   "Value"
+  ],
+  [
+   "Outline Edges",
+   "Mesh",
+   "Wall Foot",
+   "Geometry"
+  ],
+  [
+   "Outline Wall",
+   "Mesh",
+   "Across In",
+   "Target Geometry"
+  ],
+  [
+   "Outline Wall",
+   "Mesh",
+   "Across Out",
+   "Target Geometry"
+  ],
+  [
+   "Outline Wall",
+   "Mesh",
+   "Ahead",
+   "Target Geometry"
+  ],
+  [
+   "Outline Wall",
+   "Mesh",
+   "Along In",
+   "Target Geometry"
+  ],
+  [
+   "Outline Wall",
+   "Mesh",
+   "Along Out",
+   "Target Geometry"
+  ],
+  [
+   "Point After",
+   "Is Valid Offset",
+   "Has Both Edges",
+   "Boolean_001"
+  ],
+  [
+   "Point After",
+   "Point Index",
+   "Position After",
+   "Index"
+  ],
+  [
+   "Point After",
+   "Point Index",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Point Before",
+   "Is Valid Offset",
+   "Has Both Edges",
+   "Boolean"
+  ],
+  [
+   "Point Before",
+   "Point Index",
+   "Edge In Limit",
+   "Index"
+  ],
+  [
+   "Point Before",
+   "Point Index",
+   "Position Before",
+   "Index"
+  ],
+  [
+   "Point Index",
+   "Index",
+   "Point After",
+   "Point Index"
+  ],
+  [
+   "Point Index",
+   "Index",
+   "Point Before",
+   "Point Index"
+  ],
+  [
+   "Point Limit",
+   "Value",
+   "Stroke Limit",
+   "Value"
+  ],
+  [
+   "Point Position",
+   "Position",
+   "Area Term",
+   "Vector"
+  ],
+  [
+   "Point Position",
+   "Position",
+   "Edge Out",
+   "Vector_001"
+  ],
+  [
+   "Point Position",
+   "Position",
+   "Position After",
+   "Value"
+  ],
+  [
+   "Point Position",
+   "Position",
+   "Position Before",
+   "Value"
+  ],
+  [
+   "Point Position",
+   "Position",
+   "Reroute.002",
+   "Input"
+  ],
+  [
    "Position",
    "Position",
    "Next Position",
@@ -241,8 +961,26 @@
   [
    "Position",
    "Position",
-   "Reroute.001",
+   "Reroute",
    "Input"
+  ],
+  [
+   "Position After",
+   "Value",
+   "Area Term",
+   "Vector_001"
+  ],
+  [
+   "Position After",
+   "Value",
+   "Edge Out",
+   "Vector"
+  ],
+  [
+   "Position Before",
+   "Value",
+   "Edge In",
+   "Vector_001"
   ],
   [
    "Previous Point",
@@ -271,56 +1009,320 @@
   [
    "Reroute",
    "Output",
-   "Is Duplicate",
-   "A"
-  ],
-  [
    "Reroute.001",
-   "Output",
-   "Reroute.002",
    "Input"
   ],
   [
-   "Reroute.002",
+   "Reroute.001",
    "Output",
    "Direction In",
    "Vector"
   ],
   [
-   "Reroute.002",
+   "Reroute.001",
    "Output",
    "Direction Out",
    "Vector_001"
   ],
   [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
    "Reroute.003",
    "Output",
-   "Reroute.004",
+   "Beside In",
+   "Vector"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Edge In",
+   "Vector"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Reroute.007",
    "Input"
   ],
   [
    "Reroute.004",
    "Output",
+   "Point Limit",
+   "Value_001"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Vector Math.002",
+   "Vector"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Beside Out",
+   "Vector"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Length In",
+   "Vector"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Across Out",
+   "Ray Direction"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Both Ends",
+   "Value"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "In XYZ",
+   "Vector"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Vector Math",
+   "Scale"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Math",
+   "Value_001"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.019",
+   "Output",
    "Delete Points",
    "Geometry"
   ],
   [
-   "Reroute.004",
+   "Reroute.020",
    "Output",
-   "Next Position",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Edge Out Limit",
+   "Value"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Along Out Runs",
+   "Value_001"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Just Inside",
+   "Vector"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Shortening After",
+   "Index"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Along Out",
+   "Source Position"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Along In",
+   "Source Position"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "Ahead Limit",
+   "Value_001"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Along Out Runs",
+   "Value"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Along In Runs",
+   "Value"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Notch or None",
+   "Switch"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Store et_miter_run",
    "Geometry"
   ],
   [
-   "Reroute.004",
+   "Reroute.038",
    "Output",
-   "Previous Position",
+   "Bevel Limit",
+   "Switch"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Store et_bevel_limit",
    "Geometry"
+  ],
+  [
+   "Run",
+   "Value",
+   "Math.002",
+   "Value"
   ],
   [
    "Set Resolution",
    "Geometry",
    "To Polyline",
    "Curve"
+  ],
+  [
+   "Sharp",
+   "Result",
+   "Sharp Inner Corner",
+   "Boolean_001"
+  ],
+  [
+   "Sharp Inner Corner",
+   "Boolean",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Shortening",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Shortening",
+   "Output",
+   "Shortening After",
+   "Value"
+  ],
+  [
+   "Shortening After",
+   "Value",
+   "Both Ends",
+   "Value_001"
+  ],
+  [
+   "Shorter Edge",
+   "Value",
+   "Step",
+   "Value"
   ],
   [
    "Spline Length",
@@ -335,10 +1337,40 @@
    "Value"
   ],
   [
-   "Store et_loop_len",
+   "Step",
+   "Value",
+   "Beside In Step",
+   "Value"
+  ],
+  [
+   "Step",
+   "Value",
+   "Beside Out Step",
+   "Value"
+  ],
+  [
+   "Step",
+   "Value",
+   "Just Inside Step",
+   "Value"
+  ],
+  [
+   "Store et_bevel_limit",
    "Geometry",
    "Group Output",
    "Socket_3"
+  ],
+  [
+   "Store et_loop_len",
+   "Geometry",
+   "Reroute.036",
+   "Input"
+  ],
+  [
+   "Store et_miter_run",
+   "Geometry",
+   "Outline Edges",
+   "Curve"
   ],
   [
    "Store et_u",
@@ -353,16 +1385,208 @@
    "Boolean"
   ],
   [
+   "Stroke Limit",
+   "Value",
+   "Limit",
+   "Value"
+  ],
+  [
+   "Stroke Thickness",
+   "Value",
+   "Half Stroke",
+   "Value"
+  ],
+  [
+   "Tangent",
+   "Vector",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Tangent",
+   "Vector",
+   "Vector Math.001",
+   "Vector"
+  ],
+  [
    "To Polyline",
    "Curve",
-   "Reroute.003",
+   "Next Position",
+   "Geometry"
+  ],
+  [
+   "To Polyline",
+   "Curve",
+   "Previous Position",
+   "Geometry"
+  ],
+  [
+   "To Polyline",
+   "Curve",
+   "Reroute.018",
    "Input"
+  ],
+  [
+   "Turn",
+   "Vector",
+   "Turn XYZ",
+   "Vector"
   ],
   [
    "Turn Angle",
    "Value",
    "Is Straight",
    "A"
+  ],
+  [
+   "Turn XYZ",
+   "Z",
+   "Turn × Area",
+   "Value"
+  ],
+  [
+   "Turn XYZ",
+   "Z",
+   "|Turn|",
+   "Value"
+  ],
+  [
+   "Turn × Area",
+   "Value",
+   "Convex",
+   "A"
+  ],
+  [
+   "Units Sum",
+   "Vector",
+   "Tangent",
+   "Vector"
+  ],
+  [
+   "Usable Length",
+   "Value",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Vector Math",
+   "Vector",
+   "Just Inside",
+   "Vector_001"
+  ],
+  [
+   "Vector Math.001",
+   "Vector",
+   "Beside In",
+   "Vector_001"
+  ],
+  [
+   "Vector Math.002",
+   "Vector",
+   "Beside Out",
+   "Vector_001"
+  ],
+  [
+   "Wall Foot",
+   "Geometry",
+   "Outline Wall",
+   "Mesh"
+  ],
+  [
+   "Wall Height",
+   "Vector",
+   "Outline Wall",
+   "Offset"
+  ],
+  [
+   "Wall Miter Run",
+   "Attribute",
+   "Across In",
+   "Attribute"
+  ],
+  [
+   "Wall Miter Run",
+   "Attribute",
+   "Across Out",
+   "Attribute"
+  ],
+  [
+   "Wall Miter Run",
+   "Attribute",
+   "Ahead",
+   "Attribute"
+  ],
+  [
+   "Wall Miter Run",
+   "Attribute",
+   "Along In",
+   "Attribute"
+  ],
+  [
+   "Wall Miter Run",
+   "Attribute",
+   "Along Out",
+   "Attribute"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "Miter Run",
+   "False"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "Sharp",
+   "A"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "Shortening",
+   "True"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "tan²",
+   "Value"
+  ],
+  [
+   "tan(turn / 2)",
+   "Value",
+   "tan²",
+   "Value_001"
+  ],
+  [
+   "tan²",
+   "Value",
+   "Math.001",
+   "Value"
+  ],
+  [
+   "|In| |Out|",
+   "Value",
+   "Math",
+   "Value"
+  ],
+  [
+   "|Turn|",
+   "Value",
+   "tan(turn / 2)",
+   "Value"
   ]
  ],
  "name": ".ET Outline Clean",
@@ -374,12 +1598,752 @@
     "Value": {
      "linked": true,
      "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "1 + cos",
+   "location": [
+    260,
+    -120
+   ],
+   "mute": false,
+   "name": "1 + cos",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRaycast",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Interpolation": {
+     "name": "Interpolation",
+     "value": "Interpolated"
+    },
+    "Ray Direction": {
+     "linked": true,
+     "name": "Ray Direction"
+    },
+    "Ray Length": {
+     "name": "Ray Length",
+     "value": 1000.0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Source Position"
+    },
+    "Target Geometry": {
+     "linked": true,
+     "name": "Target Geometry"
+    }
+   },
+   "label": "Across In",
+   "location": [
+    1700,
+    800
+   ],
+   "mute": false,
+   "name": "Across In",
+   "outputs": [
+    "Is Hit",
+    "Hit Position",
+    "Hit Normal",
+    "Hit Distance",
+    "Attribute"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Across In or None",
+   "location": [
+    1900,
+    800
+   ],
+   "mute": false,
+   "name": "Across In or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRaycast",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Interpolation": {
+     "name": "Interpolation",
+     "value": "Interpolated"
+    },
+    "Ray Direction": {
+     "linked": true,
+     "name": "Ray Direction"
+    },
+    "Ray Length": {
+     "name": "Ray Length",
+     "value": 1000.0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Source Position"
+    },
+    "Target Geometry": {
+     "linked": true,
+     "name": "Target Geometry"
+    }
+   },
+   "label": "Across Out",
+   "location": [
+    1700,
+    480
+   ],
+   "mute": false,
+   "name": "Across Out",
+   "outputs": [
+    "Is Hit",
+    "Hit Position",
+    "Hit Normal",
+    "Hit Distance",
+    "Attribute"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Across Out or None",
+   "location": [
+    1900,
+    480
+   ],
+   "mute": false,
+   "name": "Across Out or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRaycast",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Interpolation": {
+     "name": "Interpolation",
+     "value": "Interpolated"
+    },
+    "Ray Direction": {
+     "linked": true,
+     "name": "Ray Direction"
+    },
+    "Ray Length": {
+     "name": "Ray Length",
+     "value": 1000.0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Source Position"
+    },
+    "Target Geometry": {
+     "linked": true,
+     "name": "Target Geometry"
+    }
+   },
+   "label": "Ahead",
+   "location": [
+    1700,
+    160
+   ],
+   "mute": false,
+   "name": "Ahead",
+   "outputs": [
+    "Is Hit",
+    "Hit Position",
+    "Hit Normal",
+    "Hit Distance",
+    "Attribute"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ahead Limit",
+   "location": [
+    2680,
+    -360
+   ],
+   "mute": false,
+   "name": "Ahead Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.9
+    }
+   },
+   "label": "Ahead Usable",
+   "location": [
+    2680,
+    -320
+   ],
+   "mute": false,
+   "name": "Ahead Usable",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 119.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Ahead or None",
+   "location": [
+    1900,
+    160
+   ],
+   "mute": false,
+   "name": "Ahead or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRaycast",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Interpolation": {
+     "name": "Interpolation",
+     "value": "Interpolated"
+    },
+    "Ray Direction": {
+     "linked": true,
+     "name": "Ray Direction"
+    },
+    "Ray Length": {
+     "name": "Ray Length",
+     "value": 1000.0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Source Position"
+    },
+    "Target Geometry": {
+     "linked": true,
+     "name": "Target Geometry"
+    }
+   },
+   "label": "Along In",
+   "location": [
+    1700,
+    -340
+   ],
+   "mute": false,
+   "name": "Along In",
+   "outputs": [
+    "Is Hit",
+    "Hit Position",
+    "Hit Normal",
+    "Hit Distance",
+    "Attribute"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Along In Limit",
+   "location": [
+    2480,
+    -620
+   ],
+   "mute": false,
+   "name": "Along In Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Along In Runs",
+   "location": [
+    2480,
+    -540
+   ],
+   "mute": false,
+   "name": "Along In Runs",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 123.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Along In Speed",
+   "location": [
+    2480,
+    -580
+   ],
+   "mute": false,
+   "name": "Along In Speed",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 129.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "Along In Usable",
+   "location": [
+    2280,
+    -340
+   ],
+   "mute": false,
+   "name": "Along In Usable",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 132.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Along In or None",
+   "location": [
+    1900,
+    -300
+   ],
+   "mute": false,
+   "name": "Along In or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRaycast",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Interpolation": {
+     "name": "Interpolation",
+     "value": "Interpolated"
+    },
+    "Ray Direction": {
+     "linked": true,
+     "name": "Ray Direction"
+    },
+    "Ray Length": {
+     "name": "Ray Length",
+     "value": 1000.0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Source Position"
+    },
+    "Target Geometry": {
+     "linked": true,
+     "name": "Target Geometry"
+    }
+   },
+   "label": "Along Out",
+   "location": [
+    1700,
+    -760
+   ],
+   "mute": false,
+   "name": "Along Out",
+   "outputs": [
+    "Is Hit",
+    "Hit Position",
+    "Hit Normal",
+    "Hit Distance",
+    "Attribute"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Along Out Limit",
+   "location": [
+    2280,
+    -880
+   ],
+   "mute": false,
+   "name": "Along Out Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 129.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Along Out Runs",
+   "location": [
+    2280,
+    -780
+   ],
+   "mute": false,
+   "name": "Along Out Runs",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 130.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Along Out Speed",
+   "location": [
+    2280,
+    -840
+   ],
+   "mute": false,
+   "name": "Along Out Speed",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "Along Out Usable",
+   "location": [
+    2080,
+    -760
+   ],
+   "mute": false,
+   "name": "Along Out Usable",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 139.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Along Out or None",
+   "location": [
+    1900,
+    -720
+   ],
+   "mute": false,
+   "name": "Along Out or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
     }
    },
    "label": "Arccos",
    "location": [
-    80,
-    40
+    -3340,
+    180
    ],
    "mute": false,
    "name": "Arccos",
@@ -390,6 +2354,88 @@
    "props": {
     "operation": "ARCCOSINE",
     "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Area Term",
+   "location": [
+    -880,
+    680
+   ],
+   "mute": false,
+   "name": "Area Term",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "CROSS_PRODUCT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Area XYZ",
+   "location": [
+    -640,
+    1040
+   ],
+   "mute": false,
+   "name": "Area XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Beside In",
+   "location": [
+    -200,
+    -1620
+   ],
+   "mute": false,
+   "name": "Beside In",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD"
    },
    "width": 100.0
   },
@@ -406,10 +2452,243 @@
      "value": 1.0
     }
    },
+   "label": "Beside In Step",
+   "location": [
+    -200,
+    -1540
+   ],
+   "mute": false,
+   "name": "Beside In Step",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 123.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Beside Out",
+   "location": [
+    40,
+    -1620
+   ],
+   "mute": false,
+   "name": "Beside Out",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 103.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -1.0
+    }
+   },
+   "label": "Beside Out Step",
+   "location": [
+    40,
+    -1540
+   ],
+   "mute": false,
+   "name": "Beside Out Step",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 130.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Between",
+   "location": [
+    1460,
+    -440
+   ],
+   "mute": false,
+   "name": "Between",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "NORMALIZE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Bevel Limit",
+   "location": [
+    3240,
+    1020
+   ],
+   "mute": false,
+   "name": "Bevel Limit",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Both Ends",
+   "location": [
+    980,
+    1060
+   ],
+   "mute": false,
+   "name": "Both Ends",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 101.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1000.0
+    }
+   },
+   "label": "Cap",
+   "location": [
+    980,
+    920
+   ],
+   "mute": false,
+   "name": "Cap",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "Character",
+   "location": [
+    -460,
+    980
+   ],
+   "mute": false,
+   "name": "Character",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
    "label": "Clamp High",
    "location": [
-    60,
-    80
+    -3340,
+    220
    ],
    "mute": false,
    "name": "Clamp High",
@@ -438,8 +2717,8 @@
    },
    "label": "Clamp Low",
    "location": [
-    80,
-    120
+    -3340,
+    260
    ],
    "mute": false,
    "name": "Clamp Low",
@@ -452,6 +2731,37 @@
     "use_clamp": false
    },
    "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Convex",
+   "location": [
+    260,
+    860
+   ],
+   "mute": false,
+   "name": "Convex",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
   },
   {
    "hide": false,
@@ -468,8 +2778,8 @@
    },
    "label": "Delete Points",
    "location": [
-    760,
-    460
+    -2660,
+    500
    ],
    "mute": false,
    "name": "Delete Points",
@@ -498,8 +2808,8 @@
    },
    "label": "Direction In",
    "location": [
-    -120,
-    220
+    -3520,
+    -20
    ],
    "mute": false,
    "name": "Direction In",
@@ -527,8 +2837,8 @@
    },
    "label": "Direction Out",
    "location": [
-    -120,
-    -20
+    -3520,
+    340
    ],
    "mute": false,
    "name": "Direction Out",
@@ -556,8 +2866,8 @@
    },
    "label": "Dot",
    "location": [
-    80,
-    180
+    -3340,
+    300
    ],
    "mute": false,
    "name": "Dot",
@@ -577,12 +2887,100 @@
     "Vector": {
      "linked": true,
      "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Edge Dot",
+   "location": [
+    -640,
+    320
+   ],
+   "mute": false,
+   "name": "Edge Dot",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DOT_PRODUCT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Edge In",
+   "location": [
+    -640,
+    360
+   ],
+   "mute": false,
+   "name": "Edge In",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Edge In Limit",
+   "location": [
+    1180,
+    1740
+   ],
+   "mute": false,
+   "name": "Edge In Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
     }
    },
    "label": "Edge Length",
    "location": [
-    -120,
-    180
+    -3520,
+    -60
    ],
    "mute": false,
    "name": "Edge Length",
@@ -596,13 +2994,104 @@
    "width": 113.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Edge Out",
+   "location": [
+    -880,
+    -1300
+   ],
+   "mute": false,
+   "name": "Edge Out",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Edge Out Limit",
+   "location": [
+    960,
+    960
+   ],
+   "mute": false,
+   "name": "Edge Out Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 124.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAccumulateField",
+   "inputs": {
+    "Group Index": {
+     "linked": true,
+     "name": "Group ID"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Glyph Area",
+   "location": [
+    -220,
+    1160
+   ],
+   "mute": false,
+   "name": "Glyph Area",
+   "outputs": [
+    "Leading",
+    "Trailing",
+    "Total"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
    "hide": false,
    "idname": "NodeGroupInput",
    "inputs": {},
    "label": "",
    "location": [
-    -1480,
-    -20
+    -4880,
+    320
    ],
    "mute": false,
    "name": "Group Input (Curves, Resolution)",
@@ -621,8 +3110,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    60,
-    -80
+    -3360,
+    60
    ],
    "mute": false,
    "name": "Group Input (Simplify)",
@@ -649,8 +3138,8 @@
    },
    "label": "",
    "location": [
-    1720,
-    20
+    3660,
+    1820
    ],
    "mute": false,
    "name": "Group Output",
@@ -660,6 +3149,65 @@
     "is_active_output": true
    },
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.45
+    }
+   },
+   "label": "Half Stroke",
+   "location": [
+    3080,
+    980
+   ],
+   "mute": false,
+   "name": "Half Stroke",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 104.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Has Both Edges",
+   "location": [
+    -900,
+    2000
+   ],
+   "mute": false,
+   "name": "Has Both Edges",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 130.0
   },
   {
    "hide": true,
@@ -676,8 +3224,8 @@
    },
    "label": "Has Neighbours",
    "location": [
-    -320,
-    -320
+    -3720,
+    -240
    ],
    "mute": false,
    "name": "Has Neighbours",
@@ -691,13 +3239,151 @@
    "width": 131.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -1.0
+    }
+   },
+   "label": "In -Y",
+   "location": [
+    520,
+    420
+   ],
+   "mute": false,
+   "name": "In -Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "In Inward",
+   "location": [
+    980,
+    1180
+   ],
+   "mute": false,
+   "name": "In Inward",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "In Left",
+   "location": [
+    760,
+    920
+   ],
+   "mute": false,
+   "name": "In Left",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "In Unit",
+   "location": [
+    -440,
+    -820
+   ],
+   "mute": false,
+   "name": "In Unit",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "NORMALIZE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "In XYZ",
+   "location": [
+    260,
+    580
+   ],
+   "mute": false,
+   "name": "In XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeInputIndex",
    "inputs": {},
    "label": "",
    "location": [
-    -760,
-    -340
+    -4160,
+    -260
    ],
    "mute": false,
    "name": "Index",
@@ -706,6 +3392,57 @@
    ],
    "parent": "[Simplify]",
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Inner Corner",
+   "location": [
+    520,
+    900
+   ],
+   "mute": false,
+   "name": "Inner Corner",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "NOT"
+   },
+   "width": 114.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Inside Is Left",
+   "location": [
+    980,
+    1220
+   ],
+   "mute": false,
+   "name": "Inside Is Left",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SIGN",
+    "use_clamp": false
+   },
+   "width": 117.0
   },
   {
    "hide": true,
@@ -722,8 +3459,8 @@
    },
    "label": "Is Duplicate",
    "location": [
-    240,
-    -160
+    -3180,
+    -60
    ],
    "mute": false,
    "name": "Is Duplicate",
@@ -753,8 +3490,8 @@
    },
    "label": "Is Straight",
    "location": [
-    240,
-    0
+    -3180,
+    60
    ],
    "mute": false,
    "name": "Is Straight",
@@ -768,6 +3505,298 @@
     "operation": "LESS_THAN"
    },
    "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Just Inside",
+   "location": [
+    1460,
+    -520
+   ],
+   "mute": false,
+   "name": "Just Inside",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Just Inside Step",
+   "location": [
+    240,
+    -1440
+   ],
+   "mute": false,
+   "name": "Just Inside Step",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 133.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Length In",
+   "location": [
+    -200,
+    -1400
+   ],
+   "mute": false,
+   "name": "Length In",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "LENGTH"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Length Out",
+   "location": [
+    -880,
+    -1340
+   ],
+   "mute": false,
+   "name": "Length Out",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "LENGTH"
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Limit",
+   "location": [
+    3080,
+    900
+   ],
+   "mute": false,
+   "name": "Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Lines Limit",
+   "location": [
+    2500,
+    -660
+   ],
+   "mute": false,
+   "name": "Lines Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    260,
+    -80
+   ],
+   "mute": false,
+   "name": "Math",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "",
+   "location": [
+    520,
+    -160
+   ],
+   "mute": false,
+   "name": "Math.001",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "",
+   "location": [
+    520,
+    -240
+   ],
+   "mute": false,
+   "name": "Math.002",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 0.0
+    }
+   },
+   "label": "Miter Run",
+   "location": [
+    500,
+    640
+   ],
+   "mute": false,
+   "name": "Miter Run",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
   },
   {
    "hide": false,
@@ -784,8 +3813,8 @@
    },
    "label": "Next Point",
    "location": [
-    -580,
-    -380
+    -3980,
+    -140
    ],
    "mute": false,
    "name": "Next Point",
@@ -815,8 +3844,8 @@
    },
    "label": "Next Position",
    "location": [
-    -320,
-    20
+    -3720,
+    380
    ],
    "mute": false,
    "name": "Next Position",
@@ -842,8 +3871,8 @@
    },
    "label": "Normalize In",
    "location": [
-    60,
-    220
+    -3340,
+    360
    ],
    "mute": false,
    "name": "Normalize In",
@@ -867,8 +3896,8 @@
    },
    "label": "Normalize Out",
    "location": [
-    -120,
-    -60
+    -3540,
+    300
    ],
    "mute": false,
    "name": "Normalize Out",
@@ -882,13 +3911,492 @@
    "width": 121.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Normals Sum",
+   "location": [
+    1460,
+    -400
+   ],
+   "mute": false,
+   "name": "Normals Sum",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 117.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Not Zero",
+   "location": [
+    980,
+    1020
+   ],
+   "mute": false,
+   "name": "Not Zero",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Notch Limit",
+   "location": [
+    2680,
+    -400
+   ],
+   "mute": false,
+   "name": "Notch Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Notch or None",
+   "location": [
+    2860,
+    -280
+   ],
+   "mute": false,
+   "name": "Notch or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -1.0
+    }
+   },
+   "label": "Out -Y",
+   "location": [
+    760,
+    -1340
+   ],
+   "mute": false,
+   "name": "Out -Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": -1.0
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Out Back",
+   "location": [
+    -640,
+    -1120
+   ],
+   "mute": false,
+   "name": "Out Back",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Out Inward",
+   "location": [
+    1200,
+    -360
+   ],
+   "mute": false,
+   "name": "Out Inward",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Out Left",
+   "location": [
+    980,
+    -1300
+   ],
+   "mute": false,
+   "name": "Out Left",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Out Unit",
+   "location": [
+    -640,
+    -1060
+   ],
+   "mute": false,
+   "name": "Out Unit",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "NORMALIZE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Out XYZ",
+   "location": [
+    520,
+    -1320
+   ],
+   "mute": false,
+   "name": "Out XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveToMesh",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Fill Caps": {
+     "name": "Fill Caps",
+     "value": false
+    },
+    "Profile Curve": {
+     "name": "Profile Curve"
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": 1.0
+    }
+   },
+   "label": "Outline Edges",
+   "location": [
+    960,
+    1580
+   ],
+   "mute": false,
+   "name": "Outline Edges",
+   "outputs": [
+    "Mesh"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeExtrudeMesh",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Offset": {
+     "linked": true,
+     "name": "Offset"
+    },
+    "Offset Scale": {
+     "name": "Offset Scale",
+     "value": 1.0
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Outline Wall",
+   "location": [
+    1440,
+    160
+   ],
+   "mute": false,
+   "name": "Outline Wall",
+   "outputs": [
+    "Mesh",
+    "Top",
+    "Side"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "mode": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": 1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Point After",
+   "location": [
+    -1400,
+    2000
+   ],
+   "mute": false,
+   "name": "Point After",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": -1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Point Before",
+   "location": [
+    -1160,
+    1900
+   ],
+   "mute": false,
+   "name": "Point Before",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Point Index",
+   "location": [
+    -1580,
+    1920
+   ],
+   "mute": false,
+   "name": "Point Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Point Limit",
+   "location": [
+    1460,
+    1660
+   ],
+   "mute": false,
+   "name": "Point Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "Point Position",
+   "location": [
+    -1380,
+    -640
+   ],
+   "mute": false,
+   "name": "Point Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 140.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeInputPosition",
    "inputs": {},
    "label": "",
    "location": [
-    -560,
-    -100
+    -3960,
+    -40
    ],
    "mute": false,
    "name": "Position",
@@ -896,6 +4404,66 @@
     "Position"
    ],
    "parent": "[Simplify]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Position After",
+   "location": [
+    -1160,
+    740
+   ],
+   "mute": false,
+   "name": "Position After",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Position Before",
+   "location": [
+    -900,
+    1020
+   ],
+   "mute": false,
+   "name": "Position Before",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
    "width": 140.0
   },
   {
@@ -913,8 +4481,8 @@
    },
    "label": "Previous Point",
    "location": [
-    -580,
-    -220
+    -3980,
+    -300
    ],
    "mute": false,
    "name": "Previous Point",
@@ -944,8 +4512,8 @@
    },
    "label": "Previous Position",
    "location": [
-    -320,
-    240
+    -3720,
+    100
    ],
    "mute": false,
    "name": "Previous Position",
@@ -975,8 +4543,8 @@
    },
    "label": "Remove Point",
    "location": [
-    600,
-    -200
+    -2820,
+    -80
    ],
    "mute": false,
    "name": "Remove Point",
@@ -1000,8 +4568,8 @@
    },
    "label": "",
    "location": [
-    60,
-    -165
+    -3720,
+    -110
    ],
    "mute": false,
    "name": "Reroute",
@@ -1010,7 +4578,7 @@
    ],
    "parent": "[Simplify]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -1025,8 +4593,8 @@
    },
    "label": "",
    "location": [
-    -320,
-    -191
+    -3574,
+    -119
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -1050,15 +4618,15 @@
    },
    "label": "",
    "location": [
-    -180,
-    -191
+    -909,
+    -1843
    ],
    "mute": false,
    "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
-   "parent": "[Simplify]",
+   "parent": "[Bevel Limit]",
    "props": {
     "socket_idname": "NodeSocketVector"
    },
@@ -1075,11 +4643,836 @@
    },
    "label": "",
    "location": [
-    -880,
-    377
+    -769,
+    -1843
    ],
    "mute": false,
    "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1340,
+    910
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -220,
+    -1232
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -80,
+    -1232
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -80,
+    -1844
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -460,
+    810
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -320,
+    810
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1448,
+    -356
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1588,
+    -356
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    730,
+    1017
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    900,
+    1020
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    167,
+    -833
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1340,
+    -1450
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -460,
+    333
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    175,
+    333
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3720,
+    424
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Simplify]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2829,
+    424
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Simplify]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -649,
+    -1803
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    890,
+    -1794
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1900,
+    -904
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2226,
+    -917
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1340,
+    -1834
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    640,
+    1943
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1580,
+    -1632
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    40,
+    -1496
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1580,
+    -1492
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2610,
+    -250
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    500,
+    -1073
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2226,
+    -1086
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    500,
+    -666
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2417,
+    -661
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    960,
+    828
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2802,
+    839
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1706,
+    1497
+   ],
+   "mute": false,
+   "name": "Reroute.036",
    "outputs": [
     "Output"
    ],
@@ -1100,19 +5493,95 @@
    },
    "label": "",
    "location": [
-    -410,
-    377
+    640,
+    1497
    ],
    "mute": false,
-   "name": "Reroute.004",
+   "name": "Reroute.037",
    "outputs": [
     "Output"
    ],
-   "parent": "[Simplify]",
+   "parent": "[Bevel Limit]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3200,
+    1990
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    740,
+    1797
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Run",
+   "location": [
+    520,
+    -200
+   ],
+   "mute": false,
+   "name": "Run",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SQRT",
+    "use_clamp": false
+   },
+   "width": 100.0
   },
   {
    "hide": false,
@@ -1133,8 +5602,8 @@
    },
    "label": "Set Resolution",
    "location": [
-    -1300,
-    -20
+    -4700,
+    320
    ],
    "mute": false,
    "name": "Set Resolution",
@@ -1145,13 +5614,166 @@
    "width": 160.0
   },
   {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.27
+    }
+   },
+   "label": "Sharp",
+   "location": [
+    520,
+    -1120
+   ],
+   "mute": false,
+   "name": "Sharp",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Sharp Inner Corner",
+   "location": [
+    740,
+    840
+   ],
+   "mute": false,
+   "name": "Sharp Inner Corner",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 148.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Shortening",
+   "location": [
+    500,
+    1120
+   ],
+   "mute": false,
+   "name": "Shortening",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Shortening After",
+   "location": [
+    740,
+    1180
+   ],
+   "mute": false,
+   "name": "Shortening After",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Shorter Edge",
+   "location": [
+    -200,
+    -1440
+   ],
+   "mute": false,
+   "name": "Shorter Edge",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 115.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeSplineLength",
    "inputs": {},
    "label": "",
    "location": [
-    1300,
-    -140
+    -2120,
+    240
    ],
    "mute": false,
    "name": "Spline Length",
@@ -1168,8 +5790,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1120,
-    -60
+    -2320,
+    320
    ],
    "mute": false,
    "name": "Spline Parameter",
@@ -1180,6 +5802,74 @@
    ],
    "parent": "[Outline Parameters]",
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.05
+    }
+   },
+   "label": "Step",
+   "location": [
+    -200,
+    -1480
+   ],
+   "mute": false,
+   "name": "Step",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store et_bevel_limit",
+   "location": [
+    3440,
+    1880
+   ],
+   "mute": false,
+   "name": "Store et_bevel_limit",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
   },
   {
    "hide": false,
@@ -1204,8 +5894,8 @@
    },
    "label": "Store et_loop_len",
    "location": [
-    1500,
-    60
+    -1940,
+    440
    ],
    "mute": false,
    "name": "Store et_loop_len",
@@ -1213,6 +5903,44 @@
     "Geometry"
    ],
    "parent": "[Outline Parameters]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_miter_run"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store et_miter_run",
+   "location": [
+    740,
+    1580
+   ],
+   "mute": false,
+   "name": "Store et_miter_run",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Bevel Limit]",
    "props": {
     "data_type": "FLOAT",
     "domain": "POINT"
@@ -1242,8 +5970,8 @@
    },
    "label": "Store et_u",
    "location": [
-    1300,
-    60
+    -2140,
+    440
    ],
    "mute": false,
    "name": "Store et_u",
@@ -1272,8 +6000,8 @@
    },
    "label": "Straight or Duplicate",
    "location": [
-    400,
-    0
+    -3020,
+    20
    ],
    "mute": false,
    "name": "Straight or Duplicate",
@@ -1285,6 +6013,91 @@
     "operation": "OR"
    },
    "width": 155.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stroke Limit",
+   "location": [
+    3080,
+    940
+   ],
+   "mute": false,
+   "name": "Stroke Limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stroke Thickness",
+   "location": [
+    3060,
+    1020
+   ],
+   "mute": false,
+   "name": "Stroke Thickness",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 137.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Tangent",
+   "location": [
+    -440,
+    -920
+   ],
+   "mute": false,
+   "name": "Tangent",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "NORMALIZE"
+   },
+   "width": 100.0
   },
   {
    "hide": false,
@@ -1313,8 +6126,8 @@
    },
    "label": "To Polyline",
    "location": [
-    -1100,
-    0
+    -4500,
+    340
    ],
    "mute": false,
    "name": "To Polyline",
@@ -1329,6 +6142,35 @@
   },
   {
    "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn",
+   "location": [
+    -440,
+    280
+   ],
+   "mute": false,
+   "name": "Turn",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "CROSS_PRODUCT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
    "idname": "ShaderNodeMath",
    "inputs": {
     "Value": {
@@ -1338,8 +6180,8 @@
    },
    "label": "Turn Angle",
    "location": [
-    80,
-    0
+    -3340,
+    140
    ],
    "mute": false,
    "name": "Turn Angle",
@@ -1352,6 +6194,334 @@
     "use_clamp": false
    },
    "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn XYZ",
+   "location": [
+    -200,
+    260
+   ],
+   "mute": false,
+   "name": "Turn XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn × Area",
+   "location": [
+    40,
+    860
+   ],
+   "mute": false,
+   "name": "Turn × Area",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 108.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Units Sum",
+   "location": [
+    -440,
+    -880
+   ],
+   "mute": false,
+   "name": "Units Sum",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 101.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "Usable Length",
+   "location": [
+    -900,
+    -1380
+   ],
+   "mute": false,
+   "name": "Usable Length",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "",
+   "location": [
+    1460,
+    -480
+   ],
+   "mute": false,
+   "name": "Vector Math",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "",
+   "location": [
+    -200,
+    -1580
+   ],
+   "mute": false,
+   "name": "Vector Math.001",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "",
+   "location": [
+    60,
+    -1580
+   ],
+   "mute": false,
+   "name": "Vector Math.002",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTransform",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Components"
+    },
+    "Rotation": {
+     "name": "Rotation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "Transform": {
+     "name": "Transform"
+    },
+    "Translation": {
+     "name": "Translation",
+     "value": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "label": "Wall Foot",
+   "location": [
+    1180,
+    1580
+   ],
+   "mute": false,
+   "name": "Wall Foot",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 0.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 0.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 3.0
+    }
+   },
+   "label": "Wall Height",
+   "location": [
+    1200,
+    1260
+   ],
+   "mute": false,
+   "name": "Wall Height",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Bevel Limit]",
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_miter_run"
+    }
+   },
+   "label": "Wall Miter Run",
+   "location": [
+    1440,
+    -80
+   ],
+   "mute": false,
+   "name": "Wall Miter Run",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Bevel Limit",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Bevel Limit]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
   },
   {
    "hide": false,
@@ -1409,6 +6579,122 @@
     "shrink": true
    },
    "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "tan(turn / 2)",
+   "location": [
+    260,
+    -160
+   ],
+   "mute": false,
+   "name": "tan(turn / 2)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "tan²",
+   "location": [
+    520,
+    -100
+   ],
+   "mute": false,
+   "name": "tan²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "|In| |Out|",
+   "location": [
+    60,
+    -1360
+   ],
+   "mute": false,
+   "name": "|In| |Out|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "|Turn|",
+   "location": [
+    60,
+    280
+   ],
+   "mute": false,
+   "name": "|Turn|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Bevel Limit]",
+   "props": {
+    "operation": "ABSOLUTE",
+    "use_clamp": false
+   },
+   "width": 100.0
   }
  ],
  "tree_type": "GeometryNodeTree"

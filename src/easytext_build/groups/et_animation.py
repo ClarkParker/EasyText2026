@@ -93,6 +93,7 @@ def build():
     g = GroupBuilder(
         NAME,
         description="Per-letter animation (timing, move, rotate, scale, bounce) and cleanup of helper attributes.",
+        color_tag="VECTOR",
         default_width=320,
     )
     g.input("Mesh", "geometry")

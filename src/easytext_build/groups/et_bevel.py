@@ -1,6 +1,7 @@
 """Bevel the front and back edge loops with Mesh Bevel; outputs the effective radius for the UVs."""
 
 from ..core import GroupBuilder
+from .et_outline import BEVEL_LIMIT, NO_LIMIT
 from .et_solid import FACE_BEVEL
 
 NAME = ".ET Bevel"
@@ -36,22 +37,42 @@ def build():
             "Boundary Edges"
         ]
 
+    with g.frame("Corner Limit"):
+        # Mesh Bevel has no clamp: at a sharp corner with short edges the bevel would fold over itself. Each
+        # edge end gets the radius or, if smaller, the limit of its vertex (et_bevel_limit from the outline), so
+        # the bevel narrows towards such a corner instead. Never below a twentieth, which keeps vertices apart.
+        stored = g.named(BEVEL_LIMIT, "FLOAT", name="Bevel Limit")
+        limit = g.switch("FLOAT", stored["Exists"], NO_LIMIT, stored["Attribute"], name="Limit or None")[0]
+        ends = g.node("GeometryNodeInputMeshEdgeVertices", "Edge Vertices")
+        floor = g.math("MULTIPLY", r_clamped, 0.05, name="Narrowest")[0]
+        offsets = []
+        for key, label in (("Vertex Index 1", "Start"), ("Vertex Index 2", "End")):
+            at_end = g.node(
+                "GeometryNodeFieldAtIndex",
+                f"Limit at {label}",
+                props={"domain": "POINT", "data_type": "FLOAT"},
+                inputs={"Value": limit, "Index": ends[key]},
+            )["Value"]
+            narrowed = g.math("MINIMUM", r_clamped, at_end, name=f"{label} at Most")[0]
+            offsets.append(g.math("MAXIMUM", narrowed, floor, name=f"{label} Offset")[0])
+        start, end = offsets
+
     with g.frame("Mesh Bevel"):
         gi = g.inputs("Mesh", "Bevel", "Segments", "Profile")
         bevel = g.node(
             "GeometryNodeMeshBevel",
             "Mesh Bevel",
-            # The four end offsets default to 0.1 and override "Offset": set all of them to the radius.
+            # The four end offsets default to 0.1 and override "Offset": all of them are set here.
             inputs={
                 "Mesh": gi["Mesh"],
                 "Selection": boundary,
                 "Offset": r_clamped,
                 "Segments": gi["Segments"],
                 "Shape": gi["Profile"],
-                "Start Left Offset": r_clamped,
-                "Start Right Offset": r_clamped,
-                "End Left Offset": r_clamped,
-                "End Right Offset": r_clamped,
+                "Start Left Offset": start,
+                "Start Right Offset": start,
+                "End Left Offset": end,
+                "End Right Offset": end,
             },
         )
         new_faces = g.boolean("OR", bevel["Edge Face"], bevel["Vertex Face"], name="Bevel Faces")[0]

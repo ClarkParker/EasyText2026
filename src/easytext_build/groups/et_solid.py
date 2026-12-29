@@ -51,6 +51,7 @@ def build():
         for attr, data_type in (
             ("et_u", "FLOAT"),
             ("et_loop_len", "FLOAT"),
+            ("et_bevel_limit", "FLOAT"),
             ("et_char_index", "INT"),
             ("et_word_index", "INT"),
             ("et_line_index", "INT"),

@@ -6,7 +6,9 @@ NAME = ".ET Lines Join"
 
 
 def build():
-    g = GroupBuilder(NAME, description="Four lines to one string with line breaks; empty lines are dropped.")
+    g = GroupBuilder(
+        NAME, description="Four lines to one string with line breaks; empty lines are dropped.", color_tag="INPUT"
+    )
     for i in range(1, 5):
         g.input(f"Line {i}", "string", "", description=f"Line {i}; empty lines are skipped.")
     g.output("String", "string")

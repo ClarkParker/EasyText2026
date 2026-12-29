@@ -21,6 +21,7 @@ __all__ = (
     "set_modifier_input",
     "get_modifier_input",
     "input_slot",
+    "panel_socket",
     "socket_identifier",
     "world_bounds",
     "add_light_rig",
@@ -55,16 +56,42 @@ def input_slot(mod: bpy.types.Modifier, name: str):
     return getattr(mod.properties.inputs, socket_identifier(mod.node_group, name))
 
 
+def panel_socket(tree: bpy.types.NodeTree, name: str) -> bpy.types.NodeSocket:
+    """The node socket that holds input `name` in a control-panel tree (Easy Text). That tree has no modifier
+    inputs: its values sit on the group nodes of the panel and are shared by every object that uses the tree."""
+    for node in tree.nodes:
+        if node.type != "GROUP" or node.node_tree is None:
+            continue
+        try:
+            identifier = socket_identifier(node.node_tree, name)
+        except KeyError:
+            continue
+        for sock in node.inputs:
+            if sock.identifier == identifier and not sock.is_linked:
+                return sock
+    raise KeyError(f"{tree.name} has no input {name!r}")
+
+
+def _value_holder(mod: bpy.types.Modifier, name: str):
+    """Where the value of input `name` lives: the modifier's input slot, or the node socket of a control panel."""
+    try:
+        return input_slot(mod, name), "value"
+    except KeyError:
+        return panel_socket(mod.node_group, name), "default_value"
+
+
 def set_modifier_input(mod: bpy.types.Modifier, name: str, value) -> None:
     """Set an input of a Geometry Nodes modifier by its interface name (panel toggles included); menu inputs
-    take the option name ("Center")."""
-    input_slot(mod, name).value = value
+    take the option name ("Center"). On a control-panel tree the value goes to the panel's node."""
+    holder, attribute = _value_holder(mod, name)
+    setattr(holder, attribute, value)
     mod.id_data.update_tag()
 
 
 def get_modifier_input(mod: bpy.types.Modifier, name: str):
     """Value of an input by interface name; menu inputs come back as the option name."""
-    return input_slot(mod, name).value
+    holder, attribute = _value_holder(mod, name)
+    return getattr(holder, attribute)
 
 
 def world_bounds(ob: bpy.types.Object) -> tuple[Vector, Vector]:

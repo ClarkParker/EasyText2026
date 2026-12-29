@@ -1,6 +1,6 @@
 {
  "asset_catalog_id": "7ed3049d-2082-4f93-a0fe-900274de8933",
- "description": "Easy Text control panel: three settings nodes with all controls, in the style of v2.1.",
+ "description": "Easy Text control panel: four settings nodes with all controls, laid out as cards.",
  "flags": {
   "color_tag": "GEOMETRY",
   "default_group_node_width": 300,
@@ -44,13 +44,13 @@
   [
    "Text Lines",
    "Socket_4",
-   "text",
+   "text 1",
    "Input"
   ],
   [
    "Text Settings",
    "Socket_16",
-   "glyphs",
+   "glyphs 1",
    "Input"
   ],
   [
@@ -66,6 +66,12 @@
    "Socket_0"
   ],
   [
+   "glyphs 1",
+   "Output",
+   "glyphs",
+   "Input"
+  ],
+  [
    "mesh",
    "Output",
    "Animation",
@@ -73,6 +79,30 @@
   ],
   [
    "text",
+   "Output",
+   "text 4",
+   "Input"
+  ],
+  [
+   "text 1",
+   "Output",
+   "text 2",
+   "Input"
+  ],
+  [
+   "text 2",
+   "Output",
+   "text",
+   "Input"
+  ],
+  [
+   "text 4",
+   "Output",
+   "text 5",
+   "Input"
+  ],
+  [
+   "text 5",
    "Output",
    "Text Settings",
    "Socket_0"
@@ -187,8 +217,8 @@
    },
    "label": "Animation",
    "location": [
-    1380,
-    4
+    40,
+    -64
    ],
    "mute": false,
    "name": "Animation",
@@ -218,8 +248,8 @@
    },
    "label": "Easy Text Mesh",
    "location": [
-    1840,
-    4
+    40,
+    -64
    ],
    "mute": false,
    "name": "Group Output",
@@ -228,7 +258,7 @@
    "props": {
     "is_active_output": true
    },
-   "width": 140.0
+   "width": 320.0
   },
   {
    "hide": false,
@@ -377,8 +407,8 @@
    },
    "label": "Mesh Generation",
    "location": [
-    920,
-    4
+    40,
+    -64
    ],
    "mute": false,
    "name": "Mesh Generation",
@@ -417,8 +447,8 @@
    },
    "label": "Text Lines",
    "location": [
-    0,
-    -18
+    40,
+    -64
    ],
    "mute": false,
    "name": "Text Lines",
@@ -492,8 +522,8 @@
    },
    "label": "Text Settings",
    "location": [
-    460,
-    0
+    40,
+    -64
    ],
    "mute": false,
    "name": "Text Settings",
@@ -516,8 +546,8 @@
    "inputs": {},
    "label": "-=| 1. Text Input |=-",
    "location": [
-    0,
-    0
+    -40,
+    64
    ],
    "mute": false,
    "name": "[-=| 1. Text Input |=-]",
@@ -525,9 +555,9 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 20,
-    "shrink": true
+    "shrink": false
    },
-   "width": 160.0
+   "width": 380.0
   },
   {
    "hide": false,
@@ -535,8 +565,8 @@
    "inputs": {},
    "label": "-=| 2. Font Settings |=-",
    "location": [
-    0,
-    0
+    -40,
+    -195
    ],
    "mute": false,
    "name": "[-=| 2. Font Settings |=-]",
@@ -544,9 +574,9 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 20,
-    "shrink": true
+    "shrink": false
    },
-   "width": 160.0
+   "width": 380.0
   },
   {
    "hide": false,
@@ -554,8 +584,8 @@
    "inputs": {},
    "label": "-=| 3. Mesh Settings |=-",
    "location": [
-    0,
-    0
+    420,
+    64
    ],
    "mute": false,
    "name": "[-=| 3. Mesh Settings |=-]",
@@ -563,9 +593,9 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 20,
-    "shrink": true
+    "shrink": false
    },
-   "width": 160.0
+   "width": 400.0
   },
   {
    "hide": false,
@@ -573,8 +603,8 @@
    "inputs": {},
    "label": "-=| 4. Animation |=-",
    "location": [
-    0,
-    0
+    900,
+    64
    ],
    "mute": false,
    "name": "[-=| 4. Animation |=-]",
@@ -582,9 +612,9 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 20,
-    "shrink": true
+    "shrink": false
    },
-   "width": 160.0
+   "width": 400.0
   },
   {
    "hide": false,
@@ -592,8 +622,8 @@
    "inputs": {},
    "label": "-=| Result |=-",
    "location": [
-    0,
-    0
+    1380,
+    64
    ],
    "mute": false,
    "name": "[-=| Result |=-]",
@@ -601,9 +631,28 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 20,
-    "shrink": true
+    "shrink": false
    },
-   "width": 160.0
+   "width": 400.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "-=| Tips |=-",
+   "location": [
+    1380,
+    -132
+   ],
+   "mute": false,
+   "name": "[-=| Tips |=-]",
+   "outputs": [],
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "label_size": 20,
+    "shrink": false
+   },
+   "width": 400.0
   },
   {
    "hide": false,
@@ -628,10 +677,33 @@
    "hide": false,
    "idname": "NodeFrame",
    "inputs": {},
-   "label": "",
+   "label": "Export",
+   "location": [
+    40,
+    -639
+   ],
+   "mute": false,
+   "name": "[Export Note]",
+   "outputs": [],
+   "parent": "[-=| 3. Mesh Settings |=-]",
+   "props": {
+    "label_size": 14,
+    "shrink": false,
+    "text": {
+     "id": "Easy Text – Export Note",
+     "type": "Text"
+    }
+   },
+   "width": 320.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Easy Text 2026  ·  Blender 5.2 LTS  ·  node assets CC0",
    "location": [
     1380,
-    -940
+    -743
    ],
    "mute": false,
    "name": "[Footer]",
@@ -639,147 +711,101 @@
    "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Footer",
-     "type": "Text"
-    }
-   },
-   "width": 460.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "Note",
-   "location": [
-    0,
-    -320
-   ],
-   "mute": false,
-   "name": "[Note]",
-   "outputs": [],
-   "parent": "[Easy Text Geometry Node 3]",
-   "props": {
-    "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Note",
-     "type": "Text"
-    }
-   },
-   "width": 300.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "",
-   "location": [
-    1380,
-    -800
-   ],
-   "mute": false,
-   "name": "[Tip Animation]",
-   "outputs": [],
-   "parent": "[-=| 4. Animation |=-]",
-   "props": {
-    "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Tip Animation",
-     "type": "Text"
-    }
-   },
-   "width": 320.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "",
-   "location": [
-    460,
-    -375
-   ],
-   "mute": false,
-   "name": "[Tip Font]",
-   "outputs": [],
-   "parent": "[-=| 2. Font Settings |=-]",
-   "props": {
-    "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Tip Font",
-     "type": "Text"
-    }
-   },
-   "width": 300.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "",
-   "location": [
-    920,
-    -480
-   ],
-   "mute": false,
-   "name": "[Tip Mesh]",
-   "outputs": [],
-   "parent": "[-=| 3. Mesh Settings |=-]",
-   "props": {
-    "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Tip Mesh",
-     "type": "Text"
-    }
-   },
-   "width": 320.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "",
-   "location": [
-    0,
-    -195
-   ],
-   "mute": false,
-   "name": "[Tip Text]",
-   "outputs": [],
-   "parent": "[-=| 1. Text Input |=-]",
-   "props": {
-    "label_size": 14,
-    "shrink": false,
-    "text": {
-     "id": "Easy Text – Tip Text",
-     "type": "Text"
-    }
-   },
-   "width": 300.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "",
-   "location": [
-    -30,
-    96
-   ],
-   "mute": false,
-   "name": "[Title Rule]",
-   "outputs": [],
-   "parent": "[Easy Text Geometry Node 3]",
-   "props": {
-    "label_size": 20,
     "shrink": false
    },
-   "width": 2060.0
+   "width": 400.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "1. Text Input",
+   "location": [
+    40,
+    -46
+   ],
+   "mute": false,
+   "name": "[Tip 1]",
+   "outputs": [],
+   "parent": "[-=| Tips |=-]",
+   "props": {
+    "label_size": 14,
+    "shrink": false,
+    "text": {
+     "id": "Easy Text – Tip 1",
+     "type": "Text"
+    }
+   },
+   "width": 320.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "2. Font Settings",
+   "location": [
+    40,
+    -178
+   ],
+   "mute": false,
+   "name": "[Tip 2]",
+   "outputs": [],
+   "parent": "[-=| Tips |=-]",
+   "props": {
+    "label_size": 14,
+    "shrink": false,
+    "text": {
+     "id": "Easy Text – Tip 2",
+     "type": "Text"
+    }
+   },
+   "width": 320.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "3. Mesh Settings",
+   "location": [
+    40,
+    -310
+   ],
+   "mute": false,
+   "name": "[Tip 3]",
+   "outputs": [],
+   "parent": "[-=| Tips |=-]",
+   "props": {
+    "label_size": 14,
+    "shrink": false,
+    "text": {
+     "id": "Easy Text – Tip 3",
+     "type": "Text"
+    }
+   },
+   "width": 320.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "4. Animation",
+   "location": [
+    40,
+    -443
+   ],
+   "mute": false,
+   "name": "[Tip 4]",
+   "outputs": [],
+   "parent": "[-=| Tips |=-]",
+   "props": {
+    "label_size": 14,
+    "shrink": false,
+    "text": {
+     "id": "Easy Text – Tip 4",
+     "type": "Text"
+    }
+   },
+   "width": 320.0
   },
   {
    "hide": false,
@@ -792,15 +818,15 @@
    },
    "label": "final",
    "location": [
-    1770,
-    -41
+    1340,
+    -35
    ],
    "mute": false,
    "name": "final",
    "outputs": [
     "Output"
    ],
-   "parent": "[-=| Result |=-]",
+   "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -817,15 +843,40 @@
    },
    "label": "glyphs",
    "location": [
-    850,
-    -41
+    380,
+    -57
    ],
    "mute": false,
    "name": "glyphs",
    "outputs": [
     "Output"
    ],
-   "parent": "[-=| 3. Mesh Settings |=-]",
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    380,
+    -294
+   ],
+   "mute": false,
+   "name": "glyphs 1",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -842,15 +893,15 @@
    },
    "label": "mesh",
    "location": [
-    1310,
-    -41
+    860,
+    -46
    ],
    "mute": false,
    "name": "mesh",
    "outputs": [
     "Output"
    ],
-   "parent": "[-=| 4. Animation |=-]",
+   "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -867,15 +918,115 @@
    },
    "label": "text",
    "location": [
-    390,
-    -63
+    150,
+    -180
    ],
    "mute": false,
    "name": "text",
    "outputs": [
     "Output"
    ],
-   "parent": "[-=| 2. Font Settings |=-]",
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    320,
+    -35
+   ],
+   "mute": false,
+   "name": "text 1",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    320,
+    -180
+   ],
+   "mute": false,
+   "name": "text 2",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": " ",
+   "location": [
+    -20,
+    -180
+   ],
+   "mute": false,
+   "name": "text 4",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Easy Text Geometry Node 3]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -20,
+    -316
+   ],
+   "mute": false,
+   "name": "text 5",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Easy Text Geometry Node 3]",
    "props": {
     "socket_idname": "NodeSocketString"
    },

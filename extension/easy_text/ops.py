@@ -117,6 +117,8 @@ class EASYTEXT_OT_create_text(bpy.types.Operator):
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
         mesh = bpy.data.meshes.new("Easy Text")
+        for mat in assets.default_materials(tree):  # slots, so the shader editor shows the materials
+            mesh.materials.append(mat)
         ob = bpy.data.objects.new("Easy Text", mesh)
         context.collection.objects.link(ob)
         ob.location = context.scene.cursor.location
@@ -202,7 +204,7 @@ class EASYTEXT_OT_preset(bpy.types.Operator):
             try:
                 rigs.set_modifier_input(mod, name, value)
             except KeyError:
-                pass  # the control-panel tree has no inputs
+                pass  # an input this tree does not have
         return {"FINISHED"}
 
 

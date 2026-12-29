@@ -23,6 +23,7 @@ def build():
     g = GroupBuilder(
         NAME,
         description="Text as realized glyph curves with et_char_index; font, alignment, spacing and text box.",
+        color_tag="CONVERTER",
         default_width=300,
     )
     g.input("Text", "string", "Easy Text", description="The text; line breaks start new lines.")

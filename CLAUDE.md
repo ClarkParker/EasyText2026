@@ -6,6 +6,16 @@
 - The node groups are generated from `src/easytext_build/`; never edit `assets/*.blend` by hand. Rebuild with
   `python -m easytext_build.build`, check with `smoke` and `verify`, keep the snapshots committed.
 
+## Versions (fixed rule of the owner)
+
+- Every new version counts the last number up by one: 3.0.0 → 3.0.1 → 3.0.2 and so on. No build goes to the
+  owner under a number that was used before.
+- The first and the middle number change only on a jump, and a jump is the owner's call: never change them
+  unasked.
+- One version number, the same in three places: `extension/easy_text/blender_manifest.toml` (`version`, which
+  also names the zip), `pyproject.toml` (`version`) and `src/easytext_build/__init__.py` (`__version__`).
+- Test copies for the owner carry the number in their file name, for example `dist/easytext_v3.0.1_demo.blend`.
+
 ## On the owner's computer (local sessions, Remote Control)
 
 - Before deleting or changing any file outside this repository's tracked files (the owner's own .blend files,

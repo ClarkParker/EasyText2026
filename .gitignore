@@ -12,6 +12,9 @@ __pycache__/
 build/
 dist/
 
+# The owner's own .blend files in the root of a working copy; the repository's files live in assets/
+/*.blend
+
 # Blender build leftovers
 *.blend@
 

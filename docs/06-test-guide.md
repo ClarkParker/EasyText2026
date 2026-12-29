@@ -10,7 +10,7 @@ viewport, and the K-Cycles build. That is what this round is for.
 |---|---|---|
 | `easytext_v3_demo.blend` | repo `assets/` or CI artifact `easytext_v3-assets` | Opens in the workspace "Easy Text": camera view, control panel, light rig, orbit. |
 | `easytext_v3.blend` | same | Asset library with every node group; append or register as asset library. |
-| `easy_text-3.0.0.zip` | CI artifact `easy_text-addon` or `python -m easytext_build.package` | The add-on: Preferences → Get Extensions → ⌄ → Install from Disk. |
+| `easy_text-<version>.zip` | CI artifact `easy_text-addon` or `python -m easytext_build.package` | The add-on: Preferences → Get Extensions → ⌄ → Install from Disk. |
 
 ## 1. Demo file (5 minutes)
 
@@ -47,6 +47,9 @@ wrong place.
 4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce. Play after Reveal and Typewriter.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.
+7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
+   2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
+   round; System Font and the presets work on it.
 
 Tell me: missing controls, wrong order, labels you would name differently, anything that needs a tooltip.
 
@@ -57,8 +60,15 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
 - The light rig instances share one light data-block per role (key, fill, rim); colour and power are set on
   those three source lights in the hidden collection "Easy Text Light Sources".
 - A camera that follows the orbit cannot be fitted; remove the Orbit constraint first.
-- The control-panel tree has no modifier inputs by design; the sidebar shows a hint and offers a new text with
-  sidebar controls.
+- The bevel narrows towards tight spots (sharp corners, thin strokes, notches) instead of folding. Very wide
+  bevels on thin strokes can still leave small marks: at Bevel Width 0.02 on `!`, `?` and `r` of the built-in
+  font, more at 0.04.
+- The euro sign of the built-in font needs Fill Rule "Non-Zero"; with "Even-Odd" its mesh is not closed.
+- Under glossy light the flat top of the plate shades unevenly near the rim (with Relief off across the whole
+  top). Open, see docs/03-development.md, Plate.
+- The control-panel tree has no modifier inputs by design: its values sit on the panel's nodes, so all texts
+  that use the panel share one set of values (also for presets and fonts from the sidebar). A text made with
+  **Create Text** has its own values.
 
 ## How to report
 

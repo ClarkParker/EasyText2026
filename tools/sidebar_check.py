@@ -1,7 +1,9 @@
 """Exercise the add-on in a real Blender window and photograph the sidebar (run under Xvfb).
 
 Registers the add-on from extension/easy_text, creates a text, applies presets, adds the rigs, then captures the
-sidebar into docs/screenshots/sidebar.png. Every operator result and any draw error ends up on the console.
+sidebar into docs/screenshots/sidebar.png. After that the same for a text on the control panel (no modifier
+inputs, the sidebar draws the panel's nodes): docs/screenshots/sidebar_panel.png. Every operator result and any
+draw error ends up on the console.
 
 Run from the repository root (python -m easytext_build.package first, so the asset file is in the add-on):
     xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" blender --factory-startup --python tools/sidebar_check.py
@@ -25,6 +27,7 @@ from easy_text import rigs, ui  # noqa: E402
 from easytext_build import demo_ui  # noqa: E402
 
 SCREENSHOT = ROOT / "docs" / "screenshots" / "sidebar.png"
+PANEL_SCREENSHOT = ROOT / "docs" / "screenshots" / "sidebar_panel.png"
 
 
 def log(message: str) -> None:
@@ -67,6 +70,20 @@ def steps():
     SCREENSHOT.parent.mkdir(parents=True, exist_ok=True)
     demo_ui._capture(window, SCREENSHOT, region)
     log(f"screenshot {SCREENSHOT.relative_to(ROOT)} ({region.width}x{region.height})")
+
+    with demo_ui._override(window, area):
+        log(f"create_text on the control panel: {bpy.ops.easytext.create_text(control_panel=True)}")
+        mod = bpy.context.view_layer.objects.active.modifiers[0]
+        log(
+            f"panel preset SIGN: {bpy.ops.easytext.preset(preset='SIGN')} -> "
+            f"Plate={rigs.get_modifier_input(mod, 'Plate')}"
+        )
+        rigs.set_modifier_input(mod, "Align X", "Right")
+        log(f"panel menu by name: Align X -> {rigs.get_modifier_input(mod, 'Align X')}")
+    yield
+    yield
+    demo_ui._capture(window, PANEL_SCREENSHOT, region)
+    log(f"screenshot {PANEL_SCREENSHOT.relative_to(ROOT)} ({region.width}x{region.height})")
 
 
 def main() -> None:

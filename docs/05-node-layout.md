@@ -41,7 +41,7 @@ Theme-level looks (noodle curving, wire colours, dashed field links) are not sto
 The node-editor front end follows the v2.1 GUI (see `docs/01-analysis-v2.1.md`) and uses what Blender 5.2 draws
 itself: frames, group nodes with their input widgets, reroutes and wires.
 
-1. The group nodes are the panels. Every control is an input of one of three nodes, shown as a widget on the node
+1. The group nodes are the panels. Every control is an input of one of four nodes, shown as a widget on the node
    (text field, slider, dropdown, checkbox, font and material picker). No value nodes, no wire per control.
 2. Reading order is the user's order: `1. Text Input` (four line fields), `2. Font Settings` (font, alignment,
    spacing, text box), `3. Mesh Settings` (shape with bevel, material, UV; outline closed), `4. Animation`
@@ -51,15 +51,36 @@ itself: frames, group nodes with their input widgets, reroutes and wires.
 3. Headings in the ASCII style of v2.1: panel and frame titles read `-=| Name |=-`, nested panels `-- Name --`
    (`core.heading`, `core.subheading`). In 5.2 they are real panels: collapsible, nested, with a switch in the
    header where a boolean gates the panel (Bevel, UV).
-4. Three wires, each with a labelled reroute as a marker between the sections (`text`, `glyphs`, `mesh`). The
-   markers sit on the socket level of both ends, so the wires run straight; the node positions are tuned for it.
-5. Colours as in v2.1 and used as signals: dark teal outer frame, lighter teal sections, an accent rule under the
-   title, the Text Lines node tinted red (the v2.1 string nodes), Text Settings teal, Mesh Generation green,
-   Animation amber (motion), purple tip boxes and note. Tips are fixed-size frames with frame text, one per section, text size 14; the export note
-   and a small footer are the same element.
-6. Panel nodes hide what a user does not need: the data-block selector (`show_options` off), unlinked outputs
+4. The steps are cards: frames of fixed size on one grid, in four columns that share one top and one bottom edge.
+   Short steps are stacked so the block stays compact: Text Input above Font Settings, Mesh Settings with the
+   Export note at its bottom, Animation alone (its node sets the height), Result above the Tips. The grid is
+   computed from the node heights Blender 5.2 draws (`et_easy_text.py`). A card grows with its node when a
+   folded panel is opened, so no card sits under a node that has folded panels; the Export note is a frame, which
+   the Mesh Generation node covers when Plate and Outline are both open.
+5. Four wires, each with one labelled reroute as a marker (`text`, `glyphs`, `mesh`, `final`). Between stacked
+   cards the wires run at right angles through reroutes: Blender draws a link between two points on one
+   horizontal or one vertical line straight, so the route reads as a bus. The text wire leaves Text Lines, runs
+   back between the two cards and enters Text Settings from the left; the glyph wire rises in the free strip
+   between the first two columns.
+6. Colours come from Blender's default theme, not from an own palette (`style.py`): outer frame #111111 (the
+   default frame colour on the editor background), cards #242424, note boxes #1f242c (the editor background with
+   12 % of the selection blue). The panel nodes have no custom colour; their headers show Blender's node-class
+   colours through the `color_tag` of their groups (Text Lines: Input, Text Settings: Converter, Mesh Generation:
+   Geometry, Animation: Vector). Frames cannot be thinner than 30 or narrower than 100, so there are no rules or
+   accent bars.
+7. Notes are fixed-size frames with frame text, text size 14. Blender clips frame text 30 above the bottom edge:
+   a tip has two lines of at most 40 characters and room for a third. The small print under the last column is a
+   frame that shows only its label.
+8. Panel nodes hide what a user does not need: the data-block selector (`show_options` off), unlinked outputs
    meant for builders (Character Count), the "Named Attributes" overlay. Nothing is selected when the file opens,
    the sidebar is off, the view is framed on the panel. The bevel is on by default because that is the look people
    want first.
-7. `ET Text Mesh` is the same three nodes with Group Input copies instead of widgets, so both trees are always
+9. `ET Text Mesh` is the same nodes with Group Input copies instead of widgets, so both trees are always
    wired identically; its interface keeps plain panel names for the properties editor.
+
+## Materials
+
+The four default materials (`materials.py`) have a small shader tree each: Principled BSDF and Material Output in
+a frame that carries the material's name, and a note that says what the material is for, where to change it and
+where the text is edited. A text object gets the materials as slots (demo scene and the add-on's Create Text), so
+the Shader Editor shows them; the slots do not feed the mesh, the node tree assigns the materials.

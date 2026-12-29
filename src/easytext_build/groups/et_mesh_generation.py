@@ -34,6 +34,7 @@ def build():
     g = GroupBuilder(
         NAME,
         description="Glyph curves to a clean mesh: outline, extrusion, bevel, materials, export-ready UVs.",
+        color_tag="GEOMETRY",
         default_width=320,
     )
 
