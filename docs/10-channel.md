@@ -145,7 +145,8 @@ touch: anything outside the selector part of `.ET Animation` and `smoke.py`; no 
 Answer:
 
 - Taken by: cloud session, 2026-12-29, branch `claude/cloud-selector-smooth`, cut from 667f157 (3.0.10). No version
-  change; only the Smooth node chain in the Selector frame and `smoke.py`.
+  change; only the Smooth node chain in the Selector frame and `smoke.py`. Head f23f981 (c893978 plus a
+  line-length fix in `smoke.py`; its CI run failed on ruff, nothing else).
 - Done: Smooth is measured from the middle of the range like Triangle and Round: 0.5 + 0.5·cos(π·min(|u − mid| /
   half width, 1)) instead of 0.5 − 0.5·cos(2π·ramp). With t = ramp, |u − mid| / half width = |2t − 1| and
   cos(π|2t − 1|) = −cos(2πt), so the curve is the same for every width above the clamp (and 0 outside the range,
