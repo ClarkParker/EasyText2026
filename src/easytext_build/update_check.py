@@ -394,6 +394,280 @@ def check_own_tree(label: str, old: pathlib.Path, *, strip: bool, errors: list[s
     )
 
 
+def _rename_input(tree, old_name: str, new_name: str) -> None:
+    """An input of an old group under a name the new version does not have (interface and socket map)."""
+    item = next(
+        i for i in tree.interface.items_tree if i.item_type == "SOCKET" and i.in_out == "INPUT" and i.name == old_name
+    )
+    item.name = new_name
+    mapping = dict(tree[SOCKET_MAP_KEY])
+    mapping[new_name] = mapping.pop(old_name)
+    tree[SOCKET_MAP_KEY] = mapping
+
+
+def _meta_strip(ob, owner, strip) -> bool:
+    """Wrap an NLA strip of `owner` (the object, or a node tree it uses) into a meta strip: only the NLA editor's
+    operator builds one, so an area of the Layout screen is switched to it under a context override. False when
+    the operator does not run headless."""
+    import bpy
+
+    screen = bpy.data.screens.get("Layout")
+    if screen is None or not screen.areas:
+        return False
+    area = screen.areas[0]
+    kind = area.type
+    try:
+        area.type = "NLA_EDITOR"
+        region = next((r for r in area.regions if r.type == "WINDOW"), None)
+        if ob.name in bpy.context.view_layer.objects:
+            ob.select_set(True)
+            bpy.context.view_layer.objects.active = ob
+        strip.select = True
+        with bpy.context.temp_override(
+            screen=screen,
+            area=area,
+            region=region,
+            scene=bpy.context.scene,
+            view_layer=bpy.context.view_layer,
+            selected_nla_strips=[strip],
+            active_object=ob,
+            selected_objects=[ob],
+        ):
+            bpy.ops.nla.meta_add()
+    except RuntimeError:
+        return False
+    finally:
+        area.type = kind
+    return any(s.type == "META" for track in owner.animation_data.nla_tracks for s in track.strips)
+
+
+ANIMATION_FRAMES = (1, 10, 20)
+
+
+def _keys(holder, attribute: str, values) -> None:
+    for frame, value in values:
+        setattr(holder, attribute, value)
+        holder.keyframe_insert(attribute, frame=frame)
+
+
+def _span(ob) -> list[float]:
+    """Width and depth of the evaluated text (x and z extents), rounded."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or not len(mesh.vertices):
+        return [0.0, 0.0]
+    coords = [0.0] * (len(mesh.vertices) * 3)
+    mesh.vertices.foreach_get("co", coords)
+    return [round(max(coords[a::3]) - min(coords[a::3]), 4) for a in (0, 2)]
+
+
+def _readings(rigs, texts: dict, names: tuple, followers: dict) -> dict:
+    """{what: values at ANIMATION_FRAMES}: the named inputs and the mesh span of every text, the followers' x."""
+    import bpy
+
+    found: dict[str, list] = {}
+    for frame in ANIMATION_FRAMES:
+        bpy.context.scene.frame_set(frame)
+        for what, (ob, mod) in texts.items():
+            values = [round(float(rigs.get_modifier_input(mod, name)), 4) for name in names] + _span(ob)
+            found.setdefault(what, []).append(values)
+        for what, follower in followers.items():
+            found.setdefault(what, []).append([round(follower.location.x, 4)])
+    return found
+
+
+def _same_readings(where: str, before: dict, after: dict, errors: list[str]) -> None:
+    for what, rows in before.items():
+        for frame, row, new_row in zip(ANIMATION_FRAMES, rows, after.get(what, []), strict=True):
+            if any(abs(a - b) > 1e-4 for a, b in zip(row, new_row, strict=True)):
+                errors.append(f"{where}: {what} at frame {frame} read {row}, after the update {new_row}")
+
+
+def _undo_back(where: str, errors: list[str], groups: list[str]) -> None:
+    """One step of Undo after the update: the old groups are back under their names, no .old group is left."""
+    import bpy
+
+    if bpy.ops.ed.undo() != {"FINISHED"}:
+        errors.append(f"{where}: Undo did not run")
+        return
+    for name in groups:
+        tree = bpy.data.node_groups.get(name)
+        if tree is None or tree.get(VERSION_KEY) == __version__:
+            errors.append(f"{where}: after Undo, {name!r} is {tree and tree.get(VERSION_KEY)!r}")
+    if any(tree.name.endswith(".old") for tree in bpy.data.node_groups):
+        errors.append(f"{where}: after Undo, .old groups are left")
+
+
+def check_animation(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """Keyframes and drivers on Easy Text inputs are carried over (order 2). Modifier texts: Size and Margin X
+    keyed in the object's action, Stagger in an NLA strip, Margin X inside a meta strip, Stagger in an action
+    without a user; a driver on Depth; two followers whose drivers read Margin X, by the modifier's name and by
+    its index. A control-panel text: Size keyed on the panel, Margin X in an NLA strip of the panel (with a
+    blend-in), Stagger in an action without a user, Depth driven, a follower that reads Margin X. The input
+    values, the mesh and the followers read the same at three frames before and after; the paths of the actions
+    without a user are rewritten; one step of Undo brings the old groups back. Margin X and Stagger are the
+    inputs whose identifier and panel index moved between 3.0.4 and later versions; Size and Depth stayed."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    names = ("Size", "Margin X", "Stagger", "Depth")
+    keyed_inputs = {"keyed": ("Size", "Margin X"), "nla": ("Stagger",), "meta": ("Margin X",), "orphan": ("Stagger",)}
+
+    def follower(name: str, source, data_path: str, id_type: str = "OBJECT"):
+        empty = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(empty)
+        driver = empty.driver_add("location", 0).driver
+        driver.expression = "size"
+        variable = driver.variables.new()
+        variable.name = "size"
+        variable.targets[0].id_type = id_type
+        variable.targets[0].id = source
+        variable.targets[0].data_path = data_path
+        return empty
+
+    def first_path(action) -> str:
+        return action.layers[0].strips[0].channelbags[0].fcurves[0].data_path
+
+    # --- modifier texts, all in one file
+    where = f"{label}, animation, modifier"
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    texts = {what: _text_object(what, tree) for what in keyed_inputs}
+    for what, (_ob, mod) in texts.items():
+        for name in keyed_inputs[what]:
+            _keys(rigs.input_slot(mod, name), "value", ((1, 1.0), (20, 2.0)))
+    keyed, keyed_mod = texts["keyed"]
+    rigs.input_slot(keyed_mod, "Depth").driver_add("value").driver.expression = "frame / 100"
+    for what in ("nla", "meta"):
+        ob = texts[what][0]
+        action = ob.animation_data.action
+        clip = ob.animation_data.nla_tracks.new().strips.new("clip", 1, action)
+        ob.animation_data.action = None
+        if what == "meta" and not _meta_strip(ob, ob, clip):
+            errors.append(f"{where}: no meta strip could be built headless")
+    orphan_ob = texts["orphan"][0]
+    orphan = orphan_ob.animation_data.action
+    orphan.use_fake_user = True
+    orphan_ob.animation_data_clear()
+    orphan_path = first_path(orphan)
+    margin_path = rigs.input_slot(keyed_mod, "Margin X").path_from_id("value")
+    index_path = margin_path.replace(f'modifiers["{keyed_mod.name}"]', "modifiers[0]")
+    if index_path == margin_path:
+        errors.append(f"{where}: no index path could be made from {margin_path}")
+    followers = {
+        "follower by name": follower("by name", keyed, margin_path),
+        "follower by index": follower("by index", keyed, index_path),
+    }
+    watched = {what: pair for what, pair in texts.items() if what != "orphan"}
+    before = _readings(rigs, watched, names, followers)
+    if before["keyed"][0] == before["keyed"][-1] or before["follower by name"][0] == before["follower by name"][-1]:
+        errors.append(f"{where}: the texts do not animate before the update: {before}")
+    bpy.ops.ed.undo_push(message="before the update")
+    try:
+        report = update.update_file(paths.BLEND_FILE)
+    except update.UpdateError as exc:
+        errors.append(f"{where}: {exc}")
+        return
+    bpy.ops.ed.undo_push(message="update")
+    after = _readings(rigs, watched, names, followers)
+    _same_readings(where, before, after, errors)
+    expected = 8  # 5 keyed F-curves, the Depth driver, 2 follower targets
+    if report["animated"] != expected:
+        errors.append(f"{where}: {report['animated']} paths rewritten, expected {expected}")
+    new_orphan_path = rigs.input_slot(texts["orphan"][1], "Stagger").path_from_id("value")
+    if first_path(orphan) != new_orphan_path:
+        errors.append(f"{where}: the action without a user reads {first_path(orphan)}, the input is {new_orphan_path}")
+    strips = [s.type for s in texts["meta"][0].animation_data.nla_tracks[0].strips]
+    if strips != ["META"]:
+        errors.append(f"{where}: the meta strip became {strips}")
+    _undo_back(where, errors, [registry.MAIN])
+    keyed = bpy.data.objects["keyed"]
+    back = _readings(rigs, {"keyed": (keyed, keyed.modifiers[0])}, names, {})
+    _same_readings(f"{where}, after Undo", {"keyed": before["keyed"]}, back, errors)
+    print(
+        f"[update] {where}: Size, Margin X and Stagger keyed (action, NLA strip, meta strip, no user), Depth driven, "
+        f"two followers: the same at frames {ANIMATION_FRAMES}, {report['animated']} paths rewritten "
+        f"({orphan_path} -> {new_orphan_path}), Undo brings the old back"
+    )
+
+    # --- a control-panel text
+    where = f"{label}, animation, control panel"
+    _start(old, [registry.PANEL], strip=strip)
+    panel = bpy.data.node_groups[registry.PANEL]
+    ob, mod = _text_object("text", panel)
+    _keys(rigs.panel_socket(panel, "Stagger"), "default_value", ((1, 1.0), (20, 3.0)))
+    orphan = panel.animation_data.action
+    orphan.use_fake_user = True
+    panel.animation_data_clear()
+    orphan_path = first_path(orphan)
+    _keys(rigs.panel_socket(panel, "Margin X"), "default_value", ((1, 0.1), (20, 0.6)))
+    data = panel.animation_data
+    clip = data.nla_tracks.new().strips.new("clip", 1, data.action)
+    clip.blend_in = 3.0
+    clip.extrapolation = "HOLD"
+    data.action = None
+    _keys(rigs.panel_socket(panel, "Size"), "default_value", ((1, 1.0), (20, 2.0)))
+    rigs.panel_socket(panel, "Depth").driver_add("default_value").driver.expression = "frame / 100"
+    margin_path = rigs.panel_socket(panel, "Margin X").path_from_id("default_value")
+    followers = {"follower": follower("follower", panel, margin_path, "NODETREE")}
+    strip_props = (
+        "frame_start",
+        "frame_end",
+        "blend_in",
+        "blend_out",
+        "extrapolation",
+        "blend_type",
+        "scale",
+        "repeat",
+    )
+    strip_before = [getattr(clip, prop) for prop in strip_props]
+    before = _readings(rigs, {"text": (ob, mod)}, names, followers)
+    if before["text"][0] == before["text"][-1] or before["follower"][0] == before["follower"][-1]:
+        errors.append(f"{where}: the text does not animate before the update: {before}")
+    bpy.ops.ed.undo_push(message="before the update")
+    try:
+        report = update.update_file(paths.BLEND_FILE)
+    except update.UpdateError as exc:
+        errors.append(f"{where}: {exc}")
+        return
+    bpy.ops.ed.undo_push(message="update")
+    fresh = bpy.data.node_groups[registry.PANEL]
+    after = _readings(rigs, {"text": (ob, mod)}, names, followers)
+    _same_readings(where, before, after, errors)
+    expected = 5  # the Size and Margin X F-curves, the one without a user, the Depth driver, the follower
+    if report["animated"] != expected:
+        errors.append(f"{where}: {report['animated']} paths rewritten, expected {expected}")
+    data = fresh.animation_data
+    if data is None or data.action is None or len(data.nla_tracks) != 1 or len(data.drivers) != 1:
+        errors.append(
+            f"{where}: the new panel carries {data and (data.action, len(data.nla_tracks), len(data.drivers))}"
+        )
+    else:
+        strip_after = [getattr(data.nla_tracks[0].strips[0], prop) for prop in strip_props]
+        if strip_after != strip_before:
+            errors.append(f"{where}: the NLA strip was {strip_before}, is {strip_after}")
+    target = followers["follower"].animation_data.drivers[0].driver.variables[0].targets[0]
+    if target.id != fresh:
+        errors.append(f"{where}: the follower still reads {target.id}")
+    new_orphan_path = rigs.panel_socket(fresh, "Stagger").path_from_id("default_value")
+    if first_path(orphan) != new_orphan_path:
+        errors.append(f"{where}: the action without a user reads {first_path(orphan)}, the input is {new_orphan_path}")
+    moved = rigs.panel_socket(fresh, "Margin X").path_from_id("default_value")
+    _undo_back(where, errors, [registry.PANEL])
+    ob = bpy.data.objects["text"]
+    back = _readings(rigs, {"text": (ob, ob.modifiers[0])}, names, {})
+    _same_readings(f"{where}, after Undo", {"text": before["text"]}, back, errors)
+    print(
+        f"[update] {where}: Size keyed, Margin X in an NLA strip, Stagger in an action without a user, Depth driven, "
+        f"a follower: the same at frames {ANIMATION_FRAMES}, {report['animated']} paths rewritten "
+        f"(Margin X {margin_path} -> {moved}), Undo brings the old back"
+    )
+
+
 def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
     """What the update cannot carry over stops it before anything changes; so does a file that is up to date."""
     import bpy
@@ -401,13 +675,16 @@ def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
     update, rigs, _assets = _addon()
     where = f"{label}, stops"
 
-    def stopped(what: str, asset: pathlib.Path = paths.BLEND_FILE) -> None:
+    def stopped(what: str, asset: pathlib.Path = paths.BLEND_FILE, *, names_in_message: tuple = ()) -> None:
         names = _names()
         try:
             update.update_file(asset)
         except update.UpdateError as exc:
             if _names() != names:
                 errors.append(f"{where}: {what}: stopped, but the file changed")
+            for name in names_in_message:
+                if name not in str(exc):
+                    errors.append(f"{where}: {what}: the message does not name {name!r}: {exc}")
             print(f"[update] {where}: {what}: {exc}")
         else:
             errors.append(f"{where}: {what}: the update ran")
@@ -416,54 +693,28 @@ def check_stops(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
         _start(asset, [group], strip=strip_stamp)
         return _text_object("text", bpy.data.node_groups[group])
 
+    # keyframes and drivers are carried since order 2 (check_animation); what stays a stop: an animated input whose
+    # name the new version does not have, a meta strip on the control panel's animation
     _ob, mod = text_on(registry.MAIN)
-    rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
-    stopped("keyframe on a modifier input")
-
-    ob, mod = text_on(registry.MAIN)
-    rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
-    action = ob.animation_data.action
-    ob.animation_data.nla_tracks.new().strips.new("strip", 1, action)
-    ob.animation_data.action = None
-    stopped("keyframes in an NLA strip")
-
-    ob, mod = text_on(registry.MAIN)
-    rigs.input_slot(mod, "Size").keyframe_insert("value", frame=1)
-    ob.animation_data.action.use_fake_user = True
-    ob.animation_data_clear()
-    stopped("keyframes in an action that is not assigned")
-
-    ob, mod = text_on(registry.MAIN)
-    follower = bpy.data.objects.new("follower", None)
-    bpy.context.scene.collection.objects.link(follower)
-    variable = follower.driver_add("location", 0).driver.variables.new()
-    variable.targets[0].id = ob
-    variable.targets[0].data_path = rigs.input_slot(mod, "Size").path_from_id("value")
-    stopped("driver that reads a modifier input")
-
-    ob, mod = text_on(registry.MAIN)
-    follower = bpy.data.objects.new("follower", None)
-    bpy.context.scene.collection.objects.link(follower)
-    variable = follower.driver_add("location", 0).driver.variables.new()
-    variable.targets[0].id = ob
-    by_name = rigs.input_slot(mod, "Size").path_from_id("value")
-    variable.targets[0].data_path = by_name.replace(f'modifiers["{mod.name}"]', "modifiers[0]")
-    if variable.targets[0].data_path == by_name:
-        errors.append(f"{where}: no index path could be made from {by_name}")
-    stopped("driver that reads a modifier input by the modifier's index")
+    _rename_input(mod.node_group, "Size", "Width Scale")
+    rigs.input_slot(mod, "Width Scale").keyframe_insert("value", frame=1)
+    stopped("a keyframe on a modifier input whose name is gone", names_in_message=("Width Scale",))
 
     _ob, mod = text_on(registry.PANEL)
-    rigs.panel_socket(mod.node_group, "Size").keyframe_insert("default_value", frame=1)
-    stopped("keyframe on the control panel")
+    _rename_input(next(n.node_tree for n in mod.node_group.nodes if n.name == "Text Settings"), "Size", "Width Scale")
+    rigs.panel_socket(mod.node_group, "Width Scale").keyframe_insert("default_value", frame=1)
+    stopped("a keyframe on the control panel's input whose name is gone", names_in_message=("Width Scale",))
 
-    _ob, mod = text_on(registry.PANEL)
-    follower = bpy.data.objects.new("follower", None)
-    bpy.context.scene.collection.objects.link(follower)
-    variable = follower.driver_add("location", 0).driver.variables.new()
-    variable.targets[0].id_type = "NODETREE"
-    variable.targets[0].id = mod.node_group
-    variable.targets[0].data_path = rigs.panel_socket(mod.node_group, "Size").path_from_id("default_value")
-    stopped("driver that reads the control panel")
+    ob, mod = text_on(registry.PANEL)
+    sock = rigs.panel_socket(mod.node_group, "Size")
+    sock.keyframe_insert("default_value", frame=1)
+    data = mod.node_group.animation_data
+    strip_in_track = data.nla_tracks.new().strips.new("clip", 1, data.action)
+    data.action = None
+    if _meta_strip(ob, mod.node_group, strip_in_track):
+        stopped("a meta strip on the control panel's animation", names_in_message=("meta",))
+    else:
+        print(f"[update] {where}: a meta strip on the control panel's animation: not built headless, case skipped")
 
     text_on(registry.MAIN)
     next(tree for tree in bpy.data.node_groups if tree.name.startswith("."))[VERSION_KEY] = "99.0.0"
@@ -661,6 +912,7 @@ def main() -> int:
             check_modifier,
             check_panel,
             check_own_tree,
+            check_animation,
             check_stops,
             check_picked_material,
             check_create,

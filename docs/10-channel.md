@@ -96,9 +96,71 @@ changed, the others stay. For every new case: which deliberate break of the upda
 
 Answer:
 
-- Taken by:
-- Done:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-update-keyframes`, cut from 99ed4d4 (3.0.9). Files:
+  `extension/easy_text/update.py`, `src/easytext_build/update_check.py`, `docs/03-development.md`,
+  `docs/06-test-guide.md`. No version change, no builder, no workflow, no `ops.py`/`ui.py`.
+- Done: the Update button carries keyframes and drivers. `update.py`: `_animated()` is replaced by `_Carry`.
+  Before the groups are replaced it reads every F-curve of the file (every action, whatever its place: assigned,
+  in an NLA strip, inside a meta strip, without a user) and every driver (on an input, or reading one through a
+  variable) and maps each path to the input name: a modifier path (`modifiers["Easy Text"].properties.inputs.
+  Socket_7.value`, also `modifiers[0]`, also the ID-property form `["Socket_7"]` with `_use_attribute` /
+  `_attribute_name`) through the old group's socket map, a panel path (`nodes["Text Settings"].inputs[5].
+  default_value`) through node name and the `_panel_sockets` key; an action without a user is attributed to the
+  texts its path fits. After the new groups are appended the names are looked up in the new maps; a name that is
+  gone removes the appended groups, materials, fonts and texts again, gives the old groups their names back and
+  stops with the input in the message ("Keyframes or drivers animate inputs that Easy Text 3.0.9 does not have:
+  'Width Scale' of ET Text Mesh"); `update_check` shows the file unchanged by every name. After the values are
+  back the paths are rewritten (the modifier prefix stays as it is) and the control panel's animation data moves
+  to the new panel tree: action with its slot, NLA tracks with their action strips (properties copied, frame
+  range after scale and repeat), drivers via `drivers.from_existing`; driver targets that read the panel point
+  at the new tree. The report gains `animated` (paths rewritten). Stops that stay: a meta or transition strip on
+  the control panel's own animation (`NlaTrack.strips.new` builds action clips only; message says to split it),
+  animation inside another Easy Text group, a node tree of the user that still uses an animated control panel,
+  an action that fits texts of different Easy Text groups. Source facts in docs/03 (rna_animation.cc
+  `rna_Driver_from_existing`, `rna_generic_action_slot_handle_set`; rna_nla.cc `rna_NlaStrip_new`), with the
+  measurements (`bpy.data` lists objects under `objects` and `all_ids`; a tree nothing uses does not animate).
+  `update_check`: new `check_animation`, run for the stripped build and every old asset. Modifier texts in one
+  file: Size and Margin X keyed in the object's action, Stagger keyed in an NLA strip, Margin X keyed inside a
+  meta strip (built headless through `nla.meta_add` with an area of the Layout screen switched to the NLA
+  editor), Stagger keyed in an action without a user, Depth driven by `frame / 100`, two Empties whose drivers
+  read Margin X by the modifier's name and by `modifiers[0]`. Control-panel text: Size keyed on the panel,
+  Margin X keyed in an NLA strip of the panel (blend-in 3, Hold), Stagger in an action without a user, Depth
+  driven, an Empty reading Margin X from the tree. Margin X and Stagger are the inputs whose identifier and
+  panel index moved between 3.0.4 and later (Stagger `Socket_56` → `Socket_179`, Margin X on Mesh Generation
+  index 15 → 17); Size and Depth stayed. Checked: the input values and the mesh extents at frames 1, 10, 20 and
+  the Empties' x before and after (tolerance 1e-4), the number of rewritten paths (8 and 5), the paths of the
+  actions without a user, the panel's NLA strip properties, the follower's target id, the meta strip still a
+  meta strip, and one `bpy.ops.ed.undo()` after the update: the old groups are back under their names, no .old
+  left, the old text reads the same values again. `check_stops`: the seven animation stops became carry-over
+  cases; new stops: a keyed modifier input whose name is gone, a keyed panel input whose name is gone (both:
+  interface item and socket map renamed to "Width Scale" in the old group; the message must name it), a meta
+  strip on the control panel's animation. The other stop cases stay.
+  Deliberate breaks of the updater, each run against the v3.0.4 asset: K1 modifier paths not rewritten → "keyed
+  at frame 1 read [1.0, 1.0, 2.0, 0.01, 3.868, 0.01], after the update [1.0, 2.0, 2.0, 0.01, 7.868, 0.21]" (the
+  stale path animates another input; nla and meta the same); K2 driver targets left alone → "follower by name at
+  frame 10 read [1.4606], after the update [0.0]" and by index, "6 paths rewritten, expected 8"; K3 the panel's
+  animation not moved → "text at frame 10 read [1.4606, 0.3303, …], after the update [2.0, 0.6, …]", "the new
+  panel carries None"; K4 the check for gone names skipped → both gone-name stops "the update ran"; K5 the
+  panel's NLA tracks not rebuilt → Margin X static (0.6) after the update, "the new panel carries (action, 0
+  tracks, 1 driver)"; K6 actions without a user skipped → "7 paths rewritten, expected 8", "the action without a
+  user reads …Socket_56.value, the input is …Socket_179.value". Fixed updater restored: all cases OK.
+  Results (bpy 5.2.0, last lines): `ruff check src extension` "All checks passed!", `ruff format --check` "41
+  files already formatted"; `pytest -q` "4 passed"; `EASYTEXT_OLD_ASSETS=<v3.0.4:v3.0.5:v3.0.6> python -m
+  easytext_build.update_check` "[update] OK (4 old version(s), target 3.0.9)" (per source: "animation, modifier:
+  … the same at frames (1, 10, 20), 8 paths rewritten (…Socket_56.value -> …Socket_179.value), Undo brings the
+  old back", "animation, control panel: … 5 paths rewritten (Margin X …inputs[15]… -> …inputs[17]…)"); `python
+  -m easytext_build.addon_check` with the same old assets "[addon] OK"; `python -m easytext_build.smoke`
+  "[smoke] OK". No asset or snapshot changed.
+- Changelog lines: "Added: the Update button carries keyframes and drivers on Easy Text inputs over (modifier
+  inputs by name and by index, the control panel's values, NLA strips and meta strips of a text, actions
+  without a user, drivers that read an input); a keyed input animates after the update as before." "Changed:
+  the update stops only for an animated input the new version does not have (named in the message), a meta or
+  transition strip on the control panel's own animation, or a node tree of yours that still uses an animated
+  control panel." The known-limits line of 3.0.8 on keyframes can go.
+- Open: `ops.py` shows `report["carried"]` in its message; the new `animated` count could be added there
+  (not touched, as the order says). The ID-property path form is read but has no case in `update_check` (I know
+  no way to make 5.2 write one). Live check on the PC: a file of the owner with a keyed input through the
+  button, then the timeline.
 
 ### Order 7 (2026-12-29): the plate's underside flat, the open cases of verify narrow
 

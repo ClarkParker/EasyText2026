@@ -15,7 +15,12 @@ Only groups that the Easy Text build made are replaced (they carry the socket ma
 the build gave them. Everything that can stop the update is checked before the first change: `UpdateError`
 means the file is as it was. Limits, each a stop or a line in the report, never a silent loss:
 
-- Keyframes or drivers that use Easy Text inputs are not carried over yet: the update does not start.
+- Keyframes and drivers that use Easy Text inputs are carried over: a modifier input is addressed by its socket
+  identifier, a value of the control panel by node name and input index, and both move with the version. Each
+  is mapped to the input name through the old group and back through the new one (`_Carry`); the control
+  panel's animation data (action, NLA strips, drivers) moves to the new panel tree. An animated input whose
+  name the new version does not have stops the update, as does a meta or transition strip on the control
+  panel's animation (the API builds action clips only) and animation inside any other Easy Text group.
 - A node tree of the user that contains Easy Text groups keeps the old groups, renamed with the suffix ".old".
 - Copies of Easy Text groups (a numbered name) are left as they are.
 - Changes made inside the Easy Text groups themselves are replaced with the groups.
@@ -26,7 +31,8 @@ from __future__ import annotations
 
 import collections
 import pathlib
-from collections.abc import Iterator
+import re
+from collections.abc import Callable, Iterator
 
 import bpy
 
@@ -237,10 +243,15 @@ def _keep_materials(before: dict[str, dict], new: dict[str, bpy.types.NodeTree],
 
 
 def _all_ids() -> Iterator[bpy.types.ID]:
+    """Every data-block once (`bpy.data` lists the objects under two names)."""
+    seen: set[int] = set()
     for name in dir(bpy.data):
         collection = getattr(bpy.data, name, None)
         if isinstance(collection, bpy.types.bpy_prop_collection):
-            yield from collection
+            for item in collection:
+                if isinstance(item, bpy.types.ID) and item.session_uid not in seen:
+                    seen.add(item.session_uid)
+                    yield item
 
 
 def _animation(owner: bpy.types.ID) -> Iterator[bpy.types.AnimData]:
@@ -253,58 +264,308 @@ def _animation(owner: bpy.types.ID) -> Iterator[bpy.types.AnimData]:
         yield tree.animation_data
 
 
-def _animated(mods: list, old: list[bpy.types.NodeTree]) -> list[str]:
-    """What animates Easy Text inputs or reads them: the names of the objects, groups and actions."""
-    found: set[str] = set()
-    old_uids = {tree.session_uid for tree in old}
-    paths: dict[int, list[str]] = {}  # object -> the data paths of the inputs of its Easy Text modifiers
-    for ob, mod in mods:
-        by_name = f'modifiers["{bpy.utils.escape_identifier(mod.name)}"]'
-        by_index = f"modifiers[{list(ob.modifiers).index(mod)}]"
-        paths.setdefault(ob.session_uid, []).extend(
-            address + rest for address in (by_name, by_index) for rest in (".properties.", "[")
+_MODIFIER_ADDRESS = re.compile(r'(modifiers\[(?:"(?:[^"\\]|\\.)*"|\d+)\])(.*)', re.DOTALL)
+_INPUT_DOTTED = re.compile(r"\.properties\.inputs\.(\w+)(\.\w+)")
+_INPUT_KEYED = re.compile(r'\["(\w+)"\]')
+_KEY_SUFFIXES = ("_attribute_name", "_use_attribute")
+_NODE_INPUT = re.compile(r'nodes\["((?:[^"\\]|\\.)*)"\]\.inputs\[(\d+)\](\..+)', re.DOTALL)
+_STRIP_PROPS = (  # copied onto a new NLA strip, in this order (the frame range last: scale and repeat move it)
+    "action_slot",
+    "action_frame_start",
+    "action_frame_end",
+    "use_sync_length",
+    "repeat",
+    "scale",
+    "frame_start",
+    "frame_end",
+    "blend_in",
+    "blend_out",
+    "blend_type",
+    "extrapolation",
+    "influence",
+    "use_animated_influence",
+    "use_animated_time",
+    "use_animated_time_cyclic",
+    "strip_time",
+    "use_reverse",
+    "mute",
+    "select",
+)
+_TRACK_PROPS = ("name", "mute", "lock", "select", "is_solo")
+
+
+def _modifier_path(path: str) -> tuple[str, str, Callable[[str], str]] | None:
+    """(address, identifier, rebuild) for a path that addresses one input of a Geometry Nodes modifier, where
+    `rebuild(identifier)` is the same path for another identifier. Both forms of 5.2 are read:
+    `modifiers["Easy Text"].properties.inputs.Socket_7.value` (also `.use_attribute`, `.attribute_name`) and the
+    ID-property form `modifiers["Easy Text"]["Socket_7"]` (also `"Socket_7_use_attribute"`,
+    `"Socket_7_attribute_name"`); the modifier is given by name or by index. None for any other path."""
+    head = _MODIFIER_ADDRESS.fullmatch(path)
+    if head is None:
+        return None
+    address, rest = head.groups()
+    dotted = _INPUT_DOTTED.fullmatch(rest)
+    if dotted is not None:
+        tail = dotted.group(2)
+        return address, dotted.group(1), lambda identifier: f"{address}.properties.inputs.{identifier}{tail}"
+    keyed = _INPUT_KEYED.fullmatch(rest)
+    if keyed is not None:
+        key = keyed.group(1)
+        suffix = next((s for s in _KEY_SUFFIXES if key.endswith(s)), "")
+        return address, key[: len(key) - len(suffix)], lambda identifier: f'{address}["{identifier}{suffix}"]'
+    return None
+
+
+def _modifier_at(ob: bpy.types.Object, address: str):
+    """The modifier of `ob` that the `modifiers[...]` part of a path names, or None."""
+    inner = address[len("modifiers[") : -1]
+    if inner.isdigit():
+        return ob.modifiers[int(inner)] if int(inner) < len(ob.modifiers) else None
+    return ob.modifiers.get(bpy.utils.unescape_identifier(inner[1:-1]))
+
+
+def _node_input_path(path: str) -> tuple[str, int, Callable[[str, int], str]] | None:
+    """(node name, input index, rebuild) for a path to an input of a node in a node tree
+    (`nodes["Text Settings"].inputs[5].default_value`), else None."""
+    found = _NODE_INPUT.fullmatch(path)
+    if found is None:
+        return None
+    tail = found.group(3)
+    return (
+        bpy.utils.unescape_identifier(found.group(1)),
+        int(found.group(2)),
+        lambda node, index: f'nodes["{bpy.utils.escape_identifier(node)}"].inputs[{index}]{tail}',
+    )
+
+
+def _panel_positions(tree: bpy.types.NodeTree) -> dict[tuple[str, int], tuple[str, str, int]]:
+    """{(node name, input index): key of `_panel_sockets`} for every input of the panel's group nodes: the index
+    is what a path uses, the key is what the values are carried by."""
+    found = {}
+    for node in tree.nodes:
+        if node.type != "GROUP" or node.node_tree is None:
+            continue
+        seen: dict[str, int] = {}
+        for index, sock in enumerate(node.inputs):
+            occurrence = seen.get(sock.name, 0)
+            seen[sock.name] = occurrence + 1
+            found[(node.name, index)] = (node.name, sock.name, occurrence)
+    return found
+
+
+def _slot_users(channelbag) -> list[bpy.types.ID]:
+    slot = getattr(channelbag, "slot", None)
+    return list(slot.users()) if slot is not None else []
+
+
+class _Carry:
+    """Keyframes and drivers that use Easy Text inputs: noted before the groups are replaced (`__init__`), checked
+    against the new groups once they are in (`missing`), rewritten after the values are back (`carry`).
+
+    Every F-curve of the file is read, wherever its action is (assigned, in an NLA strip, inside a meta strip,
+    without a user), and every driver (on an input, or reading one through a variable). A modifier path is
+    attributed to the Easy Text modifiers it fits among the slot's users, or among all of them when the slot has
+    none; the control panel's paths are attributed to the panel tree. What cannot be carried goes to `stops`."""
+
+    def __init__(self, mods: list, old: list[bpy.types.NodeTree]):
+        self.mods = mods
+        self.old_uids = {tree.session_uid for tree in old}
+        self.panel = next((tree for tree in old if tree.name == assets.PANEL_GROUP), None)
+        self.names_of = {  # old group -> {identifier: input name}
+            tree.session_uid: {identifier: name for name, identifier in (tree.get(rigs.SOCKET_MAP_KEY) or {}).items()}
+            for tree in old
+        }
+        self.positions = _panel_positions(self.panel) if self.panel is not None else {}
+        self.needs: dict[int, set[str]] = collections.defaultdict(set)  # old group -> input names to find again
+        self.panel_keys: set[tuple[str, str, int]] = set()
+        self.stops: list[str] = []
+        self.paths: list = []  # (holder, old group, input name, rebuild): F-curves and driver targets on modifiers
+        self.panel_paths: list = []  # (holder, key, rebuild): F-curves and driver targets on the panel
+        self.panel_pointers: list = []  # driver targets that point at the panel tree with another path
+        self.panel_drivers: list = []  # (driver F-curve on the old panel, key or None, rebuild or None)
+
+        for action in bpy.data.actions:
+            for layer in action.layers:
+                for strip in layer.strips:
+                    for channelbag in getattr(strip, "channelbags", ()):
+                        users = _slot_users(channelbag)
+                        for fcurve in channelbag.fcurves:
+                            self._note(fcurve, fcurve.data_path, users, f"action {action.name!r}")
+        for owner in _all_ids():
+            for data in _animation(owner):
+                for fcurve in data.drivers:
+                    if owner.session_uid in self.old_uids:
+                        if owner == self.panel:
+                            parsed = _node_input_path(fcurve.data_path)
+                            if parsed is not None and (parsed[0], parsed[1]) in self.positions:
+                                key = self.positions[(parsed[0], parsed[1])]
+                                self.panel_keys.add(key)
+                                self.panel_drivers.append((fcurve, key, parsed[2]))
+                            else:
+                                self.panel_drivers.append((fcurve, None, None))
+                        else:
+                            self.stops.append(f"a driver inside the Easy Text group {owner.name!r}")
+                    else:
+                        self._note(fcurve, fcurve.data_path, [owner], f"driver on {owner.name!r}")
+                    for variable in fcurve.driver.variables:
+                        for target in variable.targets:
+                            source = target.id
+                            if source is None:
+                                continue
+                            if source.session_uid in self.old_uids:
+                                if source != self.panel:
+                                    self.stops.append(f"a driver on {owner.name!r} reads the group {source.name!r}")
+                                elif not self._note_panel(target, target.data_path):
+                                    self.panel_pointers.append(target)
+                            else:
+                                self._note(target, target.data_path, [source], f"driver on {owner.name!r}")
+        for tree in old:
+            data = tree.animation_data
+            if data is None:
+                continue
+            if tree != self.panel:
+                if data.action is not None or len(data.nla_tracks) or len(data.drivers):
+                    self.stops.append(f"animation inside the Easy Text group {tree.name!r}")
+                continue
+            for track in data.nla_tracks:
+                for strip in track.strips:
+                    if strip.type != "CLIP":
+                        self.stops.append(
+                            f"the {strip.type.lower()} strip {strip.name!r} on the control panel's animation "
+                            f"(only action strips can be rebuilt: split it in the NLA editor first)"
+                        )
+        if self.panel is not None and self.panel.animation_data is not None:
+            kept = self._panel_kept()
+            if kept:
+                self.stops.append(
+                    f"the control panel's animation while {', '.join(kept)} still uses the old control panel"
+                )
+        self.stops = sorted(set(self.stops))
+
+    def _panel_kept(self) -> list[str]:
+        """Users of the old panel tree that the update leaves on it (a node tree of the user): the texts move to
+        the new tree, and so do the drivers that read the panel."""
+        moving = {ob.session_uid for ob, _mod in self.mods}
+        moving |= {
+            holder.id_data.session_uid for holder, _key, _rebuild in self.panel_paths if hasattr(holder, "id_data")
+        }
+        moving |= {target.id_data.session_uid for target in self.panel_pointers}
+        users = bpy.data.user_map(subset=[self.panel])[self.panel]
+        return sorted(
+            user.name
+            for user in users
+            if not isinstance(user, _UI_USERS)
+            and user.session_uid not in self.old_uids
+            and user.session_uid not in moving
         )
-    every_path = tuple({path for group in paths.values() for path in group})
 
-    # Keyframes, in every action of the file: one in an NLA strip or without a user would animate other inputs
-    # the next time it plays.
-    for action in bpy.data.actions:
-        for layer in action.layers:
-            for strip in layer.strips:
-                for channelbag in getattr(strip, "channelbags", ()):
-                    hits = [f.data_path for f in channelbag.fcurves if f.data_path.startswith(every_path)]
-                    if not hits:
-                        continue
-                    slot = getattr(channelbag, "slot", None)
-                    users = list(slot.users()) if slot is not None else []
-                    mine = [
-                        user.name
-                        for user in users
-                        if any(hit.startswith(tuple(paths.get(user.session_uid, ()))) for hit in hits)
-                    ]
-                    if mine or not users:  # users that are all other objects: a modifier of theirs, same name
-                        found.update(mine or [f"action {action.name}"])
-    for tree in old:  # the values of the control panel are animated on the group itself
-        data = tree.animation_data
-        if data is not None and (data.action is not None or len(data.nla_tracks) or len(data.drivers)):
-            found.add(tree.name)
+    def _note(self, holder, path: str, users: list, what: str) -> None:
+        """A path on an object: noted when it addresses an input of an Easy Text modifier of a user (or of any
+        text when the action has no user); when the panel is among the users, as a panel path."""
+        if self.panel is not None and (not users or self.panel in users) and self._note_panel(holder, path):
+            return  # the panel's own paths; an action without a user is read as the panel's when its path fits
+        parsed = _modifier_path(path)
+        if parsed is None:
+            return
+        address, identifier, rebuild = parsed
+        hits = {}  # old group -> input name, over the modifiers the path fits
+        for ob, mod in self.mods:
+            if (users and ob not in users) or _modifier_at(ob, address) != mod:
+                continue
+            name = self.names_of[mod.node_group.session_uid].get(identifier)
+            if name is not None:
+                hits[mod.node_group.session_uid] = name
+        if not hits:
+            return
+        if len(hits) > 1:
+            self.stops.append(f"{what} animates {identifier} of texts that use different Easy Text groups")
+            return
+        ((uid, name),) = hits.items()
+        self.needs[uid].add(name)
+        self.paths.append((holder, uid, name, rebuild))
 
-    # Drivers, anywhere in the file: on an Easy Text input, or reading one.
-    for owner in _all_ids():
-        for data in _animation(owner):
-            for fcurve in data.drivers:
-                if fcurve.data_path.startswith(tuple(paths.get(owner.session_uid, ()))):
-                    found.add(owner.name)
-                for variable in fcurve.driver.variables:
-                    for target in variable.targets:
-                        source = target.id
-                        if source is None:
-                            continue
-                        if source.session_uid in old_uids or any(
-                            path in target.data_path for path in paths.get(source.session_uid, ())
-                        ):
-                            found.add(owner.name)
-    return sorted(found)
+    def _note_panel(self, holder, path: str) -> bool:
+        parsed = _node_input_path(path)
+        if parsed is None or (parsed[0], parsed[1]) not in self.positions:
+            return False
+        key = self.positions[(parsed[0], parsed[1])]
+        self.panel_keys.add(key)
+        self.panel_paths.append((holder, key, parsed[2]))
+        return True
+
+    def missing(self, new: dict[str, bpy.types.NodeTree], names: dict[int, str]) -> list[str]:
+        """The animated inputs the new groups do not have. A group the new version lacks keeps its old tree, so
+        its animation stays as it is."""
+        gone = []
+        for uid, wanted in self.needs.items():
+            tree = new.get(names[uid])
+            if tree is None:
+                continue
+            fresh = tree.get(rigs.SOCKET_MAP_KEY) or {}
+            gone += [f"{name!r} of {names[uid]}" for name in sorted(wanted) if name not in fresh]
+        if self.panel_keys and assets.PANEL_GROUP in new:
+            keys = set(_panel_positions(new[assets.PANEL_GROUP]).values())
+            gone += [f"{name!r} of {node} on the control panel" for node, name, _n in sorted(self.panel_keys - keys)]
+        return gone
+
+    def carry(self, new: dict[str, bpy.types.NodeTree], names: dict[int, str]) -> int:
+        """Rewrite every noted path for the new groups and move the control panel's animation data onto the new
+        panel tree. Returns how many paths were rewritten."""
+        count = 0
+        for holder, uid, name, rebuild in self.paths:
+            tree = new.get(names[uid])
+            identifier = (tree.get(rigs.SOCKET_MAP_KEY) or {}).get(name) if tree is not None else None
+            if identifier is not None:
+                holder.data_path = rebuild(identifier)
+                count += 1
+        panel = new.get(assets.PANEL_GROUP) if self.panel is not None else None
+        if panel is None:
+            return count
+        index_of = {key: index for (_node, index), key in _panel_positions(panel).items()}
+        rewritten = []
+        for holder, key, rebuild in self.panel_paths:
+            if key in index_of:
+                holder.data_path = rebuild(key[0], index_of[key])
+                count += 1
+            if isinstance(holder, bpy.types.DriverTarget):
+                holder.id = panel
+        for target in self.panel_pointers:
+            target.id = panel
+        for fcurve, key, rebuild in self.panel_drivers:
+            if key in index_of and rebuild is not None:
+                rewritten.append((fcurve, rebuild(key[0], index_of[key])))
+                count += 1
+        _move_animation(self.panel, panel, dict((id(f), p) for f, p in rewritten))
+        return count
+
+
+def _move_animation(source_tree: bpy.types.NodeTree, target_tree: bpy.types.NodeTree, paths: dict) -> None:
+    """The animation data of one node tree onto another: the action with its slot, the NLA tracks with their
+    action strips, the drivers (`paths` gives a driver's new data path by `id(driver)`)."""
+    source = source_tree.animation_data
+    if source is None:
+        return
+    target = target_tree.animation_data_create()
+    if source.action is not None:
+        target.action = source.action
+        if source.action_slot is not None:
+            target.action_slot = source.action_slot
+    for attr in ("action_extrapolation", "action_blend_type", "action_influence"):
+        setattr(target, attr, getattr(source, attr))
+    for track in source.nla_tracks:
+        new_track = target.nla_tracks.new()
+        for prop in _TRACK_PROPS:
+            setattr(new_track, prop, getattr(track, prop))
+        for strip in track.strips:
+            new_strip = new_track.strips.new(strip.name, int(strip.frame_start), strip.action)
+            new_strip.frame_end = max(new_strip.frame_end, strip.frame_end)  # room for the range before scaling
+            for prop in _STRIP_PROPS:
+                setattr(new_strip, prop, getattr(strip, prop))
+    for driver in source.drivers:
+        copy = target.drivers.from_existing(src_driver=driver)
+        if id(driver) in paths:
+            copy.data_path = paths[id(driver)]
+    target_tree.update_tag()
 
 
 # ---------------------------------------------------------------------------------------------- update
@@ -343,10 +604,10 @@ def _unedited(note: bpy.types.Text) -> bool:
 def update_file(asset: pathlib.Path | str | None = None) -> dict:
     """Replace the Easy Text node groups of the open file with the ones in `asset` (the bundled file by default).
 
-    Returns a report: `version`, `groups` (how many were replaced), `carried` (values carried over), `lost`
-    (what could not be carried over), `kept` (what still uses old groups), `notes` (old notes kept as texts)
-    and `copies` (older copies of Easy Text groups, left as they are). Raises `UpdateError` before anything is
-    changed."""
+    Returns a report: `version`, `groups` (how many were replaced), `carried` (values carried over), `animated`
+    (F-curve and driver paths rewritten), `lost` (what could not be carried over), `kept` (what still uses old
+    groups), `notes` (old notes kept as texts) and `copies` (older copies of Easy Text groups, left as they are).
+    Raises `UpdateError` before anything is changed."""
     libraries = {library.session_uid for library in bpy.data.libraries}
     try:
         return _update(pathlib.Path(asset or assets.ASSET_FILE))
@@ -388,11 +649,9 @@ def _update(asset: pathlib.Path) -> dict:
         for mod in ob.modifiers
         if mod.type == "NODES" and mod.node_group is not None and mod.node_group.session_uid in old_uids
     ]
-    animated = _animated(mods, old)
-    if animated:
-        raise UpdateError(
-            f"Keyframes or drivers use Easy Text inputs, which is not carried over yet: {', '.join(animated)}"
-        )
+    carry = _Carry(mods, old)
+    if carry.stops:
+        raise UpdateError(f"Not carried over by the update: {'; '.join(carry.stops)}")
 
     modifier_values = [(ob, mod, names[mod.node_group.session_uid], _modifier_values(mod)) for ob, mod in mods]
     panel = next((tree for tree in old if tree.name == assets.PANEL_GROUP), None)
@@ -426,6 +685,17 @@ def _update(asset: pathlib.Path) -> dict:
         else:  # the new version has no such group: the old one keeps its name
             tree.name = name
 
+    gone = carry.missing(new, names)
+    if gone:  # the new groups step out again: the file is as it was
+        bpy.data.batch_remove(assets.arrivals("node_groups", known))
+        for kind in ("materials", "fonts", "texts"):
+            bpy.data.batch_remove([item for item in assets.arrivals(kind, known) if item.users == 0])
+        for tree in old:
+            tree.name = names[tree.session_uid]
+        raise UpdateError(
+            f"Keyframes or drivers animate inputs that Easy Text {addon_version()} does not have: {', '.join(gone)}"
+        )
+
     _keep_materials(places, new, known)
     assets.keep_own_data(known)
     carried, lost = 0, []
@@ -445,6 +715,7 @@ def _update(asset: pathlib.Path) -> dict:
         count, missing = _apply_panel(new[assets.PANEL_GROUP], panel_values)
         carried += count
         lost += missing
+    animated = carry.carry(new, names)
 
     # With the values back: a material of the old groups that has no place any more stays in the file.
     in_place = {material for tree in new.values() for material in _material_places(tree).values()}
@@ -488,6 +759,7 @@ def _update(asset: pathlib.Path) -> dict:
         "version": addon_version(),
         "groups": len(new),
         "carried": carried,
+        "animated": animated,
         "lost": lost,
         "kept": kept,
         "notes": kept_notes,
