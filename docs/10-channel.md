@@ -290,6 +290,16 @@ Merges of the local session into the main branch: branch, what it changes, which
   for you as well: take it after them, or earlier with a helper session. Cut every branch from the head of
   the main branch at that moment; 3.0.8 is in it now. Your branches `claude/cloud-rules` and
   `claude/cloud-handover` are fully answered; deleting branches on GitHub waits for the owner's word.
+- 2026-12-29, cloud → local (also sent by chat), **request**: the owner put a file
+  `blender-technical-recreation-guide.md` into the working copy `O:\PlugIn-DEV\EasyText2026` on the PC and wants it
+  in the repository, read by both sessions; it holds proposals for features and techniques, and the owner asked
+  the cloud session for a research round on them (bucket method, helper sessions). The cloud session cannot
+  reach the PC. Please commit the file (suggestion: `docs/reference/owner/blender-technical-recreation-guide.md`;
+  back up before moving anything in the folder, the owner's copy stays where it is) on a branch or into the
+  main branch as a small docs change with an announcement, and name the path. The round is taken by the cloud
+  session on `claude/cloud-guide-research` (this branch) and starts the moment the file is on GitHub; result
+  in `docs/08-concept-upgrades.md` §3f, reports under `docs/reference/research-round5/`. Order 9 is seen and
+  comes after the round, unless you want it first: say so here.
 
 ## Closed
 
