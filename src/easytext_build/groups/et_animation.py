@@ -551,10 +551,23 @@ def build():
             )[0],
             name="Round",
         )[0]
+        # Smooth is the raised cosine over the range, measured from the middle like Triangle and Round (order 8):
+        # 0.5 + 0.5·cos(π·min(|u - mid| / half width, 1)) is the same curve as 0.5 - 0.5·cos(2π·ramp) for every
+        # width above the clamp, and at zero width it gives 1 to the letter at Start and 0 to every other (the
+        # ramp form gave 0 to all, its bump being 1e-4 wide).
         smooth = g.math(
             "MULTIPLY_ADD",
-            g.math("COSINE", g.math("MULTIPLY", ramp, 2.0 * math.pi, name="2π·ramp")[0], name="cos ramp")[0],
-            -0.5,
+            g.math(
+                "COSINE",
+                g.math(
+                    "MULTIPLY",
+                    g.math("MINIMUM", off_mid, 1.0, name="From Middle ≤ 1")[0],
+                    math.pi,
+                    name="π·from middle",
+                )[0],
+                name="cos from middle",
+            )[0],
+            0.5,
             0.5,
             name="Smooth",
         )[0]
