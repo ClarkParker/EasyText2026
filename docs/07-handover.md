@@ -22,7 +22,8 @@ plate rim is clean with Relief on (grid top).
 
 State 3.0.5 (2026-12-29): the released line and main (`.ET Profile`, `.ET Layers`) merged on the owner's PC,
 built with 5.2.0, checked in 5.2.0 and 5.3.1 with the same results; protocols and test scripts stay on the PC
-in `dist/test-3.0.5/`. Not tagged or released: that is the owner's call.
+in `dist/test-3.0.5/`. Tag `v3.0.5`, released by CI from the tag on the owner's go-ahead; the published zip
+was checked in 5.2.0 and 5.3.1 and is installed in the owner's Blender 5.3.1.
 
 - `.ET Bevel`: main's two passes (front loop, back loop with the mirrored profile) and profile inputs; each
   edge end takes the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a

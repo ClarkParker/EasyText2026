@@ -6,10 +6,10 @@ overall); the owner does no git by hand; backups before touching anything on the
 
 ## Now
 
-- [x] **3.0.4 released** (tag `v3.0.4`, CI release with the zip, `CHANGELOG.md`) and **3.0.5 merged** on the
-      owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line (control panel theme and layout,
-      sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0, checked in 5.2.0 and 5.3.1
-      (`docs/07-handover.md` §1). Not tagged: a release of 3.0.5 is the owner's call.
+- [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
+      3.0.5 is the merge made on the owner's PC: main (`.ET Profile`, `.ET Layers`) plus the released line
+      (control panel theme and layout, sidebar cards, bevel limit, plate relief top). Rebuilt with 5.2.0,
+      checked in 5.2.0 and 5.3.1 (`docs/07-handover.md` §1).
 - [ ] Known defects after 3.0.5 (`CHANGELOG.md`, Known limits): plate shading under glossy light, euro sign
       with Even-Odd, empty material slot, marks at very wide bevels, material slots do not follow a changed
       material, no update path for old files.
@@ -44,6 +44,9 @@ overall); the owner does no git by hand; backups before touching anything on the
       from the outline, shifted in depth, scaled from a common centre (innermost smallest, growing outward or the
       reverse), each with its own profile, material and optional image; a large profile library plus a profile
       editor. Engine decided: pyclipper bake in the add-on (concept §3c). Goes into v3.1 Look after the layers.
+- [ ] **Neon sign (new wish 2026-12-29, "for a later extension")**: tubes along the letter outlines with ends
+      bent to the wall, stands on every Nth point, a sagging wire between the letters. Recorded only: no version
+      assigned, nothing built. Outline and open points in `docs/reference/neon-sign-generator.md`.
 - [ ] v3.1b Design track: image tiles for fonts and presets, Studio window (viewport + settings), slim sidebar,
       node-editor preview, painted branded surface; gizmos and Asset Shelf open.
 - [ ] v3.2 Motion and flow: selectors, text on path, kinetic preset library, counters, CSV/render queue,
