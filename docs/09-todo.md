@@ -133,6 +133,7 @@ written down, so another session carried it as open. From now on this table is t
 | Delegation in the local session goes through the orchestrate skill (local chat, 12-29) | - | rule for the local session |
 | Who leads: the owner wants the local session on the PC to lead again (local chat, 12-29) | CLAUDE.md "Where every session starts" (unchanged so far) | open: the owner decides what changes (who merges into main, who releases) |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
+| Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.

@@ -288,7 +288,10 @@ are what a round 3b would target, if wanted.
    next to the setting: fonts next to the text field, looks at the top of the Easy Mode dock, profiles next
    to the bevel, materials next to each layer, motion next to the animation, light and camera in Render. The
    same browser also opens from the node-editor panel and the sidebar (icon buttons), so every surface
-   reaches the same presets with the same thumbnails.
+   reaches the same presets with the same thumbnails. Previews are **animated where the preset moves** (motion,
+   camera, light sweeps) and need not be rendered: a wireframe or solid-shaded strip from the viewport is
+   enough, which keeps the shipped tiles small and lets the add-on make new ones on the PC in seconds
+   (owner, 2026-12-29).
 7. **Easy Mode overlay, concrete** (B5, matches §3b): a dock on the right, about 360 px at UI scale 1, so the
    live viewport stays the big preview; header with text field, Undo, Close; five sections visited in any
    order: Style (look tiles 156 × 110, two per row), Shape (depth, profile tiles 72 × 72 drawn as cross
