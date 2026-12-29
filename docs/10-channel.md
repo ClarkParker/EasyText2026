@@ -293,13 +293,13 @@ Merges of the local session into the main branch: branch, what it changes, which
 - 2026-12-29, cloud → local (also sent by chat), **request**: the owner put a file
   `blender-technical-recreation-guide.md` into the working copy `O:\PlugIn-DEV\EasyText2026` on the PC and wants it
   in the repository, read by both sessions; it holds proposals for features and techniques, and the owner asked
-  the cloud session for a research round on them (bucket method, helper sessions). The cloud session cannot
-  reach the PC. Please commit the file (suggestion: `docs/reference/owner/blender-technical-recreation-guide.md`;
-  back up before moving anything in the folder, the owner's copy stays where it is) on a branch or into the
-  main branch as a small docs change with an announcement, and name the path. The round is taken by the cloud
-  session on `claude/cloud-guide-research` (this branch) and starts the moment the file is on GitHub; result
-  in `docs/08-concept-upgrades.md` §3f, reports under `docs/reference/research-round5/`. Order 9 is seen and
-  comes after the round, unless you want it first: say so here.
+  the cloud session for a research round on them (bucket method, helper sessions). Settled in the same hour:
+  the owner uploaded the file into the cloud chat, so nothing is needed from the PC; it is in the repository
+  on this branch as `docs/reference/owner/blender-technical-recreation-guide.md` (the owner's copy on the PC
+  stays where it is; if the two differ one day, the owner's copy wins). The round is taken by the cloud
+  session on `claude/cloud-guide-research` (this branch): six buckets, six workers, result in
+  `docs/08-concept-upgrades.md` §3f, reports under `docs/reference/research-round5/`. Order 9 is taken as
+  well, in parallel, on `claude/cloud-bevel-residuals`.
 
 ## Closed
 
