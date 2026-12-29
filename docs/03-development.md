@@ -420,14 +420,29 @@ bpy 5.2.0 in the container):
   their intersections after the points. `.ET Solid` reads `Group ID` from `et_char_index` (stored per glyph on
   the instance domain before Realize Glyphs, on the curve domain after) and reads the cap's attributes by
   index where the position agrees, by nearest point where not.
-- Fill Curve, mode N-gons (`CDT_CONSTRAINTS_VALID_BMESH_WITH_HOLES`, `_NONZERO` for the Non-Zero rule): a glyph
-  whose outer contour runs clockwise with counter-clockwise holes, the TrueType way (DejaVu, FreeSans, Blender's
-  own `DejaVuSansMono.woff2`), comes out as a filled disc with the hole's edges loose, under both fill rules;
-  with the built-in font's turn, outer contours counter-clockwise, the holes stay (measured on O, B, a, e, 8;
-  mode Triangles keeps them either way). `.ET Outline Clean` reverses a glyph with contours of both turns
-  whose signed area sum is negative (Accumulate Field of the cross product per glyph, Reverse Curve with a
-  selection), so every font fills like the built-in one. A glyph whose contours all turn one way (the built-in
-  euro: three clockwise outlines that cross) keeps its turn.
+- Fill Curve, mode N-gons (`CDT_CONSTRAINTS_VALID_BMESH_WITH_HOLES`, `_NONZERO` for the Non-Zero rule), in
+  Blender 5.2.0: a text of ONE glyph whose outer contour runs clockwise with counter-clockwise holes, the
+  TrueType way (DejaVu, FreeSans, Arial, Times New Roman, Blender's own `DejaVuSansMono.woff2`), comes out as a
+  filled disc with the hole's edges loose, under both fill rules, on Linux and Windows alike (the bpy 5.2.0
+  wheel and the Blender 5.2.0 Linux binary in the container, Blender 5.2.0 LTS for Windows on the owner's PC;
+  measured on O, B, a, e, 8). A text of two or more glyphs keeps its holes, so does a glyph with the built-in
+  font's turn (outer contour counter-clockwise), and so does mode Triangles. Blender 5.3.1 keeps them in every
+  case. `tools/fill_probe.py` reproduces it with raw nodes, one glyph per run (corrected 2026-12-29 by both
+  sessions: the first reading, "every TrueType font, in the container only", came from two tests with
+  different texts). Cause and fix in the Blender source: in `source/blender/blenlib/intern/delaunay_2d.cc` at
+  `v5.2.0` the original face ids that decide which faces stay are set for counter-clockwise input faces only,
+  so inside a clockwise face every edge was dissolved; commit `490e0b283c992cf3f8db2e11b825a59fa287d5d0`
+  (2026-09-10, "Fix #163256: error where filling curves with holes only output a hole", in `v5.3.1`, not in
+  `v5.2.0`) makes the WITH_HOLES output types keep faces by their hole status instead (`use_hole_status`), as
+  the even-odd and non-zero rules accept either orientation. Its sibling `211a20a96b12201ff9718522def5467206f6a47a`
+  (same day, "CDT output could differ between platforms": the edges to dissolve were sorted by length alone,
+  an unstable order) means other CDT results of 5.2.0 can differ by platform; the lost hole is not one of them.
+  `.ET Outline Clean` reverses a glyph with contours of both turns whose signed area sum is negative
+  (Accumulate Field of the cross product per glyph, Reverse Curve with a selection), so every font fills like
+  the built-in one in 5.2.0 as well. A glyph whose contours all turn one way (the built-in euro: three
+  clockwise outlines that cross) keeps its turn. `verify` has the cases "holes, one glyph" and "holes, one
+  glyph, bevel" (the shipped font, "O"): they fail on the 3.0.12 asset in 5.2.0 (1 front cap face instead of
+  2, 96 loose edges) and pass from 3.0.13 on (order 11).
 - Fonts in Blender's datafiles (`bpy.utils.system_resource("DATAFILES")/fonts`): WOFF2 only in 5.2
   (`DejaVuSansMono.woff2`, `Inter.woff2`, Noto families); `bpy.data.fonts.load` reads them and String to Curves
   uses them, so `verify` has a TrueType-turn case on every machine.
