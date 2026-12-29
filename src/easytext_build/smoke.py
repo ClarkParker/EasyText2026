@@ -149,6 +149,37 @@ def main() -> int:
     )
     if abs(weights[first] - 0.5) > 0.06 or abs(weights[last]) > 1e-4:
         errors.append("engine: the selector does not limit the motion to the first half")
+    # order 8: the six shapes at zero width (Range Start = Range End at a letter's position). Ramp Up over 0..1
+    # reads every letter's position in the order: at frame 1 with Stagger 0 the weight is the selector's alone.
+    set_animation(Selector=True, Range_Start=0.0, Range_End=1.0, Range_Offset=0.0, Shape="Ramp Up", Amount=1.0)
+    positions = letter_weights(1)
+    chosen = min(positions, key=lambda c: abs(positions[c] - 0.5))
+    at = positions[chosen]
+    expected = {  # shape: the letters that weigh 1 at zero width; every other letter weighs 0
+        "Square": {chosen},
+        "Triangle": {chosen},
+        "Round": {chosen},
+        "Smooth": {chosen},
+        "Ramp Up": {c for c, p in positions.items() if p > at},
+        "Ramp Down": {c for c, p in positions.items() if p <= at},
+    }
+    wrong = []
+    for shape, letters in expected.items():
+        set_animation(Selector=True, Range_Start=at, Range_End=at, Range_Offset=0.0, Shape=shape, Amount=1.0)
+        weights = letter_weights(1)
+        ones = {c for c, w in weights.items() if abs(w - 1.0) < 1e-4}
+        zeros = {c for c, w in weights.items() if abs(w) < 1e-4}
+        if ones != letters or zeros != set(weights) - letters:
+            wrong.append(
+                f"{shape} (1 at {sorted(ones)}, expected {sorted(letters)}; {len(weights) - len(ones) - len(zeros)} between)"
+            )
+    print(
+        f"[smoke] engine: Selector at zero width, Start = End = position of letter {chosen} ({at:.3f}): Square, Triangle, "
+        f"Round and Smooth select that letter alone, Ramp Up the {len(expected['Ramp Up'])} letters after it, Ramp Down "
+        f"the {len(expected['Ramp Down'])} up to it; wrong: {wrong or 'none'}"
+    )
+    if wrong:
+        errors.append("engine: selector shapes at zero width: " + ", ".join(wrong))
     set_animation(Direction="In and Out", Out_Start=60, Out_Length=1.0)
     rest, gone = letter_weights(40)[first], letter_weights(100)[first]
     print(f"[smoke] engine: In and Out, frame 40 weight {rest:.2f}, frame 100 weight {gone:.2f}")

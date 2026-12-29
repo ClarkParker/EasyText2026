@@ -144,9 +144,31 @@ touch: anything outside the selector part of `.ET Animation` and `smoke.py`; no 
 
 Answer:
 
-- Taken by:
-- Done:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-selector-smooth`, cut from 667f157 (3.0.10). No version
+  change; only the Smooth node chain in the Selector frame and `smoke.py`.
+- Done: Smooth is measured from the middle of the range like Triangle and Round: 0.5 + 0.5·cos(π·min(|u − mid| /
+  half width, 1)) instead of 0.5 − 0.5·cos(2π·ramp). With t = ramp, |u − mid| / half width = |2t − 1| and
+  cos(π|2t − 1|) = −cos(2πt), so the curve is the same for every width above the clamp (and 0 outside the range,
+  as the clamped ramp gave); at zero width the letter at Start has |u − mid| = 0 → 1, every other letter
+  min(…, 1) → 0. `.ET Animation` 414 → 410 nodes (three math nodes for two, five reroutes fewer). New smoke
+  check: Ramp Up over 0..1 at frame 1 (Stagger 0: the weight is the selector's alone) reads every letter's
+  position; Start = End = the position of the letter nearest 0.5 (letter 12 of the panel text, 0.500); then
+  each shape: Square, Triangle, Round and Smooth must give 1 to that letter alone and 0 to every other, Ramp Up
+  1 to the 10 letters after it and 0 to the rest, Ramp Down 1 to the 11 up to and including it (tolerance 1e-4,
+  no letter in between). Output: "Selector at zero width, Start = End = position of letter 12 (0.500): Square,
+  Triangle, Round and Smooth select that letter alone, Ramp Up the 10 letters after it, Ramp Down the 11 up to
+  it; wrong: none". Deliberate breaks, each built and run: B1 Smooth in its old ramp form → "selector shapes at
+  zero width: Smooth (1 at [], expected [12]; 0 between)"; B2 Ramp Down replaced by Ramp Up → "Ramp Down (1 at
+  [13, 14, …, 24], expected [0, 1, …, 12]; 0 between)". Builder restored, final build and smoke OK. Results
+  (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed"; build ".ET Animation:
+  410 nodes, 565 links"; smoke "[smoke] OK"; verify "[verify] OK: manifold, no doubles, quads on sides and bevel,
+  UV band without seam, profiles followed, no empty material slot"; update_check with v3.0.4–v3.0.6 "[update] OK
+  (4 old version(s), target 3.0.10)"; addon_check with the same old assets "[addon] OK". Snapshot `.ET
+  Animation.json` committed; the `.blend` assets in the commit are this container's rebuild, yours replaces them
+  at the merge.
+- Changelog line: "Fixed: the Selector shape Smooth selects the letter at Range Start when Range Start = Range End,
+  as Triangle and Round do (it selected nothing); unchanged for any wider range."
+- Open: none.
 
 ## Announcements
 
