@@ -69,3 +69,10 @@ String ×4 (fixed: "Easy", "Text", "Geometry", "Node")
 - The idea of easing via Float Curves (in v3 as a menu with fixed easings plus an optional custom curve).
 - The idea of a base plate, but built differently.
 - The font Monoton (OFL) as the example font.
+
+## Public origin
+
+v2.1 is the owner's free BlenderKit asset "Easy Text Geometry Node", published 17 July 2022
+(https://www.blenderkit.com/asset-gallery-detail/3e1f4b49-54ac-446d-bf22-77bf70fa2d31/): up to four lines of
+text, UV-friendly topology, animation parameters, material channels, font options; patch 2.1 fixed the mesh
+export so that applying modifiers works. The name "Easy Text" predates the Superhive add-on of the same name.

@@ -115,6 +115,7 @@ written down, so another session carried it as open. From now on this table is t
 | Research round 3: text tools in 3D beyond Blender, their functions and workings, effects and workflow needs of production companies, what makes it faster and better; many more animations, styles, presets, settings (cloud, 12-29) | `docs/reference/research-round3/` (6 buckets, 97 hits), synthesis docs/08 §3d | done; decisions 7 to 9 open |
 | Easy Mode: big button opens a painted overlay with previews, curves, diagrams and renders; the panel stays the deep UI; "a real GUI of our own" (cloud, 12-29; asked earlier, lost in chat) | docs/08 §3b "Easy Mode" | recorded, decided; built in v3.1b |
 | Bucket research method is the standing rule for every deep search (cloud, 12-29) | CLAUDE.md | rule |
+| The name "Easy Text" is the owner's: on BlenderKit since July 2022, before the Superhive add-on (cloud, 12-29) | docs/08 §3d, §4.7; docs/01 | settled, name stays |
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.
@@ -127,7 +128,8 @@ not recorded anywhere; the owner or the local session adds it here.
 4. Google Fonts download (network permission) yes or no?
 5. Release order v3.1 Look → v3.1b Design → v3.2 → v3.3?
 6. Studio window with live viewport as the main dialog (decided for now); gizmos and Asset Shelf later?
-8. Name clash: "Easy Text" is a paid add-on on Superhive. Keep internally, public name later? (concept §4.7)
+8. Name: settled 2026-12-29. The owner's "Easy Text Geometry Node" has been on BlenderKit since July 2022, before
+   the Superhive add-on; the name stays (concept §3d, §4.7).
 9. Easy Mode as a dock in the current window (research proposal) or as the second Studio window? (concept §4.8)
 10. v3.2 scope: 29 presets and CSV batch render together, or batch render in v3.3? (concept §4.9)
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?

@@ -312,8 +312,13 @@ animation, plate and light rig in one node-only file; bevel quality across arbit
 alignment, mixed-language labels. Price band USD 4 to 45; the best-selling text animation add-on (Text Effects,
 700+ sales) is a Python panel with savable presets and a live preview.
 
-**A name clash** (B3): Superhive already sells an add-on called "Easy Text" (USD 15, GPL, Blender 4.2 to 5.2:
-letter splitting, typewriter, scramble), and an older "Easy Text Animation" exists. Decision 8 below.
+**The name** (B3, settled by the owner 2026-12-29): Superhive sells an add-on called "Easy Text" (USD 15, GPL,
+Blender 4.2 to 5.2: letter splitting, typewriter, scramble), and an older "Easy Text Animation" exists. The
+owner's own "Easy Text Geometry Node" has been public on BlenderKit since 17 July 2022
+(https://www.blenderkit.com/asset-gallery-detail/3e1f4b49-54ac-446d-bf22-77bf70fa2d31/, author Clark Parker,
+free, tags "text generation" and "geometry nodes"; its description already names up to four lines of text,
+UV-friendly topology, animation parameters, material channels and font options; patch note for 2.1). The owner
+had the name first; it stays. The BlenderKit page is also the place where v3 should appear as the successor.
 
 **Where the ideas land in the release plan**: 6 and 9 in v3.1 Look; 7 in v3.1b Design; 1 to 5, 8 and 10 in v3.2
 Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks it first among studio needs).
@@ -328,9 +333,8 @@ Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks
 5. Release order as above, v3.1 Look first, then the design track (v3.1b)?
 6. Design track: Studio window with a live viewport as the main dialog (decided for now); gizmos and Asset Shelf
    stay open for discussion.
-7. (from round 3) Name: "Easy Text" is taken on Superhive by a paid add-on. Keep the name for the owner's own
-   use, or rename before any public release? Proposal: keep internally, decide the public name with the first
-   public release.
+7. (from round 3) Name: settled. The owner published "Easy Text Geometry Node" on BlenderKit in July 2022, before
+   the Superhive add-on of the same name; the name stays (§3d).
 8. (from round 3) Easy Mode form: a dock in the current window (research proposal, simpler, viewport stays the
    preview) or the second "Studio" window (earlier decision)? Proposal: dock first, window as an option later.
 9. (from round 3) Scope of v3.2: the 29-preset library and the CSV batch render both in v3.2, or presets first
