@@ -127,11 +127,56 @@ counts of the existing verify and smoke cases are unchanged, or each change is n
 
 Answer:
 
-- Taken by:
-- Unit 1:
-- Unit 2:
-- Unit 3:
-- Open:
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-defects-nodes` from 54b90b3. No version change.
+- Unit 1: done, two sources, both in the builders. (a) `.ET Layers`: a disabled slot still ran its Set Material
+  with an empty material and an empty selection, and Set Material appends its material as a slot even then
+  (`node_geo_set_material.cc`, v5.2.0: look up, else append, never replace): that is the empty slot 3 on every
+  text, plate or not. Now Set Material + store of a slot sit behind a Switch on the slot's checkbox. (b) `.ET
+  Plate`: the parts were joined before the material was set, and a joined mesh without slots gets an empty slot
+  (`realize_instances.cc` ~1550); with Relief the grid came from the Mesh Grid primitive, which carries an empty
+  slot of its own (`node_geo_mesh_primitive_grid.cc` line 54). Now the plate material goes on every part before
+  each join, and the relief grid is a line swept along a line with Curve to Mesh (same quads, same counts).
+  Check: `check_materials` in verify for every case (no empty slot, every face index points at a material). Saw
+  it fail on the main branch's groups with the new verify: "empty material slot at [3] in ['ET Front', 'ET
+  Side', 'ET Bevel', None]" for all 16 cases (", 'ET Plate'" after None in the plate cases); all pass on the
+  branch. Facts in docs/03, Plate, "Material slots".
+- Unit 2: not fixed, proposal as the order asks. Finding: `€` with Even-Odd has 8 non-manifold edges (bevel off)
+  and 152 with Bevel Width 0.01: the XOR of the three crossing outlines meets itself at touch vertices (bow ties),
+  and extruded those give edges in four faces; that is inherent to Even-Odd on crossing outlines, no fill mode,
+  weld or cleanup removes it without changing the rule. Non-Zero is closed, 282 faces (groups 264/9/9), with and
+  without bevel; verify's manifold and doubles checks find no fold (the "small fold" of docs/04 was not
+  reproduced headless; a look under glossy light on the PC would settle it). Proposal to the owner, recorded as
+  docs/08 §4 no. 10: default Fill Rule Non-Zero (what font rasterizers do), Even-Odd stays as the option for the
+  cut-out look of overlapping letters. Costlier alternative: fill each glyph with Non-Zero and cut only between
+  glyphs (two fills and a per-glyph area test). Check in verify: four euro cases ("€", both rules, bevel off and
+  Bevel Width 0.01, closed-only: every edge in two faces, no loose parts, no doubles); the two Even-Odd cases are
+  reported as "open (order 3, unit 2)" and do not fail until the decision, the Non-Zero ones must pass.
+- Unit 3: done. The faces at or above the top plane (position z > -Gap - 1e-5: top, band, relief) are one face
+  set, everything below (rim bevel, sides, bottom) the other; Mesh Face Set Boundaries gives the rim edge and
+  Set Shade Smooth (Edge, false) after Smooth Plate makes it sharp. Relief on: the rim points are never raised,
+  so the sharp edge is level and the relief shades smoothly into the top. Check: `check_plate` in verify (cases
+  "plate", "plate, relief", "plate, bevel, layer"): corner normals of the flat top within 1 degree of the face
+  normal, rim bevel one normal per shared vertex. Saw it fail on main: "top corner normals tilt by up to 7.93
+  degrees" in all three cases; on the branch 0.00 degrees, bevel smooth at 144 of 144 (relief off) and 1216 of
+  1216 (relief on) shared vertices. Pictures under glossy light: yours at the merge.
+- Mesh counts: unchanged for every existing case. verify: plain 1006/523, bevel 4024/3541, two lines 7464/8365,
+  the six profiles as before; smoke: Easy Text 12456 vertices, layers 4 of 8 letters, 0 faces wrong. New cases
+  and their counts: plate 1186/669, plate relief 10116/10243 (same as with the Mesh Grid), plate bevel layer
+  5210/4693, control panel plate 12636/11103, euro even-odd 564/304, euro non-zero 564/282.
+- Checks (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed"; build ".ET
+  Plate: 294 nodes, 368 links", ".ET Layers: 294 nodes, 544 links"; smoke "[smoke] OK"; verify "[verify] OK:
+  manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed, no empty material
+  slot"; update_check against v3.0.4, v3.0.5, v3.0.6 "[update] OK (4 old version(s), target 3.0.7)";
+  addon_check "[addon] OK". Snapshots and assets rebuilt and committed.
+- Changelog lines for the version you give it: "Fixed: every text carried an empty material slot (disabled
+  layers); texts with a plate a second source of it (plate parts joined before the material)." "Fixed: the
+  flat top of the plate shades evenly under glossy light; the rim edge is sharp, bevel and relief stay smooth."
+  "Changed: the relief grid is built with Curve to Mesh (same mesh, no empty slot)." "Known: the euro sign with
+  Even-Odd stays open until the default fill rule is decided (docs/08 §4 no. 10)."
+- Open: (1) the owner's decision on the fill rule default (docs/08 §4 no. 10). (2) Seen outside the order, not
+  changed: with Relief on, the plate's underside is the raised top moved down by Thickness, so the relief shows
+  on the bottom too (invisible from the front; 343 vertices at -0.15 in the default case). Say if it should be
+  flat, that is a small change in the Body frame. (3) `docs/06` §4 updated; the pictures are yours.
 
 ### Order 4 (2026-12-29): research, update check when Blender starts
 

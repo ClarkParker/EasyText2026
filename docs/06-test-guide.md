@@ -70,12 +70,14 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
 - The bevel narrows towards tight spots (sharp corners, thin strokes, notches) instead of folding. Very wide
   bevels on thin strokes can still leave small marks: at Bevel Width 0.02 on `!`, `?` and `r` of the built-in
   font, more at 0.04.
-- The euro sign of the built-in font needs Fill Rule "Non-Zero"; with "Even-Odd" its mesh is not closed.
+- The euro sign of the built-in font needs Fill Rule "Non-Zero"; with "Even-Odd" its mesh is not closed (8 edges
+  in four faces where the three crossing outlines touch; inherent to Even-Odd). Whether Non-Zero becomes the
+  default is the owner's decision (docs/08 §4, no. 10).
 - The material slots of a text object are filled when the text is made. A material changed later (modifier,
   sidebar or node editor) reaches the evaluated mesh and the mesh copy of Export, but the object's own slot
   list still shows the first one.
-- Under glossy light the flat top of the plate shades unevenly near the rim (with Relief off across the whole
-  top). Open, see docs/03-development.md, Plate.
+- Fixed with order 3 (to be seen under glossy light at the merge): the flat top of the plate shades evenly, the
+  rim edge is sharp, the rim bevel and the relief stay smooth; no text carries an empty material slot any more.
 - Update of an older file: it does not start when keyframes or drivers use Easy Text inputs (it says so and
   changes nothing); a node tree of your own that contains Easy Text groups keeps the old groups, renamed with
   ".old"; numbered copies of Easy Text groups are left as they are; a note you wrote into, or an old note with

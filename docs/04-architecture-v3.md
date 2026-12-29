@@ -33,8 +33,11 @@ Known limits: measured on the built-in font, each character alone (`dist/test-3.
 for all six profile presets, front and back, `dist/test-3.0.5`): at Bevel Width 0.01 no
 character folds except the euro sign; at 0.02 small marks remain on `!`, `?`, `r`; at 0.04, twice the width
 of the Sign preset, 22 of 102 characters still show marks (worst `?`). The euro sign of the built-in font is three
-overlapping outlines: with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed (a small fold
-remains). Overlapping glyphs fill each other out (Even-Odd); true quad cap faces are not included.
+overlapping outlines: with Fill Rule Even-Odd its mesh is not closed (order 3: 8 non-manifold edges, 152 with
+Bevel Width 0.01; the XOR of crossing outlines meets itself at touch vertices, and extruded those give edges in four
+faces, inherent to Even-Odd), with Non-Zero it is closed (verify: every edge in two faces, no doubles, with and
+without bevel). The default fill rule is the owner's decision (docs/08 §4, no. 10); verify reports the Even-Odd
+euro cases as open and requires the Non-Zero ones closed. Overlapping glyphs fill each other out (Even-Odd); true quad cap faces are not included.
 
 ## 1. Pipeline
 
@@ -91,8 +94,8 @@ remain unchanged.
 | `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth and, per edge end, to the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a twentieth of the radius); two Mesh Bevel passes on the face-set boundary edges, front loop and back loop (mirrored profile), with the profile from `.ET Profile`; bevel face group, "limited" warning. |
 | `.ET Text UV` | internal | 1 (built) | `UVMap`: planar caps, continuous band for sides and bevel (U = contour length, V = arc length along the edge profile). Positions are measured in the bevel width of each vertex, so every ring stays one V line where the bevel is narrowed; bypass toggle. |
 | `.ET Finish` | internal | 1 (built) | Side/bevel materials, Shade Smooth by Angle. |
-| `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on an even grid; a band of triangles joins the grid to the rim, and the rim itself stays flat), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. |
-| `.ET Layers` | internal | 3 (prototype, branch `claude/proto-layers`) | "Layers" panel: eight fixed material slots, each with material, face targets (front, back, side, bevel, plate), a rule (Every Letter / Every Nth Letter, Word, Line / Letter Range / Word Range / Random) and its parameters; one Set Material per slot, higher slot wins; `et_layer` on faces (1..8, -1 none). Runs after the plate join, before the animation. |
+| `.ET Plate` | internal | 2 (built) | "Plate" panel: rounded base plate sized from the text (or by hand), thickness, bevelled top rim, optional relief around the letters (Geometry Proximity on an even grid; a band of triangles joins the grid to the rim, and the rim itself stays flat), own planar UVMap, material; face group 4, character index -1 so the animation leaves it. Replaces the v2.1 proximity grid. Order 3: the material goes on each part before any join and the relief grid is Curve to Mesh (no empty material slot); the rim edge between the top plane and the bevel is sharp (Face Set Boundaries), top and relief shade smoothly. |
+| `.ET Layers` | internal | 3 (prototype, branch `claude/proto-layers`) | "Layers" panel: eight fixed material slots, each with material, face targets (front, back, side, bevel, plate), a rule (Every Letter / Every Nth Letter, Word, Line / Letter Range / Word Range / Random) and its parameters; one Set Material per slot, higher slot wins; `et_layer` on faces (1..8, -1 none). Runs after the plate join, before the animation. Order 3: a disabled slot's Set Material is switched out (it appended an empty material slot). |
 | `.ET Animation` | internal | 2 (built) | "Animation" on the panel: local time per letter/word/line (Start, Duration, Stagger, Order, Loop), easing, direction In/Out, move/rotate/scale around the glyph, word, line or text pivot, Hide Before Start, Bounce; removes the `et_*` helpers unless kept. |
 | `ET Time` | Animators | 2 | Frame (default input SCENE_FRAME), Start, Duration, Stagger, Order (Index/Random/Reverse/From Center), Easing menu, Loop/Ping-Pong → `et_time`. |
 | `ET Select Range` | Selectors | 2 | AE model: Start/End/Offset, Unit (Percent/Index), Basis (Character/Word/Line), Shape, Ease, Random + Seed, Mode → `et_weight`. |

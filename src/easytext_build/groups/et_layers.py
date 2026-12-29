@@ -171,14 +171,17 @@ def _slot(g: GroupBuilder, slot: int, mesh, face_group, char, word, line):
         selection = g.boolean(
             "AND", g.boolean("AND", enabled, on_target, name=f"{tag} On Target")[0], picked, name=f"{tag} Select"
         )[0]
-        mesh = g.node(
+        # Set Material appends its material as a slot even when the selection is empty; with an empty material
+        # that is an empty slot. So a layer that is off is skipped as a whole (Switch on the single-value `enabled`).
+        painted = g.node(
             "GeometryNodeSetMaterial",
             f"Set Layer {slot}",
             inputs={"Geometry": mesh, "Selection": selection, "Material": gi[n("Material")]},
         )[0]
-        mesh = g.store(
-            mesh, "et_layer", slot, domain="FACE", data_type="INT", selection=selection, name=f"Store Layer {slot}"
+        painted = g.store(
+            painted, "et_layer", slot, domain="FACE", data_type="INT", selection=selection, name=f"Store Layer {slot}"
         )[0]
+        mesh = g.switch("GEOMETRY", enabled, mesh, painted, name=f"{tag} Applied")[0]
     return mesh
 
 
