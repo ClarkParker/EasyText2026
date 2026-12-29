@@ -8,6 +8,13 @@ PC leads and is the only one that writes the main branch; work for other session
 
 ## Now
 
+- [x] **3.0.7 built on the owner's PC**: after the Sign preset the plate stayed with Reveal, Typewriter and
+      Bounce; every preset but Sign switches it off now (`CHANGELOG.md`, `docs/07-handover.md` §1). Checked in
+      5.2.0 and 5.3.1, `addon_check` holds the case in CI. On the main branch; not released: the tag `v3.0.7`
+      waits for the owner's word.
+- [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers), 3
+      (empty material slot, euro sign, plate shading), 4 (research: update check at Blender start). The lead
+      checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
@@ -137,7 +144,10 @@ written down, so another session carried it as open. From now on this table is t
 | Who leads: the local session on the PC, the cloud sessions do not write the main branch (local chat, 12-29: asked and confirmed) | CLAUDE.md "Where every session starts", docs/07 §4 and §6 | rule since 2026-12-29 |
 | What another session is to take over is written into the repository, through a channel (local chat, 12-29) | `docs/10-channel.md`, CLAUDE.md | rule; order 1 (handover) answered and closed 2026-12-29; orders 2 to 4 open |
 | Work for the cloud sessions while the local session fixes defects (local chat, 12-29) | `docs/10-channel.md`, orders 2 to 4: update carries keyframes over, three node-group defects, research for the update check at start | orders written; open until a session takes them |
-| Defect: after the Sign preset the plate is not always removed when another preset is chosen (local chat, 12-29) | `extension/easy_text/ops.py` (PRESETS), `src/easytext_build/addon_check.py` | reproduced with 3.0.6 in 5.2.0 and 5.3.1: Headline removes it, Reveal, Typewriter and Bounce leave it; fix in 3.0.7 |
+| Reported by the cloud session, not heard in the local chat (branch `claude/cloud-rules`, 4316e90, 12-29): the owner said in the cloud chat "ihr seid gleichberechtigt"; that session proposes rules in which it merges into the main branch again and rule changes and releases need the other session's OK | `docs/10-channel.md` "Messages to the lead" | open: contradicts the lead rule the owner confirmed in the local chat; the owner decides, asked 12-29 |
+| Animation engine next, built by the cloud session (cloud chat, 12-29, as that session reports) | `docs/10-channel.md` order 5, branch `claude/cloud-anim-engine` | taken by the cloud session |
+| The lead keeps giving the cloud sessions orders; their orchestrator asks the lead the same way when it needs help (local chat, 12-29) | `docs/10-channel.md` "How it works" | rule |
+| Defect: after the Sign preset the plate is not always removed when another preset is chosen (local chat, 12-29) | `extension/easy_text/ops.py` (PRESETS), `src/easytext_build/addon_check.py`, CHANGELOG 3.0.7 | fixed in 3.0.7: reproduced with 3.0.6 (Headline removed it, Reveal, Typewriter and Bounce left it), now every preset but Sign switches the plate off; installed in the owner's Blender |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
 

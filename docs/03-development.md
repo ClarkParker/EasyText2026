@@ -25,6 +25,7 @@ python -m easytext_build.build
 python -m easytext_build.smoke
 python -m easytext_build.verify
 python -m easytext_build.update_check
+python -m easytext_build.addon_check
 pytest
 ruff check .
 ```
@@ -36,14 +37,19 @@ caps inside 0..1, no U jump inside the band. It replaces an earlier scratch scri
 The smoke test loads the built file, checks that no node was loaded as `NodeUndefined`,
 attaches the test group as a modifier to an object and evaluates it.
 
+`addon_check` holds the add-on's operators outside the update path. So far the presets: on both kinds of text
+Sign gives the plate, and Sign followed by any other preset leaves none (the Plate input is off and the
+evaluated mesh has no face with the plate's material; the `et_*` helper attributes are not on the finished
+mesh unless "Keep Helper Attributes" is on). It calls `ops.apply_preset`, the function behind the operator.
+
 `update_check` runs the add-on's update path (`extension/easy_text/update.py`) on files with old node groups:
 a text with its values on the modifier (one bundled material renamed), one on the control panel (the user wrote
 into a note), a node tree of the user with an Easy Text name that contains an Easy Text group, the cases that
 must stop (keyframes, NLA strips, unassigned actions, drivers that read an input, a newer group, an unreadable
 asset file) and a new text before and after the update. By default the fresh build without its version stamp
 plays the old version; there the socket identifiers are the same, so real old versions are named in
-`EASYTEXT_OLD_ASSETS` (asset files, separated like `PATH`). CI takes them from the tags `v3.0.4` and `v3.0.5`
-(`git show v3.0.4:assets/easytext_v3.blend`). When the update code changes, also run a mutation test: break
+`EASYTEXT_OLD_ASSETS` (asset files, separated like `PATH`). CI takes them from the tags `v3.0.4`, `v3.0.5` and
+`v3.0.6` (`git show v3.0.4:assets/easytext_v3.blend`). When the update code changes, also run a mutation test: break
 one rule of the updater at a time and see the check fail (`dist/test-3.0.6/scripts/mutation.py` on the PC).
 
 ### Releases

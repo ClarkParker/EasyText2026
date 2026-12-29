@@ -44,7 +44,9 @@ wrong place.
 2. **Create Text**. Expected: an upright text at the cursor, the panel fills with Text, Typography, Shape,
    Material, UV, Plate, Animate, Outline, Output. Menus are dropdowns, materials and fonts are pickers.
 3. **System Font** → search popup lists your installed fonts; pick one. **Load Font File** for a file.
-4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce. Play after Reveal and Typewriter.
+4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce. Play after Reveal and Typewriter. Expected: only
+   Sign has the plate; choose any other preset after Sign and the plate is gone. Reveal, Typewriter and Bounce
+   keep the depth and the bevel the letters have.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,

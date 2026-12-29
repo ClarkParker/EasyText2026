@@ -10,6 +10,9 @@ from bpy_extras.io_utils import ImportHelper
 
 from . import assets, fonts, rigs, update
 
+# A preset sets the inputs it names and leaves the others. The plate belongs to Sign: every other preset
+# switches it off, so it never stays behind when another preset follows Sign. Reveal, Typewriter and Bounce
+# animate the letters as they are: they leave size, depth and bevel alone.
 PRESETS = {
     # identifier: (label, description, {input name: value})
     "HEADLINE": (
@@ -38,6 +41,7 @@ PRESETS = {
         "Reveal",
         "Letters rise and turn into place one after the other",
         {
+            "Plate": False,
             "Animate": True,
             "Direction": "In",
             "Order": "Left to Right",
@@ -58,6 +62,7 @@ PRESETS = {
         "Typewriter",
         "Letters appear one by one without moving",
         {
+            "Plate": False,
             "Animate": True,
             "Direction": "In",
             "Order": "Left to Right",
@@ -76,6 +81,7 @@ PRESETS = {
         "Bounce",
         "A continuous wobble per letter",
         {
+            "Plate": False,
             "Animate": True,
             "Offset": (0.0, 0.0, 0.0),
             "Rotation": (0.0, 0.0, 0.0),
@@ -88,6 +94,15 @@ PRESETS = {
         },
     ),
 }
+
+
+def apply_preset(mod: bpy.types.NodesModifier, key: str) -> None:
+    """Set the inputs the preset names on the text; an input this tree does not have is skipped."""
+    for name, value in PRESETS[key][2].items():
+        try:
+            rigs.set_modifier_input(mod, name, value)
+        except KeyError:
+            pass
 
 
 def _active_text(context) -> tuple[bpy.types.Object | None, bpy.types.NodesModifier | None]:
@@ -200,11 +215,7 @@ class EASYTEXT_OT_preset(bpy.types.Operator):
         _ob, mod = _active_text(context)
         if mod is None:
             return {"CANCELLED"}
-        for name, value in PRESETS[self.preset][2].items():
-            try:
-                rigs.set_modifier_input(mod, name, value)
-            except KeyError:
-                pass  # an input this tree does not have
+        apply_preset(mod, self.preset)
         return {"FINISHED"}
 
 

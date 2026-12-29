@@ -47,6 +47,12 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.7 (2026-12-29): a fix for the presets, found by the owner in 3.0.6. After Sign only Headline removed
+the plate; Reveal, Typewriter and Bounce did not name the Plate input and left it on (reproduced with the
+released 3.0.6 in 5.2.0 and 5.3.1, on both kinds of text and on a copy of the owner's file). Every preset but
+Sign now switches the plate off (`PRESETS` in `extension/easy_text/ops.py`); the three animation presets
+still leave size, depth and bevel alone. `python -m easytext_build.addon_check` holds the case and is a CI step.
+
 State 3.0.6 (2026-12-29): the update path for files made with an older version, built on the owner's PC on
 the owner's word (branch `claude/local-update-button-3.0.6`). A file keeps the node groups it was made with,
 because the add-on reuses groups of the same name. `extension/easy_text/update.py` replaces the Easy Text groups

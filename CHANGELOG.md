@@ -3,6 +3,20 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.7 - 2026-12-29
+
+A fix for the presets. Built with Blender 5.2.0 LTS, checked in 5.2.0 and 5.3.1.
+
+Fixed
+
+- Presets: the plate of the Sign preset stayed when Reveal, Typewriter or Bounce was chosen after it; only
+  Headline removed it. The plate belongs to Sign now: every other preset switches it off. Reveal, Typewriter
+  and Bounce still animate the letters as they are and leave size, depth and bevel alone.
+
+Known limits
+
+- As in 3.0.6.
+
 ## 3.0.6 - 2026-12-29
 
 A file made with an older version can be brought to the installed one. Built with Blender 5.2.0 LTS, checked in
