@@ -24,6 +24,9 @@ State 3.0.5 (2026-12-29): the released line and main (`.ET Profile`, `.ET Layers
 built with 5.2.0, checked in 5.2.0 and 5.3.1 with the same results; protocols and test scripts stay on the PC
 in `dist/test-3.0.5/`. Tag `v3.0.5`, released by CI from the tag on the owner's go-ahead; the published zip
 was checked in 5.2.0 and 5.3.1 and is installed in the owner's Blender 5.3.1.
+Cloud re-check of main at `a6506a3` (2026-12-29, Linux container, bpy 5.2.0 wheel): ruff format and check,
+pytest, build, smoke and verify all pass; a rebuild leaves the snapshots unchanged and only the `.blend` bytes
+differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwards.
 
 - `.ET Bevel`: main's two passes (front loop, back loop with the mirrored profile) and profile inputs; each
   edge end takes the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a

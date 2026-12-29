@@ -17,9 +17,10 @@ overall); the owner does no git by hand; backups before touching anything on the
       from the GitHub zip (its key stays on the PC, never in the repository or the zip); dialogs and GUI helpers
       after the functions (research report on the PC under `dist/research/reports/`); a control interface
       closer to v2.1, last of all.
-- [ ] **Local live check on ClarkParker-PC** (Blender 5.3, official Blender Lab MCP add-on): card
-      "Easy Text: local check on ClarkParker-PC (current rules)" is running; result expected as branch
-      `claude/local-check-pc`. Cloud session then merges, rebuilds, verifies, rates. Earlier local session left
+- [x] **Local work on ClarkParker-PC arrived** as `claude/local-release-3.0.4`, `claude/local-merge-3.0.5` and
+      main `a6506a3` (3.0.1 to 3.0.5, pushed from the PC with the owner's go-ahead); the cloud session re-checked
+      main (lint, tests, build, smoke, verify: all pass) and fast-forwarded the docs commit `4c4ef41`. The
+      card "local check (current rules)" is superseded by this work. Earlier local session left
       `O:/PlugIn-DEV/EasyText_v2.1_backup` and `dist/easytext_v3_demo_test.blend` (list, do not delete).
 - [ ] **Owner's test round** per `docs/06-test-guide.md` (demo file, mesh quality and UVs, add-on). Collect findings.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
