@@ -115,9 +115,29 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   the gap. The rim loop gets points a cell apart (Subdivide Curve), and rim points are not raised.
 - A rim bevel wider than three quarters of the corner radius folds in the corners; a radius at its maximum
   leaves a 0.002 edge between two arcs (Fillet Curve, Limit Radius), which is welded before the bevel.
-- Smooth shading (open, found 3.0.4): with Relief off the top is one n-gon, and the tilted normals of the rim
-  bevel shade across the whole top under glossy light. With Relief on the same shows only in the band, uneven
-  in the corners. A support loop just inside the rim would confine it in both cases.
+- Smooth shading (found 3.0.4, fixed with order 3): with Relief off the top is one n-gon, and the tilted normals
+  of the rim bevel shaded across the whole top under glossy light (corner normals tilted by up to 7.93 degrees,
+  measured in verify on 3.0.7). Fix: the faces at or above the top plane (position z > -Gap - 1e-5: top, band,
+  relief) are one face set, everything below (rim bevel, sides, bottom) the other; Mesh Face Set Boundaries gives
+  the rim edge and Set Shade Smooth (domain Edge, false) after Smooth Plate makes it sharp. The relief rises above
+  the plane and stays smooth, and the rim points are never raised, so the sharp edge is level. `verify.check_plate`
+  holds it: corner normals of the flat top within 1 degree of the face normal, one normal per shared vertex of
+  the rim bevel.
+- Material slots (order 3, unit 1; source at tag v5.2.0):
+  - `nodes/geometry/nodes/node_geo_set_material.cc`, `assign_material_to_id_geometry`: with a partial selection
+    on a geometry without slots it first adds an empty slot (`BKE_id_material_eval_ensure_default_slot`), then
+    looks the material up among the slots and appends it when it is not there. It never replaces an empty slot,
+    not even with all faces selected; with an empty material and an empty selection it still appends an empty
+    slot (the slot 3 of every text in 3.0.7, from the disabled layers of `.ET Layers`).
+  - Every mesh primitive (`node_geo_mesh_primitive_grid.cc` line 54, cube, cylinder, cone, circle, line, both
+    spheres), Grid to Mesh, Volume to Mesh and Convex Hull call `BKE_id_material_eval_ensure_default_slot`: their
+    mesh comes with one empty slot. Fill Curve and Curve to Mesh give a mesh without slots (measured, bpy 5.2.0).
+  - `geometry/intern/realize_instances.cc` ~line 1550: a joined mesh with `totcol == 0` gets an empty slot "for
+    the default material"; the slots of the joined meshes are merged in order and an empty one stays.
+  - So in the groups: the plate material is set on every part before any Join Geometry (cap, relief grid, band);
+    the relief grid is a line swept along a line with Curve to Mesh instead of the Mesh Grid primitive (same quads,
+    same counts); a disabled layer's Set Material is switched out of the chain. `verify.check_materials` holds it
+    for every case: no empty slot, every face's material index points at a material.
 
 ### Layers (found while prototyping .ET Layers, branch claude/proto-layers)
 
@@ -136,6 +156,9 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
 - Eight Set Material + Store Named Attribute stages cost nothing measurable on a text mesh (3.5k faces: 33 ms with
   all eight layers on vs 30 ms off, headless 5.2.0). The interface is the cost: ET Text Mesh grows to 178 inputs in
   27 panels, all still visible in the modifier (hiding comes with the layer UI, L2).
+- A disabled slot must not run its Set Material: with an empty material and an empty selection the node still
+  appends an empty material slot (see Plate, "Material slots"). Since order 3 the Set Material + store of a slot
+  sit behind a Switch on the slot's checkbox.
 
 ### Rigs (found while building ET Light Rig and the camera orbit)
 

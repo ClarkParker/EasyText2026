@@ -48,6 +48,15 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.9 (2026-12-29): three defects in the node groups, channel order 3, fixed by the cloud session on
+`claude/cloud-defects-nodes` and merged by the local session after its own rebuild. No text carries an empty
+material slot any more (`.ET Layers` skips a layer that is off; `.ET Plate` sets the material on every part
+before a join and builds the relief grid with Curve to Mesh), and the flat top of the plate has a sharp rim
+edge, so glossy light shades it evenly. `verify` holds both and reports the euro sign with Even-Odd as open:
+the default fill rule is the owner's decision (`docs/08-concept-upgrades.md` §4, no. 10). The pictures of the
+plate under a glossy matcap, before and after, are the local session's part of the order
+(`dist/test-3.0.9/pictures`, not in the repository).
+
 State 3.0.8 (2026-12-29): the animation engine, built by the cloud session on `claude/cloud-anim-engine`
 (channel order 5: `.ET Animation` with stagger modes, more orders, 16 easing families with a direction, In and
 Out, selector, falloff; presets Drop, Pop, In and Out) and merged by the local session after its own rebuild

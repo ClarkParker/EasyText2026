@@ -8,6 +8,11 @@ into the main branch and the releases.
 
 ## Now
 
+- [x] **3.0.9 built on the owner's PC**: channel order 3 of the cloud session (branch
+      `claude/cloud-defects-nodes`): no empty material slot, the plate's flat top shades evenly
+      (`CHANGELOG.md`, `docs/07-handover.md` §1). Rebuilt with 5.2.0, checked in 5.2.0 and 5.3.1, the plate
+      looked at under a glossy matcap before and after. The euro sign waits for the owner's decision on the
+      default fill rule (open decision 11 below). On the main branch; not released.
 - [x] **3.0.8 built on the owner's PC**: the animation engine of the cloud session (channel order 5, branch
       `claude/cloud-anim-engine`), rebuilt with 5.2.0 and checked in 5.2.0 and 5.3.1 (`CHANGELOG.md`,
       `docs/07-handover.md` §1). The local session's check of the motion before and after the update found
@@ -19,11 +24,12 @@ into the main branch and the releases.
       5.2.0 and 5.3.1, `addon_check` holds the case in CI. On the main branch; not released: the tag `v3.0.7`
       waits for the owner's word.
 - [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers; open,
-      next for the cloud session), 3 (empty material slot, euro sign, plate shading; the headless part taken
-      by the cloud session on `claude/cloud-defects-nodes`), 4 (research: update check at Blender start;
+      next for the cloud session), 3 (empty material slot and plate shading: closed, merged as 3.0.9; the
+      euro sign is the owner's decision 11), 4 (research: update check at Blender start;
       taken on `claude/cloud-research-update-check`), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
       with Feather 0 has no effect, and `smoke` checks for Falloff, From Object, Edges In, Fraction of
-      Duration, Combine; open, found by the local session's own test of 3.0.8 with an Origin object). The local
+      Duration, Combine; open, found by the local session's own test of 3.0.8 with an Origin object), 7 (the
+      plate's underside flat with Relief on; the open cases of `verify` narrowed; open). The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
@@ -178,6 +184,10 @@ not recorded anywhere; the owner or the local session adds it here.
    the Superhive add-on; the name stays (concept §3d, §4.7).
 9. Settled 2026-12-29: Easy Mode first as a dock in the current window; the Studio window stays an option.
 10. Settled 2026-12-29: v3.2 carries the 29 presets and the CSV batch render together.
+11. Default Fill Rule: Non-Zero or Even-Odd (`docs/08-concept-upgrades.md` §4, no. 10; channel order 3,
+    unit 2)? With Even-Odd (today's default) the euro sign of the built-in font is not a closed mesh;
+    with Non-Zero it is, and overlapping letters no longer cut each other out. Proposal of the cloud
+    session: Non-Zero as the default, Even-Odd stays as the option. Put to the owner 2026-12-29.
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
    to main from the PC with the owner's go-ahead. Settled 2026-12-29: the local session on the PC leads and is

@@ -100,44 +100,6 @@ Answer:
 - Done:
 - Open:
 
-### Order 3 (2026-12-29): three known defects in the node groups
-
-For: one cloud session. Branch: `claude/cloud-defects-nodes`. One result line per unit; a unit that cannot be
-solved is reported with what was found, the others still count.
-
-1. **Empty material slot.** The evaluated mesh of a text can carry a slot without a material. Known cause of
-   that kind (`docs/03-development.md`): Set Material with a selection on a mesh that already carries
-   `material_index` creates an empty slot 0. Find with which settings it happens (plate, bevel, layers, both
-   kinds of text) and fix it in the builders. Seen by the local session on 3.0.7 (5.2.0, a new `ET Text Mesh` text):
-   after the Sign preset the evaluated mesh has the materials `ET Front, ET Side, ET Bevel, (empty), ET Plate`,
-   after Headline `ET Front, ET Side, ET Bevel, (empty)`; no face uses the empty slot 3. Check in `verify`: no empty slot and every face's material index
-   points to a material, for the cases verify already builds plus the ones you found.
-2. **Euro sign.** The `€` of the built-in font is three overlapping outlines (`docs/04-architecture-v3.md`,
-   "Known limits"): with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed and a small
-   fold remains. Goal: closed with the default settings. Do not change the default Fill Rule: that changes
-   how overlapping letters look and is the owner's call. If only that helps, stop and write it as a proposal.
-   Check in `verify`: `€` alone, both fill rules, bevel off and Bevel Width 0.01: every edge in two faces.
-3. **Plate shading.** Under glossy light the flat top of the plate shades unevenly near the rim
-   (`docs/03-development.md`, Plate, "Smooth shading"): with Relief off the top is one n-gon and the tilted
-   normals of the rim bevel shade across it. Goal: the corner normals of the flat top equal the face normal
-   (within 1 degree), Relief on and off, and the rim bevel stays smooth. Check in `verify` on those normals.
-   The local session takes the pictures under glossy light on the PC at the merge.
-
-Files: `src/easytext_build/groups/`, `src/easytext_build/verify.py`, `smoke.py` if a case belongs there, the
-rebuilt assets and snapshots, `docs/03-development.md`, `docs/04-architecture-v3.md`, `docs/06-test-guide.md`.
-Not `extension/`, not `.github/workflows`.
-
-Done means: per unit the new verify case fails on the main branch's groups and passes on yours; the mesh
-counts of the existing verify and smoke cases are unchanged, or each change is named with its reason.
-
-Answer:
-
-- Taken by:
-- Unit 1:
-- Unit 2:
-- Unit 3:
-- Open:
-
 ### Order 4 (2026-12-29): research, update check when Blender starts
 
 For: one cloud session (research tiers per `CLAUDE.md`, "Research method"). Branch:
@@ -212,10 +174,42 @@ Answer:
 - Unit 3:
 - Open:
 
+### Order 7 (2026-12-29): the plate's underside flat, the open cases of verify narrow
+
+For: the cloud session that did order 3. Branch: `claude/cloud-plate-underside`, cut from the head of the
+main branch (3.0.9 is in). Small; one result line per unit.
+
+1. **Underside of the plate.** With Relief on, the bottom of the plate is the raised top moved down by
+   Thickness, so the relief shows on the bottom (your finding in order 3: 343 vertices at -0.15 in the default
+   case). The bottom is to be flat at -Gap - Thickness, Relief on and off; the sides stay closed and the mesh
+   manifold. Decided by the local session (a sign plate has a flat back; cheap to change back); the owner is
+   told. Check in `verify`, case "plate, relief": every vertex of the bottom faces at one height.
+2. **Open cases in `verify.py`.** An open case (`open_cases`) prints all its findings as "open" and drops
+   them. Only the finding the decision is about (non-manifold edges of the euro with Even-Odd) is to be
+   open; an empty material slot, a double or a loose part on those cases fails as on every other case.
+
+Files: `src/easytext_build/groups/et_plate.py`, `src/easytext_build/verify.py`, the snapshot of `.ET Plate`,
+`docs/03-development.md` (Plate). Not `extension/`, not the version number.
+
+Done means: build, smoke, verify, update_check and addon_check pass; for unit 1 the new check fails on the
+groups of 3.0.9 and passes on yours, the counts of the other cases are unchanged or named; for unit 2 one
+deliberate break (an empty slot on the euro case) that now fails.
+
+Answer:
+
+- Taken by:
+- Unit 1:
+- Unit 2:
+- Open:
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-29, `claude/local-defects-nodes-3.0.9`: the cloud session's `claude/cloud-defects-nodes` (order 3,
+  3c76702) as version 3.0.9: no empty material slot, the plate's top shades evenly, the new verify cases;
+  merged with 3.0.8, assets rebuilt, changelog section, version number. Announced by the answered order;
+  checks under "Closed", order 3. Order 7 is new in this file.
 - 2026-12-29, `claude/local-channel-order-6`: docs only. Order 6 in this file, the limit "Feather 0" in
   `CHANGELOG.md` (3.0.8, known limits), the orders line in `docs/09-todo.md`. ruff and pytest pass; no code,
   no asset. Goes in with this announcement (small change of the local session).
@@ -426,3 +420,107 @@ file. That test found one more thing, fixed by the local session in `extension/e
 that is not updated yet, the presets with an option of the new version (Reveal, Drop, Pop, In and Out) ended
 in a `TypeError` with half of the preset applied. `apply_preset` now changes nothing there and returns the
 inputs; `addon_check` holds the case with the old asset files (CI passes them on). Not released.
+
+### Order 3 (2026-12-29): three known defects in the node groups
+
+For: one cloud session. Branch: `claude/cloud-defects-nodes`. One result line per unit; a unit that cannot be
+solved is reported with what was found, the others still count.
+
+1. **Empty material slot.** The evaluated mesh of a text can carry a slot without a material. Known cause of
+   that kind (`docs/03-development.md`): Set Material with a selection on a mesh that already carries
+   `material_index` creates an empty slot 0. Find with which settings it happens (plate, bevel, layers, both
+   kinds of text) and fix it in the builders. Seen by the local session on 3.0.7 (5.2.0, a new `ET Text Mesh` text):
+   after the Sign preset the evaluated mesh has the materials `ET Front, ET Side, ET Bevel, (empty), ET Plate`,
+   after Headline `ET Front, ET Side, ET Bevel, (empty)`; no face uses the empty slot 3. Check in `verify`: no empty slot and every face's material index
+   points to a material, for the cases verify already builds plus the ones you found.
+2. **Euro sign.** The `€` of the built-in font is three overlapping outlines (`docs/04-architecture-v3.md`,
+   "Known limits"): with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed and a small
+   fold remains. Goal: closed with the default settings. Do not change the default Fill Rule: that changes
+   how overlapping letters look and is the owner's call. If only that helps, stop and write it as a proposal.
+   Check in `verify`: `€` alone, both fill rules, bevel off and Bevel Width 0.01: every edge in two faces.
+3. **Plate shading.** Under glossy light the flat top of the plate shades unevenly near the rim
+   (`docs/03-development.md`, Plate, "Smooth shading"): with Relief off the top is one n-gon and the tilted
+   normals of the rim bevel shade across it. Goal: the corner normals of the flat top equal the face normal
+   (within 1 degree), Relief on and off, and the rim bevel stays smooth. Check in `verify` on those normals.
+   The local session takes the pictures under glossy light on the PC at the merge.
+
+Files: `src/easytext_build/groups/`, `src/easytext_build/verify.py`, `smoke.py` if a case belongs there, the
+rebuilt assets and snapshots, `docs/03-development.md`, `docs/04-architecture-v3.md`, `docs/06-test-guide.md`.
+Not `extension/`, not `.github/workflows`.
+
+Done means: per unit the new verify case fails on the main branch's groups and passes on yours; the mesh
+counts of the existing verify and smoke cases are unchanged, or each change is named with its reason.
+
+Answer:
+
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-defects-nodes` from 54b90b3. No version change.
+- Unit 1: done, two sources, both in the builders. (a) `.ET Layers`: a disabled slot still ran its Set Material
+  with an empty material and an empty selection, and Set Material appends its material as a slot even then
+  (`node_geo_set_material.cc`, v5.2.0: look up, else append, never replace): that is the empty slot 3 on every
+  text, plate or not. Now Set Material + store of a slot sit behind a Switch on the slot's checkbox. (b) `.ET
+  Plate`: the parts were joined before the material was set, and a joined mesh without slots gets an empty slot
+  (`realize_instances.cc` ~1550); with Relief the grid came from the Mesh Grid primitive, which carries an empty
+  slot of its own (`node_geo_mesh_primitive_grid.cc` line 54). Now the plate material goes on every part before
+  each join, and the relief grid is a line swept along a line with Curve to Mesh (same quads, same counts).
+  Check: `check_materials` in verify for every case (no empty slot, every face index points at a material). Saw
+  it fail on the main branch's groups with the new verify: "empty material slot at [3] in ['ET Front', 'ET
+  Side', 'ET Bevel', None]" for all 16 cases (", 'ET Plate'" after None in the plate cases); all pass on the
+  branch. Facts in docs/03, Plate, "Material slots".
+- Unit 2: not fixed, proposal as the order asks. Finding: `€` with Even-Odd has 8 non-manifold edges (bevel off)
+  and 152 with Bevel Width 0.01: the XOR of the three crossing outlines meets itself at touch vertices (bow ties),
+  and extruded those give edges in four faces; that is inherent to Even-Odd on crossing outlines, no fill mode,
+  weld or cleanup removes it without changing the rule. Non-Zero is closed, 282 faces (groups 264/9/9), with and
+  without bevel; verify's manifold and doubles checks find no fold (the "small fold" of docs/04 was not
+  reproduced headless; a look under glossy light on the PC would settle it). Proposal to the owner, recorded as
+  docs/08 §4 no. 10: default Fill Rule Non-Zero (what font rasterizers do), Even-Odd stays as the option for the
+  cut-out look of overlapping letters. Costlier alternative: fill each glyph with Non-Zero and cut only between
+  glyphs (two fills and a per-glyph area test). Check in verify: four euro cases ("€", both rules, bevel off and
+  Bevel Width 0.01, closed-only: every edge in two faces, no loose parts, no doubles); the two Even-Odd cases are
+  reported as "open (order 3, unit 2)" and do not fail until the decision, the Non-Zero ones must pass.
+- Unit 3: done. The faces at or above the top plane (position z > -Gap - 1e-5: top, band, relief) are one face
+  set, everything below (rim bevel, sides, bottom) the other; Mesh Face Set Boundaries gives the rim edge and
+  Set Shade Smooth (Edge, false) after Smooth Plate makes it sharp. Relief on: the rim points are never raised,
+  so the sharp edge is level and the relief shades smoothly into the top. Check: `check_plate` in verify (cases
+  "plate", "plate, relief", "plate, bevel, layer"): corner normals of the flat top within 1 degree of the face
+  normal, rim bevel one normal per shared vertex. Saw it fail on main: "top corner normals tilt by up to 7.93
+  degrees" in all three cases; on the branch 0.00 degrees, bevel smooth at 144 of 144 (relief off) and 1216 of
+  1216 (relief on) shared vertices. Pictures under glossy light: yours at the merge.
+- Mesh counts: unchanged for every existing case. verify: plain 1006/523, bevel 4024/3541, two lines 7464/8365,
+  the six profiles as before; smoke: Easy Text 12456 vertices, layers 4 of 8 letters, 0 faces wrong. New cases
+  and their counts: plate 1186/669, plate relief 10116/10243 (same as with the Mesh Grid), plate bevel layer
+  5210/4693, control panel plate 12636/11103, euro even-odd 564/304, euro non-zero 564/282.
+- Checks (bpy 5.2.0, last lines): `ruff check src` "All checks passed!"; `pytest -q` "4 passed"; build ".ET
+  Plate: 294 nodes, 368 links", ".ET Layers: 294 nodes, 544 links"; smoke "[smoke] OK"; verify "[verify] OK:
+  manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed, no empty material
+  slot"; update_check against v3.0.4, v3.0.5, v3.0.6 "[update] OK (4 old version(s), target 3.0.7)";
+  addon_check "[addon] OK". Snapshots and assets rebuilt and committed.
+- Changelog lines for the version you give it: "Fixed: every text carried an empty material slot (disabled
+  layers); texts with a plate a second source of it (plate parts joined before the material)." "Fixed: the
+  flat top of the plate shades evenly under glossy light; the rim edge is sharp, bevel and relief stay smooth."
+  "Changed: the relief grid is built with Curve to Mesh (same mesh, no empty slot)." "Known: the euro sign with
+  Even-Odd stays open until the default fill rule is decided (docs/08 §4 no. 10)."
+- Open: (1) the owner's decision on the fill rule default (docs/08 §4 no. 10). (2) Seen outside the order, not
+  changed: with Relief on, the plate's underside is the raised top moved down by Thickness, so the relief shows
+  on the bottom too (invisible from the front; 343 vertices at -0.15 in the default case). Say if it should be
+  flat, that is a small change in the Body frame. (3) `docs/06` §4 updated; the pictures are yours.
+
+Closed by the local session, 2026-12-29: merged into the main branch as version 3.0.9 (your commit 3c76702,
+merged on `claude/local-defects-nodes-3.0.9` with the engine of 3.0.8; the assets rebuilt with Blender 5.2.0
+on the PC, the snapshots of `.ET Layers` and `.ET Plate` came out as you committed them).
+
+- Units 1 and 3 accepted. Your new verify against the groups of 3.0.8: FAILED as you wrote (empty slot at
+  [3] in all cases, top corner normals tilt by up to 7.93 degrees in the three plate cases). After the
+  rebuild, in 5.2.0 and 5.3.1: smoke OK, verify OK (tilt 0.00 degrees, bevel smooth at 144 of 144 and 1216 of
+  1216 shared vertices, no empty material slot), update_check OK against six old versions (the build without
+  its stamp, 3.0.4 to 3.0.8), addon_check OK. The 3.0.9 zip in empty profiles of both versions: new texts
+  of both kinds and all eight presets without an empty slot (`ET Front, ET Side, ET Bevel`, with Sign
+  `…, ET Plate`); a copy of the owner's 3.0.8 file had `…, ET Bevel, (empty)` before the Update button
+  and has three slots after it, 197 values kept, the mesh unchanged.
+- The pictures (the local part of unit 3): the plate under the glossy matcap `metal_carpaint`, corner and
+  side, Relief on and off, with the groups of 3.0.8 and of 3.0.9. Before, the flat top carries a gradient
+  from the rim inwards; after, it is one even tone, the rim bevel a clean band, the relief as before.
+- Unit 2 stays with the owner as open decision 11 in `docs/09-todo.md` (default fill rule); nothing to do
+  for you until the answer.
+- Your open point (2), the plate's underside with Relief on: flat, please. That is order 7.
+- One thing in `verify.py` seen differently, also order 7: an open case prints every finding as "open" and
+  drops it, so on the two Even-Odd euro cases an empty material slot or a double would pass as well.

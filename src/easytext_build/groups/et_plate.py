@@ -159,7 +159,10 @@ def build():
         # The rim bevel needs room: a vertex of the top closer to the rim than the bevel is wide folds it. So
         # the relief is an even grid that stops short of the rim, and a band of triangles without inner
         # vertices closes the gap. The band's two sides are the rim and the grid's border, point for point.
-        gi = g.inputs("Edge Bevel", "Thickness", "Relief Detail", label="Relief Top")
+        gi = g.inputs("Edge Bevel", "Thickness", "Relief Detail", "Plate Material", label="Relief Top")
+        # The material goes on each part before any Join Geometry: a joined mesh without material slots gets an
+        # empty slot (realize_instances.cc, v5.2.0), and Set Material then appends its material behind it.
+        mat = g.fallback("MATERIAL", gi["Plate Material"], materials.ensure("ET Plate"), name="Plate Material")
         rim_width = g.math(
             "MINIMUM", gi["Edge Bevel"], g.math("MULTIPLY", gi["Thickness"], 0.45, name="Max Rim")[0], name="Rim"
         )[0]
@@ -202,16 +205,34 @@ def build():
                 "ADD", g.math("MINIMUM", count, 1500.0, name=f"Cells {name} Capped")[0], 1.0, name=f"Vertices {name}"
             )[0]
 
-        grid = g.node(
-            "GeometryNodeMeshGrid",
-            "Relief Grid",
+        # Not the Mesh Grid primitive: every mesh primitive comes with an empty material slot
+        # (node_geo_mesh_primitive_grid.cc, v5.2.0), which Set Material keeps and the plate would carry into the
+        # object's slot list. A line swept along a line by Curve to Mesh is the same grid of quads without a slot.
+        half_w = g.math("MULTIPLY", inner_w, 0.5, name="Half Inner Width")[0]
+        half_h = g.math("MULTIPLY", inner_h, 0.5, name="Half Inner Height")[0]
+        spine = g.node(
+            "GeometryNodeCurvePrimitiveLine",
+            "Grid Spine",
             inputs={
-                "Size X": inner_w,
-                "Size Y": inner_h,
-                "Vertices X": vertices(inner_w, "X"),
-                "Vertices Y": vertices(inner_h, "Y"),
+                "Start": g.combine_xyz(0.0, g.math("MULTIPLY", half_h, -1.0, name="-Half Inner Height")[0], 0.0)[0],
+                "End": g.combine_xyz(0.0, half_h, 0.0, name="Spine End")[0],
             },
-        )["Mesh"]
+        )["Curve"]
+        spine = g.node(
+            "GeometryNodeResampleCurve", "Grid Rows", inputs={"Curve": spine, "Count": vertices(inner_h, "Y")}
+        )["Curve"]
+        rung = g.node(
+            "GeometryNodeCurvePrimitiveLine",
+            "Grid Rung",
+            inputs={
+                "Start": g.combine_xyz(g.math("MULTIPLY", half_w, -1.0, name="-Half Inner Width")[0], 0.0, 0.0)[0],
+                "End": g.combine_xyz(half_w, 0.0, 0.0, name="Rung End")[0],
+            },
+        )["Curve"]
+        rung = g.node(
+            "GeometryNodeResampleCurve", "Grid Columns", inputs={"Curve": rung, "Count": vertices(inner_w, "X")}
+        )["Curve"]
+        grid = g.node("GeometryNodeCurveToMesh", "Relief Grid", inputs={"Curve": spine, "Profile Curve": rung})["Mesh"]
         # Rounded corners cut into the grid's rectangle: drop every cell with a corner nearer to the rim than
         # the band is wide. What stays has a stepped border; the band takes that up.
         # Signed distance to the rounded rectangle, below zero inside it (the grid's corners lie outside a
@@ -292,6 +313,10 @@ def build():
                 "Fill Rule": "Even-Odd",
             },
         )["Mesh"]
+        grid = g.node("GeometryNodeSetMaterial", "Grid Material", inputs={"Geometry": grid, "Material": mat})[0]
+        band_mesh = g.node("GeometryNodeSetMaterial", "Band Material", inputs={"Geometry": band_mesh, "Material": mat})[
+            0
+        ]
         fine = g.node("GeometryNodeJoinGeometry", "Grid + Band", inputs={"Geometry": [grid, band_mesh]})[0]
         fine = g.node("GeometryNodeMergeByDistance", "Weld Band", inputs={"Geometry": fine, "Distance": 0.00001})[0]
         fine = g.node("GeometryNodeFlipFaces", "Relief Face +Z", inputs={"Mesh": fine, "Selection": faces_down})[0]
@@ -340,6 +365,9 @@ def build():
     # ------------------------------------------------------------------ body: bottom copy, sides, groups
     with g.frame("Body"):
         gi = g.inputs("Thickness", label="Body")
+        # The plain cap gets the material here, before the join with the extruded sides (same reason as above);
+        # the relief parts already carry it, so this finds their slot instead of adding one.
+        top = g.node("GeometryNodeSetMaterial", "Set Plate Material", inputs={"Geometry": top, "Material": mat})[0]
         top = g.store(top, "plate_part", 1, domain="FACE", data_type="INT", name="Top Faces")[0]
         bottom = g.node("GeometryNodeFlipFaces", "Flip Bottom", inputs={"Mesh": top})[0]
         bottom = g.store(bottom, "plate_part", 0, domain="FACE", data_type="INT", name="Bottom Faces")[0]
@@ -389,8 +417,7 @@ def build():
         )[0]
 
     # ------------------------------------------------------------------ UVs and material
-    with g.frame("UV + Material"):
-        gi = g.inputs("Plate Material", label="Material")
+    with g.frame("UV + Shading"):
         pos = g.separate_xyz(g.node("GeometryNodeInputPosition", "Position")[0], name="Position XYZ")
         left = g.math("SUBTRACT", cx, g.math("MULTIPLY", width, 0.5, name="Half Width")[0], name="Left")[0]
         low = g.math("SUBTRACT", cy, g.math("MULTIPLY", height, 0.5, name="Half Height")[0], name="Bottom")[0]
@@ -404,13 +431,27 @@ def build():
             data_type="FLOAT2",
             name="Store UVMap",
         )[0]
-        mat = g.fallback("MATERIAL", gi["Plate Material"], materials.ensure("ET Plate"), name="Plate Material")
-        body = g.node("GeometryNodeSetMaterial", "Set Plate Material", inputs={"Geometry": body, "Material": mat})[0]
         body = g.node(
             "GeometryNodeSetShadeSmooth",
             "Smooth Plate",
             inputs={"Geometry": body, "Shade Smooth": True},
             props={"domain": "FACE"},
+        )[0]
+        # unit 3: the flat top meets the rim bevel at a sharp edge, so that the top's corner normals are its face
+        # normal and the bevel's tilt does not shade across it. Faces at or above the top plane (top, band, relief)
+        # are one face set, everything below (bevel, sides, bottom) the other; the set boundary is the rim edge.
+        above = g.compare(
+            "GREATER_THAN", pos["Z"], g.math("SUBTRACT", top_z, 0.00001, name="Top Z - ε")[0], name="Above Top?"
+        )[0]
+        top_set = g.switch("INT", above, 0, 1, name="Top Set")[0]
+        rim_edge = g.node("GeometryNodeMeshFaceSetBoundaries", "Top Boundary", inputs={"Face Set": top_set})[
+            "Boundary Edges"
+        ]
+        body = g.node(
+            "GeometryNodeSetShadeSmooth",
+            "Sharp Rim",
+            inputs={"Geometry": body, "Selection": rim_edge, "Shade Smooth": False},
+            props={"domain": "EDGE"},
         )[0]
 
     # ------------------------------------------------------------------ join with the text

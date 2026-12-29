@@ -350,3 +350,8 @@ Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks
    preview); the second "Studio" window stays an option for later.
 9. (from round 3) Scope of v3.2: settled 2026-12-29. The 29-preset library and the CSV batch render both go into
    v3.2, batch render as the add-on half.
+10. (from order 3, unit 2) Default Fill Rule: Non-Zero or Even-Odd? Non-Zero closes every glyph whose outlines
+    cross (the euro sign of the built-in font, the same rule font rasterizers use) and is what verify requires
+    for the euro; Even-Odd lets overlapping letters cut each other out and leaves the euro open at 8 edges.
+    Proposal: Non-Zero as the default, Even-Odd stays as the option. Costlier alternative: fill each glyph with
+    Non-Zero and cut only between glyphs (two fills and a per-glyph area test).

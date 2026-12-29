@@ -3,6 +3,34 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.9 - 2026-12-29
+
+Three defects in the node groups (channel order 3). Fixed by the cloud session, rebuilt with Blender 5.2.0
+LTS on the owner's PC and checked there in 5.2.0 and 5.3.1.
+
+Fixed
+
+- Every text carried an empty material slot: a layer that is off still added one. Texts with a plate had a
+  second source of it (the plate's parts were joined before the material was set; the relief grid's mesh
+  primitive brought one of its own).
+- The flat top of the plate shades evenly under glossy light. The rim edge is sharp; the rim bevel and the
+  relief stay smooth.
+
+Changed
+
+- The relief grid of the plate is built with Curve to Mesh: the same mesh, without an empty slot.
+- `verify` checks every case for empty material slots, the plate's top normals, and the euro sign with both
+  fill rules.
+
+Known limits
+
+- The euro sign of the built-in font is not closed with Fill Rule Even-Odd (8 edges, inherent to the rule on
+  crossing outlines); with Non-Zero it is closed. The default fill rule is an open decision of the owner
+  (`docs/08-concept-upgrades.md` §4, no. 10).
+- With Relief on, the underside of the plate carries the relief shape (channel order 7: it becomes flat).
+- Falloff with Feather 0 has no effect; use a small Feather such as 0.001 (channel order 6).
+- Otherwise as in 3.0.8.
+
 ## 3.0.8 - 2026-12-29
 
 The animation engine. Built by the cloud session (channel order 5), rebuilt with Blender 5.2.0 LTS on the

@@ -65,7 +65,7 @@ def _samples(points, segments):
     return length, samples
 
 
-def _evaluate(settings: dict):
+def _evaluate(settings: dict, tree: str = registry.MAIN):
     import bpy
 
     from . import rigs
@@ -74,7 +74,7 @@ def _evaluate(settings: dict):
     ob = bpy.data.objects.new("verify", mesh)
     bpy.context.scene.collection.objects.link(ob)
     mod = ob.modifiers.new("ET", "NODES")
-    mod.node_group = bpy.data.node_groups[registry.MAIN]
+    mod.node_group = bpy.data.node_groups[tree]
     rigs.set_modifier_input(mod, "Keep Helper Attributes", True)
     for name, value in settings.items():
         rigs.set_modifier_input(mod, name, value)
@@ -84,7 +84,9 @@ def _evaluate(settings: dict):
     return geo, geo.mesh
 
 
-def check_mesh(label: str, mesh) -> list[str]:
+def check_mesh(label: str, mesh, *, closed_only: bool = False) -> list[str]:
+    """The mesh contract; `closed_only` stops after the manifold and doubles checks (crossing outlines keep a
+    continuous UV band only per outline, which is not what these cases test)."""
     problems: list[str] = []
     verts = mesh.vertices
     if len(verts) == 0:
@@ -110,6 +112,8 @@ def check_mesh(label: str, mesh) -> list[str]:
     doubles = sum(n - 1 for n in positions.values() if n > 1)
     if doubles:
         problems.append(f"{label}: {doubles} duplicate vertices")
+    if closed_only:
+        return problems
 
     # face groups and quads
     group_attr = mesh.attributes.get("et_face_group")
@@ -151,6 +155,75 @@ def check_mesh(label: str, mesh) -> list[str]:
         problems.append(f"{label}: {band_jumps} band faces with a U jump (seam inside the band)")
     if loop_len is None:
         problems.append(f"{label}: et_loop_len missing (helper attributes not kept)")
+    return problems
+
+
+def check_materials(label: str, mesh) -> list[str]:
+    """No empty material slot, and every face points at a slot that holds a material (order 3, unit 1: a Set
+    Material with an empty material appends an empty slot even when it selects nothing)."""
+    slots = [mat.name if mat is not None else None for mat in mesh.materials]
+    problems = []
+    if None in slots:
+        problems.append(f"{label}: empty material slot at {[i for i, s in enumerate(slots) if s is None]} in {slots}")
+    used = {poly.material_index for poly in mesh.polygons}
+    dangling = sorted(i for i in used if i >= len(slots) or slots[i] is None)
+    if dangling:
+        problems.append(f"{label}: faces use the slots {dangling} without a material, slots {slots}")
+    return problems
+
+
+def check_plate(label: str, mesh, top_z: float) -> list[str]:
+    """Plate shading (order 3, unit 3): the corners of the flat top (the plane at `top_z` = -Gap) follow the face
+    normal (within 1 degree), and the rim bevel stays smooth (one normal per shared vertex). Faces next to the
+    relief are left out: the relief rises above the top plane and is meant to shade smoothly into it."""
+    import math
+
+    from mathutils import Vector
+
+    groups = [d.value for d in mesh.attributes["et_face_group"].data]
+    plate = [poly for poly in mesh.polygons if groups[poly.index] == FACE_PLATE]
+    if not plate:
+        return [f"{label}: no plate faces"]
+    verts, corners = mesh.vertices, mesh.corner_normals
+    up = Vector((0.0, 0.0, 1.0))
+    one_degree = math.radians(1.0)
+    raised = {  # every vertex of a face that rises above the top plane (the relief)
+        i for poly in plate if any(verts[j].co.z > top_z + 1e-6 for j in poly.vertices) for i in poly.vertices
+    }
+    flat = [
+        poly
+        for poly in plate
+        if poly.normal.angle(up) < one_degree
+        and all(abs(verts[i].co.z - top_z) < 1e-6 for i in poly.vertices)
+        and not raised.intersection(poly.vertices)
+    ]
+    worst = max((corners[c].vector.angle(poly.normal) for poly in flat for c in poly.loop_indices), default=0.0)
+    problems = []
+    if not flat:
+        problems.append(f"{label}: no flat top face found")
+    if worst > one_degree:
+        problems.append(f"{label}: top corner normals tilt by up to {math.degrees(worst):.2f} degrees")
+    bevel = [
+        poly
+        for poly in plate
+        if one_degree <= poly.normal.angle(up) <= math.radians(89.0)
+        and max(verts[i].co.z for i in poly.vertices) <= top_z + 1e-6
+    ]
+    by_vertex: dict[int, list] = {}
+    for poly in bevel:
+        for c in poly.loop_indices:
+            by_vertex.setdefault(mesh.loops[c].vertex_index, []).append(corners[c].vector)
+    split = sum(
+        1
+        for normals in by_vertex.values()
+        if len(normals) > 1 and max(a.angle(b) for a in normals for b in normals) > one_degree
+    )
+    if split:
+        problems.append(f"{label}: the rim bevel is split at {split} of {len(by_vertex)} shared vertices")
+    print(
+        f"[verify]   {label}: {len(flat)} flat top faces, worst corner tilt {math.degrees(worst):.2f} degrees, "
+        f"{len(bevel)} rim bevel faces smooth at {len(by_vertex) - split} of {len(by_vertex)} shared vertices"
+    )
     return problems
 
 
@@ -240,14 +313,32 @@ def main() -> int:
     }
     for profile in PROFILES:
         cases[f"{profile.lower()} profile"] = {**bevel, "Profile Type": profile}
+    # material slots: the cases of order 3, unit 1 (plate, a layer, both kinds of text)
+    layer = {"Layer 1": True, "Layer 1 Material": bpy.data.materials["ET Front"], "Layer 1 Rule": "Every Nth Letter"}
+    cases["plate"] = {"Bevel": False, "Plate": True}
+    cases["plate, relief"] = {"Bevel": False, "Plate": True, "Relief": True}
+    cases["plate, bevel, layer"] = {**bevel, "Plate": True, **layer}
+    cases["control panel, plate"] = {"Plate": True}
+    # the euro sign of the built-in font: three outlines that cross (order 3, unit 2); Even-Odd is open
+    for rule in ("Even-Odd", "Non-Zero"):
+        cases[f"euro, {rule.lower()}"] = {"Text": "€", "Fill Rule": rule, "Bevel": False}
+        cases[f"euro, {rule.lower()}, bevel"] = {"Text": "€", "Fill Rule": rule, "Bevel": True, "Bevel Width": 0.01}
+    open_cases = {"euro, even-odd", "euro, even-odd, bevel"}  # reported, not failing: decision of the owner
     problems: list[str] = []
     walls = None
     for label, settings in cases.items():
-        _geo, mesh = _evaluate(settings)
+        tree = registry.PANEL if label.startswith("control panel") else registry.MAIN
+        _geo, mesh = _evaluate(settings, tree)
         if mesh is None:
             problems.append(f"{label}: no mesh")
             continue
-        found = check_mesh(label, mesh)
+        found = check_mesh(label, mesh, closed_only=label.startswith("euro")) + check_materials(label, mesh)
+        if label.startswith("plate"):
+            found += check_plate(label, mesh, top_z=-settings.get("Gap", 0.0))
+        if label in open_cases:
+            for line in found:
+                print(f"[verify]   open (order 3, unit 2): {line}")
+            found = []
         if label == "plain":
             walls = wall_tree(mesh)
         if label.endswith(" profile") and not found and walls is not None:
@@ -267,7 +358,10 @@ def main() -> int:
     if problems:
         print("[verify] FAILED:\n  " + "\n  ".join(problems))
         return 1
-    print("[verify] OK: manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed")
+    print(
+        "[verify] OK: manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed, "
+        "no empty material slot"
+    )
     return 0
 
 
