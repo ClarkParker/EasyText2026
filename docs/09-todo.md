@@ -2,7 +2,9 @@
 
 Updated 2026-12-29. Owner's standing rules: everything in the repo, nothing lost; research before building
 ("don't reinvent the wheel", bucket method: 5 buckets × 10 good hits, compare, dedupe, repeat until 10 good hits
-overall); the owner does no git by hand; backups before touching anything on the PC.
+overall); the owner does no git by hand; backups before touching anything on the PC; the local session on the
+PC leads and is the only one that writes the main branch; work for other sessions goes through
+`docs/10-channel.md`.
 
 ## Now
 
@@ -11,7 +13,8 @@ overall); the owner does no git by hand; backups before touching anything on the
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
       fixed, each has a case in `update_check`, a second review found nothing blocking. Merged into main by the
       cloud session on 2026-12-29 (lint, 4 tests, build, smoke, verify all pass with bpy 5.2.0; snapshots
-      unchanged). Not released: the tag `v3.0.6` is the owner's call, set from the PC after the test round.
+      unchanged). Release: tag `v3.0.6`, set from the PC on the owner's word (local chat, 2026-12-29); CI
+      publishes the zip.
       Next for the update path: rewrite the F-curve paths, so keyframed inputs no longer stop it; carry the
       wiring of a user's own tree that contains Easy Text groups; update numbered copies of the groups.
 - [x] **3.0.5 released** (tag `v3.0.5`, CI release with the zip, `CHANGELOG.md`), after 3.0.4 (tag `v3.0.4`).
@@ -131,7 +134,8 @@ written down, so another session carried it as open. From now on this table is t
 | The local session tests a build itself (Blender on the PC, test copies) before it hands it over (local chat, 12-29) | docs/07 §5 | rule |
 | The local session may change layout and settings of the owner's Blender for its tests once the file is saved under the next version; the owner's layout is put back at the very end (local chat, 12-29) | snapshot on the PC: `dist/layout-snapshot-20261229/` | layout not changed so far; restore owed if it is |
 | Delegation in the local session goes through the orchestrate skill (local chat, 12-29) | - | rule for the local session |
-| Who leads: the owner wants the local session on the PC to lead again (local chat, 12-29) | CLAUDE.md "Where every session starts" (unchanged so far) | open: the owner decides what changes (who merges into main, who releases) |
+| Who leads: the local session on the PC, the cloud sessions do not write the main branch (local chat, 12-29: asked and confirmed) | CLAUDE.md "Where every session starts", docs/07 §4 and §6 | rule since 2026-12-29 |
+| What another session is to take over is written into the repository, through a channel (local chat, 12-29) | `docs/10-channel.md`, CLAUDE.md | rule; order 1 (handover of the cloud session) open |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
 
@@ -152,8 +156,8 @@ not recorded anywhere; the owner or the local session adds it here.
 10. Settled 2026-12-29: v3.2 carries the 29 presets and the CSV batch render together.
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
-   to main from the PC with the owner's go-ahead. Whether that becomes the standing rule in `CLAUDE.md` is
-   still to confirm.
+   to main from the PC with the owner's go-ahead. Settled 2026-12-29: the local session on the PC leads and is
+   the only one that writes the main branch (`CLAUDE.md`); the channel is `docs/10-channel.md`.
 
 ## Done (for the record)
 

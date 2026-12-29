@@ -42,7 +42,7 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
   limits); following a changed material needs a handler or a button, and neither is built without the owner's
   word.
 - The owner allowed this merge to go from the PC straight to `claude/lucid-babbage-9b3k4k` (go-ahead in
-  chat, 2026-12-29). The rule for local sessions in `CLAUDE.md` is unchanged.
+  chat, 2026-12-29). Since the same day that is the standing rule: the local session leads (`CLAUDE.md`).
 
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
@@ -124,8 +124,10 @@ owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner sav
 
 See `CLAUDE.md`: back up before changing or deleting anything outside the tracked files (copy to
 `<name>.backup-<YYYYMMDD-HHMM>`), never overwrite the owner's .blend files, reuse an existing working copy.
-The owner does no git by hand: pull when you start, commit as you go, push your results to your own branch
-`claude/local-<topic>` and say so in one line; the cloud session merges and re-verifies, then you pull again.
+The owner does no git by hand: fetch when you start and read the channel (`docs/10-channel.md`), commit as you
+go, push your work to your own branch `claude/local-<topic>`, bring a checked state with green CI into the main
+branch yourself and say in one line what was pushed. The local session leads; the other sessions get their
+work through the channel and push only their own branches.
 Repository in English, chat in German.
 
 ## 5. Live check on the PC (a local session does this, step by step)
@@ -163,18 +165,22 @@ Chat in German, repository in English.
    in face groups 0 and 3, UVMap on corners, cap UVs inside 0..1.
 7. **Push.** Commit what is worth keeping (report text, pictures under `docs/screenshots/local/`, small fixes;
    never the owner's .blend files, never `dist/`) and push to `claude/local-<topic>`, e.g.
-   `git push -u origin claude/local-check-pc`. Never push to or rewrite `claude/lucid-babbage-9b3k4k`. Say in one
+   `git push -u origin claude/local-check-pc`. A checked state with green CI goes into
+   `claude/lucid-babbage-9b3k4k` from there (fast-forward or merge, never a force-push or a rewrite). Say in one
    line what was pushed.
 8. **Report** in German, short, pictures inline: what works, what does not, what was found in the local folder.
    Expectations per step: `docs/06-test-guide.md`.
 
-## 6. Cloud session: merging local work
+## 6. Cloud session: work through the channel
 
 A cloud session (Linux container, `/home/user`, no `PlugIn-DEV`) cannot reach Blender or the PC's files, however
 the card is worded. It does not clone there, does not start the bridge, and does not stand in for the live check
-with guesses; it says so in one line and does its own job: `git fetch origin`, merge each `claude/local-*` branch
-into `claude/lucid-babbage-9b3k4k`, rebuild (`python -m easytext_build.build`), `smoke`, `verify`, keep the
-snapshots, push, and say what was merged. The local session then pulls again.
+with guesses; it says so in one line and does its own job: `git fetch origin`, read `docs/10-channel.md` on the
+main branch, take an order that is for it and work on its own branch `claude/cloud-<topic>`. What it can check
+with the bpy wheel it checks there (lint, tests, `python -m easytext_build.build`, `smoke`, `verify`, the
+snapshots), writes its answer into the channel on that branch and pushes the branch. It does not push to
+`claude/lucid-babbage-9b3k4k` and pushes no tag: the local session merges after its own rebuild and checks on
+the PC.
 
 ## 7. Pitfalls seen so far
 
