@@ -148,9 +148,63 @@ Answer:
 - Done:
 - Open:
 
+### Order 9 (2026-12-29): letters that touch at a corner, and what the font sweep still finds
+
+For: the cloud session. Branch: `claude/cloud-bevel-residuals`, cut from the head of the main branch once
+version 3.0.11 is there (it changes `et_outline.py`, `et_bevel.py` and `verify.py`).
+
+Background: the owner found that a wide bevel tore the letters. 3.0.11 (local session) fixes the cause, a
+bevel limit that did not see how close the rest of the outline is (docs/04, "Clearance"). `verify.cutting_pairs`
+counts pairs of faces that cut through each other; with it a sweep over texts and fonts (Depth 0.6, Segments
+8, Bevel Width 0.02 to 0.29) is clean for the panel text in the built-in font, Arial and Impact. Three things
+are left, all old:
+
+1. Letters that touch at a corner. In the built-in font the top corners of neighbouring w, v, x, y coincide.
+   Fill Curve in `.ET Solid` fills all glyphs at once and joins the two letters in that vertex; Mesh Bevel
+   builds a sliver from it, visible as a long thin face down the arm of the letter. Text "www.wxyz.vw", Bevel
+   Width 0.02, Depth 0.6, Segments 8: 574 cutting pairs, the same in 3.0.10 and 3.0.11; without the bevel
+   none. Goal: letters that only touch stay separate solids, with no change to texts whose letters do not
+   touch (counts, UV band, face groups) and no cost that shows in playback. If that needs a larger rebuild
+   (for example a fill per glyph), write the design and its cost in the answer first; the local session and
+   the owner decide.
+2. Hairline spots. Where two outlines meet in a point the limit is below the narrowest width a corner keeps
+   (`NARROWEST_AT_MOST`, 0.001, which keeps the ring vertices apart for the doubles check), and a few faces of
+   that size cross: the `k` of Times New Roman (limit 0.00006 at the join of the arms). Panel text in Times
+   New Roman: 7 / 17 / 17 / 17 pairs at 0.02 / 0.05 / 0.1 / 0.2 (380 / 1751 / 2207 / 3982 before 3.0.11).
+3. A thin cap face next to a narrowed corner folds over the bevel's inner ring: `@` of the built-in font,
+   three pairs from Bevel Width 0.04 on; `A` and `@` of Arial in a long line. The cap's inner edges join
+   outline points with different widths; where the points between them move further in than the two ends,
+   they pass that edge.
+
+Units: (a) a sweep in your container over the fonts you have there (built-in, and at least one sans and one
+serif), each character alone and two lines of text, Bevel Width 0.02, 0.05 and 0.2: a table of what cuts,
+before and after your change; (b) point 1; (c) points 2 and 3 as far as a clean fix exists, otherwise the
+cause and the smallest case in the answer. Each fix gets a case in `verify` that fails without it.
+
+Done means: `build`, `smoke`, `verify`, `update_check` and `addon_check` pass headless with bpy 5.2.0, the
+snapshots are committed, changelog lines stand in the answer. Must not touch: the add-on, the animation
+engine, the plate; no version number. The numbers above come from the PC (`dist/test-3.0.10/scripts`,
+not in the repository): the counting is `verify.cutting_pairs` on the evaluated mesh.
+
+Answer:
+
+- Taken by:
+- Done:
+- Open:
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-29, `claude/local-bevel-clearance-3.0.11`: version 3.0.11, a fix of the local session for the
+  owner's report in the local chat (a wide bevel tore the letters: Depth 0.6, Bevel Width 0.2). `bevel_limit()`
+  in `et_outline.py` holds the clearance to the rest of the outline; the floor of a limited corner is capped
+  in `et_bevel.py`; `.ET Outline Clean` has the input Bevel and works the limit out only with the bevel on;
+  `verify` counts faces that cut through each other, with three wide-bevel cases that fail on the 3.0.10
+  assets. Checks: build with 5.2.0; smoke, verify, update_check (v3.0.4 to 3.0.10), addon_check in 5.2.0
+  and 5.3.1; the zip in empty profiles; the sweep over four fonts before and after (changelog). A node-group
+  fix inside the bevel only, no interface of the main groups changes; it goes in with this announcement.
+  Order 9 is new in this file. Orders 7, 2 and 8 are answered and come next, each rebuilt here.
 
 - 2026-12-29, `claude/local-engine-checks-3.0.10`: the cloud session's `claude/cloud-engine-checks` (order 6,
   d9403fa) as version 3.0.10: Falloff with Feather 0 is a hard edge, seven new smoke checks for the engine;

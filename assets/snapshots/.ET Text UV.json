@@ -718,13 +718,13 @@
   [
    "Group Input (Band V)",
    "Socket_3",
-   "Narrowest",
+   "Profile Arc",
    "Value"
   ],
   [
    "Group Input (Band V)",
    "Socket_3",
-   "Profile Arc",
+   "Share",
    "Value"
   ],
   [
@@ -1176,6 +1176,12 @@
    "Selection",
    "Wall Normal",
    "Mesh"
+  ],
+  [
+   "Share",
+   "Value",
+   "Narrowest",
+   "Value"
   ],
   [
    "Shift Corner",
@@ -1694,7 +1700,7 @@
    "label": "2w",
    "location": [
     5433,
-    -319
+    -545
    ],
    "mute": false,
    "name": "2w",
@@ -1724,7 +1730,7 @@
    "label": "90° - Back",
    "location": [
     6367,
-    -659
+    -953
    ],
    "mute": false,
    "name": "90° - Back",
@@ -1754,7 +1760,7 @@
    "label": "Along Wall",
    "location": [
     6020,
-    -591
+    -817
    ],
    "mute": false,
    "name": "Along Wall",
@@ -1784,7 +1790,7 @@
    "label": "Arc + Side",
    "location": [
     5223,
-    -251
+    -183
    ],
    "mute": false,
    "name": "Arc + Side",
@@ -1837,7 +1843,7 @@
    "label": "Arc from Cap",
    "location": [
     6734,
-    -681
+    -319
    ],
    "mute": false,
    "name": "Arc from Cap",
@@ -1894,7 +1900,7 @@
    "label": "Back Angle",
    "location": [
     6190,
-    -659
+    -953
    ],
    "mute": false,
    "name": "Back Angle",
@@ -1924,7 +1930,7 @@
    "label": "Back Cap / w",
    "location": [
     5624,
-    -455
+    -681
    ],
    "mute": false,
    "name": "Back Cap / w",
@@ -1954,7 +1960,7 @@
    "label": "Back Ratio",
    "location": [
     5624,
-    -523
+    -749
    ],
    "mute": false,
    "name": "Back Ratio",
@@ -1988,7 +1994,7 @@
    "label": "Back or Side",
    "location": [
     7342,
-    -319
+    -542
    ],
    "mute": false,
    "name": "Back or Side",
@@ -2017,7 +2023,7 @@
    "label": "Back ≤ 1",
    "location": [
     6020,
-    -659
+    -953
    ],
    "mute": false,
    "name": "Back ≤ 1",
@@ -2047,7 +2053,7 @@
    "label": "Back ≥ 0",
    "location": [
     5829,
-    -523
+    -749
    ],
    "mute": false,
    "name": "Back ≥ 0",
@@ -2278,7 +2284,7 @@
    "label": "Cap / w",
    "location": [
     5829,
-    -229
+    -297
    ],
    "mute": false,
    "name": "Cap / w",
@@ -2538,7 +2544,7 @@
    "label": "Corner Width",
    "location": [
     5223,
-    -319
+    -545
    ],
    "mute": false,
    "name": "Corner Width",
@@ -2895,7 +2901,7 @@
    "label": "Front Angle",
    "location": [
     6367,
-    -93
+    -229
    ],
    "mute": false,
    "name": "Front Angle",
@@ -3015,7 +3021,7 @@
    "label": "Front Ratio",
    "location": [
     5829,
-    -93
+    -229
    ],
    "mute": false,
    "name": "Front Ratio",
@@ -3045,7 +3051,7 @@
    "label": "Front ≤ 1",
    "location": [
     6190,
-    -93
+    -229
    ],
    "mute": false,
    "name": "Front ≤ 1",
@@ -3075,7 +3081,7 @@
    "label": "Front ≥ 0",
    "location": [
     6020,
-    -93
+    -229
    ],
    "mute": false,
    "name": "Front ≥ 0",
@@ -3384,7 +3390,7 @@
    "label": "In Back Bevel",
    "location": [
     5433,
-    -387
+    -613
    ],
    "mute": false,
    "name": "In Back Bevel",
@@ -3568,7 +3574,7 @@
    "label": "L - Arc",
    "location": [
     6925,
-    -706
+    -344
    ],
    "mute": false,
    "name": "L - Arc",
@@ -3665,7 +3671,7 @@
    "label": "Lookup",
    "location": [
     6367,
-    -795
+    -365
    ],
    "mute": false,
    "name": "Lookup",
@@ -3922,13 +3928,13 @@
     },
     "Value_001": {
      "name": "Value",
-     "value": 0.05
+     "value": 0.001
     }
    },
    "label": "Narrowest",
    "location": [
-    4814,
-    -183
+    5004,
+    -345
    ],
    "mute": false,
    "name": "Narrowest",
@@ -3937,7 +3943,7 @@
    ],
    "parent": "[Band V]",
    "props": {
-    "operation": "MULTIPLY",
+    "operation": "MINIMUM",
     "use_clamp": false
    },
    "width": 113.0
@@ -3958,7 +3964,7 @@
    "label": "Nearest Profile Point",
    "location": [
     6544,
-    -702
+    -272
    ],
    "mute": false,
    "name": "Nearest Profile Point",
@@ -3995,7 +4001,7 @@
    "label": "Nearest Wall Point",
    "location": [
     5223,
-    -387
+    -319
    ],
    "mute": false,
    "name": "Nearest Wall Point",
@@ -4059,7 +4065,7 @@
    "label": "Plane Distance",
    "location": [
     5624,
-    -659
+    -344
    ],
    "mute": false,
    "name": "Plane Distance",
@@ -4129,7 +4135,7 @@
    "label": "Profile Arc",
    "location": [
     4814,
-    -251
+    -183
    ],
    "mute": false,
    "name": "Profile Arc",
@@ -4251,7 +4257,7 @@
    "label": "Quarter + Side",
    "location": [
     5223,
-    -613
+    -251
    ],
    "mute": false,
    "name": "Quarter + Side",
@@ -4320,6 +4326,36 @@
     "domain": "FACE"
    },
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.05
+    }
+   },
+   "label": "Share",
+   "location": [
+    4814,
+    -251
+   ],
+   "mute": false,
+   "name": "Share",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Band V]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
   },
   {
    "hide": true,
@@ -4530,7 +4566,7 @@
    "label": "To Wall",
    "location": [
     5433,
-    -659
+    -344
    ],
    "mute": false,
    "name": "To Wall",
@@ -4981,7 +5017,7 @@
    "label": "V Front",
    "location": [
     7547,
-    -520
+    -158
    ],
    "mute": false,
    "name": "V Front",
@@ -5010,7 +5046,7 @@
    "label": "V Front Bevel",
    "location": [
     6734,
-    -613
+    -251
    ],
    "mute": false,
    "name": "V Front Bevel",
@@ -5040,7 +5076,7 @@
    "label": "V Front Profile",
    "location": [
     7342,
-    -251
+    -183
    ],
    "mute": false,
    "name": "V Front Profile",
@@ -5070,7 +5106,7 @@
    "label": "V Side",
    "location": [
     6367,
-    -727
+    -297
    ],
    "mute": false,
    "name": "V Side",
@@ -5100,7 +5136,7 @@
    "label": "Wall / w",
    "location": [
     6020,
-    -727
+    -885
    ],
    "mute": false,
    "name": "Wall / w",
@@ -5126,7 +5162,7 @@
    "label": "Wall Distance",
    "location": [
     5829,
-    -659
+    -481
    ],
    "mute": false,
    "name": "Wall Distance",
@@ -5186,7 +5222,7 @@
    "label": "Wall Lookup",
    "location": [
     6190,
-    -727
+    -885
    ],
    "mute": false,
    "name": "Wall Lookup",
@@ -5228,7 +5264,7 @@
    "label": "Wall Normal",
    "location": [
     5223,
-    -681
+    -613
    ],
    "mute": false,
    "name": "Wall Normal",
@@ -5249,7 +5285,7 @@
    "label": "Wall Normals",
    "location": [
     5033,
-    -345
+    -413
    ],
    "mute": false,
    "name": "Wall Normals",
@@ -5279,7 +5315,7 @@
    "label": "Wall V",
    "location": [
     6190,
-    -591
+    -817
    ],
    "mute": false,
    "name": "Wall V",
@@ -5369,7 +5405,7 @@
    "label": "Width Safe",
    "location": [
     5433,
-    -455
+    -681
    ],
    "mute": false,
    "name": "Width Safe",
@@ -5618,7 +5654,7 @@
    "label": "w - z",
    "location": [
     5433,
-    -523
+    -749
    ],
    "mute": false,
    "name": "w - z",
@@ -5678,7 +5714,7 @@
    "label": "z - w",
    "location": [
     5433,
-    -591
+    -817
    ],
    "mute": false,
    "name": "z - w",

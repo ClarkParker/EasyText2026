@@ -273,7 +273,8 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
   therefore measure positions in that width (`corner_width` in `et_bevel.py`), keep V in units of r and spread
   the wall between the two bevels over the same V range everywhere, so the band stays a rectangle. `verify.py`
   checks those corners like all others: per profile no corner in patches, 44 to 92 of 16096 at clamped corners
-  (172 to 300 before, with one radius for the whole mesh), 1664 on a narrowed bevel.
+  (172 to 300 before, with one radius for the whole mesh), 1664 on a narrowed bevel. Since 3.0.11 (limit by
+  clearance): none at clamped corners, 2304 on a narrowed bevel.
 - **nodebpy layout** aborts on `.ET Text UV` with an assertion in its stack contraction although the tree is
   acyclic; `GroupBuilder._arrange` falls back to the block layout for that tree.
 
@@ -348,6 +349,26 @@ project skill `.claude/skills/blender-source/SKILL.md`. First lookup (v5.2.0, `n
 Bevel declares, besides the four end offsets and Offset, a Miter switch, Spread and the menu Affect Kind; its
 output propagates all input attributes. Miter and Spread are not used by `.ET Bevel` yet; worth a look against
 the corner limit of 3.0.4.
+
+Looked up for the bevel limit by clearance (3.0.11, 2026-12-29, tag `v5.2.0`, files read from the tag and the
+sockets read back from Blender 5.2.0 on the PC):
+
+- `source/blender/nodes/geometry/nodes/node_geo_proximity.cc`: inputs `Geometry` (identifier `Target`),
+  `Group ID`, `Sample Position` (identifier `Source Position`), `Sample Group ID`; outputs `Position`,
+  `Distance`, `Is Valid`; property `target_element` (POINTS, EDGES, FACES; default FACES). With EDGES it builds
+  one BVH tree of the target's edges per group id (`bvhtree_from_mesh_edges_init(mesh, group_mask)`); a sample
+  whose group id has no group in the target gets `Is Valid` false. `.ET Outline Clean` measures against the
+  outline's own edges (Curve to Mesh without a profile), grouped by `et_char_index`, so a letter is never
+  limited by its neighbour.
+- `source/blender/nodes/geometry/nodes/node_geo_switch.cc`, `LazyFunctionForSwitchNode::execute_single`: with a
+  condition that is a single value the node marks the other input unused (`params.set_input_unused`) and
+  requests only the one it passes on; with a field as condition it needs both. The limit sits behind such a
+  switch on the group input Bevel, so the search does not run for a text without bevel (measured: 0.03 s
+  instead of 0.07 s for the panel text).
+- Found by experiment (5.2.0, the same in 5.3.1): Fill Curve fills all glyphs at once, so two letters whose
+  corners coincide share that vertex afterwards ("www" in the built-in font); Mesh Bevel builds a sliver from
+  it. And a floor on the width of a limited corner that is wider than the stroke folds the bevel there; the
+  floor is therefore capped (`NARROWEST_AT_MOST` in `et_bevel.py`).
 
 Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
 

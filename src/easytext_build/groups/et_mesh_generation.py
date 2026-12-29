@@ -102,10 +102,15 @@ def build():
 
     # ------------------------------------------------------------------ Stages
     with g.frame("Outline"):
-        gi = g.inputs("Curves", "Resolution", "Simplify", label="Outline")
+        gi = g.inputs("Curves", "Resolution", "Simplify", "Bevel", label="Outline")
         outline = g.group(
             et_outline.NAME,
-            inputs={"Curves": gi["Curves"], "Resolution": gi["Resolution"], "Simplify": gi["Simplify"]},
+            inputs={
+                "Curves": gi["Curves"],
+                "Resolution": gi["Resolution"],
+                "Simplify": gi["Simplify"],
+                "Bevel": gi["Bevel"],
+            },
         )["Curves"]
 
     with g.frame("Solid"):

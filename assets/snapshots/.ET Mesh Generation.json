@@ -3317,7 +3317,7 @@
   ],
   [
    "ET Outline Clean",
-   "Socket_3",
+   "Socket_4",
    "ET Solid",
    "Socket_0"
   ],
@@ -4088,6 +4088,12 @@
    "Socket_159",
    "ET Outline Clean",
    "Socket_2"
+  ],
+  [
+   "Group Input (Outline)",
+   "Socket_4",
+   "ET Outline Clean",
+   "Socket_3"
   ],
   [
    "Group Input (Plate)",
@@ -4876,6 +4882,10 @@
     "Socket_2": {
      "linked": true,
      "name": "Simplify"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Bevel"
     }
    },
    "label": "ET Outline Clean",
@@ -4886,7 +4896,7 @@
    "mute": false,
    "name": "ET Outline Clean",
    "outputs": [
-    "Socket_3"
+    "Socket_4"
    ],
    "parent": "[Outline]",
    "props": {

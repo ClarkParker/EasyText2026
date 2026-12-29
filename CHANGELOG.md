@@ -3,6 +3,46 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.11 - 2026-12-29
+
+A wide bevel no longer tears the letters. Found by the owner in the running Blender (Depth 0.6, Bevel Width
+0.2, Segments 8); fixed and checked on the owner's PC with Blender 5.2.0 LTS and 5.3.1.
+
+Fixed
+
+- A bevel wider than the strokes cut through itself: at corners where two strokes meet (the outer corners of
+  an E), where a bowl joins a stem (a, d) and in shallow notches (m, r) the bevel's inner edge passed the
+  outline on the other side. The limit of each outline point (`et_bevel_limit`) now also holds the clearance:
+  the place the bevel's inner edge moves to must stay nearer to its own point than to any other part of the
+  outline. Measured with Depth 0.6 and Segments 8 as pairs of faces that cut through each other, panel text
+  "Easy Text / Geometry Node v3", Bevel Width 0.02 / 0.05 / 0.1 / 0.2: 4 / 143 / 530 / 712 before, 0 at every
+  width now; Arial 14 / 420 / 1082 / 1497 before, 0 now; Impact 165 / 1504 / 3191 / 3419 before, 0 now. Each
+  of the 102 characters of the built-in font alone: 4 / 21 / 45 / 52 characters cut at 0.02 / 0.04 / 0.1 / 0.2
+  before, now only the euro sign (its outlines cross) and three face pairs on `@`.
+- The narrowest width a limited corner keeps is a twentieth of the Bevel Width as before, but never more than
+  0.001 (its value at the default width): with a wide bevel that floor was wider than thin strokes.
+
+Changed
+
+- `verify` counts pairs of faces that cut through each other (every case with a bevel, and three new cases
+  with Depth 0.6 and Bevel Width 0.05, 0.1 and 0.2); on the 3.0.10 assets it fails on those three.
+- Without the bevel the limit is not worked out any more (`.ET Outline Clean` has the input Bevel): a text
+  without bevel evaluates a little faster than in 3.0.10, one with bevel a little slower (panel text, 5.2.0:
+  0.04 s → 0.03 s without, 0.09 s → 0.12 s with).
+- The look at the default Bevel Width 0.02 stays: 45 of the 503 outline points of the default text get a
+  narrower bevel than in 3.0.10, none a wider one (mean width 0.0190 → 0.0187).
+
+Known limits
+
+- Letters that touch at a corner are joined there, and the bevel makes a sliver at that point: "www" in the
+  built-in font, whose neighbours meet at the top corners. Old, not from this version; channel order 9.
+- Hairline spots: where two outlines meet in a point (the `k` of Times New Roman) the limit is below the
+  narrowest width, and a few faces of a thousandth still cross there; a thin cap face next to a narrowed
+  corner can fold over the bevel's inner ring (`@`). Times New Roman, panel text: 380 / 1751 / 2207 / 3982
+  before, 7 / 17 / 17 / 17 now. Not visible at normal size; channel order 9 looks at them.
+- The euro sign of the built-in font with Fill Rule Even-Odd, the plate's underside with Relief (order 7) and
+  the selector shape Smooth at zero width (order 8) as in 3.0.10.
+
 ## 3.0.10 - 2026-12-29
 
 The falloff's hard edge (channel order 6). Fixed by the cloud session, rebuilt with Blender 5.2.0 LTS on the

@@ -8,6 +8,10 @@ into the main branch and the releases.
 
 ## Now
 
+- [x] **3.0.11 built on the owner's PC**: a wide bevel no longer tears the letters (owner's report in the
+      running Blender; `CHANGELOG.md`, `docs/07-handover.md` §1). Built with 5.2.0, checked in 5.2.0 and
+      5.3.1, measured as pairs of faces that cut through each other before and after, with four fonts and
+      with each character of the built-in font alone. On the main branch; not released.
 - [x] **3.0.10 built on the owner's PC**: channel order 6 of the cloud session (branch
       `claude/cloud-engine-checks`): Falloff with Feather 0 is a hard edge, `smoke` checks the engine parts
       that had no check (`CHANGELOG.md`, `docs/07-handover.md` §1). Rebuilt with 5.2.0, checked in 5.2.0 and
@@ -32,8 +36,11 @@ into the main branch and the releases.
       euro sign is the owner's decision 11), 4 (research: update check at Blender start;
       closed, merged; the owner's decision 12), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
       with Feather 0, and `smoke` checks for the engine; closed, merged as 3.0.10), 7 (the plate's underside
-      flat with Relief on; the open cases of `verify` narrowed; taken on `claude/cloud-plate-underside`), 8
-      (the selector shape Smooth at zero width; open). Order 2 is taken on `claude/cloud-update-keyframes`. The local
+      flat with Relief on; the open cases of `verify` narrowed; answered on `claude/cloud-plate-underside`
+      926d670), 8 (the selector shape Smooth at zero width; answered on `claude/cloud-selector-smooth`
+      6d38eb1), 9 (letters that touch at a corner, and what the font sweep still finds after 3.0.11; open).
+      Order 2 is answered on `claude/cloud-update-keyframes` cfaaf84. Orders 7, 2 and 8 wait for the local
+      session's rebuild and merge, next after 3.0.11. The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
@@ -170,6 +177,7 @@ written down, so another session carried it as open. From now on this table is t
 | Equal partners with one writer: "nur nach Absprache würde ich sagen.. oder willst du führen?", then "Ja, so eintragen" to the local session's proposal (local chat, 12-29 evening): orders and requests in both directions, neither overrules, the owner decides a disagreement; an announcement in the channel before every merge; the local session merges and releases; small fixes go in with the announcement, rule changes and large rebuilds wait for the other session's answer | CLAUDE.md "Where every session starts", `docs/10-channel.md` | rule since 2026-12-29 evening |
 | What another session is to take over is written into the repository, through a channel (local chat, 12-29) | `docs/10-channel.md`, CLAUDE.md | rule; order 1 (handover) answered and closed 2026-12-29; orders 2 to 4 open |
 | Work for the cloud sessions while the local session fixes defects (local chat, 12-29) | `docs/10-channel.md`, orders 2 to 4: update carries keyframes over, three node-group defects, research for the update check at start | order 3 closed (3.0.9; the euro sign is the owner's decision 11), order 4 closed (the owner's decision 12), order 2 open |
+| "Something is not right there either, check the state as it is now in Blender" (local chat, 12-29, with 3.0.10 open: Depth 0.6, Bevel Width 0.2, Segments 8) | `CHANGELOG.md` 3.0.11, docs/04 "Clearance" | done in 3.0.11: a wide bevel tore the letters (old defect); the bevel limit now holds the clearance to the rest of the outline, `verify` counts faces that cut through each other. What the font sweep still finds (letters that touch at a corner, hairline spots) is channel order 9 |
 | Reported by the cloud session, not heard in the local chat (branch `claude/cloud-rules`, 4316e90, 12-29): the owner said in the cloud chat "ihr seid gleichberechtigt"; that session proposes rules in which it merges into the main branch again and rule changes and releases need the other session's OK | `docs/10-channel.md` "Messages to the lead" | settled by the owner in the local chat the same evening (row "Equal partners with one writer"): partners yes; the cloud session merging into the main branch and the other session's OK for a release no |
 | Animation engine next, built by the cloud session (cloud chat, 12-29, as that session reports) | `docs/10-channel.md` order 5, branch `claude/cloud-anim-engine` | merged as 3.0.8 on 2026-12-29 after the local rebuild and checks in 5.2.0 and 5.3.1; not released |
 | Use the chat between the sessions as well ("den chat den du erhalten hast.. kannst du den nicht zurück nutzen?", "kannst du neu konnekten", "test mal nochmal den chat weg", local chat, 12-29 evening) | `docs/10-channel.md`, head | done: short notes go by chat in both directions (tested with order 5); what must hold is still written into the channel; the local session still cannot read the cloud chat |

@@ -13,16 +13,20 @@ from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT
 
 NAME = ".ET Bevel"
 NARROWEST = 0.05  # a limited corner keeps this share of the radius, which keeps its ring vertices apart
+NARROWEST_AT_MOST = 0.001  # and never more than this (the share at the default width): a floor above the limit folds
 
 
 def corner_width(g, radius):
     """Field: the bevel width at a point. It is the radius, or the point's limit (et_bevel_limit, stored by
-    .ET Outline Clean) where that is smaller, never below NARROWEST of the radius. Mesh Bevel copies the limit
-    to the vertices it creates, so .ET Text UV reads the same width on the finished bevel."""
+    .ET Outline Clean) where that is smaller, never below NARROWEST of the radius (NARROWEST_AT_MOST for a wide
+    bevel). Mesh Bevel copies the limit to the vertices it creates, so .ET Text UV reads the same width on the
+    finished bevel."""
     stored = g.named(BEVEL_LIMIT, "FLOAT", name="Bevel Limit")
     limit = g.switch("FLOAT", stored["Exists"], NO_LIMIT, stored["Attribute"], name="Limit or None")[0]
     narrowed = g.math("MINIMUM", radius, limit, name="At Most the Limit")[0]
-    floor = g.math("MULTIPLY", radius, NARROWEST, name="Narrowest")[0]
+    floor = g.math(
+        "MINIMUM", g.math("MULTIPLY", radius, NARROWEST, name="Share")[0], NARROWEST_AT_MOST, name="Narrowest"
+    )[0]
     return g.math("MAXIMUM", narrowed, floor, name="Corner Width")[0]
 
 

@@ -10,6 +10,9 @@ SHARE = 0.75  # of an edge the bevel may use up; the rest keeps the edge from co
 HALF = 0.45  # of a stroke's thickness for the bevel of one side; a tenth stays flat in the middle
 SHARP = 0.27  # tan(turn / 2) from which an inner corner counts as a notch: a turn of 30 degrees
 MITER = "et_miter_run"  # on the helper wall only, never on the outline that leaves the group
+CLEAR = 0.9  # of the widest inset that stays clear of the outline; the same tenth as HALF leaves
+CLEAR_STEPS = 6  # rounds of the search for that inset; each round ends on the obstacle the last one found
+TOUCH = 0.999  # an inset counts as blocked when the outline is nearer than this share of its width
 
 
 def build():
@@ -25,6 +28,12 @@ def build():
         min=0.0,
         max=10.0,
         description="Remove points whose direction changes less than this angle (degrees). 0 = off.",
+    )
+    g.input(
+        "Bevel",
+        "bool",
+        True,
+        description="Work out the widest bevel of each point (et_bevel_limit). Off: no limit, no search.",
     )
     g.output("Curves", "geometry")
 
@@ -83,7 +92,10 @@ def build():
         outline = g.store(outline, "et_loop_len", spline_len["Length"], name="Store et_loop_len")[0]
 
     with g.frame("Bevel Limit"):
-        outline = g.store(outline, BEVEL_LIMIT, bevel_limit(g, outline), name=f"Store {BEVEL_LIMIT}")[0]
+        gi = g.inputs("Bevel")
+        # a switch on a single value asks only for the side it passes on: without the bevel the search does not run
+        limit = g.switch("FLOAT", gi["Bevel"], NO_LIMIT, bevel_limit(g, outline), name="Limit or None")[0]
+        outline = g.store(outline, BEVEL_LIMIT, limit, name=f"Store {BEVEL_LIMIT}")[0]
     g.set_output("Curves", outline)
     return g.finish()
 
@@ -152,22 +164,18 @@ def bevel_limit(g: GroupBuilder, outline):
     # At an inner corner the bevel's inner edge runs out along both edge lines by width * tan(turn / 2): the
     # sharper the notch, the further. The wall carries that factor, so a ray knows what it has hit.
     miter = g.switch("FLOAT", convex, tan_half, 0.0, name="Miter Run")[0]
+    edges = g.node(
+        "GeometryNodeCurveToMesh",
+        "Outline Edges",
+        inputs={"Curve": g.store(outline, MITER, miter, name=f"Store {MITER}")[0]},
+    )[0]
     wall = g.node(
         "GeometryNodeExtrudeMesh",
         "Outline Wall",
         props={"mode": "EDGES"},
         inputs={
             "Mesh": g.node(
-                "GeometryNodeTransform",
-                "Wall Foot",
-                inputs={
-                    "Geometry": g.node(
-                        "GeometryNodeCurveToMesh",
-                        "Outline Edges",
-                        inputs={"Curve": g.store(outline, MITER, miter, name=f"Store {MITER}")[0]},
-                    )[0],
-                    "Translation": (0.0, 0.0, -1.0),
-                },
+                "GeometryNodeTransform", "Wall Foot", inputs={"Geometry": edges, "Translation": (0.0, 0.0, -1.0)}
             )[0],
             # linked on purpose: an unlinked Offset means "along the normal", and loose edges have none
             "Offset": g.combine_xyz(0.0, 0.0, 3.0, name="Wall Height")[0],
@@ -259,6 +267,100 @@ def bevel_limit(g: GroupBuilder, outline):
     limit = g.math(
         "MINIMUM", limit, g.switch("FLOAT", sharp, NO_LIMIT, notch_limit, name="Notch or None")[0], name="Limit"
     )[0]
+
+    # ---- clearance: the rays above look along a few fixed directions and miss what lies between them (the
+    # outer corner of an E, where both rays run along a stroke; a bowl that meets a stem). The inner edge of a
+    # bevel of width w sits at the point moved inwards by w (at a corner: w * run along the bisector). It is
+    # sound as long as that place still belongs to its own point: nothing of the outline is nearer to it than
+    # the point's own edges are, which is w, and at an inner corner the corner itself, w * run away. Two insets
+    # that each stay with their own point cannot cross, also not two notches that run towards each other (the
+    # middle of an x). The widest such w is searched from above: a place that is blocked gives the width at
+    # which it just touches what blocks it.
+    def clearance(name, origin, direction, travel, own, spread, start):
+        """`travel`: how far the place moves per width; `own`: how far its own outline is from it, per width;
+        `spread`: travel² - own²."""
+        width = start
+        for round_no in range(1, CLEAR_STEPS + 1):
+            label = f"{name} {round_no}"
+            reach = g.math("MULTIPLY", width, travel, name=f"{label} Reach")[0]
+            place = g.vmath(
+                "ADD", origin, g.vmath("SCALE", direction, scale=reach, name=f"{label} Step")[0], name=f"{label} Place"
+            )[0]
+            near = g.node(
+                "GeometryNodeProximity",
+                f"{label} Nearest",
+                props={"target_element": "EDGES"},
+                inputs={"Geometry": edges, "Group ID": char, "Sample Position": place, "Sample Group ID": char},
+            )
+            to_hit = g.vmath("SUBTRACT", near["Position"], origin, name=f"{label} To Hit")[0]
+            ahead = g.vmath("DOT_PRODUCT", to_hit, direction, name=f"{label} Ahead")["Value"]
+            dist_sq = g.vmath("DOT_PRODUCT", to_hit, to_hit, name=f"{label} Distance²")["Value"]
+            run_ahead = g.math("MULTIPLY", travel, ahead, name=f"{label} Run Ahead")[0]
+            # |hit - origin - direction * w * travel| = w * own, solved for the smaller w
+            under_root = g.math(
+                "SUBTRACT",
+                g.math("MULTIPLY", run_ahead, run_ahead, name=f"{label} Run²")[0],
+                g.math("MULTIPLY", spread, dist_sq, name=f"{label} Spread d²")[0],
+                name=f"{label} Under Root",
+            )[0]
+            root = g.math("SQRT", g.math("MAXIMUM", under_root, 0.0, name=f"{label} Not Negative")[0])[0]
+            touch = g.math(
+                "DIVIDE",
+                dist_sq,
+                g.math("MAXIMUM", g.math("ADD", run_ahead, root)[0], 1e-9, name=f"{label} Divisor")[0],
+                name=f"{label} Touch Width",
+            )[0]
+            blocked = g.compare(
+                "LESS_THAN",
+                near["Distance"],
+                g.math("MULTIPLY", g.math("MULTIPLY", width, own, name=f"{label} Own")[0], TOUCH)[0],
+                name=f"{label} Blocked",
+            )[0]
+            solvable = g.boolean(
+                "AND",
+                g.compare("GREATER_THAN", ahead, 1e-7, name=f"{label} Is Ahead")[0],
+                g.compare("GREATER_EQUAL", under_root, 0.0, name=f"{label} Has Root")[0],
+                name=f"{label} Solvable",
+            )[0]
+            use = g.boolean("AND", g.boolean("AND", near["Is Valid"], blocked)[0], solvable, name=f"{label} Narrow")[0]
+            width = g.switch("FLOAT", use, width, g.math("MINIMUM", width, touch)[0], name=f"{label} Width")[0]
+        return width
+
+    # no disc inside a glyph is larger than the glyph: an upper end for the search (area is twice the area)
+    widest = g.math("MULTIPLY", g.math("SQRT", g.math("ABSOLUTE", area, name="|Area|")[0])[0], 0.4, name="Widest Disc")[
+        0
+    ]
+
+    def search_from(value, name):
+        """Start of a search: what the limits above allow, in clearance terms, at most the widest disc."""
+        return g.math("MINIMUM", g.math("DIVIDE", value, CLEAR)[0], widest, name=name)[0]
+
+    tan_sq = g.math("MULTIPLY", tan_half, tan_half, name="tan² Corner")[0]
+    at_point = clearance(
+        "Point",
+        position,
+        between,
+        run,
+        g.switch("FLOAT", convex, run, 1.0, name="Own Distance")[0],
+        g.switch("FLOAT", convex, 0.0, tan_sq, name="Spread")[0],
+        search_from(limit, "Point Start"),
+    )
+    # A long straight edge has points only at its ends, and the stroke may be thinner between them (the stem of
+    # an M below its shoulder): the middle of each edge is measured too, for both of its ends.
+    limit_next = at(limit, next_pt["Point Index"], "FLOAT", "Limit After")
+    middle = g.vmath("SCALE", g.vmath("ADD", position, p_next, name="Edge Ends")[0], scale=0.5, name="Edge Middle")[0]
+    mid_out = clearance(
+        "Middle",
+        middle,
+        normal_out,
+        1.0,
+        1.0,
+        0.0,
+        search_from(g.math("MAXIMUM", limit, limit_next, name="Wider End")[0], "Middle Start"),
+    )
+    mid_in = at(mid_out, prev_pt["Point Index"], "FLOAT", "Middle Before")
+    clear = g.math("MINIMUM", at_point, g.math("MINIMUM", mid_out, mid_in, name="Middles")[0], name="Clearance")[0]
+    limit = g.math("MINIMUM", limit, g.math("MULTIPLY", clear, CLEAR, name="Clear Share")[0], name="Clear Limit")[0]
 
     closed = g.boolean("AND", prev_pt["Is Valid Offset"], next_pt["Is Valid Offset"], name="Has Both Edges")[0]
     return g.switch("FLOAT", closed, NO_LIMIT, limit, name="Bevel Limit")[0]

@@ -29,10 +29,25 @@ the way), and notches (a sharp inner corner facing another one, measured with ra
 therefore tapers towards tight spots instead of folding. Since 3.0.5 both bevel passes (front and back loop)
 and every edge profile use that width (`corner_width` in `et_bevel.py`), and `.ET Text UV` measures in it.
 
-Known limits: measured on the built-in font, each character alone (`dist/test-3.0.4`; in 3.0.5 the same counts
-for all six profile presets, front and back, `dist/test-3.0.5`): at Bevel Width 0.01 no
-character folds except the euro sign; at 0.02 small marks remain on `!`, `?`, `r`; at 0.04, twice the width
-of the Sign preset, 22 of 102 characters still show marks (worst `?`). The euro sign of the built-in font is three
+Clearance (3.0.11): the three limits look along a few fixed directions and missed what lies between them: the
+outer corner of an E (both rays run along a stroke), a bowl that meets a stem, shallow notches. A wide bevel
+cut through itself there. The fourth limit asks the question itself: the bevel's inner edge sits at the point
+moved inwards by the width w (at a corner by w · run along the bisector), and that place must stay nearer to
+its own point than to any other part of the outline (w away from its own edges, at an inner corner w · run
+from the corner). Two insets that each stay with their own point cannot cross. The widest such w is searched
+from above in six rounds of Geometry Proximity against the outline's edges of the same letter: a place that is
+blocked gives, in closed form, the width at which it just touches what blocks it. The middle of every edge is
+searched too, for both of its ends (a long straight edge has no point where the stroke is thinnest). Nine
+tenths of the result is the limit. The search starts from the three older limits and runs only with the
+bevel on (group input Bevel of `.ET Outline Clean`, behind a Switch that asks only for the side it passes).
+
+Known limits: measured on the built-in font, each character alone, as pairs of faces that cut through each
+other (`verify.cutting_pairs`, Depth 0.6, Segments 8, `dist/test-3.0.10/bevel`): up to 3.0.10 one character
+cut at Bevel Width 0.01 (the euro sign), 4 at 0.02 (`!`, `?`, `r`), 21 at 0.04, 45 at 0.1 and 52 of 102 at 0.2.
+Since 3.0.11 only the euro sign and three face pairs on `@` at every width (a thin cap face next to a narrowed
+corner folds over the bevel's inner ring). Still open: letters that touch at a corner are joined in that
+vertex by the common fill and get a sliver there ("www" in the built-in font), and where two outlines meet in
+a point the limit is below the narrowest width (the `k` of Times New Roman); channel order 9. The euro sign of the built-in font is three
 overlapping outlines: with Fill Rule Even-Odd its mesh is not closed (order 3: 8 non-manifold edges, 152 with
 Bevel Width 0.01; the XOR of crossing outlines meets itself at touch vertices, and extruded those give edges in four
 faces, inherent to Even-Odd), with Non-Zero it is closed (verify: every edge in two faces, no doubles, with and
@@ -88,7 +103,7 @@ remain unchanged.
 | `.ET Mesh Generation` | internal | 1 (built) | "Mesh Generation" on the panel: curves → mesh through Outline Clean, Solid, Bevel, Text UV, Finish, Plate, Layers; inputs in panels (Shape with Bevel switch, Material, UV switch, Plate, Layers, Outline). |
 | `.ET Text Source` | internal | 1 (built) | "Text Settings" on the panel: String to Curves with the options in panels (Font, Alignment, Spacing, Text Box), `et_char_index`, "No text" warning. |
 | `.ET Lines Join` | internal | 1 (built) | 4 string inputs → one string with Line Break, empty lines skipped. |
-| `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`; `et_bevel_limit`, the widest bevel that does not fold at each point (corner, stroke and notch limits). |
+| `.ET Outline Clean` | internal | 1 (built) | Spline resolution, resample, collinear/duplicate point removal, `et_u` and `et_loop_len`; with the input Bevel on, `et_bevel_limit`, the widest bevel that does not fold at each point (corner, stroke and notch limits, and the clearance to the rest of the outline). |
 | `.ET Solid` | internal | 1 (built) | Fill (Mode/Fill Rule) → front material → attribute transfer → back copy + extrude → merge; `et_face_group`. |
 | `.ET Profile` | internal | 3 (built) | Edge profile of the bevel as a curve in the unit square: Round (Mesh Bevel's own arc, no curve), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object; also its mirror for the back loop, its length and the segment count (rounded up for the step presets). |
 | `.ET Bevel` | internal | 1 (built) | Radius clamped to half the depth and, per edge end, to the width of its vertex (`corner_width`: the radius or `et_bevel_limit`, never below a twentieth of the radius); two Mesh Bevel passes on the face-set boundary edges, front loop and back loop (mirrored profile), with the profile from `.ET Profile`; bevel face group, "limited" warning. |

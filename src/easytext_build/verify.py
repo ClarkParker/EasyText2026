@@ -18,7 +18,7 @@ from collections import Counter
 
 from . import paths
 from .groups import registry
-from .groups.et_bevel import NARROWEST
+from .groups.et_bevel import NARROWEST, NARROWEST_AT_MOST
 from .groups.et_outline import BEVEL_LIMIT
 
 FACE_SIDE, FACE_FRONT, FACE_BACK, FACE_BEVEL, FACE_PLATE = 0, 1, 2, 3, 4
@@ -27,6 +27,7 @@ DEPTH, RADIUS, SEGMENTS = 0.1, 0.02, 4  # bevel settings of the profile cases (D
 LEVEL_TOLERANCE = 2e-3  # a bevel vertex this close (in units of r) to a sample's cap distance sits on that ring
 WALL_TOLERANCE = 0.02  # a ring vertex this far (in units of r) from its sample's wall distance was pulled off the
 # profile by Mesh Bevel's clamped offset at a sharp convex outline corner; its band V is counted, not checked
+WIDE_BEVELS = (0.05, 0.1, 0.2)  # bevel widths of the cases that must not cut through themselves (Depth 0.6)
 V_TOLERANCE = 2e-4  # band V in mesh units (the Ogee is a 33-point polyline in the group, the true arc here)
 
 
@@ -158,6 +159,37 @@ def check_mesh(label: str, mesh, *, closed_only: bool = False) -> list[str]:
     return problems
 
 
+def cutting_pairs(mesh) -> int:
+    """Pairs of faces of the text that cut through each other: their triangles intersect and they share no
+    vertex. A sound solid has none; a bevel wider than the stroke it sits on makes them (the inset of one side
+    passes the other). The plate is left out: the text stands on it, so its faces touch the text's back."""
+    import bmesh
+    from mathutils.bvhtree import BVHTree
+
+    group_attr = mesh.attributes.get("et_face_group")
+    plate = {i for i, d in enumerate(group_attr.data) if d.value == FACE_PLATE} if group_attr else set()
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(mesh)
+        bm.faces.ensure_lookup_table()
+        tree = BVHTree.FromBMesh(bm, epsilon=0.0)
+        return sum(
+            1
+            for a, b in tree.overlap(tree)
+            if a < b
+            and a not in plate
+            and b not in plate
+            and not ({v.index for v in bm.faces[a].verts} & {v.index for v in bm.faces[b].verts})
+        )
+    finally:
+        bm.free()
+
+
+def check_cutting(label: str, mesh) -> list[str]:
+    pairs = cutting_pairs(mesh)
+    return [f"{label}: {pairs} pairs of faces cut through each other"] if pairs else []
+
+
 def check_materials(label: str, mesh) -> list[str]:
     """No empty material slot, and every face points at a slot that holds a material (order 3, unit 1: a Set
     Material with an empty material appends an empty slot even when it selects nothing)."""
@@ -256,7 +288,8 @@ def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
     limit_attr = mesh.attributes.get(BEVEL_LIMIT)
     widths = [RADIUS] * len(mesh.vertices)
     if limit_attr is not None:
-        widths = [max(min(RADIUS, d.value), NARROWEST * RADIUS) for d in limit_attr.data]
+        floor = min(NARROWEST * RADIUS, NARROWEST_AT_MOST)
+        widths = [max(min(RADIUS, d.value), floor) for d in limit_attr.data]
     levels = set()
     corners = patches = clamped = narrowed = v_errors = 0
     for poly, group in zip(mesh.polygons, groups, strict=True):
@@ -323,6 +356,16 @@ def main() -> int:
     for rule in ("Even-Odd", "Non-Zero"):
         cases[f"euro, {rule.lower()}"] = {"Text": "€", "Fill Rule": rule, "Bevel": False}
         cases[f"euro, {rule.lower()}, bevel"] = {"Text": "€", "Fill Rule": rule, "Bevel": True, "Bevel Width": 0.01}
+    # a bevel far wider than the strokes (owner's report, 3.0.11: Depth 0.6, Bevel Width 0.2 tore the letters):
+    # the limit of each point keeps the bevel out of itself at every width
+    for width in WIDE_BEVELS:
+        cases[f"wide bevel {width}"] = {
+            "Line 2": "Geometry Node v3",
+            "Depth": 0.6,
+            **bevel,
+            "Bevel Width": width,
+            "Segments": 8,
+        }
     open_cases = {"euro, even-odd", "euro, even-odd, bevel"}  # reported, not failing: decision of the owner
     problems: list[str] = []
     walls = None
@@ -335,6 +378,8 @@ def main() -> int:
         found = check_mesh(label, mesh, closed_only=label.startswith("euro")) + check_materials(label, mesh)
         if label.startswith("plate"):
             found += check_plate(label, mesh, top_z=-settings.get("Gap", 0.0))
+        if settings.get("Bevel") and not label.startswith("euro"):
+            found += check_cutting(label, mesh)
         if label in open_cases:
             for line in found:
                 print(f"[verify]   open (order 3, unit 2): {line}")
@@ -360,7 +405,7 @@ def main() -> int:
         return 1
     print(
         "[verify] OK: manifold, no doubles, quads on sides and bevel, UV band without seam, profiles followed, "
-        "no empty material slot"
+        "no empty material slot, no bevel that cuts through itself"
     )
     return 0
 

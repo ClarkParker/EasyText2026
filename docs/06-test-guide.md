@@ -42,6 +42,8 @@ wrong place.
 2. UV Editor with the copy. Expected: planar caps in 0..1 and one continuous band for sides and bevel; no
    stretching along the contour. Try "Normalize to Text" off and UV Scale 2.
 3. Bevel Width larger than half the Depth. Expected: the bevel is capped and the modifier shows an info note.
+   Bevel Width far wider than the strokes (Depth 0.6, Bevel Width 0.2, Segments 8). Expected: every letter
+   keeps its shape, the bevel meets in a ridge along the middle of each stroke, no torn or dark faces.
 4. Empty text. Expected: a warning on the modifier, no crash.
 5. Your own fonts: load a heavy script font and a thin one, Resolution 6 and 24, Simplify 0 and 2. Expected:
    clean fills even with overlapping outlines (Fill Rule Even-Odd vs Non-Zero).
@@ -77,9 +79,10 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
 - The light rig instances share one light data-block per role (key, fill, rim); colour and power are set on
   those three source lights in the hidden collection "Easy Text Light Sources".
 - A camera that follows the orbit cannot be fitted; remove the Orbit constraint first.
-- The bevel narrows towards tight spots (sharp corners, thin strokes, notches) instead of folding. Very wide
-  bevels on thin strokes can still leave small marks: at Bevel Width 0.02 on `!`, `?` and `r` of the built-in
-  font, more at 0.04.
+- The bevel narrows towards tight spots (sharp corners, thin strokes, notches, where strokes meet) instead of
+  folding, at every Bevel Width (3.0.11; before, a bevel wider than the strokes tore the letters). Still open:
+  letters that touch at a corner get a sliver at that point ("www" in the built-in font), and hairline spots
+  in fonts with very thin joins keep a few crossing faces of a thousandth (channel order 9).
 - The euro sign of the built-in font needs Fill Rule "Non-Zero"; with "Even-Odd" its mesh is not closed (8 edges
   in four faces where the three crossing outlines touch; inherent to Even-Odd). Whether Non-Zero becomes the
   default is the owner's decision (docs/08 §4, no. 10).

@@ -48,6 +48,14 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.11 (2026-12-29): a wide bevel tore the letters (owner's report with Depth 0.6, Bevel Width 0.2; an
+old defect, the same with the groups of 3.0.6). `bevel_limit()` in `et_outline.py` got a fourth limit, the
+clearance to the rest of the outline (docs/04, "Clearance"); the floor of a limited corner is capped
+(`NARROWEST_AT_MOST` in `et_bevel.py`); `verify` counts faces that cut through each other and holds three
+wide-bevel cases. How it was measured: `dist/test-3.0.10/scripts/bevel_sweep.py` (texts and fonts),
+`bevel_chars.py` (each character alone), `bevel_detail.py` (where the faces cut). What the sweep still finds
+is order 9 for the cloud session: letters that touch at a corner ("www"), and hairline spots.
+
 State 3.0.10 (2026-12-29): channel order 6, fixed by the cloud session on `claude/cloud-engine-checks` and
 merged by the local session after its own rebuild. The local session had found, with an Empty as Origin in
 test profiles, that Falloff with Feather 0 did nothing (Map Range with From Min = From Max returns To Min);
