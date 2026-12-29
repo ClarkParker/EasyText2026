@@ -407,6 +407,31 @@ sockets read back from Blender 5.2.0 on the PC):
   it. And a floor on the width of a limited corner that is wider than the stroke folds the bevel there; the
   floor is therefore capped (`NARROWEST_AT_MOST` in `et_bevel.py`).
 
+Looked up for order 9, letters that touch and holes of system fonts (2026-12-29, tag `v5.2.0`, measured with
+bpy 5.2.0 in the container):
+
+- `source/blender/nodes/geometry/nodes/node_geo_curve_fill.cc`: input `Group ID` (integer field on the curve
+  domain, "An index used to group curves together. Filling is done separately for each group"). A single value
+  fills everything in one triangulation; a field makes an `IndexMask` per group id and triangulates the groups
+  one after the other, so curves of different groups never share a vertex. The output keeps no attribute of
+  the curves (`propagate_all_geometry` is declared, but the code says "in this particular case we don't
+  propagate the attributes"). Measured: vertex i of the cap is point i of the input curves, in order, for the
+  built-in font, DejaVu Serif and FreeSerif at two text lengths; curves that cross (the built-in euro) append
+  their intersections after the points. `.ET Solid` reads `Group ID` from `et_char_index` (stored per glyph on
+  the instance domain before Realize Glyphs, on the curve domain after) and reads the cap's attributes by
+  index where the position agrees, by nearest point where not.
+- Fill Curve, mode N-gons (`CDT_CONSTRAINTS_VALID_BMESH_WITH_HOLES`, `_NONZERO` for the Non-Zero rule): a glyph
+  whose outer contour runs clockwise with counter-clockwise holes, the TrueType way (DejaVu, FreeSans, Blender's
+  own `DejaVuSansMono.woff2`), comes out as a filled disc with the hole's edges loose, under both fill rules;
+  with the built-in font's turn, outer contours counter-clockwise, the holes stay (measured on O, B, a, e, 8;
+  mode Triangles keeps them either way). `.ET Outline Clean` reverses a glyph with contours of both turns
+  whose signed area sum is negative (Accumulate Field of the cross product per glyph, Reverse Curve with a
+  selection), so every font fills like the built-in one. A glyph whose contours all turn one way (the built-in
+  euro: three clockwise outlines that cross) keeps its turn.
+- Fonts in Blender's datafiles (`bpy.utils.system_resource("DATAFILES")/fonts`): WOFF2 only in 5.2
+  (`DejaVuSansMono.woff2`, `Inter.woff2`, Noto families); `bpy.data.fonts.load` reads them and String to Curves
+  uses them, so `verify` has a TrueType-turn case on every machine.
+
 Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
 
 - `node_geo_input_scene_time.cc`: outputs `Seconds` and `Frame`. `node_geo_object_info.cc`: inputs Object,

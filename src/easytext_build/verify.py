@@ -28,6 +28,34 @@ LEVEL_TOLERANCE = 2e-3  # a bevel vertex this close (in units of r) to a sample'
 WALL_TOLERANCE = 0.02  # a ring vertex this far (in units of r) from its sample's wall distance was pulled off the
 # profile by Mesh Bevel's clamped offset at a sharp convex outline corner; its band V is counted, not checked
 WIDE_BEVELS = (0.05, 0.1, 0.2)  # bevel widths of the cases that must not cut through themselves (Depth 0.6)
+TOUCHING_TEXT = "www.wxyz.vw"
+HOLES_TEXT = "OB8ae"  # 5 letters with 7 holes
+HOLES_FRONT_FACES = 12  # one cap face per letter plus one per hole, as N-gon fill splits a cap with a hole
+SHIPPED_FONT = ("fonts", "DejaVuSansMono.woff2")  # in Blender's own datafiles, every 5.2 install has it
+
+
+def shipped_font():
+    """A font from Blender's datafiles with the TrueType turn (clockwise outer contours)."""
+    import os
+
+    import bpy
+
+    path = os.path.join(bpy.utils.system_resource("DATAFILES"), *SHIPPED_FONT)
+    for font in bpy.data.fonts:
+        if font.filepath == path:
+            return font
+    return bpy.data.fonts.load(path)
+
+
+def check_front_faces(label: str, mesh, expected: int) -> list[str]:
+    """The front cap has one face per letter and one more per hole: a lost hole shows as a missing face."""
+    groups = mesh.attributes.get("et_face_group")
+    front = sum(1 for d in groups.data if d.value == FACE_FRONT) if groups else 0
+    return (
+        [] if front == expected else [f"{label}: {front} front cap faces instead of {expected} (a hole was lost)"]
+    )  # built-in font: neighbouring w, v, x, y, z touch at their top corners (order 9)
+
+
 V_TOLERANCE = 2e-4  # band V in mesh units (the Ogee is a 33-point polyline in the group, the true arc here)
 
 
@@ -108,8 +136,10 @@ def check_mesh(label: str, mesh, *, closed_only: bool = False) -> list[str]:
     if loose:
         problems.append(f"{label}: {loose} loose vertices")
 
-    # duplicates: positions quantised
-    positions = Counter((round(v.co.x, 5), round(v.co.y, 5), round(v.co.z, 5)) for v in verts)
+    # duplicates: positions quantised, counted within a letter (letters that touch at a point keep one vertex each
+    # there, order 9; the plate and the layers carry -1 and count as one piece)
+    letters = _letters(mesh)
+    positions = Counter((letters[i], round(v.co.x, 5), round(v.co.y, 5), round(v.co.z, 5)) for i, v in enumerate(verts))
     doubles = sum(n - 1 for n in positions.values() if n > 1)
     if doubles:
         problems.append(f"{label}: {doubles} duplicate vertices")
@@ -139,50 +169,103 @@ def check_mesh(label: str, mesh, *, closed_only: bool = False) -> list[str]:
     if any(not (math.isfinite(u.x) and math.isfinite(u.y)) for u in uvs):
         problems.append(f"{label}: non-finite UVs")
     cap_outside = 0
-    band_jumps = 0
+    band = []  # (U span, length along the outline) of every side and bevel quad
     loop_len = mesh.attributes.get("et_loop_len")
+    et_u = mesh.attributes.get("et_u")
     for poly, group in zip(mesh.polygons, groups, strict=True):
         corner_uvs = [uvs[i] for i in poly.loop_indices]
         if group in (FACE_FRONT, FACE_BACK):
             cap_outside += sum(1 for u in corner_uvs if not (-1e-4 <= u.x <= 1 + 1e-4 and -1e-4 <= u.y <= 1 + 1e-4))
-        elif group in (FACE_SIDE, FACE_BEVEL):
+        elif group in (FACE_SIDE, FACE_BEVEL) and loop_len is not None and et_u is not None:
             us = [u.x for u in corner_uvs]
-            span = max(us) - min(us)
-            if span > 0.25:  # a quad along the contour spans far less than a quarter of the normalised band
-                band_jumps += 1
+            along = [et_u.data[v].value for v in poly.vertices]
+            # the quad's share of its loop; the quad that closes the loop runs from the last point back to the
+            # first, so its share is the rest of the loop, not the distance between the two et_u values
+            loop = loop_len.data[poly.vertices[0]].value
+            length = min(max(along) - min(along), loop - (max(along) - min(along)))
+            band.append((max(us) - min(us), length, group))
     if cap_outside:
         problems.append(f"{label}: {cap_outside} cap corners outside 0..1")
-    if band_jumps:
-        problems.append(f"{label}: {band_jumps} band faces with a U jump (seam inside the band)")
+    # U runs along the outline at one rate for the whole text, so a quad's U span is its share of the loop times
+    # that rate. A seam that is not closed inside the quad spans the rest of the loop instead, many times more.
+    rates = sorted(span / length for span, length, group in band if group == FACE_SIDE and length > 1e-6)
+    if rates:
+        rate = rates[len(rates) // 2]
+        band_jumps = sum(1 for span, length, _ in band if span > 2.0 * rate * length + 1e-6)
+        if band_jumps:
+            problems.append(f"{label}: {band_jumps} band faces with a U jump (seam inside the band)")
     if loop_len is None:
         problems.append(f"{label}: et_loop_len missing (helper attributes not kept)")
     return problems
 
 
+def _letters(mesh) -> list[int]:
+    """et_char_index per vertex (-1 where the attribute is missing or the vertex is not a letter's)."""
+    attr = mesh.attributes.get("et_char_index")
+    if attr is None or attr.domain != "POINT":
+        return [-1] * len(mesh.vertices)
+    return [d.value for d in attr.data]
+
+
+def shells(mesh) -> int:
+    """Connected pieces of the mesh (vertices joined by edges)."""
+    parent = list(range(len(mesh.vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for edge in mesh.edges:
+        a, b = (find(v) for v in edge.vertices)
+        if a != b:
+            parent[a] = b
+    return len({find(i) for i in range(len(mesh.vertices))})
+
+
 def cutting_pairs(mesh) -> int:
-    """Pairs of faces of the text that cut through each other: their triangles intersect and they share no
+    """Pairs of faces of one letter that cut through each other: their triangles intersect and they share no
     vertex. A sound solid has none; a bevel wider than the stroke it sits on makes them (the inset of one side
-    passes the other). The plate is left out: the text stands on it, so its faces touch the text's back."""
+    passes the other). Faces of different letters are left out: letters are separate solids that may touch or
+    overlap by the font's spacing (order 9), as is the plate: the text stands on it, so its faces touch the
+    text's back."""
     import bmesh
     from mathutils.bvhtree import BVHTree
 
     group_attr = mesh.attributes.get("et_face_group")
     plate = {i for i, d in enumerate(group_attr.data) if d.value == FACE_PLATE} if group_attr else set()
+    letters = _letters(mesh)
     bm = bmesh.new()
     try:
         bm.from_mesh(mesh)
         bm.faces.ensure_lookup_table()
         tree = BVHTree.FromBMesh(bm, epsilon=0.0)
+
+        def same_letter(a, b):
+            return bool({letters[v.index] for v in bm.faces[a].verts} & {letters[v.index] for v in bm.faces[b].verts})
+
         return sum(
             1
             for a, b in tree.overlap(tree)
             if a < b
             and a not in plate
             and b not in plate
+            and same_letter(a, b)
             and not ({v.index for v in bm.faces[a].verts} & {v.index for v in bm.faces[b].verts})
         )
     finally:
         bm.free()
+
+
+def check_shells(label: str, mesh, expected: int) -> list[str]:
+    """Letters that only touch stay separate solids (order 9): one connected piece per letter."""
+    found = shells(mesh)
+    return (
+        [f"{label}: {found} connected pieces instead of {expected} (letters that touch are joined)"]
+        if found != expected
+        else []
+    )
 
 
 def check_cutting(label: str, mesh) -> list[str]:
@@ -381,7 +464,16 @@ def main() -> int:
         }
     # One finding per case is reported, not failing, because the owner decides it (order 3, unit 2); every other
     # finding on these cases (an empty slot, a double, a loose part) fails as on any case (order 7, unit 2).
-    open_findings = {"euro, even-odd": "non-manifold edges", "euro, even-odd, bevel": "non-manifold edges"}
+    # letters that touch at one point (the top corners of w, v, x, y of the built-in font coincide): each letter
+    # stays its own solid, with and without the bevel (order 9, point 1)
+    touching = {"Text": TOUCHING_TEXT, "Depth": 0.6, "Segments": 8}
+    cases["touching letters"] = {**touching, "Bevel": False}
+    # a font Blender ships, with the TrueType turn (outer contours clockwise): the holes of O B 8 a e must stay
+    # holes, which N-gon fill only does for counter-clockwise outer contours (order 9)
+    cases["holes, shipped font"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": False}
+    cases["holes, shipped font, bevel"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": True}
+    cases["touching letters, bevel"] = {**touching, "Bevel": True, "Bevel Width": 0.02}
+    open_findings = {"euro, even-odd": ("non-manifold edges",), "euro, even-odd, bevel": ("non-manifold edges",)}
     problems: list[str] = []
     walls = None
     for label, settings in cases.items():
@@ -396,11 +488,15 @@ def main() -> int:
             found += check_plate(label, mesh, top_z=-gap, bottom_z=-gap - settings.get("Thickness", 0.2))
         if settings.get("Bevel") and not label.startswith("euro"):
             found += check_cutting(label, mesh)
+        if label.startswith("holes, shipped font"):
+            found += check_front_faces(label, mesh, HOLES_FRONT_FACES)
+        if label.startswith("touching letters"):
+            found += check_shells(label, mesh, expected=len(TOUCHING_TEXT))
         if label in open_findings:
             for line in found:
-                if open_findings[label] in line:
+                if any(kind in line for kind in open_findings[label]):
                     print(f"[verify]   open (order 3, unit 2): {line}")
-            found = [line for line in found if open_findings[label] not in line]
+            found = [line for line in found if not any(kind in line for kind in open_findings[label])]
         if label == "plain":
             walls = wall_tree(mesh)
         if label.endswith(" profile") and not found and walls is not None:
