@@ -21,6 +21,10 @@
 This file is read by every Claude Code session on this repository, wherever it runs. The plan itself lives in
 the repository, not in chat: a card or message only has to say which part to do.
 
+- **Nothing stays in a chat.** Every wish, rule or decision the owner gives in chat goes into
+  `docs/09-todo.md` (section "Owner's asks, ledger") in the same session, before the work on it starts, with
+  its status. A later session checks that ledger, not the chat history.
+
 - **Local session on the owner's PC** (Windows, drive `O:`, folder `PlugIn-DEV`, Blender 5.3 open): do the live
   check in `docs/07-handover.md` §5, step by step, and push the results to `claude/local-<topic>`.
 - **Cloud session** (Linux container, `/home/user`, no `PlugIn-DEV`): it cannot reach Blender or the PC's files;
