@@ -51,9 +51,13 @@ applied); Headline and Sign must apply; after the update every preset applies.
 
 `update_check` runs the add-on's update path (`extension/easy_text/update.py`) on files with old node groups:
 a text with its values on the modifier (one bundled material renamed), one on the control panel (the user wrote
-into a note), a node tree of the user with an Easy Text name that contains an Easy Text group, the cases that
-must stop (keyframes, NLA strips, unassigned actions, drivers that read an input, a newer group, an unreadable
-asset file) and a new text before and after the update. By default the fresh build without its version stamp
+into a note), a node tree of the user with an Easy Text name that contains an Easy Text group, keyframes and
+drivers carried over (`check_animation`, order 2: inputs keyed in the object's action, in an NLA strip, inside a
+meta strip and in an action without a user, a driven input, drivers elsewhere that read an input by the
+modifier's name and by its index, the same on the control panel; the values at three frames, the paths of the
+actions without a user, one step of Undo), the cases that must stop (an animated input whose name the new
+version does not have, a meta strip on the control panel's own animation, a newer group, an unreadable asset
+file) and a new text before and after the update. By default the fresh build without its version stamp
 plays the old version; there the socket identifiers are the same, so real old versions are named in
 `EASYTEXT_OLD_ASSETS` (asset files, separated like `PATH`). CI takes them from the tags `v3.0.4`, `v3.0.5` and
 `v3.0.6` (`git show v3.0.4:assets/easytext_v3.blend`). When the update code changes, also run a mutation test: break
@@ -223,14 +227,41 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
 - A frame's note text counts as a user of the text; an appended note has no fake user. Whether the user wrote
   into a note cannot be seen from the text, so the build stamps every note with the digest of its wording
   (`et_digest`). The update replaces a note whose wording matches its digest and keeps any other as a text.
-- F-curve paths of modifier inputs read `modifiers["Easy Text"].properties.inputs.Socket_7.value`, of a panel
-  value `nodes["Text Settings"].inputs[5].default_value`: both break when identifiers or the input order move.
-  The update does not rewrite them yet and stops instead (see Known limits in `CHANGELOG.md`). A path can name
-  the modifier or give its index (`modifiers["Easy Text"]`, `modifiers[0]`); both are matched. The check reads
-  every action of the file (`bpy.data.actions`), not the object's animation data: an action in an NLA strip,
-  inside a meta strip or without a user holds the same paths. A driver elsewhere can read an input through a
-  variable's `targets[].id` and `data_path`. `ActionSlot.users()` can be out of date in a script (it still
-  named the object after its NLA track was removed), so it only serves to leave out actions of other objects.
+- F-curve paths of modifier inputs read `modifiers["Easy Text"].properties.inputs.Socket_7.value` (also the
+  ID-property form `modifiers["Easy Text"]["Socket_7"]`, with `_use_attribute` / `_attribute_name`), of a panel
+  value `nodes["Text Settings"].inputs[5].default_value`: both break when identifiers or the input order move
+  (3.0.4 → 3.0.9: Stagger `Socket_56` → `Socket_179`, Margin X on the panel's Mesh Generation node index 15 →
+  17; a stale path then animates another input). Since order 2 the update carries them (`_Carry` in
+  `update.py`): before the groups are replaced, every F-curve of the file (`bpy.data.actions`, whatever the
+  action's place: assigned, in an NLA strip, inside a meta strip, without a user) and every driver (on an input,
+  or reading one through a variable's `targets[].id` and `data_path`) is mapped to the input name through the
+  old group's socket map (a panel path through node name and `_panel_sockets` key); after the new groups are in
+  the names are looked up again, and after the values are back the paths are rewritten. A path can name the
+  modifier or give its index (`modifiers["Easy Text"]`, `modifiers[0]`); the prefix stays as it is. An action
+  without a user is attributed to the texts its path fits; one that fits texts of different groups stops the
+  update. The slot's users decide which texts an assigned action belongs to; `ActionSlot.users()` can be out of
+  date in a script (it still named the object after its NLA track was removed), so a path is still resolved
+  against the modifier it names.
+- The control panel's animation sits on the tree itself, so it moves to the new panel tree (`_move_animation`,
+  source at tag v5.2.0): the action and its slot (`AnimData.action_slot` takes a slot of the action for another
+  ID of the same type, `makesrna/intern/rna_animation.cc`, `rna_generic_action_slot_handle_set`), the NLA
+  tracks with their strips (`NlaTrack.strips.new` builds action clips only, `makesrna/intern/rna_nla.cc`,
+  `rna_NlaStrip_new` → `BKE_nlastrip_new`; so a meta or transition strip on the panel's animation stops the
+  update; the strip's frame range is set after `scale` and `repeat`, which move it) and the drivers
+  (`AnimData.drivers.from_existing(src_driver=)` copies an F-curve with its driver onto another ID,
+  `rna_animation.cc`, `rna_Driver_from_existing` → `BKE_fcurve_copy`). Measured: the values of the new tree
+  animate exactly as the old one's did once a modifier uses the tree (a tree nothing uses is not in the
+  depsgraph and does not animate).
+- An input whose name the new version does not have can only be known once the new groups are read: the check
+  runs right after the append, and when a name is gone the new groups, materials, fonts and texts that came in
+  are removed again (`bpy.data.batch_remove`), the old groups get their names back and the update stops; the
+  file reads as before (`update_check` compares every name). `bpy.data` lists the objects under `objects` and
+  `all_ids`, so a walk over every collection sees each object twice: `_all_ids` dedupes by `session_uid`.
+- Meta strips exist for `update_check` only through the operator: `bpy.ops.nla.meta_add` runs headless when an
+  area of the `Layout` screen is switched to `NLA_EDITOR` and passed with `temp_override` (screen, area, region,
+  scene, view layer, `selected_nla_strips`, the object active and selected); the areas of the other screens
+  fail the poll. `bpy.ops.ed.undo_push` and `bpy.ops.ed.undo` work in the bpy module (the check takes one step
+  back after an update and reads the old values again).
 - Reading an asset file with `libraries.load`, even only for its names, leaves an empty library entry in
   `bpy.data.libraries`; the update and `ensure_group` remove the ones they caused.
 - `bpy.ops.wm.read_factory_settings` switches the add-ons of the profile off: a test script that needs the

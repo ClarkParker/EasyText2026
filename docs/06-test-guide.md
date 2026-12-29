@@ -65,7 +65,9 @@ wrong place.
 8. Open a file made with an older version and select its text. Expected: a box "Older node groups" (or
    "Node groups from <version>") with the button **Update to <version>**. After a click the box is gone, the
    text looks as before, every value in the sidebar is the one you had set, your materials are still on the
-   text, and the new inputs of this version are there. Ctrl+Z brings the old groups back.
+   text, and the new inputs of this version are there. Ctrl+Z brings the old groups back. A keyframed or
+   driven input of that text (also on the control panel, in an NLA strip, or read by a driver elsewhere)
+   animates after the update exactly as before.
 
 Tell me: missing controls, wrong order, labels you would name differently, anything that needs a tooltip.
 
@@ -87,10 +89,14 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
   list still shows the first one.
 - Fixed with order 3 (to be seen under glossy light at the merge): the flat top of the plate shades evenly, the
   rim edge is sharp, the rim bevel and the relief stay smooth; no text carries an empty material slot any more.
-- Update of an older file: it does not start when keyframes or drivers use Easy Text inputs (it says so and
-  changes nothing); a node tree of your own that contains Easy Text groups keeps the old groups, renamed with
-  ".old"; numbered copies of Easy Text groups are left as they are; a note you wrote into, or an old note with
-  a new wording, stays as a ".old" text; changes made inside the Easy Text groups are replaced with them.
+- Update of an older file: keyframes and drivers on Easy Text inputs come along (on the modifier's inputs and
+  on the control panel, in NLA strips and meta strips of a text, in actions without a user, drivers that read an
+  input). It does not start, says so and changes nothing when an animated input's name is gone in the new
+  version, when a meta or transition strip sits on the control panel's own animation (split it in the NLA
+  editor first) or when a node tree of your own still uses an animated control panel; a node tree of your own
+  that contains Easy Text groups keeps the old groups, renamed with ".old"; numbered copies of Easy Text groups
+  are left as they are; a note you wrote into, or an old note with a new wording, stays as a ".old" text;
+  changes made inside the Easy Text groups are replaced with them.
 - In a file with older Easy Text groups, Create Text for a kind of text the file does not have yet (the control
   panel next to a modifier text, or the other way round) is refused until the groups are updated.
 - The control-panel tree has no modifier inputs by design: its values sit on the panel's nodes, so all texts
