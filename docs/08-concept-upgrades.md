@@ -334,6 +334,104 @@ had the name first; it stays. The BlenderKit page is also the place where v3 sho
 **Where the ideas land in the release plan**: 6 and 9 in v3.1 Look; 7 in v3.1b Design; 1 to 5, 8 and 10 in v3.2
 Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks it first among studio needs).
 
+## 3e. Research round 4: update check when Blender starts (2026-12-29, order 4)
+
+**Question (owner's wish, ledger in docs/09).** When Blender starts, check whether a newer Easy Text is on GitHub and
+offer it, from the release zip, with a key; at first only for the owner; the key stays on the PC. Which way does
+that with the least of our own code in Blender 5.2 LTS?
+
+**Method.** Six buckets, each by its own worker on a cheap model: 1 Blender's remote extension repositories, 2 the
+extension rules (manifest permissions, Allow Online Access), 3 existing updater libraries, 4 GitHub release data and
+API, 5 where a key can live and who can read it, 6 what the owner sees (update UX). Hits: 20 / 19 / 25 / 17 / 26 / 23
+= 130, of which 92 distinct and 38 duplicates (a hit counts as a duplicate when its main source was already
+counted), so the rule did not call for a second round; counted by shared sources it is 68 shared against 62 not,
+borderline. No second round was run: every point left open needs a live Blender, not more pages. Reports:
+`docs/reference/research-round4/bucket1..6*.md`, cross-bucket comparison `comparison.md`. Facts about Blender come
+from the 5.2 manual and from `scripts/addons_core/bl_pkg/` and `source/blender/` at tag v5.2.0 (paths below).
+
+**Three ways.**
+
+- **A. Blender's own remote repository.** An `index.json` (made by `blender --command extension server-generate
+  --repo-dir=DIR`) is attached to every GitHub release next to the zip; the owner adds the repository URL
+  `https://github.com/ClarkParker/EasyText2026/releases/latest/download/index.json` once in Preferences → Get
+  Extensions and ticks "Check for Updates on Startup". Blender checks, shows the count in the status bar, verifies
+  size and SHA-256 and installs.
+- **B. Own check in the add-on.** About 100 lines: a timer, a thread with a timeout against the GitHub releases
+  API, a notice in the panel, install through `bpy.ops.extensions.package_install_files` into a local repository.
+- **C. An updater library** (in practice the CG Cookie `addon_updater` module). Needs `bl_info`, which extensions
+  do not have; GitHub tokens are not supported; GPL-3.0; a patched fork to maintain.
+
+| Criterion | A: remote repository | B: own check | C: library |
+|---|---|---|---|
+| 5.2.0 and 5.3.1 | Same code in both by diff (`bl_pkg`); untested live, no release has an index yet | Python 3.13 in both; install operator read for 5.2; untested | No: `bl_info` removed for extensions; open 4.3 error |
+| Extension rules | No `network` permission of ours (Easy Text opens no connection); Blender skips remote repos while online access is off | Needs `network = "..."` in the manifest and a check of `bpy.app.online_access`; own updaters are rejected on extensions.blender.org | As B, plus patching the module for it |
+| Key | Public repository: none. Private: the repository's "Access Token", stored as plain text in `userpref.blend`, readable by every add-on, passed on the sync subprocess command line | Public: none. Private: our own field, plain text too; `Authorization` must be stripped on redirect | No GitHub token support |
+| Owner, once | Allow Online Access; add the repository (or drag a link); tick the startup check (off by default in the dialog); reinstall from the repository (a disk install gets no updates) | Install the zip once; allow online access | Install; set preferences |
+| Owner, each update | Status bar icon → Update | Our notice → install | Install → "Restart Blender" |
+| GitHub unreachable | Startup errors become status text; offline icon; Blender works | What we write: timeout, silent; a thread left running can crash Blender | Library behaviour, unverified |
+| Our code | 0 lines in the add-on; a few CI lines | ~100 lines + tests, re-tested per Blender version | Vendored module patched in three places |
+
+**Facts with sources** (details and hit numbers in `comparison.md` §3).
+
+- Static repository = `index.json` from `server-generate`; download URLs end in `.zip`; relative `./file` resolves
+  next to the index; size and SHA-256 are verified (manual 5.2 `advanced/extensions/creating_repository/static_repository`;
+  `bl_pkg/cli/blender_ext.py`).
+- "Check for Updates on Startup" and "Access Token" are per repository; an extension installed from disk gets no
+  updates (manual 5.2 `editors/preferences/extensions`). The startup tick is off by default in the Add Repository
+  dialog (`editors/space_userpref/userpref_ops.cc`, `scripts/startup/bl_ui/space_userpref.py`).
+- The startup check runs only outside background mode, with "Extensions Updates" allowed, for an enabled remote
+  repository with an installed package, and fetches at most every 24 hours (`bl_pkg/__init__.py`,
+  `bl_extension_utils.py`). "Outdated" means the version differs, not "is greater"
+  (`bl_pkg/bl_extension_ops.py`, `editors/interface/templates/interface_template_status.cc`).
+- Offline: only `file://` repositories; connection and HTTP errors at startup become status text
+  (`bl_pkg/bl_extension_notify.py`, `cli/blender_ext.py`). Online access is off by default and add-ons must check
+  `bpy.app.online_access` (`makesdna/DNA_userdef_types.h`; manual 5.2 `advanced/extensions/addons`).
+- The token is sent as `Authorization: Bearer` (`cli/blender_ext.py`), stored as a plain string
+  (`blenkernel/intern/preferences.cc`, `blenloader/intern/writefile.cc`, `makesrna/intern/rna_userdef.cc`) and
+  passed on the sync subprocess command line (`bl_pkg/bl_extension_utils.py`).
+- `package_install_files(filepath, repo, enable_on_install)` installs into a local repository (API docs 5.2
+  `bpy.ops.extensions`). `requests` 2.32.3 is a bundled build dependency in 5.2.0 and 5.3.1
+  (`build_files/build_environment/cmake/versions.cmake`); CPython's urllib keeps `Authorization` across redirects.
+- Add-ons listed on extensions.blender.org may not ship their own updater (developer.blender.org, extensions
+  moderation guidelines).
+
+**Recommendation: way A**, Blender's own remote repository with `index.json` attached to every GitHub release, no
+key while the repository is public. Reasons: no add-on code and no new permission; Blender already checks,
+notifies, verifies the hash and installs; nothing can leak when there is no token; B costs about 100 lines to keep
+and C does not fit extensions. Price: a status bar icon instead of a pop-up offer, a check at most once a day, and
+the owner reinstalls once from the repository.
+
+**What would have to be built or set up.**
+
+| Item | Where |
+|---|---|
+| Release job runs `server-generate` on `dist/` and uploads `index.json` with the zip | CI (`.github/workflows`) |
+| Make the generator available in CI: Blender, or `blender_ext.py` with plain Python (bucket 1 ran it that way) | CI |
+| Only real releases become "latest"; test copies never | Release rule |
+| README and release notes: the repository URL and the one-drag link | Repository |
+| Check that nothing in the add-on relies on the module path, which changes on reinstall | Add-on code (check) |
+| Back up preferences, remove the disk-installed copy, add the repository, tick the startup check, install from it | Owner's PC, once |
+| Live test in 5.2.0 and 5.3.1: add, install, publish a higher version, see the notice, update; also offline | Owner's PC (local session) |
+
+Fallbacks: if only the URL fails (redirect or relative path), host `index.json` at a stable address (GitHub Pages or
+a raw branch file) with an absolute `archive_url`, still no add-on code. If Blender's mechanism itself fails, way B
+with `urllib`, a 10 s timeout, the online-access guard, the `network` permission and `package_install_files`.
+
+**Open decisions for the owner (questions).**
+
+1. "At first only for me": public repository and only you add the URL (no cost; anyone who knows the URL can use
+   it), or a private repository with a read-only token (token in Blender's preferences, plain text, readable by
+   other add-ons, renewal; the private host is untested), or a local switch in the add-on (way B only)?
+2. Is the status bar icon enough as the "offer", or do you want a visible note at start (own code, `network`
+   permission, not listable on extensions.blender.org)?
+3. Reinstall once from the repository (updates work; carried-over settings unverified), or keep the disk install
+   (then only way B remains)?
+4. Should test versions reach you through the same path (a second test repository and index), or only releases?
+5. Is a listing on extensions.blender.org planned? Yes keeps A as the only option; no keeps B open.
+
+Not closed by any bucket: a live test in 5.2.0 and 5.3.1; updating an enabled add-on in a running session;
+whether CI can run the generator; whether GitHub's `latest` skips pre-releases as the API does.
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?
@@ -355,3 +453,5 @@ Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks
     for the euro; Even-Odd lets overlapping letters cut each other out and leaves the euro open at 8 edges.
     Proposal: Non-Zero as the default, Even-Odd stays as the option. Costlier alternative: fill each glyph with
     Non-Zero and cut only between glyphs (two fills and a per-glyph area test).
+11. (from order 4) Update check when Blender starts: the five questions at the end of §3e. The first one
+    decides the rest: Blender's own remote repository (way A, recommended) or an own check in the add-on.

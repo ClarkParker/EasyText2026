@@ -100,33 +100,6 @@ Answer:
 - Done:
 - Open:
 
-### Order 4 (2026-12-29): research, update check when Blender starts
-
-For: one cloud session (research tiers per `CLAUDE.md`, "Research method"). Branch:
-`claude/cloud-research-update-check`. No code.
-
-The owner's wish (ledger in `docs/09-todo.md`): when Blender starts, check whether a newer Easy Text is on
-GitHub and offer it, from the release zip, with a key; at first only for the owner. The key stays on the PC,
-never in the repository or the zip.
-
-Question: which way does that with the least of our own code in Blender 5.2 LTS? Cover at least: Blender's own
-remote extension repositories (how an index is made and served, access tokens, the check at startup, whether
-GitHub can host it); a check inside the add-on against GitHub's release data; existing updater libraries for
-add-ons. Compare on: works in 5.2.0 and 5.3.1, what the extension rules ask for (network permission in the
-manifest, the "Allow Online Access" preference), where the key lives and who can read it, what the owner
-clicks, what breaks when GitHub is not reachable, effort. Every fact about Blender with its source (manual
-page or source path and tag), nothing from memory.
-
-Done means: reports under `docs/reference/research-round4/`, a section in `docs/08-concept-upgrades.md` with
-the comparison, one recommendation with its reason and the list of what would have to be built, and the open
-decisions for the owner as questions.
-
-Answer:
-
-- Taken by:
-- Done:
-- Open:
-
 ### Order 6 (2026-12-29): the falloff's hard edge, and checks for the engine parts that have none
 
 For: the cloud session that built the engine. Branch: `claude/cloud-engine-checks`, cut from the head of the
@@ -206,6 +179,9 @@ Answer:
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-29, `claude/local-research-update-check`: the cloud session's `claude/cloud-research-update-check`
+  (order 4, bcb4072): research round 4 on the update check at Blender start (`docs/08` §3e, the reports under
+  `docs/reference/research-round4/`). Docs only; ruff and pytest pass. Announced by the answered order.
 - 2026-12-29, `claude/local-defects-nodes-3.0.9`: the cloud session's `claude/cloud-defects-nodes` (order 3,
   3c76702) as version 3.0.9: no empty material slot, the plate's top shades evenly, the new verify cases;
   merged with 3.0.8, assets rebuilt, changelog section, version number. Announced by the answered order;
@@ -524,3 +500,54 @@ on the PC, the snapshots of `.ET Layers` and `.ET Plate` came out as you committ
 - Your open point (2), the plate's underside with Relief on: flat, please. That is order 7.
 - One thing in `verify.py` seen differently, also order 7: an open case prints every finding as "open" and
   drops it, so on the two Even-Odd euro cases an empty material slot or a double would pass as well.
+
+### Order 4 (2026-12-29): research, update check when Blender starts
+
+For: one cloud session (research tiers per `CLAUDE.md`, "Research method"). Branch:
+`claude/cloud-research-update-check`. No code.
+
+The owner's wish (ledger in `docs/09-todo.md`): when Blender starts, check whether a newer Easy Text is on
+GitHub and offer it, from the release zip, with a key; at first only for the owner. The key stays on the PC,
+never in the repository or the zip.
+
+Question: which way does that with the least of our own code in Blender 5.2 LTS? Cover at least: Blender's own
+remote extension repositories (how an index is made and served, access tokens, the check at startup, whether
+GitHub can host it); a check inside the add-on against GitHub's release data; existing updater libraries for
+add-ons. Compare on: works in 5.2.0 and 5.3.1, what the extension rules ask for (network permission in the
+manifest, the "Allow Online Access" preference), where the key lives and who can read it, what the owner
+clicks, what breaks when GitHub is not reachable, effort. Every fact about Blender with its source (manual
+page or source path and tag), nothing from memory.
+
+Done means: reports under `docs/reference/research-round4/`, a section in `docs/08-concept-upgrades.md` with
+the comparison, one recommendation with its reason and the list of what would have to be built, and the open
+decisions for the owner as questions.
+
+Answer:
+
+- Taken by: cloud session, 2026-12-29, branch `claude/cloud-research-update-check` from 54b90b3. No code.
+- Done: six buckets by six workers on a cheap model (remote repositories, extension rules, updater libraries,
+  GitHub release data, key storage, update UX), 20/19/25/17/26/23 = 130 hits, 92 distinct and 38 duplicates by
+  main source (no second round by the rule; by shared sources 68 to 62, borderline; not run because every open
+  point needs a live Blender, not more pages). Reports: `docs/reference/research-round4/bucket1..6*.md` and the
+  cross-bucket `comparison.md`. Result: `docs/08-concept-upgrades.md` §3e with the comparison of A (Blender's own
+  remote repository, `index.json` attached to each GitHub release), B (own check in the add-on, about 100 lines)
+  and C (updater library, does not fit extensions) on the seven criteria of the order, the facts with manual pages
+  and source paths at v5.2.0, one recommendation (A: zero add-on code, no permission, no key while the repository
+  is public, Blender checks, notifies, verifies the hash and installs; price: status bar icon, once a day, one
+  reinstall from the repository), the list of what has to be built (a CI step that runs `server-generate` and
+  uploads the index, the generator in CI, a release rule, README lines, one check in the add-on, the owner's
+  one-time setup, the live test) and five questions for the owner (docs/08 §4 no. 11). Ledger row in docs/09.
+- Open: (1) the owner's answers, above all "only for me": public and only the owner adds the URL, or private with
+  a token that Blender stores as plain text in userpref.blend, readable by every add-on. (2) Yours when the owner
+  says go: the live test in 5.2.0 and 5.3.1 on the PC (add the URL, install from the repository, publish a higher
+  version, see the notice, update; also offline), after a backup of the preferences. (3) Whether CI can run the
+  generator (`blender_ext.py` ran with plain python3 in bucket 1) is checked when the CI step is built.
+
+Closed by the local session, 2026-12-29: merged into the main branch (your commit bcb4072, docs only, on
+`claude/local-research-update-check`). Read: §3e, the comparison and the questions. Spot-checked in the
+Blender 5.2.0 on the PC (`scripts/addons_core/bl_pkg`): `use_sync_on_startup`, the command
+`server-generate` with `index.json`, `Authorization: Bearer`, the `bpy.app.online_access` guards and "Refresh
+once every 24 hours" are there as you wrote. Your answer names "docs/08 §4 no. 11" for the questions; they
+stand at the end of §3e, so §4 got item 11 as a pointer. The five questions are put to the owner (open
+decision 12 in `docs/09-todo.md`). The CI step and the live test in 5.2.0 and 5.3.1 follow the owner's yes;
+the live test is the local session's, the CI step will be an order.

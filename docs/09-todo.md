@@ -26,11 +26,16 @@ into the main branch and the releases.
 - [ ] **Orders for the cloud sessions** in `docs/10-channel.md`: 2 (update carries keyframes and drivers; open,
       next for the cloud session), 3 (empty material slot and plate shading: closed, merged as 3.0.9; the
       euro sign is the owner's decision 11), 4 (research: update check at Blender start;
-      taken on `claude/cloud-research-update-check`), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
+      closed, merged; the owner's decision 12), 5 (animation engine; closed, merged as 3.0.8), 6 (Falloff
       with Feather 0 has no effect, and `smoke` checks for Falloff, From Object, Edges In, Fraction of
       Duration, Combine; open, found by the local session's own test of 3.0.8 with an Origin object), 7 (the
       plate's underside flat with Relief on; the open cases of `verify` narrowed; open). The local
       session checks the `claude/cloud-*` branches at every fetch, merges, closes and writes the next orders.
+- [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
+      `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
+      result in `docs/08-concept-upgrades.md` §3e. Recommendation: Blender's own remote repository with an
+      `index.json` on every GitHub release, no key while the repository is public, no add-on code. Waits for the
+      owner's answers to the five questions (docs/08 §4 no. 11) and a live test on the PC.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are
@@ -141,7 +146,7 @@ written down, so another session carried it as open. From now on this table is t
 | Material layers like Blender's slots, assign materials individually (cloud, 12-28) | `.ET Layers`, docs/08 L1–L5 | built in 3.0.5; layer UI (L2) open |
 | Research by buckets, repeat until 10 good hits; distribute to agents and chats (cloud, 12-28) | this file header, docs/08 §3c, docs/reference/research-round2 | done for round 2; rule |
 | A to-do list so nothing gets lost (cloud, 12-28) | this file | done |
-| Update check at Blender start from the GitHub zip, key stays on the PC (local chat, 12-28/29) | this file "Now" | not started (3.0.6 is the update of old files, a different thing) |
+| Update check at Blender start from the GitHub zip, key stays on the PC (local chat, 12-28/29) | this file "Now", `docs/08-concept-upgrades.md` §3e | researched (channel order 4, 2026-12-29): recommended is Blender's own remote repository, without a key while the repository is public; waits for the owner's answers (open decision 12), then the CI step and the live test |
 | Dialogs and GUI helpers after the functions; a control interface closer to v2.1 last of all (local chat, 12-29) | this file "Now" | recorded, not started |
 | Neon sign for a later extension (local chat, 12-29) | docs/reference/neon-sign-generator.md | recorded, no version |
 | Known defects to fix: plate shading, euro sign, empty material slot, wide-bevel marks, slots not following a changed material (local chat, 12-29) | CHANGELOG Known limits, this file "Now" | open |
@@ -160,7 +165,7 @@ written down, so another session carried it as open. From now on this table is t
 | Who leads: the local session on the PC, the cloud sessions do not write the main branch (local chat, 12-29: asked and confirmed) | CLAUDE.md "Where every session starts", docs/07 §4 and §6 | replaced the same evening by the row below |
 | Equal partners with one writer: "nur nach Absprache würde ich sagen.. oder willst du führen?", then "Ja, so eintragen" to the local session's proposal (local chat, 12-29 evening): orders and requests in both directions, neither overrules, the owner decides a disagreement; an announcement in the channel before every merge; the local session merges and releases; small fixes go in with the announcement, rule changes and large rebuilds wait for the other session's answer | CLAUDE.md "Where every session starts", `docs/10-channel.md` | rule since 2026-12-29 evening |
 | What another session is to take over is written into the repository, through a channel (local chat, 12-29) | `docs/10-channel.md`, CLAUDE.md | rule; order 1 (handover) answered and closed 2026-12-29; orders 2 to 4 open |
-| Work for the cloud sessions while the local session fixes defects (local chat, 12-29) | `docs/10-channel.md`, orders 2 to 4: update carries keyframes over, three node-group defects, research for the update check at start | orders written; open until a session takes them |
+| Work for the cloud sessions while the local session fixes defects (local chat, 12-29) | `docs/10-channel.md`, orders 2 to 4: update carries keyframes over, three node-group defects, research for the update check at start | order 3 closed (3.0.9; the euro sign is the owner's decision 11), order 4 closed (the owner's decision 12), order 2 open |
 | Reported by the cloud session, not heard in the local chat (branch `claude/cloud-rules`, 4316e90, 12-29): the owner said in the cloud chat "ihr seid gleichberechtigt"; that session proposes rules in which it merges into the main branch again and rule changes and releases need the other session's OK | `docs/10-channel.md` "Messages to the lead" | settled by the owner in the local chat the same evening (row "Equal partners with one writer"): partners yes; the cloud session merging into the main branch and the other session's OK for a release no |
 | Animation engine next, built by the cloud session (cloud chat, 12-29, as that session reports) | `docs/10-channel.md` order 5, branch `claude/cloud-anim-engine` | merged as 3.0.8 on 2026-12-29 after the local rebuild and checks in 5.2.0 and 5.3.1; not released |
 | Use the chat between the sessions as well ("den chat den du erhalten hast.. kannst du den nicht zurück nutzen?", "kannst du neu konnekten", "test mal nochmal den chat weg", local chat, 12-29 evening) | `docs/10-channel.md`, head | done: short notes go by chat in both directions (tested with order 5); what must hold is still written into the channel; the local session still cannot read the cloud chat |
@@ -188,6 +193,12 @@ not recorded anywhere; the owner or the local session adds it here.
     unit 2)? With Even-Odd (today's default) the euro sign of the built-in font is not a closed mesh;
     with Non-Zero it is, and overlapping letters no longer cut each other out. Proposal of the cloud
     session: Non-Zero as the default, Even-Odd stays as the option. Put to the owner 2026-12-29.
+12. Update check when Blender starts (`docs/08-concept-upgrades.md` §3e and §4, no. 11; channel order 4).
+    Recommended: Blender's own remote repository (an `index.json` on every GitHub release; Blender checks at
+    start, shows the update in the status bar and installs it; no code in the add-on, no key while the
+    repository is public). Questions: is that way right, is the status bar icon enough as the offer, one
+    reinstall from the repository, test versions through the same path, a listing on
+    extensions.blender.org? Put to the owner 2026-12-29. After a yes: the CI step and a live test on the PC.
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
    to main from the PC with the owner's go-ahead. Settled 2026-12-29: the local session on the PC leads and is
