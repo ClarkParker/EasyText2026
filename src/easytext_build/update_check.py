@@ -182,8 +182,20 @@ def _digest(text) -> str:
     return hashlib.sha256(text.as_string().encode("utf-8")).hexdigest()
 
 
+def _renamed_to(name: str, value):
+    """What the update makes of a menu option that a version renamed (`update.RENAMED_OPTIONS`), else the value."""
+    update, _rigs, _assets = _addon()
+    short = name.split(": ", 1)[-1]  # panel keys read "node: input"
+    renamed = update.RENAMED_OPTIONS.get(short, {}).get(value) if isinstance(value, str) else None
+    return renamed[0] if renamed is not None else value
+
+
 def _differences(before: dict, after: dict) -> list[str]:
-    return [f"{name}: {before[name]!r} became {after[name]!r}" for name in before if before[name] != after.get(name)]
+    return [
+        f"{name}: {before[name]!r} became {after[name]!r}"
+        for name in before
+        if _renamed_to(name, before[name]) != after.get(name)
+    ]
 
 
 def check_modifier(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:

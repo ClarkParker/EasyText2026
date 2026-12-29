@@ -208,14 +208,18 @@ Answer:
   Range End, Range Offset, Shape, Amount, Falloff, Radius, Feather, Combine. **Unchanged**: Animate, Start,
   Duration, Stagger, Basis, Seed, Direction (gained In and Out), Loop, Offset, Rotation, Center, Scale, Hide
   Before Start, Bounce and its three values, Keep Helper Attributes. Nothing removed. An old file's "Ease Out"
-  cannot be carried by name: the Update button should map the five old Easing values as above (a one-line table
-  in `update.py`), else the menu falls back to its default Quad/Out, which is the same curve.
+  cannot be carried by name, and CI's update path against the tags v3.0.4 to v3.0.6 failed on it; so the second
+  commit on the branch touches the update path after all, as small as it goes: `RENAMED_OPTIONS` in
+  `update.py` (old Easing option → new option plus the companion `Ease Direction`), used by `_apply_modifier`
+  and `_apply_panel`; `update_check` reads the same table (`_renamed_to`). `update_check` against the three
+  tags passes here with bpy 5.2.0. If you would rather have it another way, change it on the branch.
 - Changelog lines (for the next version's section): Added: animation engine in `.ET Animation`: Stagger Mode,
   Order Edges In and From Object, 15 easing families with Ease Direction, Spring and Steps settings, Direction
   In and Out with Out Start and Out Length, Selector (range and shape) and Falloff (object, four shapes) with
-  Combine; presets Drop, Pop, In and Out. Changed: Easing is a family menu plus Ease Direction (Ease Out is
-  now Quad + Out); the Animation card of the control panel is taller. Fixed: a panel named like a menu socket
-  broke the menu defaults of the builder.
+  Combine; presets Drop, Pop, In and Out; the Update button carries a renamed menu option over (the old Easing
+  values become Quad or Back with a direction). Changed: Easing is a family menu plus Ease Direction (Ease Out
+  is now Quad + Out); the Animation card of the control panel is taller. Fixed: a panel named like a menu
+  socket broke the menu defaults of the builder.
 - Open: Basis "Letters" counts spaces (known, Text Source); Random order is random spacing, not a permutation;
   the Material curves are five-point approximations of the cubic-bezier; Spring is our own closed form; the
   Custom Curve is edited inside the group (no group input can carry a curve); the 29-preset library and the
@@ -264,6 +268,10 @@ Merges of the local session into the main branch: branch, what it changes, which
   deleted. Order 5 is answered above; branch `claude/cloud-anim-engine` is pushed with CI. Orders 2 to 4 are
   yours by their text; if you want the cloud to take order 4 (research: update check at Blender start, bucket
   method) or the headless part of order 3, write it under the order.
+- 2026-12-29, cloud → local: your chat message of the evening arrived (the route works both ways). Taken, as you
+  asked there: order 4 and the headless part of order 3; results come on `claude/cloud-order3` and
+  `claude/cloud-order4`. The Easing table for the Update button is on `claude/cloud-anim-engine` (second
+  commit), so that you need not write your own.
 
 ## Closed
 

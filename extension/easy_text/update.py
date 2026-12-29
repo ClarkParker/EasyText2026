@@ -18,7 +18,9 @@ means the file is as it was. Limits, each a stop or a line in the report, never 
 - Keyframes or drivers that use Easy Text inputs are not carried over yet: the update does not start.
 - A node tree of the user that contains Easy Text groups keeps the old groups, renamed with the suffix ".old".
 - Copies of Easy Text groups (a numbered name) are left as they are.
-- Changes made inside the Easy Text groups themselves are replaced with the groups."""
+- Changes made inside the Easy Text groups themselves are replaced with the groups.
+- A menu option that a version renamed is carried over through `RENAMED_OPTIONS` (the old option becomes the new
+  one, with the companion inputs it needs); an option that is not in that table is lost and reported."""
 
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ from .assets import VERSION_KEY, addon_version, built, group_version, is_outdate
 
 __all__ = [
     "OLD_SUFFIX",
+    "RENAMED_OPTIONS",
     "VERSION_KEY",
     "UpToDate",
     "UpdateError",
@@ -45,6 +48,15 @@ __all__ = [
 
 OLD_SUFFIX = ".old"
 _UI_USERS = (bpy.types.Screen, bpy.types.WorkSpace, bpy.types.WindowManager)
+# {input name: {old option: (new option, {companion input: its value})}}: menu options that a version renamed
+RENAMED_OPTIONS: dict[str, dict[str, tuple[str, dict[str, object]]]] = {
+    "Easing": {  # the animation engine (after 3.0.7): the old curves are Quad and Back with a direction
+        "Ease In": ("Quad", {"Ease Direction": "In"}),
+        "Ease Out": ("Quad", {"Ease Direction": "Out"}),
+        "Ease In-Out": ("Quad", {"Ease Direction": "In-Out"}),
+        "Overshoot": ("Back", {"Ease Direction": "Out"}),
+    },
+}
 
 
 class UpdateError(RuntimeError):
@@ -91,6 +103,13 @@ def _fresh_values(tree: bpy.types.NodeTree) -> dict[str, tuple]:
         bpy.data.meshes.remove(mesh)
 
 
+def _renamed(name: str, value) -> tuple[object, dict[str, object]] | None:
+    """(new option, companion values) when `value` of the menu input `name` was renamed by a later version."""
+    if not isinstance(value, str):
+        return None
+    return RENAMED_OPTIONS.get(name, {}).get(value)
+
+
 def _set_slot(slot, value, attribute_name) -> None:
     slot.value = value
     if attribute_name is not None and hasattr(slot, "attribute_name"):
@@ -100,21 +119,30 @@ def _set_slot(slot, value, attribute_name) -> None:
 def _apply_modifier(mod: bpy.types.NodesModifier, old: dict[str, tuple], fresh: dict[str, tuple]) -> tuple[int, list]:
     """Write the old values onto the modifier's new group by name; inputs the old group did not have start at
     their defaults. Returns the number of values carried over and the ones that could not be."""
-    carried, lost = 0, []
+    carried, lost, companions = 0, [], {}
     names = mod.node_group.get(rigs.SOCKET_MAP_KEY) or {}
     for name, identifier in names.items():
         slot = getattr(mod.properties.inputs, identifier, None)
         if slot is None:
             continue
         if name in old:
+            value, attribute_name = old[name]
+            renamed = _renamed(name, value)
+            if renamed is not None:
+                value, with_values = renamed
+                companions.update(with_values)
             try:
-                _set_slot(slot, *old[name])
+                _set_slot(slot, value, attribute_name)
                 carried += 1
                 continue
             except (TypeError, ValueError, AttributeError):  # the type changed or a menu option is gone
                 lost.append(name)
         if name in fresh:
             _set_slot(slot, *fresh[name])
+    for name, value in companions.items():  # the inputs a renamed option needs, e.g. the direction of a curve
+        slot = getattr(mod.properties.inputs, names.get(name, ""), None)
+        if slot is not None and name not in old:
+            slot.value = value
     lost += [name for name in old if name not in names]
     return carried, lost
 
@@ -138,19 +166,27 @@ def _panel_values(tree: bpy.types.NodeTree) -> dict[tuple[str, str, int], tuple]
 
 
 def _apply_panel(tree: bpy.types.NodeTree, old: dict[tuple[str, str, int], tuple]) -> tuple[int, list]:
-    carried, left = 0, dict(old)
-    for key, sock in _panel_sockets(tree):
+    carried, left, companions = 0, dict(old), {}
+    sockets = dict(_panel_sockets(tree))
+    for key, sock in sockets.items():
         if key not in left:
             continue  # new in this version: the panel's own default stays
         kind, value = left[key]
         if kind != sock.type:
             continue
+        renamed = _renamed(key[1], value)
+        if renamed is not None:
+            value, with_values = renamed
+            companions.update({(key[0], name, 0): new_value for name, new_value in with_values.items()})
         try:
             sock.default_value = value
         except (TypeError, ValueError, AttributeError):  # a menu option that no longer exists
             continue
         carried += 1
         del left[key]
+    for key, value in companions.items():
+        if key in sockets and key not in old:
+            sockets[key].default_value = value
     return carried, [f"{node}: {name}" for node, name, _occurrence in left]
 
 
