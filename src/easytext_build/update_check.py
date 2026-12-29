@@ -43,6 +43,27 @@ VALUES = {  # input name: a value far from its default
     "Animate": True,
     "Stagger": 3.5,
 }
+MOTION = {  # one letter four times: every letter weighs the same, whatever the mesh of a version looks like
+    "Text": "IIII",
+    "Line 1": "IIII",
+    "Line 2": "",
+    "Bevel": False,
+    "Animate": True,
+    "Start": 1,
+    "Duration": 20,
+    "Stagger": 2.0,
+    "Offset": (0.0, 1.5, 0.0),
+    "Hide Before Start": False,
+}
+MOTION_FRAMES = (1, 3, 5, 8, 11, 14, 17, 20, 23, 26, 40)
+MOTION_REST = 200  # long after the last letter has arrived
+MOTION_TOLERANCE = 0.0005  # parts of the way; the same curve differs by float noise only
+OLD_EASINGS = ("Linear", "Ease In", "Ease Out", "Ease In-Out", "Overshoot")  # the options up to 3.0.7
+NEW_EASINGS = (  # a file that has the easing families already: the same groups must give the same motion
+    {"Easing": "Quad", "Ease Direction": "In"},
+    {"Easing": "Back", "Ease Direction": "Out"},
+    {"Easing": "Bounce", "Ease Direction": "In-Out"},
+)
 
 
 def _addon():
@@ -523,6 +544,106 @@ def check_create(label: str, old: pathlib.Path, *, strip: bool, errors: list[str
     print(f"[update] {where}: after the update the control panel shares the file's {groups} groups, {mesh[0]} vertices")
 
 
+def _way(ob) -> tuple[float, list[float]]:
+    """(length of the way, where the text is on it at each of MOTION_FRAMES): 1 = at its start, 0 = in place.
+    Measured on the evaluated mesh as the mean of its vertices, along the way the text has at the first frame."""
+    import bpy
+
+    def centre() -> list[float]:
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+        count = len(geometry.mesh.vertices) if geometry.mesh else 0
+        if not count:
+            raise ValueError("the text has no mesh")
+        coords = [0.0] * (count * 3)
+        geometry.mesh.vertices.foreach_get("co", coords)
+        return [sum(coords[axis::3]) / count for axis in range(3)]
+
+    scene = bpy.context.scene
+    scene.frame_set(MOTION_REST)
+    rest = centre()
+    scene.frame_set(MOTION_FRAMES[0])
+    way = [a - b for a, b in zip(centre(), rest, strict=True)]
+    length = sum(x * x for x in way)
+    if length < 1e-12:
+        raise ValueError("the text does not move")
+    found = []
+    for frame in MOTION_FRAMES:
+        scene.frame_set(frame)
+        found.append(sum((a - b) * w for a, b, w in zip(centre(), rest, way, strict=True)) / length)
+    return length**0.5, found
+
+
+def _same_motion(where: str, option: str, before, after, errors: list[str]) -> float:
+    """Compares two results of `_way`; returns the largest difference in parts of the way."""
+    worst, frame = max((abs(a - b), frame) for a, b, frame in zip(after[1], before[1], MOTION_FRAMES, strict=True))
+    if abs(after[0] - before[0]) > MOTION_TOLERANCE * before[0]:
+        errors.append(f"{where}: {option}: the way was {before[0]:.4f} long, after the update {after[0]:.4f}")
+    if worst > MOTION_TOLERANCE:
+        index = MOTION_FRAMES.index(frame)
+        errors.append(
+            f"{where}: {option}: the text moves differently after the update, by {worst:.4f} of the way at "
+            f"frame {frame} (before {before[1][index]:.4f}, after {after[1][index]:.4f})"
+        )
+    return worst
+
+
+def check_motion(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """An animated text moves after the update as it did before, under every Easing option the old version has.
+    The motion is measured on the mesh at a row of frames; the values alone cannot show a renamed option that
+    is another curve."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    where = f"{label}, motion"
+
+    def options_of(mod) -> list[dict]:
+        try:
+            rigs.set_modifier_input(mod, "Easing", OLD_EASINGS[1])
+        except TypeError:  # no such option: this version has the families
+            return list(NEW_EASINGS)
+        return [{"Easing": option} for option in OLD_EASINGS]
+
+    def text(name: str, tree, options: dict):
+        ob, mod = _text_object(name, tree)
+        _set(rigs, mod, MOTION)
+        for input_name, value in options.items():
+            rigs.set_modifier_input(mod, input_name, value)
+        return ob
+
+    worst = 0.0
+    # on the modifier: one text per option, all in one file
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    probe, probe_mod = _text_object("probe", tree)
+    cases = options_of(probe_mod)
+    bpy.data.objects.remove(probe)
+    texts = [(" + ".join(case.values()), text(f"text {index}", tree, case)) for index, case in enumerate(cases)]
+    try:
+        before = [_way(ob) for _option, ob in texts]
+        update.update_file(paths.BLEND_FILE)
+        for (option, ob), was in zip(texts, before, strict=True):
+            worst = max(worst, _same_motion(f"{where}, modifier", option, was, _way(ob), errors))
+    except (ValueError, update.UpdateError) as exc:
+        errors.append(f"{where}, modifier: {exc}")
+    # on the control panel: its values sit in the tree, so one file per option
+    for case in cases:
+        option = " + ".join(case.values())
+        _start(old, [registry.PANEL], strip=strip)
+        ob = text("text", bpy.data.node_groups[registry.PANEL], case)
+        try:
+            was = _way(ob)
+            update.update_file(paths.BLEND_FILE)
+            worst = max(worst, _same_motion(f"{where}, control panel", option, was, _way(ob), errors))
+        except (ValueError, update.UpdateError) as exc:
+            errors.append(f"{where}, control panel: {option}: {exc}")
+    print(
+        f"[update] {where}: {len(cases)} easing options ({', '.join(' + '.join(case.values()) for case in cases)}) "
+        f"on the modifier and on the control panel, largest difference {worst:.5f} of the way"
+    )
+
+
 def main() -> int:
     if not paths.BLEND_FILE.exists():
         print(f"[update] build the assets first: {paths.BLEND_FILE} is missing")
@@ -536,7 +657,15 @@ def main() -> int:
         sources.append((f"{path.parent.name}/{path.name}", path, False))
     errors: list[str] = []
     for label, path, strip in sources:
-        for check in (check_modifier, check_panel, check_own_tree, check_stops, check_picked_material, check_create):
+        for check in (
+            check_modifier,
+            check_panel,
+            check_own_tree,
+            check_stops,
+            check_picked_material,
+            check_create,
+            check_motion,
+        ):
             check(label, path, strip=strip, errors=errors)
     if errors:
         print("[update] FAILED:\n  " + "\n  ".join(errors))

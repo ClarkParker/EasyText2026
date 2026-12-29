@@ -3,6 +3,46 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.8 - 2026-12-29
+
+The animation engine. Built by the cloud session (channel order 5), rebuilt with Blender 5.2.0 LTS on the
+owner's PC and checked there in 5.2.0 and 5.3.1.
+
+Added
+
+- Animation engine in `.ET Animation` ("Animation" on the panel):
+  - Stagger Mode: Frames per Element, Total Frames, Fraction of Duration.
+  - Order: Edges In and From Object (the distance to an Origin object), next to the old ones.
+  - 16 easing families (Linear, Sine, Smooth, Quad, Cubic, Quart, Expo, Back, Elastic, Bounce, Spring, Steps,
+    three Material curves, Custom Curve) with Ease Direction (In, Out, In-Out); Spring Bounce and Steps.
+  - Direction In and Out: the letters leave again, from Out Start over Out Length.
+  - Selector (Range Start, Range End, Range Offset, Shape, Amount) and Falloff from the Origin (Linear, Sphere,
+    Box, Noise; Radius, Feather) with Combine.
+- Presets Drop, Pop, In and Out.
+- Update: a menu option that a later version renamed is carried over. A file made with 3.0.7 or older keeps
+  its motion: Ease In, Ease Out, Ease In-Out and Overshoot become Quad + In, Quad + Out, Smooth + In-Out and
+  Back + Out, which are the same curves.
+
+Changed
+
+- Easing is a family menu with its own Ease Direction. The default is Quad + Out, the old Ease Out.
+- The Animation card of the control panel is taller.
+
+Fixed
+
+- Presets on a text that is not updated yet: a preset that uses an option of the new version (Reveal, Drop,
+  Pop, In and Out) ended in a Python error and left the text half set. It now changes nothing and says
+  "Update this text first"; Headline, Sign, Typewriter and Bounce still apply on such a text.
+- Builder: a panel named like a menu socket broke the menu defaults.
+
+Known limits
+
+- Falloff and Order "From Object" need an object as Origin; the Noise falloff uses Seed.
+- Random order spaces the letters at random, it is not a shuffle. The Material curves are five-point
+  approximations, Spring is a closed form of our own, the Custom Curve is edited inside the group.
+- Basis "Letters" counts spaces.
+- Otherwise as in 3.0.6.
+
 ## 3.0.7 - 2026-12-29
 
 A fix for the presets. Built with Blender 5.2.0 LTS, checked in 5.2.0 and 5.3.1.

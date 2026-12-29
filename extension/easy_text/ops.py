@@ -182,13 +182,33 @@ PRESETS = {
 }
 
 
-def apply_preset(mod: bpy.types.NodesModifier, key: str) -> None:
-    """Set the inputs the preset names on the text; an input this tree does not have is skipped."""
+def _own(value):
+    """A copy of an input's value that outlives a later change (a vector is a view into the property)."""
+    if value is None or isinstance(value, str | bool | int | float | bpy.types.ID):
+        return value
+    return tuple(value)
+
+
+def apply_preset(mod: bpy.types.NodesModifier, key: str) -> list[str]:
+    """Set the inputs the preset names on the text; an input this tree does not have is skipped.
+
+    A text made with an older version can lack a menu option the preset uses (3.0.8 gave Easing its families).
+    Then nothing is changed and the inputs in question are returned: that text needs the Update button first."""
+    done, unknown = [], []
     for name, value in PRESETS[key][2].items():
         try:
+            before = _own(rigs.get_modifier_input(mod, name))
             rigs.set_modifier_input(mod, name, value)
         except KeyError:
-            pass
+            continue
+        except TypeError:  # a menu option the node groups of this text do not have
+            unknown.append(name)
+            continue
+        done.append((name, before))
+    if unknown:
+        for name, before in reversed(done):
+            rigs.set_modifier_input(mod, name, before)
+    return unknown
 
 
 def _active_text(context) -> tuple[bpy.types.Object | None, bpy.types.NodesModifier | None]:
@@ -301,7 +321,14 @@ class EASYTEXT_OT_preset(bpy.types.Operator):
         _ob, mod = _active_text(context)
         if mod is None:
             return {"CANCELLED"}
-        apply_preset(mod, self.preset)
+        unknown = apply_preset(mod, self.preset)
+        if unknown:
+            self.report(
+                {"WARNING"},
+                "Update this text first: the preset needs options its node groups do not have yet "
+                f"({', '.join(unknown)})",
+            )
+            return {"CANCELLED"}
         return {"FINISHED"}
 
 

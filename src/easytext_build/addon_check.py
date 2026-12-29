@@ -4,16 +4,23 @@
 
 Presets: the plate belongs to the Sign preset. On both kinds of text Sign gives the plate (input on, faces
 with the plate's material in the evaluated mesh), and Sign followed by any other preset leaves none.
+
+Presets on a text made with an older version (asset files named in `EASYTEXT_OLD_ASSETS`, as for
+`update_check`): a preset that uses a menu option the old groups do not have changes nothing and names the
+input; after the update every preset applies.
 """
 
 from __future__ import annotations
 
 import importlib
+import os
+import pathlib
 import sys
 
 from . import paths
+from .core import SOCKET_MAP_KEY
 from .groups import registry
-from .update_check import _addon, _start, _text_object
+from .update_check import _addon, _norm, _panel_values, _start, _text_object
 
 PLATE_MATERIAL = "ET Plate"  # the material `.ET Plate` uses when none is picked
 
@@ -59,12 +66,60 @@ def check_presets(errors: list[str]) -> None:
         print(f"[addon] {where}: Sign gives the plate, checked that {len(others)} other presets remove it")
 
 
+def _values(mod) -> dict:
+    """Every value of a text: the inputs of the modifier and the sockets of the group nodes in its tree."""
+    found = dict(_panel_values(mod.node_group))
+    for name, identifier in dict(mod.node_group.get(SOCKET_MAP_KEY) or {}).items():
+        slot = getattr(mod.properties.inputs, identifier, None)
+        if slot is not None:
+            found[name] = _norm(slot.value)
+    return found
+
+
+def check_old_texts(errors: list[str]) -> None:
+    import bpy
+
+    update, _rigs, _assets = _addon()
+    ops = importlib.import_module("easy_text.ops")
+    for entry in filter(None, os.environ.get("EASYTEXT_OLD_ASSETS", "").split(os.pathsep)):
+        old = pathlib.Path(entry)
+        for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+            where = f"presets on an old text, {old.parent.name}/{old.name}, {kind}"
+            _start(old, [group], strip=False)
+            _ob, mod = _text_object("text", bpy.data.node_groups[group])
+            refused = []
+            for key in ops.PRESETS:
+                before = _values(mod)
+                try:
+                    unknown = ops.apply_preset(mod, key)
+                except Exception as exc:  # the operator would end in a Python error
+                    errors.append(f"{where}: {key} raised {type(exc).__name__}: {exc}")
+                    continue
+                if unknown:
+                    refused.append(key)
+                    changed = [name for name, value in _values(mod).items() if before.get(name) != value]
+                    if changed:
+                        errors.append(f"{where}: {key} was refused ({unknown}) but changed {changed}")
+            for key in ("HEADLINE", "SIGN"):  # they name no option that a later version added
+                if key in refused:
+                    errors.append(f"{where}: {key} was refused on the old text")
+            update.update_file(paths.BLEND_FILE)
+            still = [key for key in ops.PRESETS if ops.apply_preset(mod, key)]
+            if still:
+                errors.append(f"{where}: after the update these presets are still refused: {still}")
+            print(
+                f"[addon] {where}: {len(ops.PRESETS)} presets, refused before the update without a change: "
+                f"{', '.join(refused) or 'none'}; after the update all apply"
+            )
+
+
 def main() -> int:
     if not paths.BLEND_FILE.exists():
         print(f"[addon] build the assets first: {paths.BLEND_FILE} is missing")
         return 1
     errors: list[str] = []
     check_presets(errors)
+    check_old_texts(errors)
     if errors:
         print("[addon] FAILED:\n  " + "\n  ".join(errors))
         return 1

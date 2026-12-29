@@ -48,6 +48,19 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.8 (2026-12-29): the animation engine, built by the cloud session on `claude/cloud-anim-engine`
+(channel order 5: `.ET Animation` with stagger modes, more orders, 16 easing families with a direction, In and
+Out, selector, falloff; presets Drop, Pop, In and Out) and merged by the local session after its own rebuild
+with 5.2.0 and its checks in 5.2.0 and 5.3.1. Easing became a family menu plus Ease Direction, so the old
+options cannot be carried by name: `RENAMED_OPTIONS` in `extension/easy_text/update.py` maps them. The local
+session measured the motion before and after the update (`check_motion` in `update_check`) and found that the
+old Ease In-Out was a smoothstep, not Quad In-Out; the cloud session added the family Smooth (1.5a² − 0.5a³)
+for it, so all five old options keep their curve. The two sessions agreed on this through the chat route and
+the channel within the hour. The zip test on a copy of the owner's 3.0.7 file found a second thing: a preset
+with an option of the new version ended in a Python error on a text that was not updated yet. `apply_preset`
+in `extension/easy_text/ops.py` now puts back what it set and returns the inputs in question, the operator
+says "Update this text first"; `addon_check` holds the case with the old asset files.
+
 State 3.0.7 (2026-12-29): a fix for the presets, found by the owner in 3.0.6. After Sign only Headline removed
 the plate; Reveal, Typewriter and Bounce did not name the Plate input and left it on (reproduced with the
 released 3.0.6 in 5.2.0 and 5.3.1, on both kinds of text and on a copy of the owner's file). Every preset but

@@ -43,8 +43,10 @@ jobs:
             git show $tag:assets/easytext_v3.blend > /tmp/old/$tag/easytext_v3.blend
             old="$old${old:+:}/tmp/old/$tag/easytext_v3.blend"
           done
+          echo "EASYTEXT_OLD_ASSETS=$old" >> "$GITHUB_ENV"
           EASYTEXT_OLD_ASSETS="$old" python -m easytext_build.update_check
       - name: Operators of the add-on
+        # With the same old asset files: presets on a text that is not updated yet.
         run: python -m easytext_build.addon_check
       - name: Snapshots must be committed
         run: git diff --exit-code -- assets/snapshots assets/blender_assets.cats.txt

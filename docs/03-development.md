@@ -42,6 +42,13 @@ Sign gives the plate, and Sign followed by any other preset leaves none (the Pla
 evaluated mesh has no face with the plate's material; the `et_*` helper attributes are not on the finished
 mesh unless "Keep Helper Attributes" is on). It calls `ops.apply_preset`, the function behind the operator.
 
+Since 3.0.8 `addon_check` also takes the old asset files of `EASYTEXT_OLD_ASSETS` (CI passes the same ones as
+to `update_check`): on a text that still has old node groups every preset is applied through
+`ops.apply_preset`. A preset that names a menu option the old groups do not have must return the input, raise
+nothing and change no value (found with the 3.0.8 zip on a copy of the owner's 3.0.7 file: Reveal set Easing
+to Quad, the old menu had no such option, the operator ended in a `TypeError` with half of the preset
+applied); Headline and Sign must apply; after the update every preset applies.
+
 `update_check` runs the add-on's update path (`extension/easy_text/update.py`) on files with old node groups:
 a text with its values on the modifier (one bundled material renamed), one on the control panel (the user wrote
 into a note), a node tree of the user with an Easy Text name that contains an Easy Text group, the cases that
@@ -51,6 +58,13 @@ plays the old version; there the socket identifiers are the same, so real old ve
 `EASYTEXT_OLD_ASSETS` (asset files, separated like `PATH`). CI takes them from the tags `v3.0.4`, `v3.0.5` and
 `v3.0.6` (`git show v3.0.4:assets/easytext_v3.blend`). When the update code changes, also run a mutation test: break
 one rule of the updater at a time and see the check fail (`dist/test-3.0.6/scripts/mutation.py` on the PC).
+
+The motion case (`check_motion`, since 3.0.8) does not read values. It puts an animated text ("IIII", Offset
+only, Hide Before Start off) under every Easing option the old version has, on the modifier and on the control
+panel, and compares where the text is on its way at eleven frames before and after the update (the mean of the
+mesh's vertices). A renamed menu option that is another curve fails here and nowhere else: with Ease In-Out
+mapped to Quad + In-Out the text was off by 0.023 of the way at frame 17, with Smooth + In-Out the difference
+is 0. A file that has the families already gets three of them, so the same groups must give the same motion.
 
 ### Releases
 
