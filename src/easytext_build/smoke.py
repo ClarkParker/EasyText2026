@@ -170,13 +170,12 @@ def main() -> int:
         ones = {c for c, w in weights.items() if abs(w - 1.0) < 1e-4}
         zeros = {c for c, w in weights.items() if abs(w) < 1e-4}
         if ones != letters or zeros != set(weights) - letters:
-            wrong.append(
-                f"{shape} (1 at {sorted(ones)}, expected {sorted(letters)}; {len(weights) - len(ones) - len(zeros)} between)"
-            )
+            between = len(weights) - len(ones) - len(zeros)
+            wrong.append(f"{shape} (1 at {sorted(ones)}, expected {sorted(letters)}; {between} between)")
     print(
-        f"[smoke] engine: Selector at zero width, Start = End = position of letter {chosen} ({at:.3f}): Square, Triangle, "
-        f"Round and Smooth select that letter alone, Ramp Up the {len(expected['Ramp Up'])} letters after it, Ramp Down "
-        f"the {len(expected['Ramp Down'])} up to it; wrong: {wrong or 'none'}"
+        f"[smoke] engine: Selector at zero width, Start = End = position of letter {chosen} ({at:.3f}): Square, "
+        f"Triangle, Round and Smooth select that letter alone, Ramp Up the {len(expected['Ramp Up'])} letters after "
+        f"it, Ramp Down the {len(expected['Ramp Down'])} up to it; wrong: {wrong or 'none'}"
     )
     if wrong:
         errors.append("engine: selector shapes at zero width: " + ", ".join(wrong))
