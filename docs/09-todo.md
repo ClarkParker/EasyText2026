@@ -31,6 +31,10 @@ overall); the owner does no git by hand; backups before touching anything on the
       Owner's rule: finish the whole state first, then one test round, tests kept to a minimum.
 - [x] Research round 2 (reuse, not reinvent): 50 hits in 5 buckets, 10 picks in concept §3c, reports under
       `docs/reference/research-round2/`.
+- [x] Research round 3 (market, workflows, Easy Mode): 97 hits in 6 buckets, about 83 distinct, 10 ideas in
+      concept §3d, 29-preset table and easing set in bucket 6, Easy Mode dock layout in bucket 5. Gaps for a
+      round 3b if wanted: pages that refused fetches (Superhive, Adobe Help, aescripts), sales rankings, neon /
+      liquid / glass case studies, job postings.
 - [x] `claude/proto-layers` (material layer engine) merged into main, re-verified (smoke, verify, lint, tests);
       plate faces now follow the Plate checkbox alone. Screenshots of the panel still to regenerate.
 - [x] `claude/proto-profiles` (edge profile presets) merged into main at its green head 3ea641f and re-verified
@@ -108,7 +112,7 @@ written down, so another session carried it as open. From now on this table is t
 | Neon sign for a later extension (local chat, 12-29) | docs/reference/neon-sign-generator.md | recorded, no version |
 | Known defects to fix: plate shading, euro sign, empty material slot, wide-bevel marks, slots not following a changed material (local chat, 12-29) | CHANGELOG Known limits, this file "Now" | open |
 | Local check of the earlier local work, rated ok or bad (cloud, 12-29) | docs/07 §1 cloud re-check, main 0567ccc | done, rated ok; review found no important issues |
-| Research round 3: text tools in 3D beyond Blender, their functions and workings, effects and workflow needs of production companies, what makes it faster and better; many more animations, styles, presets, settings (cloud, 12-29) | `docs/reference/research-round3/` (6 buckets), synthesis in docs/08 | running (6 workers on Sonnet) |
+| Research round 3: text tools in 3D beyond Blender, their functions and workings, effects and workflow needs of production companies, what makes it faster and better; many more animations, styles, presets, settings (cloud, 12-29) | `docs/reference/research-round3/` (6 buckets, 97 hits), synthesis docs/08 §3d | done; decisions 7 to 9 open |
 | Easy Mode: big button opens a painted overlay with previews, curves, diagrams and renders; the panel stays the deep UI; "a real GUI of our own" (cloud, 12-29; asked earlier, lost in chat) | docs/08 §3b "Easy Mode" | recorded, decided; built in v3.1b |
 | Bucket research method is the standing rule for every deep search (cloud, 12-29) | CLAUDE.md | rule |
 
@@ -123,6 +127,9 @@ not recorded anywhere; the owner or the local session adds it here.
 4. Google Fonts download (network permission) yes or no?
 5. Release order v3.1 Look → v3.1b Design → v3.2 → v3.3?
 6. Studio window with live viewport as the main dialog (decided for now); gizmos and Asset Shelf later?
+8. Name clash: "Easy Text" is a paid add-on on Superhive. Keep internally, public name later? (concept §4.7)
+9. Easy Mode as a dock in the current window (research proposal) or as the second Studio window? (concept §4.8)
+10. v3.2 scope: 29 presets and CSV batch render together, or batch render in v3.3? (concept §4.9)
 7. Who steers the next phases: this cloud session (default) or a local session on the PC (needs a prompt)?
    The owner in the local session, 2026-12-29: the local machine steers the cloud chats; the 3.0.5 merge went
    to main from the PC with the owner's go-ahead. Whether that becomes the standing rule in `CLAUDE.md` is

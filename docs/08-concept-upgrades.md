@@ -235,6 +235,89 @@ BlenderKit tiles; previews follow the Node Peek worker pattern; profiles are our
 Blender's own widget. Benchmarks kept in view: Element 3D (bevel copies with Z offset, 30 bevel presets),
 Cinema 4D MoText caps, 3ds Max profile list.
 
+## 3d. Research round 3: the market, the workflows, the Easy Mode (2026-12-29)
+
+Owner's question: what do 3D text tools outside Blender do, how do they work, which effects and workflow needs
+do production companies have, what makes it faster and better; we need many more animations, styles, presets and
+settings, behind a beginner-friendly surface. Six buckets, six workers (Sonnet), reports under
+`docs/reference/research-round3/` (bucket1 DCC tools, bucket2 mograph plugins, bucket3 Blender add-ons,
+bucket4 production workflows, bucket5 beginner UI patterns, bucket6 animation vocabulary).
+
+**Overlap check (the tree step).** 97 hits in all. Cross-bucket duplicates: Cinema 4D MoText/MoGraph/Fields (4
+buckets), Apple Motion (3), After Effects animators and selectors (3), MOPs (3), Fusion Text3D/Text+ (3), Unreal
+Text 3D (2), Canva (2), easings.net (2), plus GSAP and Lottie twice inside bucket 6. About 14 duplicate
+appearances against about 83 distinct sources: far more distinct than equal, so no repeat round under the
+owner's rule. Evidence gaps instead of duplicates: Superhive, extensions.blender.org, Adobe Help, aescripts and
+Motion Array refused fetches (facts there rest on search extracts, marked in the reports); no sales ranking of
+preset packs was obtainable; no neon, liquid or glass title case study and no job posting was read. Those gaps
+are what a round 3b would target, if wanted.
+
+**The best ideas overall (each with the buckets that carry it)**
+
+1. **One animation engine for everything** (B1, B2, B6): `value = offset × weight(i) × (1 − ease(progress(i, t)))`
+   with `progress = clamp((t − delay_i) / duration)`. Order (who goes when: First, Last, Center, Edges, Random
+   with seed, Index origin, Spatial from an Empty) kept separate from the selector (how much each letter is
+   affected). Unit: Letter, Letter without spaces, Word, Line. Stagger in three modes: Step, Total, Overlap ratio
+   (Manim's `min(4/n, 0.2)`). Every DCC uses either the simple "progress + stagger" model or the stackable
+   "effector × falloff" model; this engine serves both. `.ET Animation` already has timing, order and easing;
+   the selector, the unit switch and the stagger modes are the extension.
+2. **In / Loop / Out slots** (B2, B6): every preset works as entrance, as loop (once, repeat, ping-pong) and as
+   exit (reversed progress, accelerating ease, about 30 % shorter). Packs sell "4000 presets" that are largely
+   unit × direction × property combinations; a few orthogonal settings give the same range.
+3. **A named preset library of 29 animations** (B6 table; vocabulary confirmed by B1 and B2): Typewriter,
+   Untype, Fade In, Rise, Slide In, Line Reveal Up, Cascade Drop, Scale Pop, Elastic Pop, Spring Up, Flip X,
+   Door Flip Y, Spin In, Extrude Grow, Wave Loop, Pulse Loop, Wiggle, Scramble Decode, Glitch, Explode,
+   Assemble, Counter Roll, Wipe Reveal, Radial Reveal, Write On, Path Ride, Tracking In, Squash Bounce,
+   Morph/Liquid (high risk). Grouped by unit and by In/Loop/Out, tagged by mood (Subtle, Energetic) and use
+   (lower third, sale, cinematic). Highest risk in Geometry Nodes: per-letter opacity and blur (need a shader
+   attribute), morph (needs matched topology).
+4. **Easing set** (B6): Linear; Sine, Quad, Cubic, Quart, Expo in In/Out/InOut; Back, Elastic, Bounce (Penner
+   constants verified in the easings.net source, maths only, the repository is GPL); Material 3 tokens
+   (standard 0.2,0,0,1; emphasized decelerate 0.05,0.7,0.1,1; emphasized accelerate 0.3,0,0.8,0.15); Steps(n);
+   Spring(duration, bounce) in closed form after Apple's WWDC23 model; Custom Float Curve.
+5. **Selector and falloff model** (B1, B6): Lottie's range selector (Start, End, Offset, six shapes, Ease
+   High/Low, Smoothness, Amount, random order; formulas readable in lottie-web) plus spatial falloffs (Linear,
+   Sphere, Box, Noise) with a remap curve, combined by Add/Subtract/Multiply, plus an open Weight field. This is
+   the Cinema 4D Fields / MOPs idea in node terms.
+6. **Look presets and a gallery** (B1, B2, B5): one tile sets bevel profile + materials per zone + light rig +
+   camera together. Most DCCs offer only bevel presets; Apple Motion is the one tool with full one-click looks,
+   so a gallery of looks is the clearest way to stand out. Materials per zone (front, bevel, side, back, plate)
+   are already ours through the layers.
+7. **Easy Mode overlay, concrete** (B5, matches §3b): a dock on the right, about 360 px at UI scale 1, so the
+   live viewport stays the big preview; header with text field, Undo, Close; five sections visited in any
+   order: Style (look tiles 156 × 110, two per row), Shape (depth, profile tiles 72 × 72 drawn as cross
+   sections), Material (swatches ≥ 40 px, rendered tiles), Motion (None/In/Loop/Out tiles, hovered tile plays,
+   speed slider, in/hold/out timing bar, easing tiles with curve, custom curve behind "More"), Render (camera
+   and light tiles, preview render, export). Gallery first, parameters second; try before keep (hover
+   previews, Esc restores the state before opening, one undo step per apply); at most four sliders per section,
+   None and Reset in each; Easy and expert panel write the same modifier inputs. Live: text, depth, bevel,
+   colour, font, playback. Pre-rendered at build time and shipped: style, material and light thumbnails, frame
+   strips of 12 to 24 frames for motion tiles. Drawn: easing curves, profiles, timing bar. Open before building:
+   the 5.2 facts for modal gpu/blf drawing, image loading, UI scale and undo grouping (skill `blender-source`).
+8. **Production features for the add-on** (B4): text change never breaks animation or layout; a name list or
+   CSV feeds a batch render with automatic file names (real jobs: 60 to 600 names); templates with few exposed
+   fields plus variants; draft/final switch; output format presets 16:9, 1:1, 9:16 with safe areas; auto-fit of
+   long names; language-independent data binding. "Faster" means no retyping, unattended rendering, no rebuild
+   after client notes, and seeing the result before the render.
+9. **Font handling** (B3, B1): a font picker that renders the typeface with the user's own text, arrow-key
+   stepping through fonts, and a font picker on node inputs; Motion's glyph weight and inside-corner style as
+   later extras. Users of the existing Blender font add-ons asked for exactly this.
+10. **Generators and layouts** (B1, B2, B6): Counter/Timer, Scramble/Decode and Write-On via the outline as
+    text generators; text on path, box text and fit-to-width as layouts; shallow, clean, readable looks must be
+    as easy as deep shiny ones (B4: flat competes with 3D in daily broadcast work).
+
+**What the Blender market confirms** (B3): no existing hit combines robust bevel profiles, materials, per-letter
+animation, plate and light rig in one node-only file; bevel quality across arbitrary fonts is still a live pain
+(our core); complaints about the established tools are render crashes and bake lock-in, install trouble, weak
+alignment, mixed-language labels. Price band USD 4 to 45; the best-selling text animation add-on (Text Effects,
+700+ sales) is a Python panel with savable presets and a live preview.
+
+**A name clash** (B3): Superhive already sells an add-on called "Easy Text" (USD 15, GPL, Blender 4.2 to 5.2:
+letter splitting, typewriter, scramble), and an older "Easy Text Animation" exists. Decision 8 below.
+
+**Where the ideas land in the release plan**: 6 and 9 in v3.1 Look; 7 in v3.1b Design; 1 to 5, 8 and 10 in v3.2
+Motion and flow (CSV batch render moves up from "later" to v3.2 because B4 ranks it first among studio needs).
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?
@@ -245,3 +328,10 @@ Cinema 4D MoText caps, 3ds Max profile list.
 5. Release order as above, v3.1 Look first, then the design track (v3.1b)?
 6. Design track: Studio window with a live viewport as the main dialog (decided for now); gizmos and Asset Shelf
    stay open for discussion.
+7. (from round 3) Name: "Easy Text" is taken on Superhive by a paid add-on. Keep the name for the owner's own
+   use, or rename before any public release? Proposal: keep internally, decide the public name with the first
+   public release.
+8. (from round 3) Easy Mode form: a dock in the current window (research proposal, simpler, viewport stays the
+   preview) or the second "Studio" window (earlier decision)? Proposal: dock first, window as an option later.
+9. (from round 3) Scope of v3.2: the 29-preset library and the CSV batch render both in v3.2, or presets first
+   and batch render in v3.3? Proposal: both in v3.2, batch render as the add-on half.
