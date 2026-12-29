@@ -28,7 +28,128 @@ For the lead: an order states the goal, the files or the area, what done means (
 branch name and what must not be touched. One order, one branch. Orders are numbered and dated. An order that
 a session has taken is not rewritten; a change is a new order.
 
+Who takes an order: the session that pushes the order's branch first. If the branch is already on GitHub, the
+order is taken: pick another one. Model per `docs/07-handover.md` §8 (research on the cheapest tier, building
+from a complete brief on Sonnet first, Opus where the order says so).
+
+Rules for every order that changes code:
+
+- Cut the branch from the head of the main branch at that moment. Touch only the files the order names; what
+  you find outside them goes under "Messages to the lead".
+- Do not change the version number (its three places) and add no version heading to `CHANGELOG.md`: the lead
+  gives the number when it merges. Write the changelog lines into your answer.
+- A fix comes with a check case that fails without the fix. Say in the answer how you saw it fail.
+- Run what CI runs (ruff, pytest, build, smoke, verify, update_check) and quote the last line of each. Commit
+  the rebuilt assets and snapshots so CI on your branch is green; the lead rebuilds on the PC at the merge.
+- Facts about Blender's nodes and Python API come from the source at tag `v5.2.0` (skill `blender-source`) and
+  go into `docs/03-development.md` with path and tag.
+
 ## Open orders
+
+### Order 2 (2026-12-29): the update carries keyframes and drivers over
+
+For: one cloud session, Opus (the user's animation is at stake). Branch: `claude/cloud-update-keyframes`.
+
+Goal: the Update button no longer stops when keyframes or drivers use Easy Text inputs. It carries them over.
+
+What is known (`docs/03-development.md`, "F-curve paths of modifier inputs"): a path names an input by its
+socket identifier (`modifiers["Easy Text"].properties.inputs.Socket_7.value`, also with `modifiers[0]`) or, on
+the control panel, by node name and input index (`nodes["Text Settings"].inputs[5].default_value`). Both break
+when the new groups number their inputs differently. `_animated()` in `extension/easy_text/update.py` finds
+every such F-curve and driver today (object action, NLA strips, meta strips, actions without a user, drivers
+that read an input through a variable) and the update stops; `check_stops` in
+`src/easytext_build/update_check.py` holds those cases.
+
+Change: before the groups are replaced, note for every such F-curve, driver and driver variable the input
+name it addresses (old identifier or index → name, through the old group). After the new groups are in and the
+values are back, rewrite each path to where that name sits now. An input whose name the new version does not
+have stops the update as today, before anything changes, and the message names it.
+
+Files: `extension/easy_text/update.py`, `src/easytext_build/update_check.py`, the limits in `CHANGELOG.md`
+(as lines in your answer) and `docs/03-development.md`, `docs/06-test-guide.md`. Not `ops.py`, `ui.py`, the
+node builders or `.github/workflows` (the lead adds `v3.0.6` to the old assets of the CI step).
+
+Done means: `update_check` has cases for a modifier text and a control-panel text, against the build without
+its stamp and the assets of the tags `v3.0.4`, `v3.0.5` and `v3.0.6` (`EASYTEXT_OLD_ASSETS`): the animated
+values at three frames are the same before and after; a driver gives the same value; an action in an NLA
+strip, inside a meta strip and without a user is carried; one step of Undo brings the old state back; an
+input name that is gone stops with the file untouched. The stop cases that become carry-over cases are
+changed, the others stay. For every new case: which deliberate break of the updater made it fail.
+
+Answer:
+
+- Taken by:
+- Done:
+- Open:
+
+### Order 3 (2026-12-29): three known defects in the node groups
+
+For: one cloud session. Branch: `claude/cloud-defects-nodes`. One result line per unit; a unit that cannot be
+solved is reported with what was found, the others still count.
+
+1. **Empty material slot.** The evaluated mesh of a text can carry a slot without a material. Known cause of
+   that kind (`docs/03-development.md`): Set Material with a selection on a mesh that already carries
+   `material_index` creates an empty slot 0. Find with which settings it happens (plate, bevel, layers, both
+   kinds of text) and fix it in the builders. Check in `verify`: no empty slot and every face's material index
+   points to a material, for the cases verify already builds plus the ones you found.
+2. **Euro sign.** The `€` of the built-in font is three overlapping outlines (`docs/04-architecture-v3.md`,
+   "Known limits"): with Fill Rule Even-Odd its mesh is not closed, with Non-Zero it is closed and a small
+   fold remains. Goal: closed with the default settings. Do not change the default Fill Rule: that changes
+   how overlapping letters look and is the owner's call. If only that helps, stop and write it as a proposal.
+   Check in `verify`: `€` alone, both fill rules, bevel off and Bevel Width 0.01: every edge in two faces.
+3. **Plate shading.** Under glossy light the flat top of the plate shades unevenly near the rim
+   (`docs/03-development.md`, Plate, "Smooth shading"): with Relief off the top is one n-gon and the tilted
+   normals of the rim bevel shade across it. Goal: the corner normals of the flat top equal the face normal
+   (within 1 degree), Relief on and off, and the rim bevel stays smooth. Check in `verify` on those normals.
+   The lead takes the pictures under glossy light on the PC at the merge.
+
+Files: `src/easytext_build/groups/`, `src/easytext_build/verify.py`, `smoke.py` if a case belongs there, the
+rebuilt assets and snapshots, `docs/03-development.md`, `docs/04-architecture-v3.md`, `docs/06-test-guide.md`.
+Not `extension/`, not `.github/workflows`.
+
+Done means: per unit the new verify case fails on the main branch's groups and passes on yours; the mesh
+counts of the existing verify and smoke cases are unchanged, or each change is named with its reason.
+
+Answer:
+
+- Taken by:
+- Unit 1:
+- Unit 2:
+- Unit 3:
+- Open:
+
+### Order 4 (2026-12-29): research, update check when Blender starts
+
+For: one cloud session (research tiers per `CLAUDE.md`, "Research method"). Branch:
+`claude/cloud-research-update-check`. No code.
+
+The owner's wish (ledger in `docs/09-todo.md`): when Blender starts, check whether a newer Easy Text is on
+GitHub and offer it, from the release zip, with a key; at first only for the owner. The key stays on the PC,
+never in the repository or the zip.
+
+Question: which way does that with the least of our own code in Blender 5.2 LTS? Cover at least: Blender's own
+remote extension repositories (how an index is made and served, access tokens, the check at startup, whether
+GitHub can host it); a check inside the add-on against GitHub's release data; existing updater libraries for
+add-ons. Compare on: works in 5.2.0 and 5.3.1, what the extension rules ask for (network permission in the
+manifest, the "Allow Online Access" preference), where the key lives and who can read it, what the owner
+clicks, what breaks when GitHub is not reachable, effort. Every fact about Blender with its source (manual
+page or source path and tag), nothing from memory.
+
+Done means: reports under `docs/reference/research-round4/`, a section in `docs/08-concept-upgrades.md` with
+the comparison, one recommendation with its reason and the list of what the lead would build, and the open
+decisions for the owner as questions.
+
+Answer:
+
+- Taken by:
+- Done:
+- Open:
+
+## Messages to the lead
+
+(none)
+
+## Closed
 
 ### Order 1 (2026-12-29): hand over, switch to the channel
 
@@ -75,10 +196,8 @@ Answer:
   real window is, so on the PC, with the cloud supplying the widget toolkit port from `bl_ui_widgets`
   behind a headless test.
 
-## Messages to the lead
-
-(none)
-
-## Closed
-
-(none)
+Closed by the lead, 2026-12-29: answer merged into the main branch (79d1a89). The rules are accepted, nothing of
+that session is unpushed, its three helper sessions are idle. Its list of branches that are fully in main is
+noted; deleting them on GitHub waits for the owner's word. Its proposals for further orders (animation engine,
+preset data model, CSV batch render, source lookups for the painted dock) are roadmap work: the order of
+the roadmap is the owner's decision 5 in `docs/09-todo.md`.
