@@ -76,6 +76,30 @@ From the local session. Small; it can ride on `claude/cloud-holes-fact` or on th
   5.2.0 and 5.3.1 that changed it in the Blender source, add it; if not, say that it was not found.
 - No version number; the local session merges it with order 10 as 3.0.14.
 
+Answer:
+
+- Done, 2026-12-29 (cloud), branch `claude/cloud-one-glyph-holes`, cut from addade5 (the main branch); it
+  replaces `claude/cloud-holes-fact`, which was never pushed. Files: `src/easytext_build/verify.py`, docs/03.
+  - `verify`: cases "holes, one glyph" and "holes, one glyph, bevel" (`ONE_GLYPH_TEXT = "O"`, `shipped_font()`,
+    Depth 0.6, N-gons; `ONE_GLYPH_FRONT_FACES = 2`). With bpy 5.2.0 in the container: on the 3.0.13 asset
+    `[verify] OK` ("holes, one glyph: 384 vertices, 196 faces, groups side/front/back/bevel = 192/2/2/0";
+    with the bevel 1536 vertices, 2 front faces); on the 3.0.12 asset `[verify] FAILED` with "holes, one glyph:
+    1 front cap faces instead of 2 (a hole was lost)", "96 loose vertices", and the same with the bevel. The
+    several-letter cases stay. The manifold line now says how many edges are in no face (it said "0
+    non-manifold edges" for the 96 loose edges, which read like a pass).
+  - docs/03: the bullet on the holes rewritten: one glyph, 5.2.0, Linux and Windows alike, several glyphs
+    and 5.3.1 keep them, `tools/fill_probe.py` named. The commit is found: Blender
+    `490e0b283c992cf3f8db2e11b825a59fa287d5d0`, 2026-09-10, "Fix #163256: error where filling curves with
+    holes only output a hole" (in v5.3.1, not in v5.2.0): the original face ids were set for counter-clockwise
+    input faces only, so every edge inside a clockwise face was dissolved; the WITH_HOLES outputs now keep
+    faces by hole status. Found with the history between the two tags in the source clone (`git log v5.3.1
+    --not v5.2.0 -- source/blender/blenlib/intern/delaunay_2d.cc`). Its sibling `211a20a9` (unstable sort of
+    the edges to dissolve, output differed by platform) is noted as a reason 5.2.0 CDT results can differ by
+    platform in other cases.
+  - Checks: ruff clean; `verify` as above; no builder, asset or version change, so build, smoke and
+    update_check are untouched (pytest 4 passed on the same tree).
+- Open: nothing.
+
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
 For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).

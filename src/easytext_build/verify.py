@@ -31,6 +31,8 @@ WIDE_BEVELS = (0.05, 0.1, 0.2)  # bevel widths of the cases that must not cut th
 TOUCHING_TEXT = "www.wxyz.vw"
 HOLES_TEXT = "OB8ae"  # 5 letters with 7 holes
 HOLES_FRONT_FACES = 12  # one cap face per letter plus one per hole, as N-gon fill splits a cap with a hole
+ONE_GLYPH_TEXT = "O"  # alone: in Blender 5.2.0 the N-gon fill lost the hole of a single clockwise glyph (order 11)
+ONE_GLYPH_FRONT_FACES = 2
 SHIPPED_FONT = ("fonts", "DejaVuSansMono.woff2")  # in Blender's own datafiles, every 5.2 install has it
 
 
@@ -127,8 +129,9 @@ def check_mesh(label: str, mesh, *, closed_only: bool = False) -> list[str]:
         for key in poly.edge_keys:
             edge_faces[tuple(sorted(key))] += 1
     bad = [k for k, n in edge_faces.items() if n != 2]
-    if len(edge_faces) != len(mesh.edges) or bad:
-        problems.append(f"{label}: {len(bad)} non-manifold edges of {len(mesh.edges)}")
+    loose_edges = len(mesh.edges) - len(edge_faces)
+    if loose_edges or bad:
+        problems.append(f"{label}: {len(bad)} non-manifold edges of {len(mesh.edges)}, {loose_edges} in no face")
     used = set()
     for poly in mesh.polygons:
         used.update(poly.vertices)
@@ -472,6 +475,10 @@ def main() -> int:
     # holes, which N-gon fill only does for counter-clockwise outer contours (order 9)
     cases["holes, shipped font"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": False}
     cases["holes, shipped font, bevel"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": True}
+    # one glyph alone: Blender 5.2.0 (Linux and Windows) fills a single clockwise glyph as a disc and leaves the
+    # hole's edges loose, while several glyphs keep their holes; the outline group's reversal covers both
+    cases["holes, one glyph"] = {"Text": ONE_GLYPH_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": False}
+    cases["holes, one glyph, bevel"] = {"Text": ONE_GLYPH_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": True}
     cases["touching letters, bevel"] = {**touching, "Bevel": True, "Bevel Width": 0.02}
     open_findings = {"euro, even-odd": ("non-manifold edges",), "euro, even-odd, bevel": ("non-manifold edges",)}
     problems: list[str] = []
@@ -490,6 +497,8 @@ def main() -> int:
             found += check_cutting(label, mesh)
         if label.startswith("holes, shipped font"):
             found += check_front_faces(label, mesh, HOLES_FRONT_FACES)
+        if label.startswith("holes, one glyph"):
+            found += check_front_faces(label, mesh, ONE_GLYPH_FRONT_FACES)
         if label.startswith("touching letters"):
             found += check_shells(label, mesh, expected=len(TOUCHING_TEXT))
         if label in open_findings:
