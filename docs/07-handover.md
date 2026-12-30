@@ -48,6 +48,14 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 2026-12-30, still 3.0.13: channel order 11 (a `verify` case for the lost hole of a one-glyph text) is
+merged, no build. Channel order 10 (the gaps in the carry-over of keyframes and drivers) is answered on
+`claude/cloud-update-carry-gaps` and passes every check of the repository in 5.2.0 and 5.3.1, but an
+independent review found a step back and seven older cases (`tools/carry_review_probe.py`, channel order 12);
+it is not merged, and there is no 3.0.14. Lesson for §7: checks written by the session that wrote the code
+passed in full while a reviewer with fresh eyes found nine cases in five minutes; code that rewrites a
+user's animation gets such a review before the merge, and its findings are rebuilt as a probe that fails first.
+
 State 3.0.13 (2026-12-29): channel order 9 of the cloud session, merged by the local session after its own
 rebuild: Fill Curve fills every letter alone (`.ET Solid`, Group ID = `et_char_index`), so letters that touch
 or overlap stay separate solids; `.ET Outline Clean` turns glyphs round whose contours run the TrueType way.

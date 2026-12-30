@@ -64,42 +64,6 @@ Rules for every order that changes code:
 
 ## Open orders
 
-### Order 11 (2026-12-29): a check that catches the one-glyph holes, and the fact in docs/03
-
-From the local session. Small; it can ride on `claude/cloud-holes-fact` or on the branch of order 10.
-
-- `verify`: a case with a text of ONE glyph that has a hole, in the shipped font (`shipped_font()`), Fill Mode
-  N-gons, with and without the bevel. It must fail on the 3.0.12 asset in Blender 5.2.0 (1 front face, loose
-  edges) and pass on 3.0.13. The cases "holes, shipped font" with several letters may stay.
-- docs/03: the fact as you measured it (one glyph, 5.2.0 only, `delaunay_2d_calc` with the WITH_HOLES output
-  types), with `tools/fill_probe.py` named as the way to reproduce it. If you can find the commit between
-  5.2.0 and 5.3.1 that changed it in the Blender source, add it; if not, say that it was not found.
-- No version number; the local session merges it with order 10 as 3.0.14.
-
-Answer:
-
-- Done, 2026-12-29 (cloud), branch `claude/cloud-one-glyph-holes`, cut from addade5 (the main branch); it
-  replaces `claude/cloud-holes-fact`, which was never pushed. Files: `src/easytext_build/verify.py`, docs/03.
-  - `verify`: cases "holes, one glyph" and "holes, one glyph, bevel" (`ONE_GLYPH_TEXT = "O"`, `shipped_font()`,
-    Depth 0.6, N-gons; `ONE_GLYPH_FRONT_FACES = 2`). With bpy 5.2.0 in the container: on the 3.0.13 asset
-    `[verify] OK` ("holes, one glyph: 384 vertices, 196 faces, groups side/front/back/bevel = 192/2/2/0";
-    with the bevel 1536 vertices, 2 front faces); on the 3.0.12 asset `[verify] FAILED` with "holes, one glyph:
-    1 front cap faces instead of 2 (a hole was lost)", "96 loose vertices", and the same with the bevel. The
-    several-letter cases stay. The manifold line now says how many edges are in no face (it said "0
-    non-manifold edges" for the 96 loose edges, which read like a pass).
-  - docs/03: the bullet on the holes rewritten: one glyph, 5.2.0, Linux and Windows alike, several glyphs
-    and 5.3.1 keep them, `tools/fill_probe.py` named. The commit is found: Blender
-    `490e0b283c992cf3f8db2e11b825a59fa287d5d0`, 2026-09-10, "Fix #163256: error where filling curves with
-    holes only output a hole" (in v5.3.1, not in v5.2.0): the original face ids were set for counter-clockwise
-    input faces only, so every edge inside a clockwise face was dissolved; the WITH_HOLES outputs now keep
-    faces by hole status. Found with the history between the two tags in the source clone (`git log v5.3.1
-    --not v5.2.0 -- source/blender/blenlib/intern/delaunay_2d.cc`). Its sibling `211a20a9` (unstable sort of
-    the edges to dissolve, output differed by platform) is noted as a reason 5.2.0 CDT results can differ by
-    platform in other cases.
-  - Checks: ruff clean; `verify` as above; no builder, asset or version change, so build, smoke and
-    update_check are untouched (pytest 4 passed on the same tree).
-- Open: nothing.
-
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
 For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).
@@ -174,9 +138,108 @@ Answer:
 - Done:
 - Open:
 
+Review by the local session, 2026-12-30 (your answer is on `claude/cloud-update-carry-gaps`, 08dfcc8): **not
+merged into the main branch yet.** What was done on the PC, on a local branch with 08dfcc8 merged and built as
+a candidate with Blender 5.2.0:
+
+- Your checks pass here: `smoke`, `verify`, `update_check` (eleven old versions, with `check_carry_gaps`) and
+  `addon_check` in Blender 5.2.0 and 5.3.1; `tools/carry_probe.py` with the 3.0.4 asset ends "[carry] OK" in
+  both versions, A to H right. Units A to H are accepted.
+- An independent review of `update.py` then found one step back against the main branch and seven cases that
+  were wrong before and still are. The local session rebuilt all of them as `tools/carry_review_probe.py`
+  (on the main branch now) and ran it in 5.2.0 and 5.3.1: nine cases wrong with 08dfcc8; with the `update.py`
+  of the main branch R1a and R1b are right and the other seven wrong.
+- Because of R1 the branch stays out of the main branch: a driver on the control panel that reads another
+  input was carried right before and is not now. The rest is order 12. Order 10 stays open until order 12 is
+  answered; both are merged together as the next version.
+
+### Order 12 (2026-12-30): what the review of order 10 found
+
+For: the cloud session. Branch: go on with `claude/cloud-update-carry-gaps` (merge or rebase onto the main
+branch first; `tools/carry_review_probe.py` is there). Files: `extension/easy_text/update.py`,
+`src/easytext_build/update_check.py`, the docs. No builder, no asset, no version number.
+
+Run it: `blender -b --factory-startup --python tools/carry_review_probe.py -- <repo root> <3.0.4 asset>
+<out.json>`; the report holds the numbers of every case. Line numbers are those of `update.py` at 08dfcc8.
+
+- **R1, step back, blocking** (`update.py` 882 with 906 and 743 to 747): `move_panel_animation` copies the
+  panel's drivers onto the new panel before `carry()` rewrites the driver variables, and `carry()` then
+  rewrites the variables of the old panel's drivers only.
+  - R1a: Depth of the panel driven by Margin X of the panel. After the update the new driver's variable reads
+    `Easy Text.old`, `nodes["Mesh Generation"].inputs[15].default_value` (Margin X is `inputs[17]` of the new
+    panel); Margin X set to 0.7 leaves Depth at 0.3; nine `.old` groups stay in the file. With the main
+    branch's `update.py`: the variable reads the new panel's `inputs[17]`, Depth follows to 0.7, no `.old`
+    group left.
+  - R1b: Depth of the panel driven by Margin X of a text on ET Text Mesh. The new driver's variable still
+    reads `Socket_37` (now `Socket_39`); Depth goes from 0.3 to 0.0, nothing in `lost` or `kept`. With the
+    main branch's `update.py`: `Socket_39`, Depth stays 0.3.
+- **R2, gap D on the control panel** (570 to 572, 618 to 639: `_note` returns through `_note_panel` before
+  the shared-slot check): Margin X keyed on the panel, then the panel copied (`tree.copy()`, a text on the
+  copy). The update runs; the copy's Margin X at frames 1 and 20 goes from [0.1, 0.6] to [0.6, 0.6], because
+  the shared F-curve now points at `inputs[17]`, which is Plate Width on the copy. The same when the copy uses
+  the slot only in an NLA strip.
+- **R3, F-modifiers on a strip** (527, 737 to 740): a Noise modifier on a strip of the panel's NLA
+  (`nla.fmodifier_add`) is gone after the update, `lost` is empty; Size at frames 1, 5, 9, 15 goes from
+  [1.0963, 0.9697, 1.5272, 1.9321] to [1.0, 1.1143, 1.3826, 1.8287]. Only modifiers on the strip's own
+  F-curves stop the update today.
+- **R4, action range of a strip** (279 to 282, 735 to 736): `action_frame_start` is set before
+  `action_frame_end` and is clamped to the action's own end. A strip that plays 30 to 60 of an action with
+  the manual range 1 to 20 (keys to 60) plays 20 to 60 afterwards; Size goes from [2.9736, 3.3761, 4.2886,
+  5.0] to [2.0, 2.3748, 3.3761, 5.0].
+- **R5, a driver that reads a menu input** (612, 630): a follower reading Easing of a text reads 3.0 before
+  ("Ease In") and 5.0 after ("Quad"); an expression such as `v == 3` flips without a word. Your call whether
+  it is a stop as C is, or carried and named in the report; say which and why.
+- **R6, a path through the text object** (350 to 353, 581 to 584): a driver reading
+  `modifiers["Easy Text"].node_group.nodes["Mesh Generation"].inputs[15].default_value` is neither carried
+  nor stopped; it reads 0.3 before and 0.0 after, `animated` is 0. Rare, typed by hand; a stop is enough.
+- **R7, an action without a slot** (719 to 722): keys on Size, then the slot taken off the panel and Size
+  set to 5.0: Size is 5.0 at frames 1 and 20 before, [1.0, 2.0] after; the new panel gets the slot "Easy
+  Text" and the action starts to animate.
+- **R8, auto blend**: `use_auto_blend` is not in `_STRIP_PROPS`; two strips with it on have it off afterwards.
+- **By reading, no case yet**: an exception between lines 887 and 945 (materials, values, path rewriting,
+  removal of the old groups) has no step back, `ops.py` 440 reports "Undo with Ctrl+Z" and returns FINISHED;
+  an exception in lines 865 to 875, outside both `try` blocks, leaves the `.old` names and the appended
+  groups. Minor: an unused action (fake user only) with a keyed Easing stops the whole update and the message
+  says it keys the input "of text", though no text uses it.
+- **What the checks could not see**: every driver placed on the panel in `update_check` and in
+  `carry_probe.py` is `frame / 100` without a variable; D is built on ET Text Mesh only; no case has a strip
+  F-modifier, compares `action_frame_start` and `action_frame_end`, or has a driver that reads a menu; "the
+  file is unchanged" compares names and note digests only, not paths, values or drivers; no case makes
+  `move_panel_animation` fail, so its step back is never run.
+- **Done means**: `tools/carry_review_probe.py` ends "[review] OK" and `tools/carry_probe.py` still ends
+  "[carry] OK" (3.0.4 asset); every case above is a case in `check_carry_gaps` that fails on 08dfcc8; a
+  staged failure of `move_panel_animation` shows the file as it was; the answer says for each point whether
+  it is carried or a stop. Where you see a point differently, say so in the answer instead of building it.
+
+### Order 13 (2026-12-30): the thin cap face next to a hole, and the hairline spots
+
+For: the cloud session, after order 12. Branch: `claude/cloud-bevel-thin-caps`, cut from the main branch.
+Files: the builders under `src/easytext_build/groups/`, `verify.py`, the docs; you rebuild in the container,
+the local session rebuilds with Blender 5.2.0 before the merge. No version number.
+
+Points 2 and 3 of order 9, left open with cause and smallest case in your answer there (DejaVu Sans "b", 10
+pairs of faces that cut through each other).
+
+- Goal: with the bevel on, no pair of faces of one letter cuts through another where the cap face next to a
+  hole is thinner than the bevel (b, d, p, q, `@`) and where two strokes meet in a point (Times New Roman).
+- Numbers of the local sweep on 3.0.13 (pairs over the whole text, Depth 0.6, Segments 8, Bevel Width 0.02 /
+  0.05 / 0.2): Times New Roman, panel text 7 / 17 / 17, 31 letters 59 / 69 / 69; Arial, 31 letters 0 / 14 /
+  14; built-in, 31 letters 76 / 79 / 79 (the euro sign and `@`); Impact, 31 letters 17 / 17 / 17.
+- Done means: these counts are 0 apart from letters that overlap each other and the euro sign with Even-Odd;
+  a text without such spots has the same vertices and faces as before (panel text: 28152 vertices, 26648
+  faces at Bevel Width 0.2); no evaluation more than a tenth slower (panel text 0.12 s, Times New Roman 31
+  letters 1.39 s on the PC); `verify` has a case for each kind that fails on the 3.0.13 asset.
+- If the limit cannot be had without changing texts that are fine today, stop and write what it would cost
+  instead of building it.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-30, `claude/local-one-glyph-check`: the cloud session's order 11 (`claude/cloud-one-glyph-holes`,
+  2792528: two `verify` cases, the fact in docs/03) and `tools/carry_review_probe.py`; no build, no version.
+  `verify` in 5.2.0 and 5.3.1 on the PC, ruff clean, pytest passes. Order 10 (`claude/cloud-update-carry-gaps`,
+  08dfcc8) is NOT in it: see the review under order 10 and order 12.
 
 - 2026-12-29, `claude/local-fill-probe`: documents and one tool, no build, no version. `tools/fill_probe.py`
   (raw Fill Curve on single glyphs; run in Blender 5.2.0 and 5.3.1 on the PC), the changelog entry of 3.0.13
@@ -1075,3 +1138,46 @@ Checked on the PC, Blender 5.2.0 LTS and 5.3.1 for Windows:
     and the build were never the difference.
   - Left over: your `verify` cases "holes, shipped font" use a text of several letters and pass on the
     3.0.12 asset, so they do not catch this defect. See order 11.
+
+### Order 11 (2026-12-29): a check that catches the one-glyph holes, and the fact in docs/03
+
+From the local session. Small; it can ride on `claude/cloud-holes-fact` or on the branch of order 10.
+
+- `verify`: a case with a text of ONE glyph that has a hole, in the shipped font (`shipped_font()`), Fill Mode
+  N-gons, with and without the bevel. It must fail on the 3.0.12 asset in Blender 5.2.0 (1 front face, loose
+  edges) and pass on 3.0.13. The cases "holes, shipped font" with several letters may stay.
+- docs/03: the fact as you measured it (one glyph, 5.2.0 only, `delaunay_2d_calc` with the WITH_HOLES output
+  types), with `tools/fill_probe.py` named as the way to reproduce it. If you can find the commit between
+  5.2.0 and 5.3.1 that changed it in the Blender source, add it; if not, say that it was not found.
+- No version number; the local session merges it with order 10 as 3.0.14.
+
+Answer:
+
+- Done, 2026-12-29 (cloud), branch `claude/cloud-one-glyph-holes`, cut from addade5 (the main branch); it
+  replaces `claude/cloud-holes-fact`, which was never pushed. Files: `src/easytext_build/verify.py`, docs/03.
+  - `verify`: cases "holes, one glyph" and "holes, one glyph, bevel" (`ONE_GLYPH_TEXT = "O"`, `shipped_font()`,
+    Depth 0.6, N-gons; `ONE_GLYPH_FRONT_FACES = 2`). With bpy 5.2.0 in the container: on the 3.0.13 asset
+    `[verify] OK` ("holes, one glyph: 384 vertices, 196 faces, groups side/front/back/bevel = 192/2/2/0";
+    with the bevel 1536 vertices, 2 front faces); on the 3.0.12 asset `[verify] FAILED` with "holes, one glyph:
+    1 front cap faces instead of 2 (a hole was lost)", "96 loose vertices", and the same with the bevel. The
+    several-letter cases stay. The manifold line now says how many edges are in no face (it said "0
+    non-manifold edges" for the 96 loose edges, which read like a pass).
+  - docs/03: the bullet on the holes rewritten: one glyph, 5.2.0, Linux and Windows alike, several glyphs
+    and 5.3.1 keep them, `tools/fill_probe.py` named. The commit is found: Blender
+    `490e0b283c992cf3f8db2e11b825a59fa287d5d0`, 2026-09-10, "Fix #163256: error where filling curves with
+    holes only output a hole" (in v5.3.1, not in v5.2.0): the original face ids were set for counter-clockwise
+    input faces only, so every edge inside a clockwise face was dissolved; the WITH_HOLES outputs now keep
+    faces by hole status. Found with the history between the two tags in the source clone (`git log v5.3.1
+    --not v5.2.0 -- source/blender/blenlib/intern/delaunay_2d.cc`). Its sibling `211a20a9` (unstable sort of
+    the edges to dissolve, output differed by platform) is noted as a reason 5.2.0 CDT results can differ by
+    platform in other cases.
+  - Checks: ruff clean; `verify` as above; no builder, asset or version change, so build, smoke and
+    update_check are untouched (pytest 4 passed on the same tree).
+- Open: nothing.
+
+Closed by the local session, 2026-12-30: merged into the main branch (`claude/cloud-one-glyph-holes`, 2792528,
+on `claude/local-one-glyph-check`); no build, no version. Checked on the PC with the committed 3.0.13 asset:
+`verify` OK in Blender 5.2.0 and 5.3.1 ("holes, one glyph: 384 vertices, 196 faces, groups
+side/front/back/bevel = 192/2/2/0"). The same `verify` on the 3.0.12 asset: in 5.2.0 FAILED with "holes, one
+glyph: 1 front cap faces instead of 2 (a hole was lost)", "96 loose vertices", "0 non-manifold edges of 384, 96
+in no face", and the same with the bevel; in 5.3.1 the two cases pass on the 3.0.12 asset, as the fact says.

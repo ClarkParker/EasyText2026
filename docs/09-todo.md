@@ -17,6 +17,14 @@ into the main branch and the releases.
       found them, the local session confirmed eight in Blender 5.2.0 and 5.3.1 (`tools/carry_probe.py`; the
       list is in `CHANGELOG.md`, 3.0.12, known limits). Channel order 10 for the cloud session; the local
       session merges the answer as the next version. 3.0.12 is not released before that.
+      **State 2026-12-30:** order 10 is answered (`claude/cloud-update-carry-gaps`, 08dfcc8) and closes the
+      eight gaps on the PC too, but a second independent review found a step back (a panel driver that reads
+      another input) and seven older cases; all nine are confirmed in 5.2.0 and 5.3.1
+      (`tools/carry_review_probe.py`). The branch is not merged; channel order 12 sends it back. No 3.0.14
+      yet; the version stays 3.0.13.
+- [x] **Check for the one-glyph holes** (channel order 11, `claude/cloud-one-glyph-holes`): merged 2026-12-30,
+      no build, no version. `verify` fails on the 3.0.12 asset in Blender 5.2.0 and passes from 3.0.13 on; the
+      fix in Blender itself is commit 490e0b28 (in 5.3.1, not in 5.2.0), docs/03.
 - [x] **3.0.12 built on the owner's PC**: channel orders 7, 2 and 8 of the cloud session (branches
       `claude/cloud-plate-underside`, `claude/cloud-update-keyframes`, `claude/cloud-selector-smooth`): the
       plate's underside flat with Relief on, the Update button carries keyframes and drivers over, the
@@ -53,8 +61,9 @@ into the main branch and the releases.
       update, Smooth at zero width; all three merged as 3.0.12). Order 9 (letters that touch at a corner, and
       what the font sweep still finds after 3.0.11) is closed, merged as 3.0.13; its points 2 and 3 (hairline
       spots, the thin cap face) stay open with cause and smallest case. Open: 10 (gaps in the carry-over of
-      keyframes and drivers, from the review of order 2), taken by the cloud session, and 11 (a `verify` case
-      for the one-glyph holes, the fact in docs/03). The local session checks the `claude/cloud-*` branches
+      keyframes and drivers, from the review of order 2), taken by the cloud session, now with order 12 (what the review of its
+      answer found); 13 (the thin cap face next to a hole, hairline spots) waits behind it. Order 11 is
+      closed. The local session checks the `claude/cloud-*` branches
       at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
@@ -200,6 +209,7 @@ written down, so another session carried it as open. From now on this table is t
 | The owner's file `blender-technical-recreation-guide.md` in the working copy on the PC (put there 12-29; the cloud session asked for it by chat, then withdrew) | `docs/10-channel.md`, Messages | nothing committed from the PC: the owner gave the file to the cloud session too, it is on `claude/cloud-guide-research`; the copy on the PC stays untracked |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
+| A second file of the owner in the working copy on the PC: `blender-technical-recreation-guide V2.md` (90 KB, put there 2026-12-30 05:26; nothing said about it in the local chat) | untracked in `O:\PlugIn-DEV\EasyText2026`, not committed | open: the owner is asked in the local chat (12-30) what is to happen with it; until then it stays untracked and unread by the cloud session |
 | Owner's guess on the holes finding (12-29): "I have Windows, the cloud Linux, the same fonts are surely a bit different or other versions" | measured, not guessed: `tools/fill_probe.py`, docs/10 order 9 (closing) | answered 12-29: neither the system nor the font file (same sha256). One glyph alone loses its holes in Blender 5.2.0 on both machines; the two tests used different texts. 3.0.13 fixes it; order 11 adds the check |
 | Owner's question (12-29): a material can read almost anything with the Attribute node and the attribute's name, can it not? | `src/easytext_build/groups/et_animation.py` ("Remove et_*"), docs/08 §3f question 1 | answered 12-29, measured in 5.2.0 and 5.3.1: yes, when the attribute is on the finished mesh. By default the mesh carries only `UVMap`, `material_index`, `position`, `sharp_edge`; with Keep Helper Attributes on also `et_char_index`, `et_word_index`, `et_line_index`, `et_u`, `et_pivot`, `et_layer`, `et_face_group`, `et_loop_len`, `et_bevel_limit` (and `et_weight` with Animate). Which attributes stay by default is the owner's open decision (docs/08 §3f, question 1) |
 | The owner's file `blender-technical-recreation-guide.md` (put into the working copy `O:\PlugIn-DEV\EasyText2026` on the PC) goes into the repository so both sessions read it; it holds proposals for features and techniques. Then a research round on it by the bucket method (5 to 6 buckets, 10 good hits each, compare, repeat when duplicates outnumber distinct hits), with helper sessions and their agents, to improve the proposals and find more of the same kind or better fitting ones (cloud, 12-29) | `docs/reference/owner/blender-technical-recreation-guide.md` (the owner uploaded it into the cloud chat as well); round 5 → docs/08 §3f, reports under `docs/reference/research-round5/` | done 12-29 (cloud): file in the repository, six reports and `comparison.md` under `docs/reference/research-round5/`, result in docs/08 §3f with four questions for the owner; branch `claude/cloud-guide-research`, merge by the local session |
