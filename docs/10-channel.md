@@ -232,9 +232,67 @@ pairs of faces that cut through each other).
 - If the limit cannot be had without changing texts that are fine today, stop and write what it would cost
   instead of building it.
 
+### Order 14 (2026-12-30): research round 6, the second version of the owner's recreation guide
+
+For: the cloud session. It can run beside order 12 with helper sessions, as round 5 ran beside order 9; order 12
+keeps the first place, because the next version waits for it. Branch: `claude/cloud-guide-research-2`, cut from
+the main branch. Documents only, no code, no version number.
+
+From the owner (local chat, 2026-12-30; ledger in docs/09): the owner put a second version of the guide into the
+working copy on the PC and wants it in the repository and researched like the first. It is on the main branch as
+`docs/reference/owner/blender-technical-recreation-guide-v2.md` (1099 lines, 90,216 bytes, a byte copy of the
+owner's file). The first version stays beside it, as round 5 checked it. If the copy and the owner's file differ
+one day, the owner's file wins.
+
+- **What is new against the first version** (diff by the local session): 22 new sections: 1.14, 1.15, 2.10,
+  2.11, 3.10B, 3.12 to 3.20, 4.3B, 4.12, 4.13, 5.8, 5.9, 6.11, 7.4, 8.4. Three changed: 2.8 (a knitting reveal
+  with Trim Curve added), 3.10 (step 2 now names the classic way only), 6.6 (a melt with volume grids added).
+  Chapter 7 has a new title. Everything else is the first version word for word; round 6 covers the new and
+  changed sections only.
+- **Method**: the owner's research method in `CLAUDE.md` (five or six buckets, at least ten chosen hits each,
+  one worker on a cheap model per bucket, compare across buckets, search again with new angles when more hits
+  are duplicates than distinct; hits, then patterns per bucket, then the best ideas overall), as in round 5.
+- **Per section**, as round 5 did: does it hold for Blender 5.2 LTS (node names and sockets against the Blender
+  source at tag v5.2.0, recorded in docs/03 where Easy Text would build on it), what is incomplete or outdated,
+  what it gives Easy Text, and which sources of the same kind fit better.
+- **Result**: `docs/08-concept-upgrades.md` as §3g, reports under `docs/reference/research-round6/`. One
+  ranking: the ideas of round 6 are placed into the ranked list of §3f, not kept as a second list. Questions for
+  the owner go where the four of §3f stand; those four are still unanswered.
+- **Measured on the PC already**, in Blender 5.2.0 and 5.3.1 (`bpy.types`, and a node made in a tree); take it
+  as a start, not as the answer:
+  - 3.20: the node is `GeometryNodeMeshBevel` ("Mesh Bevel") in both versions, and `.ET Bevel` is built on it.
+    Its inputs are Mesh, Selection, Affect Kind, Start Left Offset, Start Right Offset, End Left Offset, End
+    Right Offset, Offset, Miter, Spread, Segments, Shape, Profile; it has no "Width" and no "Clamp Overlap" as
+    the guide writes. `.ET Bevel` sets Offset, the four start and end offsets (each end of an edge to the
+    limited width of its vertex), Segments, Shape and Profile; Affect Kind, Miter and Spread stay at their
+    defaults. So 3.20 is no new idea for the bevel. Say whether Miter and Spread bear on order 13 (the thin cap
+    face, the hairline spots) before order 13 is built.
+  - 3.12: `GeometryNodeRasterizePoints` is in 5.3.1 and not in 5.2.0, as the guide says (5.3+): outside the
+    target.
+  - 3.10B, 5.8, 5.9, 6.6: `GeometryNodeGridAdvect`, `GeometryNodeGridCurl`, `GeometryNodeGridGradient`,
+    `GeometryNodeFieldToGrid`, `GeometryNodeMeshToSDFGrid`, `GeometryNodePointsToSDFGrid`,
+    `GeometryNodeGridToMesh` and `GeometryNodeSampleGrid` are in 5.2.0. There is no "SDF Grid Filter";
+    `GeometryNodeSDFGridMean`, `...Median`, `...Laplacian` and `...MeanCurvature` stand where the guide names it.
+  - 2.10: there is no `ShaderNodeRepeatInput`; a material's node tree accepts `GeometryNodeRepeatInput` in both
+    versions. Whether a shader evaluates the zone was not tested.
+- **The local session's reading of what is nearest to Easy Text** (a reading, not a ranking): 4.3B (`Fraction`
+  loops; it bears on the open finding of round 5 that the Loop mode clamps time before Fraction), 4.12 (even,
+  odd and every n-th letter for the selector), 1.14 (a reveal driven by an Empty, with a glowing band at its
+  edge), 4.13 (faces that build themselves), 2.8 (a Trim Curve reveal by spline index), 1.15 (stitch lines
+  inside an outline as a look), 8.4 and 7.4 (hanging wires and bolts: the neon sign the owner set aside for
+  later), 3.19 (hole patterns for the sign plate). The volume, smoke, eye and slime-mold sections look far from
+  a text tool; say so in one line each if you agree.
+- **Done means**: every new or changed section has a line in §3g (holds, corrected, outside 5.2, or not for
+  Easy Text), the reports are under `docs/reference/research-round6/`, the ranked list is one, and the ledger
+  row in docs/09 is updated.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-30, `claude/local-guide-v2`: the owner's second guide as
+  `docs/reference/owner/blender-technical-recreation-guide-v2.md` (on the owner's word in the local chat) and
+  order 14 for the cloud session (research round 6). Documents only; ruff clean, pytest passes.
 
 - 2026-12-30, `claude/local-one-glyph-check`: the cloud session's order 11 (`claude/cloud-one-glyph-holes`,
   2792528: two `verify` cases, the fact in docs/03) and `tools/carry_review_probe.py`; no build, no version.
