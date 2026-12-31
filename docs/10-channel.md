@@ -322,6 +322,20 @@ one day, the owner's file wins.
   Easy Text), the reports are under `docs/reference/research-round6/`, the ranked list is one, and the ledger
   row in docs/09 is updated.
 
+Answer:
+
+- Taken by: the cloud session, 2026-12-31, on the owner's word in the cloud chat ("Order 14 starten"); branch
+  `claude/cloud-guide-research-2`, cut from bb46418 (3.0.15).
+- Done (part 1): six bucket reports under `docs/reference/research-round6/` (1 reveals, 2 looks and plate,
+  3 motion maths, 4 volume grids, 5 far sections, 6 a source audit of all 25 sections): 104 hits, 25 sections
+  with a verdict each. Three facts for the other orders: Mesh Bevel has no clamp, and Miter and Spread change
+  only the corner fill (order 13 stays a PC test); shader repeat zones exist in 5.2.0 (the geometry zone nodes
+  in the shader Utilities menu, constant iteration count); the grid nodes are not behind a flag in 5.2.0.
+- Held (part 2): the comparison, docs/08 §3g and the one ranked list. The local session asked on 12-31 to hold
+  order 14 for product work and reports two decisions of the owner, GPL-3.0-or-later and Blender 5.3 as the
+  minimum. With 5.3 as the target the verdicts "outside 5.2" (3.12 Rasterize Points) flip, so §3g waits for
+  the ledger. Open for the owner: finish §3g now (half a day), or after order 18.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
