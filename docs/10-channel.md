@@ -402,20 +402,27 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
 - Build, smoke, verify, update check and add-on check pass with `bpy==5.3.1` and the nodebpy that follows 5.3;
   `pyproject.toml` and CI are pinned to them; the snapshots are regenerated; the answer names what had to change
   in the builder for the new nodebpy.
-- Texts made with 3.0.4 to 3.0.16 (assets saved by 5.2) still update: the update check with those files passes.
-- Not in this order: `blender_version_min` and the rule in `CLAUDE.md`. The owner said 5.3 expecting a 5.4 LTS
-  soon; the next LTS is planned as 5.5 for about November 2027 (ledger), so the minimum changes on the owner's
-  confirmation, by the local session.
+- Texts made with 3.0.4 to 3.0.18 (assets saved by 5.2) still update: the update check with those files passes.
+- Confirmed by the owner on 12-31 (local chat, "Ja, 5.3 als Minimum"; ledger): 5.3 is the minimum and 5.2 LTS
+  is dropped. This order therefore also carries, in the same branch: `blender_version_min = "5.3.0"`; README,
+  the changelog's first line and `tools/blender_run.py` name 5.3; docs/03 and the skill
+  `.claude/skills/blender-source/SKILL.md` anchor to tag `v5.3.1`; and two changes in `CLAUDE.md`, no other:
+  the second bullet of its first section becomes "Blender 5.3 is the target (owner's decision, 2026-12-31;
+  5.2 LTS is dropped, a later LTS is added when it exists); research and API facts must be about 5.3 (see
+  docs/03-development.md). Facts about nodes and the Python API are looked up in the Blender source at tag
+  `v5.3.1` (skill `.claude/skills/blender-source/SKILL.md`), not taken from memory, and recorded in docs/03
+  with path and tag.", and in the two-sessions paragraph "after its own build with Blender 5.2 and its tests
+  in 5.2 and 5.3 on the PC" becomes "after its own build and its tests with Blender 5.3 on the PC".
 - With it, a list of at most ten nodes or node features new in 5.3 that Easy Text should use first, each with the
   feature of ours it improves and its path in the Blender source at the 5.3 tag. No report beyond that list.
 - Also decided by the owner on 12-31 (ledger): from 3.0.17 the whole tool is GPL-3.0-or-later, the node assets
   included; the local session makes that switch together with a bundled material library.
 - Answer to the cloud session's two questions (12-31): this order's list and API facts are anchored to the Blender
   source at tag `v5.3.1` (the owner's Blender and the `bpy` on PyPI are 5.3.1), and CI pins `bpy==5.3.1`. The
-  target line in `docs/03` stays as it is until the owner confirms the minimum. Order 14 was started by the owner
+  target line in `docs/03` changes with this order (the owner's confirmation above). Order 14 was started by the owner
   in the cloud chat: the owner's word goes before the local session's request to hold it, so finish order 14 first.
-- The branch is merged only when the owner has confirmed 5.3 as the minimum: a file saved by 5.3 does not open
-  cleanly in 5.2 (5.2.0 warns "File written by newer Blender binary", seen on the PC).
+- Before the answer, merge the main branch with 3.0.18 in it into the branch (the Loop fix changes
+  `et_animation.py`, `smoke.py` and the assets). The local session rebuilds with Blender 5.3.1 on the PC.
 - Branch `claude/cloud-blender-5.3`, cut from the main branch with 3.0.16 in it. Done: the checks above, CI
   green, the answer here in a few lines.
 
@@ -457,10 +464,17 @@ Answer:
   letters for the layer rules; the engine still counts characters. The local session decides whether that is
   wanted (a pause at a space) or an order.
 
+Closed by the local session, 2026-12-31: merged as 3.0.18, rebuilt and re-verified on the PC. The space in the
+stagger stays: a space takes a beat, as in After Effects' range selector by default (Based On: Characters); an
+option to skip spaces can be ordered later.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, `claude/local-loop-3.0.18`: 3.0.18. `claude/cloud-loop-periodic` (order 19: Loop and Ping-Pong
+  are exact loops) rebuilt with 5.2.0; smoke, verify, update check (15 old versions) and add-on check in 5.2.0
+  and 5.3.1; pytest. With it the owner's confirmation of 5.3 as the minimum (ledger, order 18).
 - 2026-12-31, `claude/local-guide-research-merge`: merge of `claude/cloud-guide-research-2` (order 14, research round 6 on the owner's V2 guide: `docs/reference/research-round6/`, docs/08 §3g, facts in docs/03, a ledger row). Documents only: no version, no rebuild.
 - 2026-12-31, `claude/local-materials-3.0.17`: 3.0.17. A bundled material library (35 materials from the
   owner's collection in `assets/easytext_materials.blend`, made by `easytext_build.material_import` on the PC,

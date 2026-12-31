@@ -3,6 +3,15 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.18 - 2026-12-31
+
+### Changed
+
+- Loop and Ping-Pong are exact loops: the animation is the same at frame f and one period later (Duration for
+  Loop, twice the Duration for Ping-Pong). Delayed letters no longer stand still before their start; they keep
+  their phase in every cycle, so a text made with 3.0.17 or earlier that uses Loop moves differently in its first
+  cycle. Hide Before Start hides a letter until its start, as before.
+
 ## 3.0.17 - 2026-12-31
 
 ### Added
