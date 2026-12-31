@@ -20,8 +20,8 @@ into the main branch and the releases.
       **State 2026-12-30:** order 10 is answered (`claude/cloud-update-carry-gaps`, 08dfcc8) and closes the
       eight gaps on the PC too, but a second independent review found a step back (a panel driver that reads
       another input) and seven older cases; all nine are confirmed in 5.2.0 and 5.3.1
-      (`tools/carry_review_probe.py`). The branch is not merged; channel order 12 sends it back. No 3.0.14
-      yet; the version stays 3.0.13.
+      (`tools/carry_review_probe.py`). The branch is not merged; channel order 12 sends it back. It gets the
+      version after the one in work (3.0.14 is the layer stack of the sidebar).
 - [x] **Check for the one-glyph holes** (channel order 11, `claude/cloud-one-glyph-holes`): merged 2026-12-30,
       no build, no version. `verify` fails on the 3.0.12 asset in Blender 5.2.0 and passes from 3.0.13 on; the
       fix in Blender itself is commit 490e0b28 (in 5.3.1, not in 5.2.0), docs/03.
@@ -118,7 +118,7 @@ into the main branch and the releases.
 
 - [ ] v3.1 Look: material layers (L1–L5), edge profile presets + editor + front/back bevel (P1–P3), variants
       (V1–V2), fade/colour per letter (M1), user presets (A4). L1 + L3 prototyped headless on branch
-      `claude/proto-layers` (`.ET Layers`, smoke check included); L2 (UI), L4, L5 open.
+      `claude/proto-layers` (`.ET Layers`, smoke check included); L2 (the stack in the sidebar) and five presets of L5 are built: 3.0.14. L4 open.
 - [ ] **Levels (new wish 2026-12-28)**: stacked copies of the text inside one object, each level inset or outset
       from the outline, shifted in depth, scaled from a common centre (innermost smallest, growing outward or the
       reverse), each with its own profile, material and optional image; a large profile library plus a profile
@@ -209,6 +209,8 @@ written down, so another session carried it as open. From now on this table is t
 | The owner's file `blender-technical-recreation-guide.md` in the working copy on the PC (put there 12-29; the cloud session asked for it by chat, then withdrew) | `docs/10-channel.md`, Messages | nothing committed from the PC: the owner gave the file to the cloud session too, it is on `claude/cloud-guide-research`; the copy on the PC stays untracked |
 | Preset browser with previews, opened at the fitting place with the fitting presets through an icon next to the setting (fonts, looks, materials, profiles, motion, light, camera) (cloud, 12-29) | docs/08 §3d idea 6 "preset browser" | recorded, decided; built in v3.1b with the Easy Mode dock |
 | Previews animated where needed, not necessarily rendered: wireframe or solid viewport strips are fine (cloud, 12-29) | docs/08 §3d idea 6 | recorded, decided |
+| The product's name, shown by the owner with its BlendKit page (local chat, 12-31): "Easy Text Geometry Node", a free model there since 2022-07-17 | `src/easytext_build/groups/et_easy_text.py`, `TITLE` | the panel title "Easy Text Geometry Node 3" is that name with the version and stays; no session shortens or renames it unasked |
+| Owner's rule (local chat, 12-31): not more documents than product; the pace was far too slow, features come first | `CHANGELOG.md`; this row | in force from 3.0.14: per change one changelog entry and one ledger line, no other paper unasked |
 | A second file of the owner in the working copy on the PC: `blender-technical-recreation-guide V2.md` (90 KB, put there 2026-12-30 05:26; nothing said about it in the local chat) | `docs/reference/owner/blender-technical-recreation-guide-v2.md`; channel order 14 | the owner's word in the local chat, 12-30: take it into the repository as the first one and give it to the cloud session as a research order. Done (local, 12-30): the file is on the main branch, a byte copy of the owner's file (22 new sections, three changed against the first version); the owner's copy stays untracked in the working copy. Open (cloud): channel order 14, research round 6 → docs/08 §3g |
 | Owner's guess on the holes finding (12-29): "I have Windows, the cloud Linux, the same fonts are surely a bit different or other versions" | measured, not guessed: `tools/fill_probe.py`, docs/10 order 9 (closing) | answered 12-29: neither the system nor the font file (same sha256). One glyph alone loses its holes in Blender 5.2.0 on both machines; the two tests used different texts. 3.0.13 fixes it; order 11 adds the check |
 | Owner's question (12-29): a material can read almost anything with the Attribute node and the attribute's name, can it not? | `src/easytext_build/groups/et_animation.py` ("Remove et_*"), docs/08 §3f question 1 | answered 12-29, measured in 5.2.0 and 5.3.1: yes, when the attribute is on the finished mesh. By default the mesh carries only `UVMap`, `material_index`, `position`, `sharp_edge`; with Keep Helper Attributes on also `et_char_index`, `et_word_index`, `et_line_index`, `et_u`, `et_pivot`, `et_layer`, `et_face_group`, `et_loop_len`, `et_bevel_limit` (and `et_weight` with Animate). Which attributes stay by default is the owner's open decision (docs/08 §3f, question 1) |

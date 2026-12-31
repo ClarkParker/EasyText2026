@@ -22,6 +22,7 @@ __all__ = (
     "set_modifier_input",
     "get_modifier_input",
     "input_slot",
+    "value_holder",
     "panel_socket",
     "socket_identifier",
     "world_bounds",
@@ -83,6 +84,11 @@ def _value_holder(mod: bpy.types.Modifier, name: str):
         if mod.node_group.name != PANEL_GROUP:
             raise
         return panel_socket(mod.node_group, name), "default_value"
+
+
+def value_holder(mod: bpy.types.Modifier, name: str):
+    """(RNA owner, property name) of an input by interface name, for `layout.prop`."""
+    return _value_holder(mod, name)
 
 
 def set_modifier_input(mod: bpy.types.Modifier, name: str, value) -> None:

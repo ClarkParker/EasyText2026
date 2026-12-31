@@ -18,10 +18,11 @@ import re
 
 import bpy
 
-from . import assets, ops, rigs, update
+from . import assets, layers, ops, rigs, update
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
+OWN_PANELS = {"Layers"}  # interface panels with a sidebar panel of their own: not drawn with the inputs
 
 
 def _plain(name: str) -> str:
@@ -71,6 +72,8 @@ def _draw_socket(layout, resolve, item, *, text=None):
 
 def _draw_items(layout, resolve, items, prefix: str) -> None:
     for item in items:
+        if item.item_type == "PANEL" and _plain(item.name) in OWN_PANELS:
+            continue
         if item.item_type == "PANEL":
             children = list(item.interface_items)
             toggle = next((c for c in children if c.item_type == "SOCKET" and c.is_panel_toggle), None)
@@ -147,6 +150,21 @@ class EASYTEXT_PT_text(bpy.types.Panel):
             draw_modifier_inputs(layout, mod)
 
 
+class EASYTEXT_PT_layers(bpy.types.Panel):
+    bl_label = "Layers"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = CATEGORY
+
+    @classmethod
+    def poll(cls, context):
+        mod = assets.text_modifier(context.active_object)
+        return mod is not None and layers.available(mod)
+
+    def draw(self, context):
+        layers.draw(self.layout, assets.text_modifier(context.active_object))
+
+
 class EASYTEXT_PT_presets(bpy.types.Panel):
     bl_label = "Presets"
     bl_space_type = "VIEW_3D"
@@ -195,4 +213,4 @@ class EASYTEXT_PT_export(bpy.types.Panel):
         layout.label(text="Then File > Export (glTF, FBX, OBJ).", icon="EXPORT")
 
 
-CLASSES = (EASYTEXT_PT_text, EASYTEXT_PT_presets, EASYTEXT_PT_scene, EASYTEXT_PT_export)
+CLASSES = (EASYTEXT_PT_text, EASYTEXT_PT_layers, EASYTEXT_PT_presets, EASYTEXT_PT_scene, EASYTEXT_PT_export)

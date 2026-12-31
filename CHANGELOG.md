@@ -3,6 +3,22 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.14 - 2026-12-31
+
+### Added
+
+- **Layers** in the sidebar: a stack of up to eight material layers for a text. Add Layer puts a layer with a
+  material of its own on top. Every layer has an eye, its material, the faces it paints (Front, Back, Side,
+  Bevel, Plate), a rule (every letter, every Nth letter, word or line, a range, random) and only the parameters
+  that rule uses; the arrows move it, and the upper layer wins. Presets: Two-Tone Words, Alternating Letters,
+  Random Accents, Gold Rim, Rainbow. For both kinds of text; the stack is the layer inputs of the node groups,
+  so the node editor shows the same layers.
+
+### Known limits
+
+- Keyframes and drivers on a layer's inputs stay on their slot when a layer is moved or removed. "Every Nth
+  Letter" counts spaces.
+
 ## 3.0.13 - 2026-12-29
 
 Channel order 9 of the cloud session, merged on the owner's PC, rebuilt with Blender 5.2.0 LTS and checked

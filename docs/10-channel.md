@@ -64,6 +64,42 @@ Rules for every order that changes code:
 
 ## Open orders
 
+### Order of work from 2026-12-31: product before paper (the owner's rule)
+
+The owner's word in the local chat, 2026-12-31: the pace is far too slow, and there is more paper than product.
+The local session's reading, which the owner can overrule: features come first, and an order, an answer and a changelog entry are a few lines each. Orders 12
+and 13 (hardening) rest until the owner meets such a case or a public release is due. Order 14 (research) comes
+after orders 15 to 17. An answer says what was built and which checks ran, nothing else.
+
+### Order 15 (2026-12-31): colour layers (L4)
+
+For: the cloud session. Branch `claude/cloud-colour-layers`, cut from the main branch (3.0.14: the layer stack
+of the sidebar, `extension/easy_text/layers.py`).
+
+- A layer can paint with a colour instead of a material of its own: a mode per slot (Material, Colour, Gradient
+  along the text, Random hue), stored per face as `et_color`, kept on the finished mesh and read by one shared
+  material "ET Tint". Concept: docs/08, bucket 4, L4; the design inside that is yours, keep it small.
+- The stack in the sidebar shows the mode and its fields; two layer presets use it.
+- Done: a case in `smoke` and one in `addon_check`; build, verify and the update check pass with bpy 5.2.
+
+### Order 16 (2026-12-31): the preset library of the animation
+
+Taken by the local session with a helper (2026-12-31), beside order 15; not for the cloud. Branch
+`claude/local-animation-presets`.
+
+- The presets of the plan (the v3.2 item in docs/09 names the table) as entries of `PRESETS` in
+  `extension/easy_text/ops.py`, grouped in the Presets panel; each sets only inputs that exist.
+- Done: `addon_check` applies every preset on both kinds of text and finds a mesh at three frames.
+
+### Order 17 (2026-12-31): two small things of the layers
+
+For: the cloud session, with order 15 or alone.
+
+- "Every Nth Letter" and "Letter Range" count visible letters, not spaces.
+- The eight slots are hidden in the modifier panel (`hide_in_modifier`), now that the sidebar has the stack;
+  they stay in the node editor and in the sidebar.
+- Done: a case for the count in `smoke` or `verify`; the update check passes.
+
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
 For: the cloud session. Branch: `claude/cloud-update-carry-gaps`, cut from the head of the main branch (3.0.12).
@@ -289,6 +325,10 @@ one day, the owner's file wins.
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2026-12-31, `claude/local-layers-ui`: 3.0.14. The layer stack in the sidebar (`extension/easy_text/layers.py`:
+  panel, add, move, remove, five presets; a case in `addon_check`).
+  Built with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1. Orders 15 to 17 are new.
 
 - 2026-12-30, `claude/local-guide-v2`: the owner's second guide as
   `docs/reference/owner/blender-technical-recreation-guide-v2.md` (on the owner's word in the local chat) and

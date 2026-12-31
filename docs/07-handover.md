@@ -48,6 +48,10 @@ differ. `claude/local-merge-3.0.5` (docs only) fast-forwarded into main afterwar
 Still open from 3.0.4: the plate's smooth shading near the rim and the euro sign of the built-in font (both in
 docs/06, Known limits).
 
+State 3.0.14 (2026-12-31): the layer stack in the sidebar (`extension/easy_text/layers.py`, add-on only, no
+builder changed). The owner's rule from now on: product before paper, per change one changelog entry and one
+ledger line.
+
 State 2026-12-30, still 3.0.13: channel order 11 (a `verify` case for the lost hole of a one-glyph text) is
 merged, no build. Channel order 10 (the gaps in the carry-over of keyframes and drivers) is answered on
 `claude/cloud-update-carry-gaps` and passes every check of the repository in 5.2.0 and 5.3.1, but an

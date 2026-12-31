@@ -66,6 +66,51 @@ def check_presets(errors: list[str]) -> None:
         print(f"[addon] {where}: Sign gives the plate, checked that {len(others)} other presets remove it")
 
 
+def _faces_with(ob, material) -> int:
+    """Number of faces of the evaluated mesh that carry `material`."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    return sum(1 for polygon in mesh.polygons if polygon.material_index in slots)
+
+
+def check_layers(errors: list[str]) -> None:
+    """The layer stack of the sidebar on both kinds of text: add, move, remove and every preset."""
+    import bpy
+
+    _addon()
+    layers = importlib.import_module("easy_text.layers")
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"layers, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        slots = layers.add(mod), layers.add(mod)
+        below, above = layers.get(mod, 1, "Material"), layers.get(mod, 2, "Material")
+        if slots != (1, 2) or layers.count(mod) != 2 or None in (below, above) or below == above:
+            errors.append(f"{where}: two added layers give slots {slots}, count {layers.count(mod)}")
+            continue
+        if _faces_with(ob, below) or not _faces_with(ob, above):
+            errors.append(f"{where}: the upper layer does not win ({_faces_with(ob, above)} faces)")
+        layers.move(mod, 2, -1)
+        if not _faces_with(ob, below) or _faces_with(ob, above):
+            errors.append(f"{where}: moved down, the layer still wins ({_faces_with(ob, above)} faces)")
+        layers.remove(mod, 2)
+        if layers.count(mod) != 1 or layers.get(mod, 1, "Material") != above or not _faces_with(ob, above):
+            errors.append(f"{where}: after removing the upper layer {layers.count(mod)} layers are left")
+        for key, (label, _description, spec) in layers.PRESETS.items():
+            made = layers.apply_preset(mod, key)
+            painted = sum(_faces_with(ob, layers.get(mod, slot, "Material")) for slot in range(1, made + 1))
+            if layers.count(mod) != len(spec) or not painted:
+                errors.append(f"{where}: preset {label}: {layers.count(mod)} layers, {painted} painted faces")
+        print(f"[addon] {where}: add, move, remove and {len(layers.PRESETS)} presets")
+
+
 def _values(mod) -> dict:
     """Every value of a text: the inputs of the modifier and the sockets of the group nodes in its tree."""
     found = dict(_panel_values(mod.node_group))
@@ -119,6 +164,7 @@ def main() -> int:
         return 1
     errors: list[str] = []
     check_presets(errors)
+    check_layers(errors)
     check_old_texts(errors)
     if errors:
         print("[addon] FAILED:\n  " + "\n  ".join(errors))
