@@ -149,7 +149,13 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
                 description="In: from the start state into place. Out: from place away. In and Out: in at Start, "
                 "the same motion reversed from Out Start.",
             )
-            g.input("Loop", "menu", description="Play once, repeat, or go back and forth (entrance only).")
+            g.input(
+                "Loop",
+                "menu",
+                description="Play once, repeat, or go back and forth (entrance only). Loop and Ping-Pong are exact: "
+                "a delayed letter keeps its phase in every cycle, so it moves before its start too; "
+                "Hide Before Start hides it until then.",
+            )
             g.input("Out Start", "int", 72, min=-10000, max=100000, description="In and Out: frame of the first exit.")
             g.input("Out Length", "float", 0.7, min=0.1, max=3.0, description="In and Out: exit duration as a factor.")
         with g.panel(sub("Move")):
@@ -351,10 +357,14 @@ def build():
         begin = g.math("ADD", gi["Start"], delay, name="Element Start")[0]
         elapsed = g.math("SUBTRACT", time["Frame"], begin, name="Elapsed")[0]
         t_raw = g.math("DIVIDE", elapsed, duration, name="Time Raw")[0]
+        # Once clamps the time at 0 and 1. Loop and Ping-Pong wrap the unclamped time (Fraction and Ping-Pong are
+        # floor-based, so a negative time wraps too): a delayed letter keeps its phase shift in every cycle, and
+        # frame f equals frame f + Duration. With the clamp a delayed letter stood still in its first cycle only,
+        # so the loop jumped at the wrap (owner's decision 2026-12-31: periodic; Hide Before Start covers "still").
         t_positive = g.math("MAXIMUM", t_raw, 0.0, name="Time ≥ 0")[0]
         once = g.math("MINIMUM", t_positive, 1.0, name="Once")[0]
-        loop = g.math("FRACT", t_positive, name="Loop")[0]
-        ping = g.math("PINGPONG", t_positive, 1.0, name="Ping-Pong")[0]
+        loop = g.math("FRACT", t_raw, name="Loop")[0]
+        ping = g.math("PINGPONG", t_raw, 1.0, name="Ping-Pong")[0]
         t_in = g.menu("Loop", {"Once": once, "Loop": loop, "Ping-Pong": ping}, type="FLOAT", select=gi["Loop"])[0]
         out_begin = g.math("ADD", gi["Out Start"], delay, name="Element Exit")[0]
         out_duration = g.math(

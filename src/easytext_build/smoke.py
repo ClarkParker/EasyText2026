@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import sys
 
 from . import __version__, paths
@@ -196,6 +197,43 @@ def main() -> int:
     )
     if bad:
         errors.append("engine: easing families out of range: " + ", ".join(bad))
+
+    # order 19: Loop and Ping-Pong wrap the unclamped time, so a delayed letter keeps its phase in every cycle.
+    # Duration 10, Stagger 3 frames per letter, Linear easing: the weight is 1 - progress. At frame 2 the third
+    # letter is at time -0.5 of a cycle; with the old clamp it stood still (weight 1) and frame 2 differed from
+    # frame 12. Once keeps the clamp (weight 1 before the start). Every letter is checked against the closed form
+    # at frame 2 and one period later.
+    def expected_weight(mode, frame, rank):
+        t = (frame - 1 - 3.0 * rank) / 10.0
+        if mode == "Once":
+            progress = min(max(t, 0.0), 1.0)
+        elif mode == "Loop":
+            progress = t - math.floor(t)
+        else:  # Ping-Pong with scale 1, as the Math node computes it
+            x = (t - 1.0) / 2.0
+            progress = abs((x - math.floor(x)) * 2.0 - 1.0)
+        return 1.0 - progress
+
+    wrong = []
+    for mode, period in (("Once", 10), ("Loop", 10), ("Ping-Pong", 20)):
+        set_animation(Loop=mode, Duration=10, Stagger=3.0)
+        for frame in (2, 9, 17):  # the last letter (character 8) starts at frame 25: all three lie before it
+            now, later = letter_weights(frame), letter_weights(frame + period)
+            for char in sorted(now):
+                # the engine's rank in Left to Right order is the character index, the space included
+                want = expected_weight(mode, frame, char)
+                if abs(now[char] - want) > 0.02:
+                    wrong.append(f"{mode} frame {frame} character {char}: {now[char]:.2f} not {want:.2f}")
+                if mode != "Once" and abs(now[char] - later[char]) > 0.02:
+                    wrong.append(
+                        f"{mode} frame {frame} character {char}: {now[char]:.2f}, +{period}: {later[char]:.2f}"
+                    )
+    print(
+        f"[smoke] engine: Once, Loop and Ping-Pong against the closed form at frames 2, 9, 17, and Loop / Ping-Pong "
+        f"against one period later (10 / 20 frames), Duration 10, Stagger 3: wrong: {wrong[:3] or 'none'}"
+    )
+    if wrong:
+        errors.append("engine: loop modes off the closed form or not periodic: " + "; ".join(wrong[:6]))
 
     # order 6: falloff from an object, with a feather and with Feather 0 (hard edge), the orders From Object and
     # Edges In, the stagger mode Fraction of Duration, and Combine Add / Subtract with the selector on

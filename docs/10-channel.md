@@ -435,6 +435,28 @@ The owner decided question 5 of docs/08 §3g (cloud chat, 12-31; ledger): Loop i
 - No version number (the local session sets it), snapshots regenerated, CI green. Branch
   `claude/cloud-loop-periodic`, cut from the main branch.
 
+Answer:
+
+- Taken by: the cloud session, 2026-12-31, before order 18; branch `claude/cloud-loop-periodic`, cut from
+  3a0f684.
+- Done: `et_animation.py`, Time frame: Loop is `FRACT` and Ping-Pong `PINGPONG(…, 1)` of the unclamped time;
+  the clamp `MAX(t, 0)` stays for Once only; the Loop input's description says so. Smoke: Once, Loop and
+  Ping-Pong are checked against the closed form (weight = 1 − progress, Linear easing) at frames 2, 9 and 17
+  with Duration 10 and Stagger 3 (the last letter starts at frame 25), and Loop and Ping-Pong against one
+  period later: 10 frames for Loop, 20 for Ping-Pong (the engine's Ping-Pong has scale 1, so its period is
+  2 × Duration). The check fails on the 3.0.17 assets (Loop at frame 2: characters 1 to 3 at weight 1.00 where
+  0.20, 0.50, 0.80 are due) and passes on the rebuilt ones. docs/06 step 5 has the loop line.
+- Checks (bpy 5.2.0, container): build, smoke, verify, addon_check, update_check with 3.0.4, 3.0.6 and a
+  3.0.14 asset, pytest 7, ruff; snapshots `.ET Animation` and `ET Text Mesh` regenerated.
+- Changelog, Changed: "Loop and Ping-Pong are exact loops: a text with a stagger shows the same picture at frame
+  f and one period later. Delayed letters no longer stand still before their start; they keep their phase in
+  every cycle, so a text made with 3.0.17 or earlier that uses Loop moves differently in its first cycle. Hide
+  Before Start hides a letter until its start, as before."
+- Finding (not changed): in Left to Right order the engine's rank is the character index, so a space takes a
+  stagger slot (character 5 of "Easy Text" starts 15 frames after the first, not 12). Order 17 counted visible
+  letters for the layer rules; the engine still counts characters. The local session decides whether that is
+  wanted (a pause at a space) or an order.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.

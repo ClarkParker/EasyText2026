@@ -23,6 +23,8 @@ viewport, and the K-Cycles build. That is what this round is for.
 4. Switch the viewport to Material Preview and Rendered (EEVEE and Cycles). Expected: three lights from the rig,
    the plate dark, the letters light, the bevel golden.
 5. **4. Animation**, the engine: set Order to Center Out and Stagger Mode to Total Frames with Stagger 40.
+   Loop: with Stagger 3 and Duration 10, frame 2 and frame 12 look the same; delayed letters move from frame 1
+   on (Hide Before Start hides them until their start).
    Expected: the middle letters arrive first, the outer ones last, all within 40 frames. Try Easing Bounce,
    Back, Elastic and Spring (Ease Direction Out); Spring Bounce 0 and 1. Open the Selector sub-panel, switch
    it on, Range End 0.5, Shape Ramp Up: only the first half of the letters moves, fading in strength towards
