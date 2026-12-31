@@ -124,12 +124,39 @@ def _faces_with(ob, material) -> int:
     return sum(1 for polygon in mesh.polygons if polygon.material_index in slots)
 
 
+def _face_colors(ob, material) -> set[tuple]:
+    """The distinct et_color values (rounded) of the evaluated faces that carry `material`."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or "et_color" not in mesh.attributes or mesh.attributes["et_color"].domain != "FACE":
+        return set()
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    colors = mesh.attributes["et_color"].data
+    return {
+        tuple(round(c, 3) for c in colors[polygon.index].color)
+        for polygon in mesh.polygons
+        if polygon.material_index in slots
+    }
+
+
 def check_layers(errors: list[str]) -> None:
-    """The layer stack of the sidebar on both kinds of text: add, move, remove and every preset."""
+    """The layer stack of the sidebar on both kinds of text: add, move, remove, the colour modes and every
+    preset (a colour layer paints with ET Tint and stores et_color; a material layer paints with its material)."""
     import bpy
 
     _addon()
     layers = importlib.import_module("easy_text.layers")
+
+    def painted_by(ob, mod, slot: int) -> int:
+        mat = layers.get(mod, slot, "Material")
+        if layers.get(mod, slot, "Mode") != "Material":
+            mat = bpy.data.materials.get("ET Tint")
+        return _faces_with(ob, mat)
+
     for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
         where = f"layers, {kind}"
         _start(paths.BLEND_FILE, [group], strip=False)
@@ -147,12 +174,28 @@ def check_layers(errors: list[str]) -> None:
         layers.remove(mod, 2)
         if layers.count(mod) != 1 or layers.get(mod, 1, "Material") != above or not _faces_with(ob, above):
             errors.append(f"{where}: after removing the upper layer {layers.count(mod)} layers are left")
+        # colour mode: the layer stays a layer without a material, paints with ET Tint and stores its colour
+        tint = bpy.data.materials.get("ET Tint")
+        layers.write(mod, 1, {"Mode": "Color", "Material": None, "Color": (0.0, 1.0, 0.0, 1.0)})
+        colors = _face_colors(ob, tint) if tint else set()
+        if layers.count(mod) != 1 or layers.title(mod, 1) != "Color" or colors != {(0.0, 1.0, 0.0, 1.0)}:
+            errors.append(f"{where}: colour layer: {layers.count(mod)} layers, et_color on ET Tint faces {colors}")
+        layers.write(mod, 1, {"Mode": "Random Hue", "Seed": 3})
+        hues = _face_colors(ob, tint) if tint else set()
+        if len(hues) < 4 or not all(max(c[:3]) > 0.99 for c in hues):  # a full-value colour per letter
+            errors.append(f"{where}: random hue: {len(hues)} colours {sorted(hues)[:3]}")
+        moved = layers.move(mod, 1, 1)  # a colour layer above nothing cannot move; the stack is still one layer
+        if moved or layers.count(mod) != 1:
+            errors.append(f"{where}: a single colour layer moved ({moved}), count {layers.count(mod)}")
+        layers.remove(mod, 1)
+        if layers.count(mod) or layers.get(mod, 1, "Mode") != "Material":
+            errors.append(f"{where}: after removing the colour layer {layers.count(mod)} layers are left")
         for key, (label, _description, spec) in layers.PRESETS.items():
             made = layers.apply_preset(mod, key)
-            painted = sum(_faces_with(ob, layers.get(mod, slot, "Material")) for slot in range(1, made + 1))
+            painted = sum(painted_by(ob, mod, slot) for slot in range(1, made + 1))
             if layers.count(mod) != len(spec) or not painted:
                 errors.append(f"{where}: preset {label}: {layers.count(mod)} layers, {painted} painted faces")
-        print(f"[addon] {where}: add, move, remove and {len(layers.PRESETS)} presets")
+        print(f"[addon] {where}: add, move, remove, the colour modes and {len(layers.PRESETS)} presets")
 
 
 def _values(mod) -> dict:

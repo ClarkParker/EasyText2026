@@ -1,8 +1,10 @@
-"""Material layers of a text: the stack the sidebar shows and the operators that change it.
+"""Layers of a text: the stack the sidebar shows and the operators that change it.
 
 The node groups hold eight fixed slots, `Layer 1` to `Layer 8` (`.ET Layers`); a higher slot wins where two
-paint the same face. The stack is the slots up to the last one that has a material. Nothing is stored beside
-the inputs, so the sidebar, the node editor and the modifier always show the same layers. Keyframes and
+paint the same face. A layer paints with a material of its own (mode Material) or with a colour (Color, Gradient,
+Random Hue: the shared material ET Tint shows the colour the layer stores as et_color). The stack is the slots up
+to the last one that is in use: it has a material, or a colour mode. Nothing is stored beside the inputs, so the
+sidebar and the node editor always show the same layers (the modifier panel hides the slots). Keyframes and
 drivers on a layer's inputs stay on their slot when a layer is moved or removed."""
 
 from __future__ import annotations
@@ -16,7 +18,10 @@ SLOTS = 8
 TARGETS = ("Front", "Back", "Side", "Bevel", "Plate")
 DEFAULTS = {  # the fields of a slot ("" is its on/off toggle) with the values of an unused slot
     "": False,
+    "Mode": "Material",
     "Material": None,
+    "Color": (0.80, 0.12, 0.10, 1.0),
+    "Color 2": (0.10, 0.35, 0.85, 1.0),
     "Front": True,
     "Back": True,
     "Side": False,
@@ -29,6 +34,12 @@ DEFAULTS = {  # the fields of a slot ("" is its on/off toggle) with the values o
     "End": 0,
     "Probability": 0.5,
     "Seed": 0,
+}
+MODES = {  # mode: (the fields it uses, one help line)
+    "Material": (("Material",), "A material of its own."),
+    "Color": (("Color",), "One colour, shown by the material ET Tint."),
+    "Gradient": (("Color", "Color 2"), "From Color on the first letter to Color 2 on the last."),
+    "Random Hue": (("Color", "Seed"), "A random hue per letter, with the saturation and value of Color."),
 }
 RULES = {  # rule: (the parameters it uses, one help line)
     "Every Letter": ((), "All letters."),
@@ -59,7 +70,8 @@ RAINBOW = (
 )
 WHOLE = {"Front": True, "Back": True, "Side": True, "Bevel": True}  # every face of a letter
 PRESETS = {
-    # identifier: (label, description, [(material name, colour, metallic, roughness, fields), ...])
+    # identifier: (label, description, [(material name or None, colour, metallic, roughness, fields), ...]);
+    # a layer without a material name paints with a colour: its fields set the mode and the colours
     "TWO_TONE": (
         "Two-Tone Words",
         "Every second word in a second colour",
@@ -94,6 +106,24 @@ PRESETS = {
             for index, color in enumerate(RAINBOW)
         ],
     ),
+    "SUNSET": (
+        "Sunset Gradient",
+        "One colour layer: a gradient from orange to violet along the letters",
+        [
+            (
+                None,
+                None,
+                0.0,
+                0.0,
+                {**WHOLE, "Mode": "Gradient", "Color": (0.95, 0.45, 0.05, 1.0), "Color 2": (0.45, 0.10, 0.65, 1.0)},
+            )
+        ],
+    ),
+    "CONFETTI": (
+        "Confetti",
+        "One colour layer: a random hue per letter",
+        [(None, None, 0.0, 0.0, {**WHOLE, "Mode": "Random Hue", "Color": (0.90, 0.25, 0.20, 1.0), "Seed": 7})],
+    ),
 }
 
 
@@ -112,11 +142,18 @@ def available(mod) -> bool:
 
 
 def get(mod, slot: int, name: str):
-    return rigs.get_modifier_input(mod, field(slot, name))
+    """Value of a slot field; a colour comes back as a tuple (a copy, not a view of the slot's storage)."""
+    value = rigs.get_modifier_input(mod, field(slot, name))
+    return tuple(value) if isinstance(value, bpy.types.bpy_prop_array) else value
 
 
 def read(mod, slot: int) -> dict:
     return {name: get(mod, slot, name) for name in DEFAULTS}
+
+
+def in_use(mod, slot: int) -> bool:
+    """A slot is a layer when it has a material or paints with a colour."""
+    return get(mod, slot, "Material") is not None or get(mod, slot, "Mode") != "Material"
 
 
 def write(mod, slot: int, values: dict) -> None:
@@ -125,9 +162,9 @@ def write(mod, slot: int, values: dict) -> None:
 
 
 def count(mod) -> int:
-    """Number of layers in the stack: the slots up to the last one that has a material."""
+    """Number of layers in the stack: the slots up to the last one in use."""
     for slot in range(SLOTS, 0, -1):
-        if get(mod, slot, "Material") is not None:
+        if in_use(mod, slot):
             return slot
     return 0
 
@@ -195,9 +232,18 @@ def apply_preset(mod, key: str) -> int:
     for slot in range(1, SLOTS + 1):
         write(mod, slot, DEFAULTS)
     for slot, (name, color, metallic, roughness, fields) in enumerate(spec, start=1):
-        picked = material(name, color, metallic=metallic, roughness=roughness)
+        picked = material(name, color, metallic=metallic, roughness=roughness) if name else None
         write(mod, slot, {**DEFAULTS, "": True, "Material": picked, **fields})
     return len(spec)
+
+
+def title(mod, slot: int) -> str:
+    """What the header of a layer says: its material's name, or its colour mode."""
+    mode = get(mod, slot, "Mode")
+    if mode != "Material":
+        return mode
+    mat = get(mod, slot, "Material")
+    return mat.name if mat else "No material"
 
 
 def _mod(context):
@@ -214,7 +260,7 @@ class _LayerOperator:
 
 
 class EASYTEXT_OT_layer_add(_LayerOperator, bpy.types.Operator):
-    """Add a material layer on top; it paints letters, words or lines with its own material"""
+    """Add a layer on top; it paints letters, words or lines with its own material, or with a colour (Mode)"""
 
     bl_idname = "easytext.layer_add"
     bl_label = "Add Layer"
@@ -284,10 +330,9 @@ def draw(layout, mod) -> None:
         return
     for slot in range(last, 0, -1):
         on = bool(get(mod, slot, ""))
-        mat = get(mod, slot, "Material")
         header, body = layout.panel(f"easytext/layers/{slot}", default_closed=slot != last)
         _prop(header, mod, slot, "", text="", icon="HIDE_OFF" if on else "HIDE_ON", emboss=False)
-        header.label(text=mat.name if mat else "No material")
+        header.label(text=title(mod, slot))
         buttons = header.row(align=True)
         for icon, step in (("TRIA_UP", 1), ("TRIA_DOWN", -1)):
             cell = buttons.row(align=True)
@@ -299,7 +344,17 @@ def draw(layout, mod) -> None:
             continue
         col = body.column(align=True)
         col.active = on
-        _prop(col, mod, slot, "Material", text="")
+        _prop(col, mod, slot, "Mode", text="")
+        fields, hint = MODES.get(get(mod, slot, "Mode"), ((), ""))
+        if fields:
+            row = col.row(align=True)
+            for name in fields:
+                _prop(row, mod, slot, name, text="" if name in ("Material", "Color", "Color 2") else name)
+        if hint:
+            line = col.row()
+            line.active = False
+            line.label(text=hint)
+        col.separator()
         row = col.row(align=True)
         for target in TARGETS:
             _prop(row, mod, slot, target, text=target, toggle=True)

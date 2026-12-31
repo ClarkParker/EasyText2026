@@ -3,6 +3,23 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.16 - 2026-12-31
+
+### Added
+
+- Colour layers: a layer's Mode is Material, Color, Gradient or Random Hue; the colour modes paint with the shared
+  material ET Tint, which reads the face attribute et_color the layer stores; the gradient runs along the letters;
+  presets Sunset Gradient and Confetti.
+
+### Changed
+
+- Every Nth Letter and Letter Range count letters without spaces (et_letter_index); the Layer slots are hidden in
+  the modifier panel, the sidebar and the node editor show them.
+
+### Known limits
+
+- In Solid view a colour layer shows the grey of ET Tint unless Viewport Shading → Color is Attribute.
+
 ## 3.0.15 - 2026-12-31
 
 ### Added

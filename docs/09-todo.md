@@ -63,7 +63,10 @@ into the main branch and the releases.
       spots, the thin cap face) stay open with cause and smallest case. Open: 10 (gaps in the carry-over of
       keyframes and drivers, from the review of order 2), taken by the cloud session, now with order 12 (what the review of its
       answer found); 13 (the thin cap face next to a hole, hairline spots) waits behind it; 14 (research
-      round 6 on the second version of the owner's guide) can run beside them. Order 11 is closed. The local session checks the `claude/cloud-*` branches
+      round 6 on the second version of the owner's guide) can run beside them. Order 11 is closed. Orders 15
+      (colour layers) and 17 (letter rules count visible letters, slots hidden in the modifier) are answered
+      by the cloud session on `claude/cloud-colour-layers` (2026-12-31); 16 (animation presets) is the local
+      session's. The local session checks the `claude/cloud-*` branches
       at every fetch, merges, closes and writes the next orders.
 - [ ] **Update check at Blender start** (owner's wish; researched as order 4, 2026-12-29, branch
       `claude/cloud-research-update-check`): six buckets, 130 hits, reports in `docs/reference/research-round4/`,
@@ -218,6 +221,7 @@ written down, so another session carried it as open. From now on this table is t
 
 Not readable from the cloud: the full local chat of 2026-12-28/29. Anything said there and not in this table is
 not recorded anywhere; the owner or the local session adds it here.
+| Pace: "far too slow, more paper than product" (local chat, 12-31; the local session's reading in docs/10, "Order of work from 2026-12-31") | docs/10 | followed by the cloud session from order 15 on: features first, an answer and a changelog entry a few lines each; orders 12 and 13 rest, 14 after 15 to 17 |
 
 ## Open decisions for the owner
 

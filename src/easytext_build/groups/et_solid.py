@@ -74,6 +74,7 @@ def build():
             ("et_loop_len", "FLOAT"),
             ("et_bevel_limit", "FLOAT"),
             ("et_char_index", "INT"),
+            ("et_letter_index", "INT"),
             ("et_word_index", "INT"),
             ("et_line_index", "INT"),
             ("et_pivot", "FLOAT_VECTOR"),

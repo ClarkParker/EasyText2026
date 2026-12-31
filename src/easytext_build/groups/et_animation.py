@@ -19,6 +19,7 @@ with `interpolation_type` SMOOTHSTEP and `clamp`. Easing constants after Penner 
 
 import math
 
+from .. import materials
 from ..core import GroupBuilder, NodeRef, heading, subheading
 
 NAME = ".ET Animation"
@@ -246,7 +247,8 @@ def build():
             "Keep Helper Attributes",
             "bool",
             False,
-            description="Keep the et_* attributes (character, word, line index, pivot, weight) on the mesh.",
+            description="Keep the et_* attributes (character, letter, word, line index, pivot, weight) on the mesh; "
+            "et_color stays either way.",
         )
     g.output("Mesh", "geometry")
 
@@ -748,11 +750,39 @@ def build():
             props={"domain": "POINT", "mode": "ALL"},
         )[0]
         mesh = g.switch("GEOMETRY", gi["Animate"], gi["Mesh"], revealed, name="Animate?")[0]
+        # et_color (the colour layers) stays on the finished mesh: captured before the wildcard removes it and
+        # stored again after, but only when a layer stored it (the Exists output of Named Attribute is a field,
+        # so Attribute Statistic turns it into the single value the Switch needs).
+        layer_color = g.named(materials.TINT_ATTRIBUTE, "FLOAT_COLOR", name="Layer Colour")
+        has_color = g.compare(
+            "GREATER_THAN",
+            g.node(
+                "GeometryNodeAttributeStatistic",
+                "Colour Stored?",
+                props={"data_type": "FLOAT", "domain": "FACE"},
+                inputs={"Geometry": mesh, "Attribute": layer_color["Exists"]},
+            )["Max"],
+            0.5,
+            name="Has Colour",
+        )[0]
+        capture = g.node("GeometryNodeCaptureAttribute", "Capture Colour", props={"domain": "FACE"})
+        capture.node.capture_items.new("RGBA", "Color")
+        g.set_input(capture, "Geometry", mesh)
+        g.set_input(capture, "Color", layer_color["Attribute"])
         stripped = g.node(
             "GeometryNodeRemoveAttribute",
             "Remove et_*",
-            inputs={"Geometry": mesh, "Pattern Mode": "Wildcard", "Name": "et_*"},
+            inputs={"Geometry": capture["Geometry"], "Pattern Mode": "Wildcard", "Name": "et_*"},
         )[0]
+        recoloured = g.store(
+            stripped,
+            materials.TINT_ATTRIBUTE,
+            capture["Color"],
+            domain="FACE",
+            data_type="FLOAT_COLOR",
+            name="Keep et_color",
+        )[0]
+        stripped = g.switch("GEOMETRY", has_color, stripped, recoloured, name="Colour Layers?")[0]
         final = g.switch("GEOMETRY", gi["Keep Helper Attributes"], stripped, mesh, name="Keep Attributes")[0]
     g.set_output("Mesh", final)
     return g.finish()

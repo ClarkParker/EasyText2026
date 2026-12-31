@@ -102,6 +102,31 @@ def build():
         inst = g.store(inst, "et_pivot", pivot, domain="INSTANCE", data_type="FLOAT_VECTOR", name="Store et_pivot")[0]
         curves = g.node("GeometryNodeRealizeInstances", "Realize Glyphs", inputs={"Geometry": inst})[0]
 
+    with g.frame("Letters"):
+        # String to Curves makes an instance for every character, a space included, with an empty reference
+        # (node_geo_string_to_curves.cc, v5.2.0: create_curve_instances), so et_char_index counts spaces and
+        # Realize drops them. et_letter_index counts the glyphs that are there: the rank of the glyph among the
+        # realized curves, which Realize keeps in character order (the instance attributes land on the curve
+        # domain, realize_instances.cc). The rules of .ET Layers count letters by it.
+        char_of_curve = g.named("et_char_index", "INT", name="Character of Curve")["Attribute"]
+        rank_in_glyph = g.node(
+            "GeometryNodeAccumulateField",
+            "Curves of Glyph",
+            props={"data_type": "INT", "domain": "CURVE"},
+            inputs={"Value": 1, "Group Index": char_of_curve},
+        )["Leading"]
+        first_curve = g.compare("EQUAL", rank_in_glyph, 1, data_type="INT", name="First Curve of Glyph")[0]
+        glyphs_so_far = g.node(
+            "GeometryNodeAccumulateField",
+            "Glyphs So Far",
+            props={"data_type": "INT", "domain": "CURVE"},
+            inputs={"Value": g.switch("INT", first_curve, 0, 1, name="Count Glyph")[0]},
+        )["Leading"]
+        letter_index = g.int_math("SUBTRACT", glyphs_so_far, 1, name="Letter Index")[0]
+        curves = g.store(
+            curves, "et_letter_index", letter_index, domain="POINT", data_type="INT", name="Store et_letter_index"
+        )[0]
+
     with g.frame("Warning"):
         # Shown on the modifier (warnings of nested groups propagate). The pass-through switch only makes sure
         # the Warning node is evaluated.

@@ -82,6 +82,36 @@ of the sidebar, `extension/easy_text/layers.py`).
 - The stack in the sidebar shows the mode and its fields; two layer presets use it.
 - Done: a case in `smoke` and one in `addon_check`; build, verify and the update check pass with bpy 5.2.
 
+Answer:
+
+- Done, 2026-12-31 (cloud), branch `claude/cloud-colour-layers`, cut from 23a253a (3.0.14), with order 17.
+  Built: every slot has `Mode` (Material, Color, Gradient, Random Hue), `Color` and `Color 2`. The colour
+  modes paint with the one material ET Tint (new in `materials.DEFAULTS`: Attribute node `et_color` → Base
+  Color; a fifth slot on the texts) and store `et_color` per face (FLOAT_COLOR); Gradient runs from Color on
+  the first visible letter to Color 2 on the last, Random Hue takes a hue per letter from Seed with the
+  saturation and value of Color. `.ET Animation` captures `et_color` before the wildcard removal and stores it
+  again when a layer stored it, so it stays on the finished mesh with Keep Helper Attributes off. Sidebar:
+  Mode first, then its fields with one help line; the header shows the material's name or the mode; a slot
+  with a colour mode counts as a layer without a material; new presets Sunset Gradient and Confetti; colours
+  are read as copies (a moved layer kept a view into the slot's storage before). Spelling in the UI follows
+  Blender (Color); prose stays British. Not built: a tint material per layer, a spatial gradient (per face,
+  the letter index is the unit), a Solid-view colour (ET Tint shows grey there; Viewport Shading → Color:
+  Attribute shows it).
+  Checks with bpy 5.2.0 in the container: build; `smoke` ("colour layer: 10 tinted front faces, 8 colours,
+  first (1.0, 0.0, 0.0, 1.0), last (0.0, 0.0, 1.0, 1.0)", only `et_color` left of the et_* attributes);
+  `verify` OK with the new case "plate, bevel, colour layer"; `addon_check` OK ("layers, modifier text /
+  control panel text: add, move, remove, the colour modes and 7 presets": a Color layer stores (0, 1, 0, 1)
+  on the ET Tint faces, Random Hue gives at least four full-value colours, remove empties the slot, every
+  preset paints); `update_check` OK with 3.0.4, 3.0.5, 3.0.6, 3.0.12 and 3.0.14 as old assets (the 3.0.14 asset as a copy
+  stamped 3.0.13.9, since this build still carries the number 3.0.14: 197 inputs kept by name, 24 new at
+  their defaults, the mesh unchanged); ruff, pytest 4. Assets and snapshots rebuilt and committed; no version number.
+  Changelog lines: Added: "Colour layers: a layer's Mode is Material, Color, Gradient or Random Hue; the
+  colour modes paint with the shared material ET Tint, which reads the face attribute et_color the layer
+  stores; the gradient runs along the letters; presets Sunset Gradient and Confetti." Changed: "Every Nth
+  Letter and Letter Range count letters without spaces (et_letter_index); the Layer slots are hidden in the
+  modifier panel, the sidebar and the node editor show them." Known limits: "In Solid view a colour layer
+  shows the grey of ET Tint unless Viewport Shading → Color is Attribute."
+
 ### Order 16 (2026-12-31): the preset library of the animation
 
 Closed by the local session, 2026-12-31, as 3.0.15 (branch `claude/local-animation-presets`): fifteen presets
@@ -99,6 +129,20 @@ For: the cloud session, with order 15 or alone.
 - The eight slots are hidden in the modifier panel (`hide_in_modifier`), now that the sidebar has the stack;
   they stay in the node editor and in the sidebar.
 - Done: a case for the count in `smoke` or `verify`; the update check passes.
+
+Answer:
+
+- Done, 2026-12-31 (cloud), on `claude/cloud-colour-layers` with order 15. `.ET Text Source` stores
+  `et_letter_index`, the rank of the glyph among the realized curves (String to Curves makes an empty
+  instance for a space, Realize drops it; two Accumulate Field nodes on the curve domain, fact in docs/03);
+  `.ET Solid` carries it through the fill like the other indices; Every Nth Letter, Letter Range and the
+  gradient of order 15 use it, Random and the animation keep `et_char_index`. Every slot input of the Layers
+  has `hide_in_modifier`, and Blender draws no panel whose sockets are all hidden, so the Layers panel is
+  gone from the modifier (136 of the 221 inputs of ET Text Mesh hidden, read from the snapshot); the sidebar
+  draws the stack itself and the node editor is unchanged.
+  Checks: `smoke` ("layers: 4 of 8 letters painted by layer 1, 0 faces wrong; letter indices [0..7] for the
+  characters [0, 1, 2, 3, 5, 6, 7, 8]", the case fails when a space counts), and the checks listed under
+  order 15 (`verify`, `addon_check`, `update_check` with five old assets, ruff, pytest).
 
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
@@ -326,6 +370,7 @@ one day, the owner's file wins.
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, `claude/local-colour-layers-3.0.16`: 3.0.16. Merge of `claude/cloud-colour-layers` (orders 15 and 17: colour layers, letter rules by visible letters, slots hidden in the modifier panel). Rebuilt with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1.
 - 2026-12-31, `claude/local-animation-presets`: 3.0.15. Fifteen more motion presets and the grouped Presets
   panel (order 16). Built with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1.
 - 2026-12-31, `claude/local-layers-ui`: 3.0.14. The layer stack in the sidebar (`extension/easy_text/layers.py`:
