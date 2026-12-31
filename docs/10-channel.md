@@ -387,6 +387,8 @@ Answer:
   names is in 5.2.0 without a flag, only Rasterize Points is 5.3. Checks: documents only; CI build on the
   branch.
 - Open: none from my side. The verdicts are for 5.2 LTS; if the owner moves the target to 5.3, only 3.12 flips.
+- Owner's decision (cloud chat, 12-31) on question 5 of §3g: Loop mode periodic. Ledger row in docs/09; the
+  engine fix (effort S, closed form in §3g) is a candidate for the next engine order.
 
 Closed by the local session, 2026-12-31: merged into the main branch (documents only, no rebuild).
 
@@ -412,8 +414,26 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
   source at tag `v5.3.1` (the owner's Blender and the `bpy` on PyPI are 5.3.1), and CI pins `bpy==5.3.1`. The
   target line in `docs/03` stays as it is until the owner confirms the minimum. Order 14 was started by the owner
   in the cloud chat: the owner's word goes before the local session's request to hold it, so finish order 14 first.
+- The branch is merged only when the owner has confirmed 5.3 as the minimum: a file saved by 5.3 does not open
+  cleanly in 5.2 (5.2.0 warns "File written by newer Blender binary", seen on the PC).
 - Branch `claude/cloud-blender-5.3`, cut from the main branch with 3.0.16 in it. Done: the checks above, CI
   green, the answer here in a few lines.
+
+### Order 19 (2026-12-31): Loop is periodic
+
+For: the cloud session. May go before order 18.
+
+The owner decided question 5 of docs/08 §3g (cloud chat, 12-31; ledger): Loop is the periodic form.
+
+- `src/easytext_build/groups/et_animation.py`: Loop runs on the unclamped time, `FRACT(u)`; Ping-Pong on
+  `PINGPONG(u, 1)`; the clamp `MAX(u, 0)` stays for Once only (closed form in docs/08 §3g). Hide Before Start
+  stays the switch for a still start.
+- A headless check in `verify` or `smoke`: with Loop and with Ping-Pong, a text with a stagger is the same at
+  frame f and one period later (D for Loop; for Ping-Pong the period the engine has, named in the answer), for at
+  least three frames f, one of them before the last letter's start. Once is unchanged: its check values stay.
+- The answer says what changes for a text made with 3.0.17 that uses Loop, as one changelog line under Changed.
+- No version number (the local session sets it), snapshots regenerated, CI green. Branch
+  `claude/cloud-loop-periodic`, cut from the main branch.
 
 ## Announcements
 

@@ -629,7 +629,7 @@ number, "R6" marks what round 6 adds.
 Parked: the stitch look (about 40 000 vertices per letter at 0.002 m pitch; only with a thread count the user
 sets, or render-only), tile build on the letter solid (needs a reweld and a bevel rebuild per frame), shader
 repeat-zone looks (a compile-time measurement on the PC first), Rasterize Points (5.3 only), and the far
-sections above. Not adopted: anything GPL or paid as code (open: the owner's licence decision in the ledger).
+sections above. Not adopted: anything GPL or paid as code (the licence is decided since 2026-12-31, ledger: the whole tool is GPL-3.0-or-later from 3.0.17, so GPL sources may be used from now on).
 
 **What to check on the PC (one test each, not orders yet).** The hairline spots of order 13 where a hole rim meets
 the cap; the Volume submenu visible in 5.3 and in bpy 5.2.0 as the source says; the compile time of a shader
@@ -637,7 +637,9 @@ repeat zone with 8 constant iterations.
 
 **Open decisions for the owner (questions 5 to 9, beside 1 to 4 in §3f).**
 
-5. Loop mode: delayed letters move before their start (the periodic form, an exact loop; recommended), or stand
+5. Decided by the owner (cloud chat, 2026-12-31): the periodic form, "Loop periodisch". Delayed letters move
+   before their start; Hide Before Start stays the switch for a still start. Goes into the next engine order.
+   The question as asked: delayed letters move before their start (the periodic form, an exact loop; recommended), or stand
    still (the hold form, which is not a loop; Hide Before Start already gives that look)?
 6. Edge glow: render-only through the compositor's Glare, or also live in the viewport (then the shader band
    alone, without the glow halo)?
