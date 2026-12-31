@@ -637,7 +637,9 @@ repeat zone with 8 constant iterations.
 
 **Open decisions for the owner (questions 5 to 9, beside 1 to 4 in §3f).**
 
-5. Loop mode: delayed letters move before their start (the periodic form, an exact loop; recommended), or stand
+5. Decided by the owner (cloud chat, 2026-12-31): the periodic form, "Loop periodisch". Delayed letters move
+   before their start; Hide Before Start stays the switch for a still start. Goes into the next engine order.
+   The question as asked: delayed letters move before their start (the periodic form, an exact loop; recommended), or stand
    still (the hold form, which is not a loop; Hide Before Start already gives that look)?
 6. Edge glow: render-only through the compositor's Glare, or also live in the viewport (then the shader band
    alone, without the glow halo)?

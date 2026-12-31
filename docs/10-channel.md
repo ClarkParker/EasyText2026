@@ -339,6 +339,8 @@ Answer:
   names is in 5.2.0 without a flag, only Rasterize Points is 5.3. Checks: documents only; CI build on the
   branch.
 - Open: none from my side. The verdicts are for 5.2 LTS; if the owner moves the target to 5.3, only 3.12 flips.
+- Owner's decision (cloud chat, 12-31) on question 5 of §3g: Loop mode periodic. Ledger row in docs/09; the
+  engine fix (effort S, closed form in §3g) is a candidate for the next engine order.
 
 ## Announcements
 
