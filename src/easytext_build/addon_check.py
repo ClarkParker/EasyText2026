@@ -198,6 +198,79 @@ def check_layers(errors: list[str]) -> None:
         print(f"[addon] {where}: add, move, remove, the colour modes and {len(layers.PRESETS)} presets")
 
 
+def check_material_library(errors: list[str]) -> None:
+    """The bundled material library on both kinds of text: every material appends once, complete and without a
+    library entry, and the menu's operator puts it on a layer and on a base material input."""
+    import bpy
+
+    _addon()
+    layers = importlib.import_module("easy_text.layers")
+    library = importlib.import_module("easy_text.materials")
+    library.LIBRARY_FILE = paths.ASSET_DIR / "easytext_materials.blend"
+    library.INDEX_FILE = paths.ASSET_DIR / "materials" / "library.json"
+    bpy.utils.register_class(library.EASYTEXT_OT_material_library)
+    base = "Front Material"
+
+    def has_undefined(tree, seen: set) -> bool:
+        for node in tree.nodes:
+            if node.bl_idname == "NodeUndefined":
+                return True
+            group = getattr(node, "node_tree", None)
+            if group is not None and group.name not in seen:
+                seen.add(group.name)
+                if has_undefined(group, seen):
+                    return True
+        return False
+
+    def pick(ob, target: str, name: str) -> bool:
+        bpy.context.view_layer.objects.active = ob
+        return bpy.ops.easytext.material_library(target=target, material=name) == {"FINISHED"}
+
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"material library, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        entries = library.index()
+        names = [entry["name"] for entry in entries]
+        with bpy.data.libraries.load(str(library.LIBRARY_FILE)) as (source, _target):
+            stored = list(source.materials)
+        for gone in list(bpy.data.libraries):
+            bpy.data.libraries.remove(gone)
+        if not names or sorted(stored) != sorted(library.PREFIX + name for name in names):
+            errors.append(f"{where}: the index names {len(names)} materials, the library file has {len(stored)}")
+            continue
+        count = len(bpy.data.libraries)
+        appended = 0
+        for name in names:
+            mat = library.ensure(name)
+            if mat.get(library.LIBRARY_KEY) != name or mat.use_fake_user or has_undefined(mat.node_tree, set()):
+                errors.append(f"{where}: {name}: wrong property, fake user or undefined node")
+            elif len(bpy.data.libraries) != count or library.ensure(name) != mat:
+                errors.append(f"{where}: {name}: leaves a library entry or appends twice")
+            else:
+                appended += 1
+        picked = [
+            next((e["name"] for e in entries if e["category"] == category), None)
+            for category in ("Metal", "Glass", "Stylized")
+        ]
+        layers.add(mod)
+        on_layer = 0
+        for name in picked:
+            target = layers.field(1, "Material")
+            if name and pick(ob, target, name) and _faces_with(ob, library.find(name)):
+                on_layer += 1
+            else:
+                errors.append(f"{where}: {name} does not arrive on layer 1")
+        layers.remove(mod, 1)
+        on_base = 0
+        if picked[0] and pick(ob, base, picked[0]) and _faces_with(ob, library.find(picked[0])):
+            on_base = 1
+        else:
+            errors.append(f"{where}: {picked[0]} does not arrive as {base}")
+        print(f"[addon] {where}: {appended} materials appended, {on_layer} on a layer, {on_base} as base material")
+    bpy.utils.unregister_class(library.EASYTEXT_OT_material_library)
+
+
 def _values(mod) -> dict:
     """Every value of a text: the inputs of the modifier and the sockets of the group nodes in its tree."""
     found = dict(_panel_values(mod.node_group))
@@ -260,6 +333,7 @@ def main() -> int:
     errors: list[str] = []
     check_presets(errors)
     check_layers(errors)
+    check_material_library(errors)
     check_old_texts(errors)
     if errors:
         print("[addon] FAILED:\n  " + "\n  ".join(errors))

@@ -33,6 +33,10 @@ def copy_assets() -> None:
     target.mkdir(exist_ok=True)
     shutil.copy2(paths.BLEND_FILE, target / paths.BLEND_FILE.name)
     shutil.copy2(paths.ASSET_DIR / "LICENSE", target / "LICENSE")
+    shutil.copy2(paths.ASSET_DIR / "easytext_materials.blend", target / "easytext_materials.blend")
+    shutil.rmtree(target / "materials", ignore_errors=True)
+    shutil.copytree(paths.ASSET_DIR / "materials", target / "materials", ignore=shutil.ignore_patterns("selection.csv"))
+    shutil.copy2(paths.ROOT / "LICENSE", target / "GPL-3.0.txt")
 
 
 def build_zip() -> paths.Path:

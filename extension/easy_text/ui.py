@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, layers, ops, rigs, update
+from . import assets, layers, materials, ops, rigs, update
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -87,7 +87,12 @@ def _draw_items(layout, resolve, items, prefix: str) -> None:
                     body.column(align=True), resolve, [c for c in children if c is not toggle], f"{prefix}{item.name}/"
                 )
         elif item.in_out == "INPUT" and not item.hide_in_modifier and not item.is_panel_toggle:
-            _draw_socket(layout, resolve, item)
+            if item.socket_type == "NodeSocketMaterial" and resolve(item) is not None:
+                row = layout.row(align=True)
+                _draw_socket(row, resolve, item)
+                materials.draw_button(row, item.name)
+            else:
+                _draw_socket(layout, resolve, item)
 
 
 def draw_modifier_inputs(layout, mod: bpy.types.NodesModifier) -> None:

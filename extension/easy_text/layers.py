@@ -12,7 +12,7 @@ from __future__ import annotations
 import bpy
 from bpy.props import EnumProperty, IntProperty
 
-from . import assets, rigs
+from . import assets, materials, rigs
 
 SLOTS = 8
 TARGETS = ("Front", "Back", "Side", "Bevel", "Plate")
@@ -354,6 +354,8 @@ def draw(layout, mod) -> None:
             row = col.row(align=True)
             for name in fields:
                 _prop(row, mod, slot, name, text="" if name in ("Material", "Color", "Color 2") else name)
+            if "Material" in fields:
+                materials.draw_button(row, field(slot, "Material"))
         if hint:
             line = col.row()
             line.active = False
