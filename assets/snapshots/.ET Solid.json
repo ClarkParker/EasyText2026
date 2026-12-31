@@ -183,9 +183,15 @@
    "Input"
   ],
   [
+   "Fetch et_letter_index",
+   "Value",
+   "Reroute.012",
+   "Input"
+  ],
+  [
    "Fetch et_line_index",
    "Value",
-   "Reroute.013",
+   "Reroute.014",
    "Input"
   ],
   [
@@ -197,7 +203,7 @@
   [
    "Fetch et_pivot",
    "Value",
-   "Reroute.014",
+   "Reroute.016",
    "Input"
   ],
   [
@@ -209,7 +215,7 @@
   [
    "Fetch et_word_index",
    "Value",
-   "Reroute.012",
+   "Reroute.013",
    "Input"
   ],
   [
@@ -383,6 +389,12 @@
   [
    "Outline Point of Vertex",
    "Output",
+   "Fetch et_letter_index",
+   "Index"
+  ],
+  [
+   "Outline Point of Vertex",
+   "Output",
    "Fetch et_line_index",
    "Index"
   ],
@@ -509,6 +521,12 @@
   [
    "Reroute.007",
    "Output",
+   "Fetch et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.007",
+   "Output",
    "Fetch et_line_index",
    "Geometry"
   ],
@@ -563,19 +581,19 @@
   [
    "Reroute.012",
    "Output",
-   "Store et_word_index",
+   "Store et_letter_index",
    "Value"
   ],
   [
    "Reroute.013",
    "Output",
-   "Store et_line_index",
+   "Store et_word_index",
    "Value"
   ],
   [
    "Reroute.014",
    "Output",
-   "Store et_pivot",
+   "Store et_line_index",
    "Value"
   ],
   [
@@ -583,6 +601,12 @@
    "Output",
    "Store et_u",
    "Geometry"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Store et_pivot",
+   "Value"
   ],
   [
    "Same Place?",
@@ -610,6 +634,12 @@
   ],
   [
    "Store et_char_index",
+   "Geometry",
+   "Store et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Store et_letter_index",
    "Geometry",
    "Store et_word_index",
    "Geometry"
@@ -675,6 +705,12 @@
    "Value"
   ],
   [
+   "et_letter_index (points)",
+   "Attribute",
+   "Fetch et_letter_index",
+   "Value"
+  ],
+  [
    "et_line_index (points)",
    "Attribute",
    "Fetch et_line_index",
@@ -730,8 +766,8 @@
    },
    "label": "Close Solid",
    "location": [
-    2720,
-    40
+    2860,
+    -40
    ],
    "mute": false,
    "name": "Close Solid",
@@ -772,8 +808,8 @@
    },
    "label": "Extrude",
    "location": [
-    1740,
-    180
+    1880,
+    100
    ],
    "mute": false,
    "name": "Extrude",
@@ -803,8 +839,8 @@
    },
    "label": "Face +Z",
    "location": [
-    -2000,
-    40
+    -2060,
+    -40
    ],
    "mute": false,
    "name": "Face +Z",
@@ -829,8 +865,8 @@
    },
    "label": "Faces Down",
    "location": [
-    -2180,
-    -140
+    -2260,
+    -220
    ],
    "mute": false,
    "name": "Faces Down",
@@ -864,8 +900,8 @@
    },
    "label": "Fetch et_bevel_limit",
    "location": [
-    -280,
-    420
+    -360,
+    540
    ],
    "mute": false,
    "name": "Fetch et_bevel_limit",
@@ -899,8 +935,8 @@
    },
    "label": "Fetch et_char_index",
    "location": [
-    -280,
-    200
+    -360,
+    320
    ],
    "mute": false,
    "name": "Fetch et_char_index",
@@ -932,10 +968,45 @@
      "name": "Value"
     }
    },
+   "label": "Fetch et_letter_index",
+   "location": [
+    -360,
+    100
+   ],
+   "mute": false,
+   "name": "Fetch et_letter_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Fetch et_line_index",
    "location": [
-    -280,
-    -500
+    -360,
+    -640
    ],
    "mute": false,
    "name": "Fetch et_line_index",
@@ -969,8 +1040,8 @@
    },
    "label": "Fetch et_loop_len",
    "location": [
-    -280,
-    640
+    -360,
+    760
    ],
    "mute": false,
    "name": "Fetch et_loop_len",
@@ -1004,8 +1075,8 @@
    },
    "label": "Fetch et_pivot",
    "location": [
-    -280,
-    -720
+    -360,
+    -860
    ],
    "mute": false,
    "name": "Fetch et_pivot",
@@ -1039,8 +1110,8 @@
    },
    "label": "Fetch et_u",
    "location": [
-    -280,
-    860
+    -360,
+    980
    ],
    "mute": false,
    "name": "Fetch et_u",
@@ -1074,8 +1145,8 @@
    },
    "label": "Fetch et_word_index",
    "location": [
-    -280,
-    -280
+    -360,
+    -420
    ],
    "mute": false,
    "name": "Fetch et_word_index",
@@ -1113,8 +1184,8 @@
    },
    "label": "Fill",
    "location": [
-    -2200,
-    40
+    -2260,
+    -40
    ],
    "mute": false,
    "name": "Fill",
@@ -1139,8 +1210,8 @@
    },
    "label": "Flip Back",
    "location": [
-    1740,
-    -80
+    1880,
+    -160
    ],
    "mute": false,
    "name": "Flip Back",
@@ -1172,8 +1243,8 @@
    },
    "label": "Front Material Fallback",
    "location": [
-    -2000,
-    -140
+    -2060,
+    -220
    ],
    "mute": false,
    "name": "Front Material Fallback",
@@ -1201,8 +1272,8 @@
    },
    "label": "Front Material Is None",
    "location": [
-    -2200,
-    -200
+    -2280,
+    -280
    ],
    "mute": false,
    "name": "Front Material Is None",
@@ -1240,8 +1311,8 @@
    },
    "label": "Group Back",
    "location": [
-    1520,
-    40
+    1660,
+    -40
    ],
    "mute": false,
    "name": "Group Back",
@@ -1278,8 +1349,8 @@
    },
    "label": "Group Front",
    "location": [
-    1920,
-    180
+    2060,
+    100
    ],
    "mute": false,
    "name": "Group Front",
@@ -1299,8 +1370,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1460,
-    -360
+    -1540,
+    -300
    ],
    "mute": false,
    "name": "Group Input (Curves)",
@@ -1321,8 +1392,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2420,
-    40
+    -2500,
+    -40
    ],
    "mute": false,
    "name": "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
@@ -1343,8 +1414,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1540,
-    180
+    1680,
+    100
    ],
    "mute": false,
    "name": "Group Input (Depth)",
@@ -1373,8 +1444,8 @@
    },
    "label": "",
    "location": [
-    3120,
-    40
+    3260,
+    -40
    ],
    "mute": false,
    "name": "Group Output",
@@ -1408,8 +1479,8 @@
    },
    "label": "Group Side",
    "location": [
-    2140,
-    180
+    2280,
+    100
    ],
    "mute": false,
    "name": "Group Side",
@@ -1434,8 +1505,8 @@
    },
    "label": "Join Solid",
    "location": [
-    2340,
-    40
+    2480,
+    -40
    ],
    "mute": false,
    "name": "Join Solid",
@@ -1460,8 +1531,8 @@
    },
    "label": "Letter Lift",
    "location": [
-    2160,
-    -220
+    2300,
+    -300
    ],
    "mute": false,
    "name": "Letter Lift",
@@ -1486,8 +1557,8 @@
    },
    "label": "Letter of Curve",
    "location": [
-    -2420,
-    200
+    -2500,
+    120
    ],
    "mute": false,
    "name": "Letter of Curve",
@@ -1512,8 +1583,8 @@
    },
    "label": "Letter of Point",
    "location": [
-    1940,
-    -180
+    2080,
+    -280
    ],
    "mute": false,
    "name": "Letter of Point",
@@ -1546,8 +1617,8 @@
    },
    "label": "Lift",
    "location": [
-    2360,
-    -220
+    2500,
+    -300
    ],
    "mute": false,
    "name": "Lift",
@@ -1572,8 +1643,8 @@
    },
    "label": "Lift Back",
    "location": [
-    2560,
-    -220
+    2700,
+    -300
    ],
    "mute": false,
    "name": "Lift Back",
@@ -1613,8 +1684,8 @@
    },
    "label": "Lift Letters",
    "location": [
-    2540,
-    40
+    2680,
+    -40
    ],
    "mute": false,
    "name": "Lift Letters",
@@ -1639,8 +1710,8 @@
    },
    "label": "Nearest Outline Point",
    "location": [
-    -1060,
-    -360
+    -1140,
+    -300
    ],
    "mute": false,
    "name": "Nearest Outline Point",
@@ -1659,8 +1730,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2600,
-    -120
+    -2680,
+    -200
    ],
    "mute": false,
    "name": "Normal",
@@ -1685,8 +1756,8 @@
    },
    "label": "Normal XYZ",
    "location": [
-    -2400,
-    -140
+    -2480,
+    -220
    ],
    "mute": false,
    "name": "Normal XYZ",
@@ -1717,8 +1788,8 @@
    },
    "label": "Outline Point of Vertex",
    "location": [
-    -540,
-    -280
+    -620,
+    -240
    ],
    "mute": false,
    "name": "Outline Point of Vertex",
@@ -1742,8 +1813,8 @@
    },
    "label": "Outline Points",
    "location": [
-    -1280,
-    -360
+    -1360,
+    -300
    ],
    "mute": false,
    "name": "Outline Points",
@@ -1778,8 +1849,8 @@
    },
    "label": "Point at Index",
    "location": [
-    -1060,
-    -560
+    -1140,
+    -480
    ],
    "mute": false,
    "name": "Point at Index",
@@ -1800,8 +1871,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1280,
-    -680
+    -1360,
+    -600
    ],
    "mute": false,
    "name": "Position",
@@ -1822,8 +1893,8 @@
    },
    "label": "",
    "location": [
-    -2200,
-    -251
+    -2280,
+    -336
    ],
    "mute": false,
    "name": "Reroute",
@@ -1847,8 +1918,8 @@
    },
    "label": "",
    "location": [
-    -2035,
-    -251
+    -2115,
+    -336
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -1872,8 +1943,8 @@
    },
    "label": "",
    "location": [
-    -1070,
-    -777
+    -1150,
+    -700
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -1897,8 +1968,8 @@
    },
    "label": "",
    "location": [
-    -920,
-    -777
+    -1000,
+    -700
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -1922,8 +1993,8 @@
    },
    "label": "",
    "location": [
-    2860,
-    -230
+    3000,
+    -310
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -1947,8 +2018,8 @@
    },
    "label": "",
    "location": [
-    -590,
-    -798
+    -670,
+    -718
    ],
    "mute": false,
    "name": "Reroute.005",
@@ -1972,8 +2043,8 @@
    },
    "label": "",
    "location": [
-    -1060,
-    79
+    -1140,
+    -29
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -1997,8 +2068,8 @@
    },
    "label": "",
    "location": [
-    -400,
-    79
+    -480,
+    -29
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -2022,8 +2093,8 @@
    },
    "label": "",
    "location": [
-    270,
-    385
+    190,
+    505
    ],
    "mute": false,
    "name": "Reroute.008",
@@ -2047,8 +2118,8 @@
    },
    "label": "",
    "location": [
-    1930,
-    -61
+    2070,
+    -146
    ],
    "mute": false,
    "name": "Reroute.009",
@@ -2072,8 +2143,8 @@
    },
    "label": "",
    "location": [
-    2080,
-    -61
+    2220,
+    -146
    ],
    "mute": false,
    "name": "Reroute.010",
@@ -2097,8 +2168,8 @@
    },
    "label": "",
    "location": [
-    480,
-    165
+    400,
+    285
    ],
    "mute": false,
    "name": "Reroute.011",
@@ -2122,8 +2193,8 @@
    },
    "label": "",
    "location": [
-    690,
-    -315
+    610,
+    65
    ],
    "mute": false,
    "name": "Reroute.012",
@@ -2147,8 +2218,8 @@
    },
    "label": "",
    "location": [
-    894,
-    -535
+    824,
+    -455
    ],
    "mute": false,
    "name": "Reroute.013",
@@ -2172,8 +2243,8 @@
    },
    "label": "",
    "location": [
-    1104,
-    -755
+    1034,
+    -675
    ],
    "mute": false,
    "name": "Reroute.014",
@@ -2182,7 +2253,7 @@
    ],
    "parent": "[Transfer Attributes]",
    "props": {
-    "socket_idname": "NodeSocketVector"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2197,8 +2268,8 @@
    },
    "label": "",
    "location": [
-    -1580,
-    917
+    -1660,
+    1014
    ],
    "mute": false,
    "name": "Reroute.015",
@@ -2208,6 +2279,31 @@
    "parent": null,
    "props": {
     "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1244,
+    -895
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -2226,7 +2322,7 @@
    },
    "label": "Same Place?",
    "location": [
-    -700,
+    -780,
     -240
    ],
    "mute": false,
@@ -2261,8 +2357,8 @@
    },
    "label": "Set Front Material",
    "location": [
-    -1800,
-    40
+    -1880,
+    -40
    ],
    "mute": false,
    "name": "Set Front Material",
@@ -2299,8 +2395,8 @@
    },
    "label": "Set Letters Back",
    "location": [
-    2900,
-    40
+    3040,
+    -40
    ],
    "mute": false,
    "name": "Set Letters Back",
@@ -2333,8 +2429,8 @@
    },
    "label": "Store et_bevel_limit",
    "location": [
-    320,
-    1000
+    240,
+    1100
    ],
    "mute": false,
    "name": "Store et_bevel_limit",
@@ -2371,11 +2467,49 @@
    },
    "label": "Store et_char_index",
    "location": [
-    540,
-    1000
+    460,
+    1100
    ],
    "mute": false,
    "name": "Store et_char_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store et_letter_index",
+   "location": [
+    660,
+    1100
+   ],
+   "mute": false,
+   "name": "Store et_letter_index",
    "outputs": [
     "Geometry"
    ],
@@ -2409,8 +2543,8 @@
    },
    "label": "Store et_line_index",
    "location": [
-    960,
-    1000
+    1080,
+    1100
    ],
    "mute": false,
    "name": "Store et_line_index",
@@ -2447,8 +2581,8 @@
    },
    "label": "Store et_loop_len",
    "location": [
-    120,
-    1000
+    40,
+    1100
    ],
    "mute": false,
    "name": "Store et_loop_len",
@@ -2485,8 +2619,8 @@
    },
    "label": "Store et_pivot",
    "location": [
-    1160,
-    1000
+    1300,
+    1100
    ],
    "mute": false,
    "name": "Store et_pivot",
@@ -2523,8 +2657,8 @@
    },
    "label": "Store et_u",
    "location": [
-    -100,
-    1000
+    -180,
+    1100
    ],
    "mute": false,
    "name": "Store et_u",
@@ -2561,8 +2695,8 @@
    },
    "label": "Store et_word_index",
    "location": [
-    740,
-    1000
+    880,
+    1100
    ],
    "mute": false,
    "name": "Store et_word_index",
@@ -2582,8 +2716,8 @@
    "inputs": {},
    "label": "Vertex Index",
    "location": [
-    -1280,
-    -760
+    -1360,
+    -680
    ],
    "mute": false,
    "name": "Vertex Index",
@@ -2608,8 +2742,8 @@
    },
    "label": "Vertex to Point",
    "location": [
-    -880,
-    -580
+    -960,
+    -500
    ],
    "mute": false,
    "name": "Vertex to Point",
@@ -2690,8 +2824,8 @@
    },
    "label": "et_bevel_limit (points)",
    "location": [
-    -540,
-    420
+    -620,
+    540
    ],
    "mute": false,
    "name": "et_bevel_limit (points)",
@@ -2716,11 +2850,37 @@
    },
    "label": "et_char_index (points)",
    "location": [
-    -540,
-    40
+    -620,
+    320
    ],
    "mute": false,
    "name": "et_char_index (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    }
+   },
+   "label": "et_letter_index (points)",
+   "location": [
+    -620,
+    -420
+   ],
+   "mute": false,
+   "name": "et_letter_index (points)",
    "outputs": [
     "Attribute",
     "Exists"
@@ -2742,8 +2902,8 @@
    },
    "label": "et_line_index (points)",
    "location": [
-    -540,
-    -620
+    -620,
+    -740
    ],
    "mute": false,
    "name": "et_line_index (points)",
@@ -2768,8 +2928,8 @@
    },
    "label": "et_loop_len (points)",
    "location": [
-    -540,
-    640
+    -620,
+    760
    ],
    "mute": false,
    "name": "et_loop_len (points)",
@@ -2794,8 +2954,8 @@
    },
    "label": "et_pivot (points)",
    "location": [
-    -540,
-    -780
+    -620,
+    -900
    ],
    "mute": false,
    "name": "et_pivot (points)",
@@ -2820,8 +2980,8 @@
    },
    "label": "et_u (points)",
    "location": [
-    -540,
-    860
+    -620,
+    980
    ],
    "mute": false,
    "name": "et_u (points)",
@@ -2846,8 +3006,8 @@
    },
    "label": "et_word_index (points)",
    "location": [
-    -540,
-    -460
+    -620,
+    -580
    ],
    "mute": false,
    "name": "et_word_index (points)",

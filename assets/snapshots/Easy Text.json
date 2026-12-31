@@ -37,7 +37,7 @@
   ],
   [
    "Mesh Generation",
-   "Socket_162",
+   "Socket_186",
    "mesh",
    "Input"
   ],
@@ -341,79 +341,89 @@
      "value": 30.0
     },
     "Socket_100": {
-     "name": "Layer 5 Front",
-     "value": true
+     "name": "Layer 4 Bevel",
+     "value": false
     },
     "Socket_101": {
-     "name": "Layer 5 Back",
-     "value": true
+     "name": "Layer 4 Plate",
+     "value": false
     },
     "Socket_102": {
-     "name": "Layer 5 Side",
-     "value": false
-    },
-    "Socket_103": {
-     "name": "Layer 5 Bevel",
-     "value": false
-    },
-    "Socket_104": {
-     "name": "Layer 5 Plate",
-     "value": false
-    },
-    "Socket_105": {
-     "name": "Layer 5 Rule",
+     "name": "Layer 4 Rule",
      "value": "Every Letter"
     },
-    "Socket_106": {
-     "name": "Layer 5 Step",
+    "Socket_103": {
+     "name": "Layer 4 Step",
      "value": 2
     },
-    "Socket_107": {
-     "name": "Layer 5 Offset",
+    "Socket_104": {
+     "name": "Layer 4 Offset",
      "value": 0
+    },
+    "Socket_105": {
+     "name": "Layer 4 Start",
+     "value": 0
+    },
+    "Socket_106": {
+     "name": "Layer 4 End",
+     "value": 0
+    },
+    "Socket_107": {
+     "name": "Layer 4 Probability",
+     "value": 0.5
     },
     "Socket_108": {
-     "name": "Layer 5 Start",
-     "value": 0
-    },
-    "Socket_109": {
-     "name": "Layer 5 End",
+     "name": "Layer 4 Seed",
      "value": 0
     },
     "Socket_110": {
-     "name": "Layer 5 Probability",
-     "value": 0.5
-    },
-    "Socket_111": {
-     "name": "Layer 5 Seed",
-     "value": 0
-    },
-    "Socket_113": {
-     "name": "-- Layer 6 --",
+     "name": "-- Layer 5 --",
      "value": false
     },
-    "Socket_114": {
-     "name": "Layer 6 Material",
+    "Socket_111": {
+     "name": "Layer 5 Mode",
+     "value": "Material"
+    },
+    "Socket_112": {
+     "name": "Layer 5 Material",
      "value": null
     },
+    "Socket_113": {
+     "name": "Layer 5 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
+    },
+    "Socket_114": {
+     "name": "Layer 5 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
+    },
     "Socket_115": {
-     "name": "Layer 6 Front",
+     "name": "Layer 5 Front",
      "value": true
     },
     "Socket_116": {
-     "name": "Layer 6 Back",
+     "name": "Layer 5 Back",
      "value": true
     },
     "Socket_117": {
-     "name": "Layer 6 Side",
+     "name": "Layer 5 Side",
      "value": false
     },
     "Socket_118": {
-     "name": "Layer 6 Bevel",
+     "name": "Layer 5 Bevel",
      "value": false
     },
     "Socket_119": {
-     "name": "Layer 6 Plate",
+     "name": "Layer 5 Plate",
      "value": false
     },
     "Socket_12": {
@@ -424,40 +434,40 @@
      }
     },
     "Socket_120": {
-     "name": "Layer 6 Rule",
+     "name": "Layer 5 Rule",
      "value": "Every Letter"
     },
     "Socket_121": {
-     "name": "Layer 6 Step",
+     "name": "Layer 5 Step",
      "value": 2
     },
     "Socket_122": {
-     "name": "Layer 6 Offset",
+     "name": "Layer 5 Offset",
      "value": 0
     },
     "Socket_123": {
-     "name": "Layer 6 Start",
+     "name": "Layer 5 Start",
      "value": 0
     },
     "Socket_124": {
-     "name": "Layer 6 End",
+     "name": "Layer 5 End",
      "value": 0
     },
     "Socket_125": {
-     "name": "Layer 6 Probability",
+     "name": "Layer 5 Probability",
      "value": 0.5
     },
     "Socket_126": {
-     "name": "Layer 6 Seed",
+     "name": "Layer 5 Seed",
      "value": 0
     },
     "Socket_128": {
-     "name": "-- Layer 7 --",
+     "name": "-- Layer 6 --",
      "value": false
     },
     "Socket_129": {
-     "name": "Layer 7 Material",
-     "value": null
+     "name": "Layer 6 Mode",
+     "value": "Material"
     },
     "Socket_13": {
      "name": "Side Material",
@@ -467,44 +477,54 @@
      }
     },
     "Socket_130": {
-     "name": "Layer 7 Front",
-     "value": true
+     "name": "Layer 6 Material",
+     "value": null
     },
     "Socket_131": {
-     "name": "Layer 7 Back",
-     "value": true
+     "name": "Layer 6 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
     },
     "Socket_132": {
-     "name": "Layer 7 Side",
-     "value": false
+     "name": "Layer 6 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
     },
     "Socket_133": {
-     "name": "Layer 7 Bevel",
-     "value": false
+     "name": "Layer 6 Front",
+     "value": true
     },
     "Socket_134": {
-     "name": "Layer 7 Plate",
-     "value": false
+     "name": "Layer 6 Back",
+     "value": true
     },
     "Socket_135": {
-     "name": "Layer 7 Rule",
-     "value": "Every Letter"
+     "name": "Layer 6 Side",
+     "value": false
     },
     "Socket_136": {
-     "name": "Layer 7 Step",
-     "value": 2
+     "name": "Layer 6 Bevel",
+     "value": false
     },
     "Socket_137": {
-     "name": "Layer 7 Offset",
-     "value": 0
+     "name": "Layer 6 Plate",
+     "value": false
     },
     "Socket_138": {
-     "name": "Layer 7 Start",
-     "value": 0
+     "name": "Layer 6 Rule",
+     "value": "Every Letter"
     },
     "Socket_139": {
-     "name": "Layer 7 End",
-     "value": 0
+     "name": "Layer 6 Step",
+     "value": 2
     },
     "Socket_14": {
      "name": "Bevel Material",
@@ -514,96 +534,208 @@
      }
     },
     "Socket_140": {
-     "name": "Layer 7 Probability",
-     "value": 0.5
+     "name": "Layer 6 Offset",
+     "value": 0
     },
     "Socket_141": {
-     "name": "Layer 7 Seed",
+     "name": "Layer 6 Start",
+     "value": 0
+    },
+    "Socket_142": {
+     "name": "Layer 6 End",
      "value": 0
     },
     "Socket_143": {
-     "name": "-- Layer 8 --",
-     "value": false
+     "name": "Layer 6 Probability",
+     "value": 0.5
     },
     "Socket_144": {
-     "name": "Layer 8 Material",
-     "value": null
-    },
-    "Socket_145": {
-     "name": "Layer 8 Front",
-     "value": true
+     "name": "Layer 6 Seed",
+     "value": 0
     },
     "Socket_146": {
-     "name": "Layer 8 Back",
-     "value": true
+     "name": "-- Layer 7 --",
+     "value": false
     },
     "Socket_147": {
-     "name": "Layer 8 Side",
-     "value": false
+     "name": "Layer 7 Mode",
+     "value": "Material"
     },
     "Socket_148": {
-     "name": "Layer 8 Bevel",
-     "value": false
+     "name": "Layer 7 Material",
+     "value": null
     },
     "Socket_149": {
-     "name": "Layer 8 Plate",
-     "value": false
+     "name": "Layer 7 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
     },
     "Socket_150": {
-     "name": "Layer 8 Rule",
-     "value": "Every Letter"
+     "name": "Layer 7 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
     },
     "Socket_151": {
-     "name": "Layer 8 Step",
-     "value": 2
+     "name": "Layer 7 Front",
+     "value": true
     },
     "Socket_152": {
-     "name": "Layer 8 Offset",
-     "value": 0
+     "name": "Layer 7 Back",
+     "value": true
     },
     "Socket_153": {
-     "name": "Layer 8 Start",
-     "value": 0
+     "name": "Layer 7 Side",
+     "value": false
     },
     "Socket_154": {
-     "name": "Layer 8 End",
-     "value": 0
+     "name": "Layer 7 Bevel",
+     "value": false
     },
     "Socket_155": {
-     "name": "Layer 8 Probability",
-     "value": 0.5
+     "name": "Layer 7 Plate",
+     "value": false
     },
     "Socket_156": {
-     "name": "Layer 8 Seed",
-     "value": 0
+     "name": "Layer 7 Rule",
+     "value": "Every Letter"
+    },
+    "Socket_157": {
+     "name": "Layer 7 Step",
+     "value": 2
     },
     "Socket_158": {
-     "name": "Resolution",
-     "value": 12
+     "name": "Layer 7 Offset",
+     "value": 0
     },
     "Socket_159": {
-     "name": "Simplify",
-     "value": 0.5
+     "name": "Layer 7 Start",
+     "value": 0
     },
     "Socket_16": {
      "name": "-=| UV |=-",
      "value": true
     },
     "Socket_160": {
-     "name": "Fill Mode",
-     "value": "N-gons"
+     "name": "Layer 7 End",
+     "value": 0
     },
     "Socket_161": {
-     "name": "Fill Rule",
-     "value": "Even-Odd"
+     "name": "Layer 7 Probability",
+     "value": 0.5
+    },
+    "Socket_162": {
+     "name": "Layer 7 Seed",
+     "value": 0
+    },
+    "Socket_164": {
+     "name": "-- Layer 8 --",
+     "value": false
+    },
+    "Socket_165": {
+     "name": "Layer 8 Mode",
+     "value": "Material"
+    },
+    "Socket_166": {
+     "name": "Layer 8 Material",
+     "value": null
+    },
+    "Socket_167": {
+     "name": "Layer 8 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
+    },
+    "Socket_168": {
+     "name": "Layer 8 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
+    },
+    "Socket_169": {
+     "name": "Layer 8 Front",
+     "value": true
     },
     "Socket_17": {
      "name": "Normalize to Text",
      "value": true
     },
+    "Socket_170": {
+     "name": "Layer 8 Back",
+     "value": true
+    },
+    "Socket_171": {
+     "name": "Layer 8 Side",
+     "value": false
+    },
+    "Socket_172": {
+     "name": "Layer 8 Bevel",
+     "value": false
+    },
+    "Socket_173": {
+     "name": "Layer 8 Plate",
+     "value": false
+    },
+    "Socket_174": {
+     "name": "Layer 8 Rule",
+     "value": "Every Letter"
+    },
+    "Socket_175": {
+     "name": "Layer 8 Step",
+     "value": 2
+    },
+    "Socket_176": {
+     "name": "Layer 8 Offset",
+     "value": 0
+    },
+    "Socket_177": {
+     "name": "Layer 8 Start",
+     "value": 0
+    },
+    "Socket_178": {
+     "name": "Layer 8 End",
+     "value": 0
+    },
+    "Socket_179": {
+     "name": "Layer 8 Probability",
+     "value": 0.5
+    },
     "Socket_18": {
      "name": "UV Scale",
      "value": 1.0
+    },
+    "Socket_180": {
+     "name": "Layer 8 Seed",
+     "value": 0
+    },
+    "Socket_182": {
+     "name": "Resolution",
+     "value": 12
+    },
+    "Socket_183": {
+     "name": "Simplify",
+     "value": 0.5
+    },
+    "Socket_184": {
+     "name": "Fill Mode",
+     "value": "N-gons"
+    },
+    "Socket_185": {
+     "name": "Fill Rule",
+     "value": "Even-Odd"
     },
     "Socket_2": {
      "name": "Depth",
@@ -677,256 +809,300 @@
      "value": false
     },
     "Socket_39": {
-     "name": "Layer 1 Material",
-     "value": null
+     "name": "Layer 1 Mode",
+     "value": "Material"
     },
     "Socket_4": {
      "name": "-- Bevel --",
      "value": true
     },
     "Socket_40": {
+     "name": "Layer 1 Material",
+     "value": null
+    },
+    "Socket_41": {
+     "name": "Layer 1 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
+    },
+    "Socket_42": {
+     "name": "Layer 1 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
+    },
+    "Socket_43": {
      "name": "Layer 1 Front",
      "value": true
     },
-    "Socket_41": {
+    "Socket_44": {
      "name": "Layer 1 Back",
      "value": true
     },
-    "Socket_42": {
+    "Socket_45": {
      "name": "Layer 1 Side",
      "value": false
     },
-    "Socket_43": {
+    "Socket_46": {
      "name": "Layer 1 Bevel",
      "value": false
     },
-    "Socket_44": {
+    "Socket_47": {
      "name": "Layer 1 Plate",
      "value": false
     },
-    "Socket_45": {
+    "Socket_48": {
      "name": "Layer 1 Rule",
      "value": "Every Letter"
     },
-    "Socket_46": {
+    "Socket_49": {
      "name": "Layer 1 Step",
      "value": 2
-    },
-    "Socket_47": {
-     "name": "Layer 1 Offset",
-     "value": 0
-    },
-    "Socket_48": {
-     "name": "Layer 1 Start",
-     "value": 0
-    },
-    "Socket_49": {
-     "name": "Layer 1 End",
-     "value": 0
     },
     "Socket_5": {
      "name": "Bevel Width",
      "value": 0.01
     },
     "Socket_50": {
-     "name": "Layer 1 Probability",
-     "value": 0.5
+     "name": "Layer 1 Offset",
+     "value": 0
     },
     "Socket_51": {
-     "name": "Layer 1 Seed",
+     "name": "Layer 1 Start",
+     "value": 0
+    },
+    "Socket_52": {
+     "name": "Layer 1 End",
      "value": 0
     },
     "Socket_53": {
+     "name": "Layer 1 Probability",
+     "value": 0.5
+    },
+    "Socket_54": {
+     "name": "Layer 1 Seed",
+     "value": 0
+    },
+    "Socket_56": {
      "name": "-- Layer 2 --",
      "value": false
     },
-    "Socket_54": {
+    "Socket_57": {
+     "name": "Layer 2 Mode",
+     "value": "Material"
+    },
+    "Socket_58": {
      "name": "Layer 2 Material",
      "value": null
     },
-    "Socket_55": {
-     "name": "Layer 2 Front",
-     "value": true
-    },
-    "Socket_56": {
-     "name": "Layer 2 Back",
-     "value": true
-    },
-    "Socket_57": {
-     "name": "Layer 2 Side",
-     "value": false
-    },
-    "Socket_58": {
-     "name": "Layer 2 Bevel",
-     "value": false
-    },
     "Socket_59": {
-     "name": "Layer 2 Plate",
-     "value": false
+     "name": "Layer 2 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
     },
     "Socket_6": {
      "name": "Segments",
      "value": 3
     },
     "Socket_60": {
+     "name": "Layer 2 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
+    },
+    "Socket_61": {
+     "name": "Layer 2 Front",
+     "value": true
+    },
+    "Socket_62": {
+     "name": "Layer 2 Back",
+     "value": true
+    },
+    "Socket_63": {
+     "name": "Layer 2 Side",
+     "value": false
+    },
+    "Socket_64": {
+     "name": "Layer 2 Bevel",
+     "value": false
+    },
+    "Socket_65": {
+     "name": "Layer 2 Plate",
+     "value": false
+    },
+    "Socket_66": {
      "name": "Layer 2 Rule",
      "value": "Every Letter"
     },
-    "Socket_61": {
+    "Socket_67": {
      "name": "Layer 2 Step",
      "value": 2
     },
-    "Socket_62": {
+    "Socket_68": {
      "name": "Layer 2 Offset",
      "value": 0
     },
-    "Socket_63": {
+    "Socket_69": {
      "name": "Layer 2 Start",
      "value": 0
-    },
-    "Socket_64": {
-     "name": "Layer 2 End",
-     "value": 0
-    },
-    "Socket_65": {
-     "name": "Layer 2 Probability",
-     "value": 0.5
-    },
-    "Socket_66": {
-     "name": "Layer 2 Seed",
-     "value": 0
-    },
-    "Socket_68": {
-     "name": "-- Layer 3 --",
-     "value": false
-    },
-    "Socket_69": {
-     "name": "Layer 3 Material",
-     "value": null
     },
     "Socket_7": {
      "name": "Profile",
      "value": 0.5
     },
     "Socket_70": {
-     "name": "Layer 3 Front",
-     "value": true
+     "name": "Layer 2 End",
+     "value": 0
     },
     "Socket_71": {
-     "name": "Layer 3 Back",
-     "value": true
+     "name": "Layer 2 Probability",
+     "value": 0.5
     },
     "Socket_72": {
-     "name": "Layer 3 Side",
-     "value": false
-    },
-    "Socket_73": {
-     "name": "Layer 3 Bevel",
-     "value": false
+     "name": "Layer 2 Seed",
+     "value": 0
     },
     "Socket_74": {
-     "name": "Layer 3 Plate",
+     "name": "-- Layer 3 --",
      "value": false
     },
     "Socket_75": {
-     "name": "Layer 3 Rule",
-     "value": "Every Letter"
+     "name": "Layer 3 Mode",
+     "value": "Material"
     },
     "Socket_76": {
-     "name": "Layer 3 Step",
-     "value": 2
+     "name": "Layer 3 Material",
+     "value": null
     },
     "Socket_77": {
-     "name": "Layer 3 Offset",
-     "value": 0
+     "name": "Layer 3 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
     },
     "Socket_78": {
-     "name": "Layer 3 Start",
-     "value": 0
+     "name": "Layer 3 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
     },
     "Socket_79": {
-     "name": "Layer 3 End",
-     "value": 0
+     "name": "Layer 3 Front",
+     "value": true
     },
     "Socket_8": {
      "name": "Profile Type",
      "value": "Round"
     },
     "Socket_80": {
-     "name": "Layer 3 Probability",
-     "value": 0.5
+     "name": "Layer 3 Back",
+     "value": true
     },
     "Socket_81": {
-     "name": "Layer 3 Seed",
-     "value": 0
+     "name": "Layer 3 Side",
+     "value": false
+    },
+    "Socket_82": {
+     "name": "Layer 3 Bevel",
+     "value": false
     },
     "Socket_83": {
-     "name": "-- Layer 4 --",
+     "name": "Layer 3 Plate",
      "value": false
     },
     "Socket_84": {
-     "name": "Layer 4 Material",
-     "value": null
+     "name": "Layer 3 Rule",
+     "value": "Every Letter"
     },
     "Socket_85": {
-     "name": "Layer 4 Front",
-     "value": true
+     "name": "Layer 3 Step",
+     "value": 2
     },
     "Socket_86": {
-     "name": "Layer 4 Back",
-     "value": true
+     "name": "Layer 3 Offset",
+     "value": 0
     },
     "Socket_87": {
-     "name": "Layer 4 Side",
-     "value": false
+     "name": "Layer 3 Start",
+     "value": 0
     },
     "Socket_88": {
-     "name": "Layer 4 Bevel",
-     "value": false
+     "name": "Layer 3 End",
+     "value": 0
     },
     "Socket_89": {
-     "name": "Layer 4 Plate",
-     "value": false
+     "name": "Layer 3 Probability",
+     "value": 0.5
     },
     "Socket_9": {
      "name": "Profile Curve",
      "value": null
     },
     "Socket_90": {
-     "name": "Layer 4 Rule",
-     "value": "Every Letter"
-    },
-    "Socket_91": {
-     "name": "Layer 4 Step",
-     "value": 2
+     "name": "Layer 3 Seed",
+     "value": 0
     },
     "Socket_92": {
-     "name": "Layer 4 Offset",
-     "value": 0
-    },
-    "Socket_93": {
-     "name": "Layer 4 Start",
-     "value": 0
-    },
-    "Socket_94": {
-     "name": "Layer 4 End",
-     "value": 0
-    },
-    "Socket_95": {
-     "name": "Layer 4 Probability",
-     "value": 0.5
-    },
-    "Socket_96": {
-     "name": "Layer 4 Seed",
-     "value": 0
-    },
-    "Socket_98": {
-     "name": "-- Layer 5 --",
+     "name": "-- Layer 4 --",
      "value": false
     },
-    "Socket_99": {
-     "name": "Layer 5 Material",
+    "Socket_93": {
+     "name": "Layer 4 Mode",
+     "value": "Material"
+    },
+    "Socket_94": {
+     "name": "Layer 4 Material",
      "value": null
+    },
+    "Socket_95": {
+     "name": "Layer 4 Color",
+     "value": [
+      0.8,
+      0.12,
+      0.1,
+      1.0
+     ]
+    },
+    "Socket_96": {
+     "name": "Layer 4 Color 2",
+     "value": [
+      0.1,
+      0.35,
+      0.85,
+      1.0
+     ]
+    },
+    "Socket_97": {
+     "name": "Layer 4 Front",
+     "value": true
+    },
+    "Socket_98": {
+     "name": "Layer 4 Back",
+     "value": true
+    },
+    "Socket_99": {
+     "name": "Layer 4 Side",
+     "value": false
     }
    },
    "label": "Mesh Generation",
@@ -937,7 +1113,7 @@
    "mute": false,
    "name": "Mesh Generation",
    "outputs": [
-    "Socket_162"
+    "Socket_186"
    ],
    "parent": "[-=| 3. Mesh Settings |=-]",
    "props": {

@@ -99,7 +99,8 @@ def build():
             "Keep Helper Attributes",
             "bool",
             False,
-            description="Keep the et_* attributes (character, word, line index, pivot, weight) on the mesh.",
+            description="Keep the et_* attributes (character, letter, word, line index, pivot, weight) on the mesh; "
+            "et_color stays either way.",
         )
     g.output("Geometry", "geometry")
     for name, value in (

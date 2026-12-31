@@ -450,6 +450,8 @@ def main() -> int:
     cases["plate"] = {"Bevel": False, "Plate": True}
     cases["plate, relief"] = {"Bevel": False, "Plate": True, "Relief": True}
     cases["plate, bevel, layer"] = {**bevel, "Plate": True, **layer}
+    # a colour layer paints with the shared ET Tint (order 15): no empty slot, every face has a material
+    cases["plate, bevel, colour layer"] = {**bevel, "Plate": True, "Layer 1": True, "Layer 1 Mode": "Gradient"}
     cases["control panel, plate"] = {"Plate": True}
     # the euro sign of the built-in font: three outlines that cross (order 3, unit 2); Even-Odd is open
     for rule in ("Even-Odd", "Non-Zero"):

@@ -333,7 +333,9 @@ def main() -> int:
     group_socket(anim, "Origin").default_value = None
     set_animation()
 
-    # layers: Layer 1 = Every Nth Letter (N = 2) with a material paints front and back of every second letter
+    # layers: Layer 1 = Every Nth Letter (N = 2) with a material paints front and back of every second visible
+    # letter (order 17: spaces do not count; the text "Easy Text" has a space, so the character index of every
+    # letter of the second word is one more than its letter index)
     from . import rigs
 
     layer_material = bpy.data.materials.new("smoke layer")
@@ -353,21 +355,67 @@ def main() -> int:
         errors.append("layers: the layer material is not in the material slots")
     else:
         chars = [d.value for d in lmesh.attributes["et_char_index"].data]
+        visible = [d.value for d in lmesh.attributes["et_letter_index"].data]
         groups = [d.value for d in lmesh.attributes["et_face_group"].data]
         layers = [d.value for d in lmesh.attributes["et_layer"].data]
-        letters, painted, wrong = set(), set(), 0
+        letters, painted, wrong, skipped = {}, set(), 0, set()
         for poly, group, layer in zip(lmesh.polygons, groups, layers, strict=True):
-            char = chars[poly.vertices[0]]
+            char, letter = chars[poly.vertices[0]], visible[poly.vertices[0]]
             if char >= 0:
-                letters.add(char)
-            expected = char >= 0 and char % 2 == 0 and group in (1, 2)  # front and back faces, even letters
+                letters[letter] = char
+                if char != letter:
+                    skipped.add(char - letter)
+            expected = char >= 0 and letter % 2 == 0 and group in (1, 2)  # front and back faces, even letters
             if (poly.material_index == slot) != expected or layer != (1 if expected else -1):
                 wrong += 1
             if expected:
-                painted.add(char)
-        print(f"[smoke] layers: {len(painted)} of {len(letters)} letters painted by layer 1, {wrong} faces wrong")
+                painted.add(letter)
+        print(
+            f"[smoke] layers: {len(painted)} of {len(letters)} letters painted by layer 1, {wrong} faces wrong; "
+            f"letter indices {sorted(letters)} for the characters {[letters[k] for k in sorted(letters)]}"
+        )
         if wrong or not letters or not 0.3 <= len(painted) / len(letters) <= 0.7:
             errors.append(f"layers: Every Nth Letter (N = 2): {len(painted)}/{len(letters)} letters, {wrong} wrong")
+        if sorted(letters) != list(range(len(letters))) or skipped != {1}:
+            errors.append(f"layers: the letter index does not skip the one space: {sorted(letters.items())}")
+
+    # colour layer (order 15): Layer 1 = Gradient from red to blue over every letter, with the helper attributes
+    # removed: et_color must stay on the faces, ET Tint be their material, the first letter red, the last blue
+    for name, value in (
+        ("Keep Helper Attributes", False),
+        ("Layer 1 Mode", "Gradient"),
+        ("Layer 1 Color", (1.0, 0.0, 0.0, 1.0)),
+        ("Layer 1 Color 2", (0.0, 0.0, 1.0, 1.0)),
+        ("Layer 1 Rule", "Every Letter"),
+    ):
+        rigs.set_modifier_input(mod, name, value)
+    depsgraph.update()
+    cgeo = obj.evaluated_get(depsgraph).evaluated_geometry()
+    cmesh = cgeo.mesh
+    cattrs = sorted(a.name for a in cmesh.attributes if a.name.startswith("et_"))
+    tint = next((i for i, m in enumerate(cmesh.materials) if m is not None and m.name == "ET Tint"), None)
+    if tint is None or cattrs != ["et_color"] or cmesh.attributes["et_color"].domain != "FACE":
+        errors.append(f"colour layer: ET Tint slot {tint}, et_* attributes left {cattrs}")
+    else:
+        colors = [tuple(round(c, 3) for c in d.color) for d in cmesh.attributes["et_color"].data]
+        front = [p for p in cmesh.polygons if p.material_index == tint and p.normal.z > 0.5]
+        by_x = sorted(front, key=lambda p: p.center.x)
+        first, last = colors[by_x[0].index], colors[by_x[-1].index]
+        distinct = sorted({colors[p.index] for p in front})
+        reds = [colors[p.index][0] for p in by_x]
+        print(
+            f"[smoke] colour layer: {len(front)} tinted front faces, {len(distinct)} colours, "
+            f"first {first}, last {last}"
+        )
+        if (
+            len(distinct) != len(letters)
+            or first != (1.0, 0.0, 0.0, 1.0)
+            or last != (0.0, 0.0, 1.0, 1.0)
+            or reds != sorted(reds, reverse=True)
+        ):
+            errors.append(f"colour layer: gradient wrong: {len(distinct)} colours, first {first}, last {last}")
+    for name, value in (("Keep Helper Attributes", True), ("Layer 1 Mode", "Material")):
+        rigs.set_modifier_input(mod, name, value)
 
     # light rig: three instances of the light objects around the text
 

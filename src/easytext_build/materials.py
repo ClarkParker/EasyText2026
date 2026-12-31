@@ -15,6 +15,7 @@ DEFAULTS = {
     "ET Side": ((0.35, 0.35, 0.38, 1.0), 0.45, 0.0),
     "ET Bevel": ((0.95, 0.75, 0.25, 1.0), 0.25, 0.6),
     "ET Plate": ((0.11, 0.11, 0.13, 1.0), 0.5, 0.0),
+    "ET Tint": ((0.8, 0.8, 0.8, 1.0), 0.4, 0.0),
 }
 SLOT_ORDER = tuple(DEFAULTS)  # material slots of a text object, in this order
 ROLES = {
@@ -22,13 +23,18 @@ ROLES = {
     "ET Side": "Sides",
     "ET Bevel": "Bevel",
     "ET Plate": "Base plate",
+    "ET Tint": "Colour layers",
 }
+TINT = "ET Tint"  # the one material of the colour layers: its Base Color is the face attribute et_color
+TINT_ATTRIBUTE = "et_color"
 
 FRAME = "[Material]"
 OUTPUT_X = 340.0  # Material Output right of the Principled BSDF (240 wide)
 NOTE_SIZE = (340.0, 150.0)  # label and three lines of at most 40 characters; room for a fourth if one wraps
 NOTE_Y = -170.0  # under the Material Output
 NOTE = "{role} of the text.\nChange it: Easy Text > Material.\nEdit the text: Geometry Node Editor."
+NOTES = {TINT: "Colour layers of the text.\nThe colour is the face attribute\net_color, set by the layer."}
+ATTRIBUTE_X = -300.0  # the Attribute node of ET Tint, left of the Principled BSDF
 
 
 def _decorate(mat: bpy.types.Material, bsdf: bpy.types.Node, out: bpy.types.Node) -> None:
@@ -47,10 +53,14 @@ def _decorate(mat: bpy.types.Material, bsdf: bpy.types.Node, out: bpy.types.Node
         node.parent = frame
     bsdf.location_absolute = (0.0, 0.0)
     out.location_absolute = (OUTPUT_X, 0.0)
+    attribute = tree.nodes.get("Attribute")
+    if attribute is not None:
+        attribute.parent = frame
+        attribute.location_absolute = (ATTRIBUTE_X, 0.0)
     style.note(
         tree,
         "Note",
-        NOTE.format(role=ROLES[mat.name]),
+        NOTES.get(mat.name, NOTE).format(role=ROLES[mat.name]),
         NOTE_SIZE,
         (OUTPUT_X, NOTE_Y),
         parent=frame,
@@ -76,6 +86,12 @@ def ensure(name: str) -> bpy.types.Material:
         out = tree.nodes.new("ShaderNodeOutputMaterial")
     if not out.inputs["Surface"].is_linked:
         tree.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    if name == TINT and not bsdf.inputs["Base Color"].is_linked:
+        attribute = tree.nodes.new("ShaderNodeAttribute")
+        attribute.name = "Attribute"
+        attribute.attribute_type = "GEOMETRY"
+        attribute.attribute_name = TINT_ATTRIBUTE
+        tree.links.new(attribute.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Base Color"].default_value = color
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic

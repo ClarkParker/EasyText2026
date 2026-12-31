@@ -169,6 +169,23 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
 - A disabled slot must not run its Set Material: with an empty material and an empty selection the node still
   appends an empty material slot (see Plate, "Material slots"). Since order 3 the Set Material + store of a slot
   sit behind a Switch on the slot's checkbox.
+- Orders 15 and 17 (2026-12-31, looked up at tag `v5.2.0`): String to Curves makes one instance per character,
+  a space included, with an empty reference (`source/blender/nodes/geometry/nodes/node_geo_string_to_curves.cc`,
+  `create_curve_instances`: `curve_legacy_to_curves` gives null, `instances.add_reference({})`), so
+  `et_char_index` counts spaces and Realize Instances drops them; the instance attributes land on the curve domain
+  of the realized curves (`source/blender/geometry/intern/realize_instances.cc`). `.ET Text Source` counts the
+  glyphs that are there with two Accumulate Field nodes on the curve domain (rank inside the glyph by Group ID,
+  then the number of first curves so far) and stores `et_letter_index`; the letter rules and the gradient use it.
+  The modifier panel does not draw a panel whose sockets are all hidden in the modifier
+  (`source/blender/nodes/intern/node_caller_ui.cc`, `interface_panel_has_socket`, called first by
+  `draw_interface_panel_as_panel`), so every slot input of the Layers carries `hide_in_modifier` and the stack is
+  gone from the modifier, not folded. The Exists output of Named Attribute is a field
+  (`node_geo_input_named_attribute.cc`, `StructureType::Field`), so `.ET Animation` turns it into the single value
+  a geometry Switch needs with Attribute Statistic (Max over faces) before it stores `et_color` again behind the
+  wildcard removal; the capture is `GeometryNodeCaptureAttribute` with `capture_items.new("RGBA", name)`. Face
+  colour attributes render in Cycles and EEVEE (`intern/cycles/blender/mesh.cpp`, `AttrDomain::Face`;
+  `draw/intern/mesh_extractors/extract_mesh_vbo_attributes.cc`), and the material ET Tint reads `et_color` with
+  the Attribute node (type Geometry).
 
 ### Rigs (found while building ET Light Rig and the camera orbit)
 

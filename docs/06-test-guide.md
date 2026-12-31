@@ -61,6 +61,11 @@ wrong place.
    letters have.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.
+6a. **Layers**: Add Layer, set its Mode to Gradient. Expected: the letters run from red to blue in Material
+   Preview (Solid view shows the grey of ET Tint unless Viewport Shading → Color is Attribute); Random Hue gives
+   every letter its own hue; the presets Sunset Gradient and Confetti do the same in one click. Every Nth Letter
+   and Letter Range count letters without the spaces. The modifier panel shows no Layer slots any more; the
+   node editor and the sidebar still do.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.
