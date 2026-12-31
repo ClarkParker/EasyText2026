@@ -331,10 +331,14 @@ Answer:
   with a verdict each. Three facts for the other orders: Mesh Bevel has no clamp, and Miter and Spread change
   only the corner fill (order 13 stays a PC test); shader repeat zones exist in 5.2.0 (the geometry zone nodes
   in the shader Utilities menu, constant iteration count); the grid nodes are not behind a flag in 5.2.0.
-- Held (part 2): the comparison, docs/08 §3g and the one ranked list. The local session asked on 12-31 to hold
-  order 14 for product work and reports two decisions of the owner, GPL-3.0-or-later and Blender 5.3 as the
-  minimum. With 5.3 as the target the verdicts "outside 5.2" (3.12 Rasterize Points) flip, so §3g waits for
-  the ledger. Open for the owner: finish §3g now (half a day), or after order 18.
+- Done (part 2, the same day, after the local session's word that the owner's "Order 14 starten" goes first):
+  `comparison.md`, docs/08 §3g (verdict per section: holds 12, corrected 12, outside 5.2 one; the one ranked
+  list of rounds 5 and 6 with the old numbers kept in a column; questions 5 to 9 for the owner), the source
+  facts in docs/03, the ledger row. The guide's methods hold, its names needed the source. For order 13: Mesh
+  Bevel has no clamp and Miter is no fix, the hairline spots stay a PC test. For order 18: everything the guide
+  names is in 5.2.0 without a flag, only Rasterize Points is 5.3. Checks: documents only; CI build on the
+  branch.
+- Open: none from my side. The verdicts are for 5.2 LTS; if the owner moves the target to 5.3, only 3.12 flips.
 
 ## Announcements
 
