@@ -213,12 +213,18 @@ def check_old_texts(errors: list[str]) -> None:
 
     update, _rigs, _assets = _addon()
     ops = importlib.import_module("easy_text.ops")
+    layers = importlib.import_module("easy_text.layers")
     for entry in filter(None, os.environ.get("EASYTEXT_OLD_ASSETS", "").split(os.pathsep)):
         old = pathlib.Path(entry)
         for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
             where = f"presets on an old text, {old.parent.name}/{old.name}, {kind}"
             _start(old, [group], strip=False)
             _ob, mod = _text_object("text", bpy.data.node_groups[group])
+            try:  # the Layers panel asks this on every redraw; an old text lacks the newer slot fields
+                if layers.available(mod):
+                    layers.count(mod)
+            except Exception as exc:
+                errors.append(f"{where}: the layer stack raised {type(exc).__name__}: {exc}")
             refused = []
             for key in ops.PRESETS:
                 before = _values(mod)
@@ -236,6 +242,8 @@ def check_old_texts(errors: list[str]) -> None:
                 if key in refused:
                     errors.append(f"{where}: {key} was refused on the old text")
             update.update_file(paths.BLEND_FILE)
+            if not layers.available(mod) or layers.count(mod):
+                errors.append(f"{where}: after the update the layer stack is missing or not empty")
             still = [key for key in ops.PRESETS if ops.apply_preset(mod, key)]
             if still:
                 errors.append(f"{where}: after the update these presets are still refused: {still}")

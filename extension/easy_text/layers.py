@@ -133,9 +133,13 @@ def field(slot: int, name: str) -> str:
 
 
 def available(mod) -> bool:
-    """True for a text whose node groups have the layer slots."""
+    """True for a text whose node groups have every field of the layer slots.
+
+    A text made with an older version lacks the newer fields (3.0.14 and 3.0.15 have no Mode): it has no layers
+    panel until it is updated."""
     try:
-        rigs.value_holder(mod, field(1, "Material"))
+        for name in DEFAULTS:
+            rigs.value_holder(mod, field(1, name))
     except (KeyError, AttributeError):
         return False
     return True

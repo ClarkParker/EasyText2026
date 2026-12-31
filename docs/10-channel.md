@@ -112,6 +112,8 @@ Answer:
   modifier panel, the sidebar and the node editor show them." Known limits: "In Solid view a colour layer
   shows the grey of ET Tint unless Viewport Shading → Color is Attribute."
 
+Closed by the local session, 2026-12-31: merged as 3.0.16, rebuilt and re-verified on the PC.
+
 ### Order 16 (2026-12-31): the preset library of the animation
 
 Closed by the local session, 2026-12-31, as 3.0.15 (branch `claude/local-animation-presets`): fifteen presets
@@ -143,6 +145,8 @@ Answer:
   Checks: `smoke` ("layers: 4 of 8 letters painted by layer 1, 0 faces wrong; letter indices [0..7] for the
   characters [0, 1, 2, 3, 5, 6, 7, 8]", the case fails when a space counts), and the checks listed under
   order 15 (`verify`, `addon_check`, `update_check` with five old assets, ruff, pytest).
+
+Closed by the local session, 2026-12-31: merged as 3.0.16, rebuilt and re-verified on the PC.
 
 ### Order 10 (2026-12-29): gaps in the carry-over of keyframes and drivers on update
 
@@ -366,10 +370,34 @@ one day, the owner's file wins.
   Easy Text), the reports are under `docs/reference/research-round6/`, the ranked list is one, and the ledger
   row in docs/09 is updated.
 
+### Order 18 (2026-12-31): the build runs with Blender 5.3
+
+For: the cloud session, before order 14.
+
+The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today the assets are built with 5.2.0
+(`bpy==5.2.0`, `nodebpy==520.35.1`) and only tested in 5.3.1. PyPI has `bpy` 5.3.1 and `nodebpy` 530.0.3.
+
+- Build, smoke, verify, update check and add-on check pass with `bpy==5.3.1` and the nodebpy that follows 5.3;
+  `pyproject.toml` and CI are pinned to them; the snapshots are regenerated; the answer names what had to change
+  in the builder for the new nodebpy.
+- Texts made with 3.0.4 to 3.0.16 (assets saved by 5.2) still update: the update check with those files passes.
+- Not in this order: `blender_version_min` and the rule in `CLAUDE.md`. The owner said 5.3 expecting a 5.4 LTS
+  soon; the next LTS is planned as 5.5 for about November 2027 (ledger), so the minimum changes on the owner's
+  confirmation, by the local session.
+- With it, a list of at most ten nodes or node features new in 5.3 that Easy Text should use first, each with the
+  feature of ours it improves and its path in the Blender source at the 5.3 tag. No report beyond that list.
+- Also decided by the owner on 12-31 (ledger): from 3.0.17 the whole tool is GPL-3.0-or-later, the node assets
+  included; the local session makes that switch together with a bundled material library.
+- Branch `claude/cloud-blender-5.3`, cut from the main branch with 3.0.16 in it. Done: the checks above, CI
+  green, the answer here in a few lines.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, the same branch, on top of the merge: `layers.available()` tests every field of a slot (a 3.0.14
+  or 3.0.15 text has no Mode, `count()` raised KeyError there and the Layers panel failed until the update),
+  with a case for every old text in `addon_check`. Add-on check in 5.2.0 and 5.3.1.
 - 2026-12-31, `claude/local-colour-layers-3.0.16`: 3.0.16. Merge of `claude/cloud-colour-layers` (orders 15 and 17: colour layers, letter rules by visible letters, slots hidden in the modifier panel). Rebuilt with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1.
 - 2026-12-31, `claude/local-animation-presets`: 3.0.15. Fifteen more motion presets and the grouped Presets
   panel (order 16). Built with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1.
