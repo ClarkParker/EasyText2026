@@ -492,7 +492,8 @@ the node group (gizmos, greyed inputs, warnings, multi-line text field). 7 No CC
 Easy Text builds its presets and takes only numbers and images from CC0. 8 Volumes and remeshing are optional
 looks with a cross-fade back to the built mesh, never the modelling path.
 
-**Best ideas overall**, ranked by value against effort (S a day, M a week, L a release; buckets in brackets):
+**Best ideas overall**, ranked by value against effort (S a day, M a week, L a release; buckets in brackets).
+Superseded: the one ranked list of rounds 5 and 6 together stands in §3g; this table stays as round 5's record.
 
 | # | Idea | Effort | Goes to |
 |---|---|---|---|
@@ -528,6 +529,123 @@ the file (the owner's copy on the PC is the original).
 3. A second pass on the thin spots (audio-driven text in nodes, gizmo nodes in shipped tools, handwriting with
    single-line fonts): now, or when those features are scheduled?
 4. Audio drive in v3.2 with the preset library, or later?
+
+## 3g. Research round 6: the second version of the guide, checked and extended (2026-12-31)
+
+**Question (channel order 14, owner's ask in the ledger).** The owner's second version of the guide
+(`docs/reference/owner/blender-technical-recreation-guide-v2.md`, 1099 lines) adds 22 sections and changes 3
+(1.14, 1.15, 2.8, 2.10, 2.11, 3.10, 3.10B, 3.12 to 3.20, 4.3B, 4.12, 4.13, 5.8, 5.9, 6.6, 6.11, 7.4, 8.4). Which
+hold for Blender 5.2 LTS, what is wrong or incomplete, what does each give Easy Text, which sources fit better?
+
+**Method.** Six buckets, each by its own worker on a cheap model from one brief: 1 reveals and transitions; 2 looks
+on the letters and the plate; 3 motion maths, selectors, wires and bolts; 4 volume grids; 5 far sections (shader
+zones, 5.3-only nodes, eye, vines, slime mold); 6 a source audit of every node, socket and property the 25
+sections name (115 claims). Hits 14 / 26 / 18 / 18 / 13 / 15 = 104 from 89 distinct web URLs, no URL in two
+buckets, 26 duplicates of round 5, the guide or each other: in every bucket the distinct hits outnumber the
+duplicates, so no second round was needed. Every node fact was checked in the Blender source at tag `v5.2.0`
+(paths in the reports; the facts that matter are in docs/03). Reports: `docs/reference/research-round6/bucket1..6*.md`,
+`comparison.md`. Nothing was run in Blender; the same fetch limits as in round 5 (403 from developer.blender.org,
+projects.blender.org, Superhive; YouTube pages give no method).
+
+**The guide, checked (25 sections): holds 12, corrected 12, outside 5.2 1.** The methods hold; the names do not.
+Of 115 named claims, 85 are present as written; the rest are socket and menu names, and three things that do
+not exist (Mesh Bevel "Width" and "Clamp Overlap", "SDF Grid Filter").
+
+- Holds: 2.8 (Trim Curve reveal: Start and End are per-curve fields, so a write-on is End = w), 2.11 (Set Position
+  moves points, UVs stay), 3.14 (smoke, a simulation, far from a text tool), 3.16 (vines; sample the face index
+  with the nearest point or corners stretch), 3.17 (slime mold, "needs bake" only), 4.12 (modulo selections;
+  `.ET Layers` already has Step and Offset), 4.13 (tiles; Split Edges breaks the letter solid's weld, so plate
+  only), 5.8 (Grid Curl exists; noise into a Vector socket), 6.6 (Grid Gradient has no Z socket; advection in a
+  zone is stateful), 6.11 (press is stateless with Raycast or Geometry Proximity), 7.4 (lightning geometry),
+  8.4 (repeat zone; the sag itself is a closed form).
+- Corrected: 1.14 (import is "SVG as Curves"; the shader reads a mask only as a stored attribute; Glare is a
+  compositor step), 1.15 (no node clips lines to a filled glyph; about 100 lines per letter), 2.10 (shader repeat
+  zones exist in 5.2.0 as the geometry Repeat pair in the shader Utilities menu, constant iterations, Int /
+  Float / Bool / RGBA / Vector items only; no "Exponential" Map Range mode; not for Easy Text), 3.10 (Interior
+  Band Width; Volume Displace modifier still exists), 3.10B (no Curl Noise node, no Expand; Mesh to SDF Grid
+  gives an SDF grid), 3.13 (Mode, not Method; Spacing is a vector), 3.15 (Circle "Resolution"; Matrix nodes
+  exist; the eye is not for Easy Text), 3.18 (Transmission Weight, no Subsurface Color; a look, not a reveal),
+  3.19 (Boolean solvers Exact, Float, Manifold, Float default; Surface Deform and Shrinkwrap are modifiers),
+  3.20 (Mesh Bevel: Offset not Width, no Clamp Overlap; Miter and Spread change the corner fill only; the kernel
+  never sets `limit_offset`, so the node has no clamp at all), 4.3B (Fraction is floor-based, negative time
+  already wraps; the Floored Modulo advice is for Modulo), 5.9 (SDF Grid Mean, Median, Laplacian, Mean
+  Curvature, Fillet; no Gaussian).
+- Outside 5.2: 3.12 (`GeometryNodeRasterizePoints` is in 5.3.0, not 5.2.0; 5.2 has Points to Volume, Points to
+  SDF Grid, Mesh to Volume). Flips to "holds" if the target moves to 5.3 (question 8).
+- Far from a text tool, one line each: 3.10 clouds (the letters vanish in the cloud), 3.13 foliage (no text in the
+  result; the dust look stays), 3.14 smoke (the emitter is not the letters; stateful), 3.15 eyeball (a model),
+  3.17 slime mold live (per-frame state), 5.8 streamlines (vortex lines, no letters; the particle push stays),
+  5.9 molecules (atoms, not text; the SDF join stays).
+
+**Two answers the orders were waiting for.** Order 13: Mesh Bevel offers no clamp; Miter is per corner and fills
+outer corners with a patch and inner corners with an arc, Spread moves the arc's bound vertices only. Neither
+bears on a thin cap face or a hairline spot. `.ET Bevel`'s per-vertex width limit stays the only guard, and the
+hairline spots are a PC test (the suspected place: where a hole rim meets the front cap and the offset exceeds
+half the strip). Order 18: everything the guide names is in 5.2.0 without a flag except Rasterize Points.
+
+**Patterns across the buckets (the tree).** 1 Stateless first, bake second: write-on, press, plate tiles, melt by
+backward sampling, dust, growth by a fixed count are functions of the weight; drips, springs, agents and grid
+advection are the bake class. 2 Volume and SDF detours stay looks with a cross-fade (Grid to Mesh returns no UVs
+or attributes). 3 The per-letter weight carries every reveal at glyph resolution; an edge through a letter, a path
+text per point and growth along the outline all want one per-vertex front value the engine does not write yet.
+4 Mesh Bevel has no clamp anywhere; the per-vertex limit is the right shape. 5 Loops are a periodic phase with a
+floor-based wrap; a clamp before the wrap breaks the period. 6 Nothing in 5.2.0 sits behind a flag; shader
+repeat zones exist. 7 The guide's methods hold, its names need the source.
+
+**The engine's Loop finding, closed form (bucket 3).** With `u = (frame - Start - delay) / Duration`, the engine
+computes `FRACT(MAX(u, 0))`; a letter in its first cycle stands still while the same letter one period later
+moves, so frame f and frame f + D differ and the loop jumps. Exact: `FRACT(u)` on the unclamped time (Fraction
+is `x - floor(x)`, valid for negative input), `PINGPONG(u, 1)` for Ping-Pong, the clamp only for Once. The
+delay becomes a phase offset; letters move before their start. If the owner wants them still, that is Hide
+Before Start, not the loop (question 5). Effort S, with a headless check that frame f and f + D give the same
+positions for a delayed letter.
+
+**The one ranked list (rounds 5 and 6; replaces the table in §3f).** Value against effort; "3f" gives the old
+number, "R6" marks what round 6 adds.
+
+| # | Idea | 3f | Effort | Goes to |
+|---|---|---|---|---|
+| 1 | Fill Curve Group ID per letter, letter-aware weld, contour orientation (done, order 9) | 1 | S | done |
+| 2 | Engine: exact loops by the closed form above (R6), retiming block, true random order by rank, follow-through; pattern selector with Width, Mirror and row parity on the Step and Offset rule (R6) | 4 | S | next engine order |
+| 3 | Look attribute contract outside `et_*` or a narrower removal (order 15 already keeps `et_color`); decides the layer system's data | 2 | S | base of layers |
+| 4 | Stateless preset class: the 16 of round 5, with write-on now concrete (Trim Curve End = w on the outlines before the fill), plus press exit (Origin object as collider, penetration pushed along the normal × w), dust exit (curl push of points sampled on the letter volume), plate tiles (R6); "needs bake" class adds the slime-mold trail (R6) | 3 | S to M each | preset library |
+| 5 | Mesh Bevel facts in docs/03, order 13 as a PC test, Miter no fix (R6, done in this round) | new | S | done |
+| 6 | Finish presets (view transform, transparent overlay, viewport compositor) plus an edge-glow option: stored mask into an Attribute node, two Color Ramps, Emission Strength, Glare Fog Glow render-only (R6) | 6 | S | v3.1 |
+| 7 | One Matrix per letter: Combine Transform feeding Transform Point in place of separate chains, for flip and spin (R6) | new | S | engine |
+| 8 | UI from the node group: gizmos, `is_input_used`, warnings, textbox | 8 | S to M | design track §3b |
+| 9 | Plate perforation: hex or square hole grid (row pitch × √3/2, alternate rows offset by half), faces deleted on the plate grid so every remaining face stays a quad, margin to the rim, letters masked out by distance to the outline; the Boolean route (Manifold solver) only after a PC test (R6) | new | M | `.ET Plate` |
+| 10 | Wires and bolts for the neon sign without a zone: parabola sag from Frame's formula between letter pivots, Points to Curves per wire, Curve to Mesh tube; bolts along the mesh by Shortest Edge Paths and Edge Paths to Curves or as a 2 to 3 generation repeat zone, strike by Trim Curve (R6) | new | M | neon sign (ledger) |
+| 11 | Word morph by `use_all_curves`; growth along the letters by Shortest Edge Paths Total Cost or a fixed-count repeat zone on the outline (R6 confirms both) | 9 | M | preset library |
+| 12 | Rest-position texturing and weight-driven materials; a front-cap displacement look after `.ET Text UV` with its own rest store, so UVs stay planar (R6) | 10 | M | layer system |
+| 13 | Per-vertex front attribute from the Origin distance: an edge and a glow band through one letter, path text per point, growth along the outline share it (R6) | new | M | engine output |
+| 14 | Studio that scales from the text | 7 | M | v3.1 |
+| 15 | Levels: repeat zone of extrude-and-inset rings, copies as followers | 11 | M | Levels (owner's wish) |
+| 16 | Circular and path text (Points, Factor = Fraction(index / N + t), Sample Curve, Set Spline Cyclic, Align Rotation to Vector) and surface text (Sample Nearest Surface with the face index, Sample Index) (R6) | 14 | M | layout |
+| 17 | Camera move set | 13 | M | rigs |
+| 18 | Audio drive by Sample Sound Frequencies | 5 | M | decision 4 |
+| 19 | Measure `execution_time` in smoke before moving stages before Realize Glyphs | 12 | S, then M to L | after measuring |
+| 20 | Volume looks with a cross-fade: stateless melt by sampling the letters' SDF at a backward-moved position, liquid join between words by SDF Union and Fillet (R6) | parked in 3f | M | optional looks |
+
+Parked: the stitch look (about 40 000 vertices per letter at 0.002 m pitch; only with a thread count the user
+sets, or render-only), tile build on the letter solid (needs a reweld and a bevel rebuild per frame), shader
+repeat-zone looks (a compile-time measurement on the PC first), Rasterize Points (5.3 only), and the far
+sections above. Not adopted: anything GPL or paid as code (open: the owner's licence decision in the ledger).
+
+**What to check on the PC (one test each, not orders yet).** The hairline spots of order 13 where a hole rim meets
+the cap; the Volume submenu visible in 5.3 and in bpy 5.2.0 as the source says; the compile time of a shader
+repeat zone with 8 constant iterations.
+
+**Open decisions for the owner (questions 5 to 9, beside 1 to 4 in §3f).**
+
+5. Loop mode: delayed letters move before their start (the periodic form, an exact loop; recommended), or stand
+   still (the hold form, which is not a loop; Hide Before Start already gives that look)?
+6. Edge glow: render-only through the compositor's Glare, or also live in the viewport (then the shader band
+   alone, without the glow halo)?
+7. Neon wires: parabola (sag below an eighth of the span, a dozen Math nodes; recommended) or the exact catenary
+   (a Newton solve, unrolled or in a zone)?
+8. Target: stay on 5.2 LTS (3.12 stays outside, the checks keep bpy 5.2.0), or move to 5.3 as the local session
+   reports the owner leans (next LTS 5.5, about November 2027)? The verdicts above are for 5.2; only 3.12 flips.
+9. The stitch look: a thread-count setting, render-only, or dropped?
 
 ## 4. Decisions for the owner
 

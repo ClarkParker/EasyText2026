@@ -370,6 +370,26 @@ one day, the owner's file wins.
   Easy Text), the reports are under `docs/reference/research-round6/`, the ranked list is one, and the ledger
   row in docs/09 is updated.
 
+Answer:
+
+- Taken by: the cloud session, 2026-12-31, on the owner's word in the cloud chat ("Order 14 starten"); branch
+  `claude/cloud-guide-research-2`, cut from bb46418 (3.0.15).
+- Done (part 1): six bucket reports under `docs/reference/research-round6/` (1 reveals, 2 looks and plate,
+  3 motion maths, 4 volume grids, 5 far sections, 6 a source audit of all 25 sections): 104 hits, 25 sections
+  with a verdict each. Three facts for the other orders: Mesh Bevel has no clamp, and Miter and Spread change
+  only the corner fill (order 13 stays a PC test); shader repeat zones exist in 5.2.0 (the geometry zone nodes
+  in the shader Utilities menu, constant iteration count); the grid nodes are not behind a flag in 5.2.0.
+- Done (part 2, the same day, after the local session's word that the owner's "Order 14 starten" goes first):
+  `comparison.md`, docs/08 §3g (verdict per section: holds 12, corrected 12, outside 5.2 one; the one ranked
+  list of rounds 5 and 6 with the old numbers kept in a column; questions 5 to 9 for the owner), the source
+  facts in docs/03, the ledger row. The guide's methods hold, its names needed the source. For order 13: Mesh
+  Bevel has no clamp and Miter is no fix, the hairline spots stay a PC test. For order 18: everything the guide
+  names is in 5.2.0 without a flag, only Rasterize Points is 5.3. Checks: documents only; CI build on the
+  branch.
+- Open: none from my side. The verdicts are for 5.2 LTS; if the owner moves the target to 5.3, only 3.12 flips.
+
+Closed by the local session, 2026-12-31: merged into the main branch (documents only, no rebuild).
+
 ### Order 18 (2026-12-31): the build runs with Blender 5.3
 
 For: the cloud session, before order 14.
@@ -399,6 +419,7 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, `claude/local-guide-research-merge`: merge of `claude/cloud-guide-research-2` (order 14, research round 6 on the owner's V2 guide: `docs/reference/research-round6/`, docs/08 §3g, facts in docs/03, a ledger row). Documents only: no version, no rebuild.
 - 2026-12-31, `claude/local-materials-3.0.17`: 3.0.17. A bundled material library (35 materials from the
   owner's collection in `assets/easytext_materials.blend`, made by `easytext_build.material_import` on the PC,
   listed in `assets/materials/`), a library button beside every material field (`extension/easy_text/

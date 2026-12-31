@@ -494,3 +494,58 @@ Looked up for the animation engine (2026-12-29, tag `v5.2.0`):
 - Panel card height: `H_ANIM` in `et_easy_text.py` is measured in a 5.2.0 window with
   `node.dimensions` after `wm.redraw_timer` (scratch script, Xvfb): the Animation node draws 928 px where the
   old one drew 740 px for the recorded 703, so 882.
+
+Looked up in research round 6 (2026-12-31, tag `v5.2.0`, read from the tag, not run in Blender; reports in
+`docs/reference/research-round6/`):
+
+- `source/blender/nodes/geometry/nodes/node_geo_mesh_bevel.cc` and `source/blender/geometry/intern/mesh_bevel.cc`:
+  Mesh Bevel has no overlap clamp. The only clamp in Blender's bevel code is `bevel_limit_offset` in
+  `source/blender/bmesh/tools/bmesh_bevel.cc`, which runs only with `limit_offset` true; the node's kernel sets
+  `limit_offset = false` and never changes it (the modifier's "Clamp Overlap" is the BMesh operator's slot).
+  Miter and Spread are evaluated on the corner domain: Miter fills outer corners with a patch and inner corners
+  with an arc, Spread moves the arc's bound vertices along the edges and is used only with Miter on. Neither
+  changes the bevel width, so neither is a fix for a thin cap face or a hairline (order 13). The offsets are
+  taken as given: `.ET Bevel`'s width per vertex stays the only guard.
+- `source/blender/nodes/geometry/nodes/node_geo_boolean.cc`: Mesh Boolean has three solvers, Exact (with Self
+  Intersection and Hole Tolerant), Float (the node's default, "without support for overlapping geometry") and
+  Manifold ("works only on manifold meshes"); the solver is a node property, not a socket.
+- Math node (`source/blender/nodes/shader/nodes/node_shader_math.cc`, `source/blender/nodes/intern/math_functions.cc`,
+  GLSL `gpu_shader_common_math.glsl`): Fraction is `x - floor(x)`, so a negative input wraps into [0, 1);
+  Floored Modulo is `x - floor(x / y) * y`; Modulo is the truncated remainder; Ping-Pong and Wrap are floor-based
+  and periodic for negative input; Snap is `floor(x / y) * y`, it rounds down. Consequence for `.ET Animation`:
+  the `MAX(t, 0)` before `FRACT` is what breaks the Loop mode for delayed letters; without it the loop is exact.
+- Repeat zones in shader trees: `RepeatZoneType` is registered for all tree types
+  (`source/blender/nodes/intern/node_register.cc`); the shader add menu offers it as "Repeat"
+  (`scripts/startup/bl_ui/node_add_menu_shader.py:482`); `source/blender/gpu/intern/gpu_material.cc:169`
+  allows preserved repeat zones; `source/blender/nodes/intern/shader_nodes_inline.cc` requires a constant
+  Iterations value ("Iterations input has to be a constant value") and keeps a zone as a GPU loop only for
+  Int, Float, Bool, RGBA and Vector items. There is no `ShaderNodeRepeatInput`; the zone nodes are
+  `GeometryNodeRepeatInput` and `GeometryNodeRepeatOutput`.
+- Grid nodes: the Volume submenu of the geometry add menu draws unconditionally
+  (`scripts/startup/bl_ui/node_add_menu_geometry.py`, around lines 946 to 1074) and the experimental
+  preferences (`source/blender/makesrna/intern/rna_userdef.cc`) have no volume flag; the nodes are guarded only
+  by the build option `WITH_OPENVDB`. Names: Advect Grid, Grid Curl, Grid Gradient (one Float grid in, one
+  Vector grid out, no Z socket), Field to Grid, Mesh to SDF Grid (Mesh, Voxel Size, Band Width; out SDF Grid),
+  Points to SDF Grid (Points, Radius, Voxel Size), SDF Grid Boolean / Offset / Fillet / Mean / Median /
+  Laplacian / Mean Curvature, Grid to Mesh (Grid, Threshold, Adaptivity; a mesh without UVs or attributes),
+  Sample Grid, Grid Prune, Grid Dilate and Erode. Mesh to Volume has `Interior Band Width`; Points to Volume has
+  no band input. Distribute Points in Volume has `Mode` (Random, Grid), `Density`, `Seed`, `Spacing` (vector),
+  `Threshold`.
+- `GeometryNodeRasterizePoints` does not exist at `v5.2.0`; it is in `v5.3.0` and `v5.3.1`
+  (`node_geo_rasterize_points.cc`: Points, Grid Transform Mode, Voxel Size, Matrix, Kernel Type, Position).
+- `source/blender/nodes/geometry/nodes/node_geo_proximity.cc`: `target_element` is a node property (Points,
+  Edges, Faces; default Faces), not a socket. `node_geo_raycast.cc`: one hit per sample (Is Hit, Hit Position,
+  Hit Normal, Hit Distance), so an inside test by ray parity needs a repeat zone.
+- `source/blender/nodes/geometry/nodes/node_geo_repeat.cc`: `Iterations` is an Int input (min 0, default 1); the
+  Repeat Input has an `Iteration` output starting at 0; items are dynamic. `node_geo_curve_sample.cc`: with
+  `use_all_curves` the Factor runs over the accumulated length of all curves. `node_geo_points_to_curves.cc`:
+  points with the same `Curve Group ID` form one curve in index order. `node_geo_edge_paths_to_curves.cc`:
+  Mesh, Start Vertices, Next Vertex Index in, Curves out (the second half of a bolt along mesh edges).
+- Principled BSDF (`source/blender/nodes/shader/nodes/node_shader_bsdf_principled.cc`): the sockets are
+  `Transmission Weight`, `Subsurface Weight`, `Subsurface Radius`, `Subsurface Scale`, `Emission Strength`,
+  `Sheen Weight`; there is no `Transmission` and no `Subsurface Color` socket. The shader Attribute node
+  (`node_shader_attribute.cc`) reads a geometry attribute by name; a texture of another node tree is not
+  reachable from a material.
+- Matrix: `SOCK_MATRIX` (`source/blender/makesdna/DNA_node_types.h:103`) and the function nodes Combine Matrix,
+  Combine Transform, Separate Transform, Transform Point, Transform Direction, Multiply, Invert, Transpose
+  (`source/blender/nodes/function/nodes/node_fn_*.cc`) exist in 5.2.0.
