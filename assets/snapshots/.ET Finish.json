@@ -126,8 +126,8 @@
   [
    "Bevel Material Fallback",
    "Output",
-   "Reroute.004",
-   "Input"
+   "Set Bevel Material",
+   "Material"
   ],
   [
    "Bevel Material Is None",
@@ -162,7 +162,7 @@
   [
    "Group Input (Mesh, Side Material, Bevel Material)",
    "Socket_1",
-   "Reroute",
+   "Reroute.002",
    "Input"
   ],
   [
@@ -174,13 +174,7 @@
   [
    "Group Input (Mesh, Side Material, Bevel Material)",
    "Socket_2",
-   "Bevel Material Is None",
-   "A"
-  ],
-  [
-   "Group Input (Mesh, Side Material, Bevel Material)",
-   "Socket_2",
-   "Reroute.002",
+   "Reroute",
    "Input"
   ],
   [
@@ -222,8 +216,14 @@
   [
    "Reroute.001",
    "Output",
-   "Side Material Fallback",
-   "False"
+   "Bevel Material Is None",
+   "A"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Reroute.004",
+   "Input"
   ],
   [
    "Reroute.002",
@@ -234,14 +234,14 @@
   [
    "Reroute.003",
    "Output",
-   "Bevel Material Fallback",
+   "Side Material Fallback",
    "False"
   ],
   [
    "Reroute.004",
    "Output",
-   "Set Bevel Material",
-   "Material"
+   "Bevel Material Fallback",
+   "False"
   ],
   [
    "Set Bevel Material",
@@ -293,7 +293,7 @@
    },
    "label": "Angle (rad)",
    "location": [
-    580,
+    540,
     -100
    ],
    "mute": false,
@@ -330,8 +330,8 @@
    },
    "label": "Bevel Material Fallback",
    "location": [
-    -360,
-    -120
+    -180,
+    20
    ],
    "mute": false,
    "name": "Bevel Material Fallback",
@@ -359,7 +359,7 @@
    },
    "label": "Bevel Material Is None",
    "location": [
-    -560,
+    -420,
     -180
    ],
    "mute": false,
@@ -381,7 +381,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    560,
+    520,
     0
    ],
    "mute": false,
@@ -404,8 +404,8 @@
    },
    "label": "Face Group",
    "location": [
-    -560,
-    0
+    -600,
+    140
    ],
    "mute": false,
    "name": "Face Group",
@@ -425,8 +425,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -780,
-    260
+    -820,
+    220
    ],
    "mute": false,
    "name": "Group Input (Mesh, Side Material, Bevel Material)",
@@ -446,7 +446,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    380,
+    340,
     -100
    ],
    "mute": false,
@@ -475,8 +475,8 @@
    },
    "label": "",
    "location": [
-    1220,
-    80
+    1240,
+    120
    ],
    "mute": false,
    "name": "Group Output",
@@ -502,8 +502,8 @@
    },
    "label": "Is Bevel",
    "location": [
-    -140,
-    -60
+    -160,
+    80
    ],
    "mute": false,
    "name": "Is Bevel",
@@ -533,8 +533,8 @@
    },
    "label": "Is Sharp",
    "location": [
-    740,
-    -60
+    700,
+    -20
    ],
    "mute": false,
    "name": "Is Sharp",
@@ -564,8 +564,8 @@
    },
    "label": "Is Side",
    "location": [
-    -340,
-    0
+    -380,
+    140
    ],
    "mute": false,
    "name": "Is Side",
@@ -591,8 +591,8 @@
    },
    "label": "Not Sharp",
    "location": [
-    880,
-    -60
+    860,
+    -20
    ],
    "mute": false,
    "name": "Not Sharp",
@@ -616,8 +616,8 @@
    },
    "label": "",
    "location": [
-    -562,
-    67
+    -620,
+    -230
    ],
    "mute": false,
    "name": "Reroute",
@@ -641,8 +641,8 @@
    },
    "label": "",
    "location": [
-    -398,
-    67
+    -460,
+    -230
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -666,8 +666,8 @@
    },
    "label": "",
    "location": [
-    -560,
-    -241
+    -620,
+    -164
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -691,8 +691,8 @@
    },
    "label": "",
    "location": [
-    -396,
-    -241
+    -460,
+    -164
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -716,8 +716,8 @@
    },
    "label": "",
    "location": [
-    -20,
-    -155
+    -256,
+    -230
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -749,8 +749,8 @@
    },
    "label": "Set Bevel Material",
    "location": [
-    40,
-    260
+    20,
+    220
    ],
    "mute": false,
    "name": "Set Bevel Material",
@@ -779,8 +779,8 @@
    },
    "label": "Set Side Material",
    "location": [
-    -160,
-    260
+    -180,
+    220
    ],
    "mute": false,
    "name": "Set Side Material",
@@ -810,7 +810,7 @@
    "label": "Sharp Edges",
    "location": [
     1020,
-    100
+    140
    ],
    "mute": false,
    "name": "Sharp Edges",
@@ -845,8 +845,8 @@
    },
    "label": "Side Material Fallback",
    "location": [
-    -360,
-    180
+    -400,
+    20
    ],
    "mute": false,
    "name": "Side Material Fallback",
@@ -874,8 +874,8 @@
    },
    "label": "Side Material Is None",
    "location": [
-    -560,
-    120
+    -620,
+    -40
    ],
    "mute": false,
    "name": "Side Material Is None",
@@ -909,8 +909,8 @@
    },
    "label": "Smooth Faces",
    "location": [
-    380,
-    100
+    840,
+    140
    ],
    "mute": false,
    "name": "Smooth Faces",

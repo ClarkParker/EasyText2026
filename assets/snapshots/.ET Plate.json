@@ -401,14 +401,14 @@
   [
    "-Half Inner Height",
    "Value",
-   "Combine XYZ",
-   "Y"
+   "Reroute.012",
+   "Input"
   ],
   [
    "-Half Inner Width",
    "Value",
-   "Combine XYZ.001",
-   "X"
+   "Reroute.001",
+   "Input"
   ],
   [
    "-Thickness",
@@ -503,7 +503,7 @@
   [
    "Border Edge",
    "Result",
-   "Reroute.008",
+   "Reroute.014",
    "Input"
   ],
   [
@@ -617,7 +617,7 @@
   [
    "Cell Size",
    "Value",
-   "Reroute.077",
+   "Reroute.085",
    "Input"
   ],
   [
@@ -671,32 +671,32 @@
   [
    "Centre X",
    "Output",
-   "Left",
-   "Value"
-  ],
-  [
-   "Centre X",
-   "Output",
    "Plate Centre",
    "X"
   ],
   [
-   "Centre X fit",
-   "Value",
    "Centre X",
-   "True"
+   "Output",
+   "Reroute.131",
+   "Input"
   ],
   [
-   "Centre Y",
-   "Output",
-   "Bottom",
-   "Value"
+   "Centre X fit",
+   "Value",
+   "Reroute.009",
+   "Input"
   ],
   [
    "Centre Y",
    "Output",
    "Plate Centre",
    "Y"
+  ],
+  [
+   "Centre Y",
+   "Output",
+   "Reroute.125",
+   "Input"
   ],
   [
    "Centre Y fit",
@@ -761,7 +761,7 @@
   [
    "Corners Round",
    "Result",
-   "Reroute.055",
+   "Reroute.062",
    "Input"
   ],
   [
@@ -773,7 +773,7 @@
   [
    "Cut Corners",
    "Geometry",
-   "Reroute.069",
+   "Reroute.073",
    "Input"
   ],
   [
@@ -815,7 +815,7 @@
   [
    "Face +Z",
    "Mesh",
-   "Reroute.046",
+   "Reroute.054",
    "Input"
   ],
   [
@@ -827,7 +827,7 @@
   [
    "Faces Down",
    "Result",
-   "Reroute.050",
+   "Reroute.056",
    "Input"
   ],
   [
@@ -881,8 +881,8 @@
   [
    "Grid Columns",
    "Curve",
-   "Reroute.011",
-   "Input"
+   "Relief Grid",
+   "Profile Curve"
   ],
   [
    "Grid Material",
@@ -941,8 +941,8 @@
   [
    "Group Input (Outline)",
    "Socket_11",
-   "Top Z",
-   "Value"
+   "Reroute.048",
+   "Input"
   ],
   [
    "Group Input (Outline)",
@@ -953,7 +953,7 @@
   [
    "Group Input (Outline)",
    "Socket_8",
-   "Reroute",
+   "Reroute.026",
    "Input"
   ],
   [
@@ -965,13 +965,13 @@
   [
    "Group Input (Relief Top)",
    "Socket_16",
-   "Reroute.027",
+   "Reroute.029",
    "Input"
   ],
   [
    "Group Input (Relief Top)",
    "Socket_17",
-   "Reroute.080",
+   "Reroute.083",
    "Input"
   ],
   [
@@ -989,26 +989,26 @@
   [
    "Group Input (Relief)",
    "Socket_13",
-   "Reroute.048",
+   "Reroute.050",
    "Input"
   ],
   [
    "Group Input (Relief)",
    "Socket_14",
-   "Reroute.004",
+   "Reroute.005",
    "Input"
   ],
   [
    "Group Input (Relief)",
    "Socket_15",
-   "Reroute.006",
+   "Reroute.007",
    "Input"
   ],
   [
    "Group Input (Rim)",
    "Socket_10",
-   "Reroute.001",
-   "Input"
+   "Bevel?",
+   "A"
   ],
   [
    "Group Input (Rim)",
@@ -1025,32 +1025,32 @@
   [
    "Group Input (Size)",
    "Socket_3",
-   "Reroute.023",
+   "Reroute.024",
    "Input"
   ],
   [
    "Group Input (Size)",
    "Socket_4",
-   "Reroute.009",
+   "Reroute.020",
    "Input"
   ],
   [
    "Group Input (Size)",
    "Socket_5",
-   "Reroute.021",
+   "Reroute.022",
    "Input"
   ],
   [
    "Group Input (Size)",
    "Socket_6",
-   "Reroute.044",
+   "Reroute.046",
    "Input"
   ],
   [
    "Group Input (Size)",
    "Socket_7",
-   "Reroute.019",
-   "Input"
+   "Height",
+   "False"
   ],
   [
    "Group Plate",
@@ -1085,8 +1085,8 @@
   [
    "Half Inner Height",
    "Value",
-   "Spine End",
-   "Y"
+   "Reroute.011",
+   "Input"
   ],
   [
    "Half Inner Width",
@@ -1097,8 +1097,8 @@
   [
    "Half Inner Width",
    "Value",
-   "Rung End",
-   "X"
+   "Reroute",
+   "Input"
   ],
   [
    "Half Side",
@@ -1121,13 +1121,7 @@
   [
    "Height",
    "Output",
-   "Rectangle",
-   "Height"
-  ],
-  [
-   "Height",
-   "Output",
-   "Reroute.028",
+   "Reroute.032",
    "Input"
   ],
   [
@@ -1139,13 +1133,13 @@
   [
    "Inner Height",
    "Value",
-   "Reroute.054",
+   "Reroute.061",
    "Input"
   ],
   [
    "Inner Height",
    "Value",
-   "Reroute.072",
+   "Reroute.074",
    "Input"
   ],
   [
@@ -1169,8 +1163,8 @@
   [
    "Inner Width",
    "Value",
-   "X / Cell",
-   "Value"
+   "Reroute.028",
+   "Input"
   ],
   [
    "Inside Part",
@@ -1223,8 +1217,8 @@
   [
    "Max Radius",
    "Value",
-   "Radius at Maximum",
-   "B"
+   "Reroute.016",
+   "Input"
   ],
   [
    "Max Rim",
@@ -1289,7 +1283,7 @@
   [
    "No Character",
    "Geometry",
-   "Reroute.086",
+   "Reroute.101",
    "Input"
   ],
   [
@@ -1349,8 +1343,8 @@
   [
    "Place Plate",
    "Geometry",
-   "Reroute.099",
-   "Input"
+   "Relief?",
+   "False"
   ],
   [
    "Place Relief Top",
@@ -1367,7 +1361,7 @@
   [
    "Plate Centre",
    "Vector",
-   "Reroute.031",
+   "Reroute.034",
    "Input"
   ],
   [
@@ -1385,7 +1379,7 @@
   [
    "Plate Material Fallback",
    "Output",
-   "Reroute.097",
+   "Reroute.087",
    "Input"
   ],
   [
@@ -1463,25 +1457,25 @@
   [
    "Radius",
    "Value",
-   "Reroute.061",
+   "Reroute.064",
    "Input"
   ],
   [
    "Radius",
    "Value",
-   "Reroute.063",
+   "Reroute.068",
    "Input"
   ],
   [
    "Radius",
    "Value",
-   "Reroute.065",
+   "Reroute.069",
    "Input"
   ],
   [
    "Radius",
    "Value",
-   "Reroute.067",
+   "Reroute.071",
    "Input"
   ],
   [
@@ -1493,14 +1487,14 @@
   [
    "Radius XY",
    "Vector",
-   "Reroute.043",
-   "Input"
+   "Core",
+   "Vector_001"
   ],
   [
    "Radius at Maximum",
    "Result",
-   "Reroute.030",
-   "Input"
+   "Close Pill Ends",
+   "Selection"
   ],
   [
    "Raise Top",
@@ -1541,14 +1535,14 @@
   [
    "Reroute",
    "Output",
-   "Radius at Maximum",
-   "A"
+   "Rung End",
+   "X"
   ],
   [
    "Reroute.001",
    "Output",
-   "Bevel?",
-   "A"
+   "Combine XYZ.001",
+   "X"
   ],
   [
    "Reroute.002",
@@ -1559,97 +1553,85 @@
   [
    "Reroute.003",
    "Output",
-   "Side Length",
-   "Vector"
+   "Reroute.004",
+   "Input"
   ],
   [
    "Reroute.004",
    "Output",
-   "Reroute.005",
-   "Input"
+   "Side Length",
+   "Vector"
   ],
   [
    "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
    "Output",
    "Bump",
    "To Min"
   ],
   [
-   "Reroute.006",
-   "Output",
    "Reroute.007",
+   "Output",
+   "Reroute.008",
    "Input"
   ],
   [
-   "Reroute.007",
+   "Reroute.008",
    "Output",
    "Bump",
    "From Max"
   ],
   [
-   "Reroute.008",
+   "Reroute.009",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Centre X",
+   "True"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Spine End",
+   "Y"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Combine XYZ",
+   "Y"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Grid Columns",
+   "Count"
+  ],
+  [
+   "Reroute.014",
    "Output",
    "Border as Number",
    "Switch"
   ],
   [
-   "Reroute.008",
+   "Reroute.014",
    "Output",
    "Grid Border",
    "Selection"
   ],
   [
-   "Reroute.009",
-   "Output",
-   "2 × Margin X",
-   "Value"
-  ],
-  [
-   "Reroute.010",
+   "Reroute.015",
    "Output",
    "Room or None",
-   "Switch"
-  ],
-  [
-   "Reroute.011",
-   "Output",
-   "Relief Grid",
-   "Profile Curve"
-  ],
-  [
-   "Reroute.012",
-   "Output",
-   "Reroute.013",
-   "Input"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "Height",
-   "False"
-  ],
-  [
-   "Reroute.014",
-   "Output",
-   "Reroute.015",
-   "Input"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Centre X",
-   "Switch"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Height",
-   "Switch"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Width",
    "Switch"
   ],
   [
@@ -1661,110 +1643,116 @@
   [
    "Reroute.017",
    "Output",
-   "Reroute.070",
-   "Input"
+   "Radius at Maximum",
+   "B"
   ],
   [
    "Reroute.018",
+   "Output",
+   "Centre X",
+   "Switch"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Height",
+   "Switch"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Width",
+   "Switch"
+  ],
+  [
+   "Reroute.019",
    "Output",
    "Most Band",
    "Value"
   ],
   [
-   "Reroute.019",
-   "Output",
-   "Reroute.020",
-   "Input"
-  ],
-  [
    "Reroute.020",
    "Output",
-   "Reroute.012",
+   "Reroute.021",
    "Input"
   ],
   [
    "Reroute.021",
    "Output",
-   "Reroute.022",
-   "Input"
+   "2 × Margin X",
+   "Value"
   ],
   [
    "Reroute.022",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute.023",
    "Output",
    "2 × Margin Y",
    "Value"
   ],
   [
-   "Reroute.023",
-   "Output",
-   "Reroute.024",
-   "Input"
-  ],
-  [
    "Reroute.024",
    "Output",
-   "Centre Y",
-   "Switch"
-  ],
-  [
-   "Reroute.024",
-   "Output",
-   "Reroute.014",
+   "Reroute.025",
    "Input"
   ],
   [
    "Reroute.025",
    "Output",
-   "Reroute.026",
+   "Centre Y",
+   "Switch"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Reroute.018",
    "Input"
   ],
   [
    "Reroute.026",
    "Output",
-   "Reroute.081",
+   "Reroute.027",
    "Input"
-  ],
-  [
-   "Reroute.026",
-   "Output",
-   "Smaller Side",
-   "Value"
   ],
   [
    "Reroute.027",
+   "Output",
+   "Radius at Maximum",
+   "A"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "X / Cell",
+   "Value"
+  ],
+  [
+   "Reroute.029",
    "Output",
    "2^Detail",
    "Value_001"
   ],
   [
-   "Reroute.028",
-   "Output",
-   "Reroute.029",
-   "Input"
-  ],
-  [
-   "Reroute.029",
-   "Output",
-   "Reroute.076",
-   "Input"
-  ],
-  [
-   "Reroute.029",
-   "Output",
-   "Smaller Side",
-   "Value_001"
-  ],
-  [
    "Reroute.030",
    "Output",
-   "Close Pill Ends",
-   "Selection"
+   "Reroute.031",
+   "Input"
   ],
   [
    "Reroute.031",
    "Output",
-   "Reroute.039",
+   "Reroute.094",
    "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Smaller Side",
+   "Value"
   ],
   [
    "Reroute.032",
@@ -1775,26 +1763,38 @@
   [
    "Reroute.033",
    "Output",
-   "Reroute.010",
+   "Rectangle",
+   "Height"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.082",
    "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Smaller Side",
+   "Value_001"
   ],
   [
    "Reroute.034",
    "Output",
-   "Reroute.035",
+   "Reroute.042",
    "Input"
   ],
   [
    "Reroute.035",
    "Output",
-   "Corner Room",
-   "Value"
+   "Reroute.036",
+   "Input"
   ],
   [
    "Reroute.036",
    "Output",
-   "Radius XY",
-   "X"
+   "Reroute.015",
+   "Input"
   ],
   [
    "Reroute.037",
@@ -1805,38 +1805,38 @@
   [
    "Reroute.038",
    "Output",
-   "Radius XY",
-   "Y"
+   "Corner Room",
+   "Value"
   ],
   [
    "Reroute.039",
    "Output",
-   "Reroute.040",
-   "Input"
+   "Radius XY",
+   "X"
   ],
   [
    "Reroute.040",
    "Output",
-   "Reroute.094",
+   "Reroute.041",
    "Input"
   ],
   [
    "Reroute.041",
    "Output",
-   "Reroute.042",
-   "Input"
+   "Radius XY",
+   "Y"
   ],
   [
    "Reroute.042",
    "Output",
-   "Reroute.101",
+   "Reroute.043",
    "Input"
   ],
   [
    "Reroute.043",
    "Output",
-   "Core",
-   "Vector_001"
+   "Reroute.105",
+   "Input"
   ],
   [
    "Reroute.044",
@@ -1847,8 +1847,14 @@
   [
    "Reroute.045",
    "Output",
-   "Width",
+   "Plate Material Fallback",
    "False"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Plate Material Is None",
+   "A"
   ],
   [
    "Reroute.046",
@@ -1859,8 +1865,8 @@
   [
    "Reroute.047",
    "Output",
-   "Reroute.096",
-   "Input"
+   "Width",
+   "False"
   ],
   [
    "Reroute.048",
@@ -1871,8 +1877,8 @@
   [
    "Reroute.049",
    "Output",
-   "Relief?",
-   "Switch"
+   "Top Z",
+   "Value"
   ],
   [
    "Reroute.050",
@@ -1883,8 +1889,8 @@
   [
    "Reroute.051",
    "Output",
-   "Reroute.088",
-   "Input"
+   "Relief?",
+   "Switch"
   ],
   [
    "Reroute.052",
@@ -1895,320 +1901,314 @@
   [
    "Reroute.053",
    "Output",
-   "Half Width.001",
-   "Value"
-  ],
-  [
-   "Reroute.053",
-   "Output",
-   "Inner Width",
-   "Value"
-  ],
-  [
-   "Reroute.053",
-   "Output",
-   "Plate U",
-   "Value_001"
+   "Reroute.127",
+   "Input"
   ],
   [
    "Reroute.054",
+   "Output",
+   "Reroute.055",
+   "Input"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Reroute.109",
+   "Input"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Reroute.057",
+   "Input"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "Reroute.099",
+   "Input"
+  ],
+  [
+   "Reroute.058",
+   "Output",
+   "Reroute.059",
+   "Input"
+  ],
+  [
+   "Reroute.059",
+   "Output",
+   "Too Near the Rim",
+   "A"
+  ],
+  [
+   "Reroute.060",
+   "Output",
+   "Rim Width",
+   "False"
+  ],
+  [
+   "Reroute.061",
    "Output",
    "Inner Smaller",
    "Value_001"
   ],
   [
-   "Reroute.055",
-   "Output",
-   "Reroute.056",
-   "Input"
-  ],
-  [
-   "Reroute.056",
-   "Output",
-   "Reroute.032",
-   "Input"
-  ],
-  [
-   "Reroute.057",
-   "Output",
-   "Reroute.058",
-   "Input"
-  ],
-  [
-   "Reroute.058",
-   "Output",
-   "Reroute.052",
-   "Input"
-  ],
-  [
-   "Reroute.059",
-   "Output",
-   "Reroute.060",
-   "Input"
-  ],
-  [
-   "Reroute.060",
-   "Output",
-   "Inner Height",
-   "Value"
-  ],
-  [
-   "Reroute.060",
-   "Output",
-   "Reroute.105",
-   "Input"
-  ],
-  [
-   "Reroute.061",
-   "Output",
-   "Reroute.062",
-   "Input"
-  ],
-  [
    "Reroute.062",
    "Output",
-   "Reroute.034",
+   "Reroute.063",
    "Input"
   ],
   [
    "Reroute.063",
    "Output",
-   "Reroute.064",
+   "Reroute.035",
    "Input"
   ],
   [
    "Reroute.064",
    "Output",
-   "Reroute.036",
+   "Reroute.065",
    "Input"
   ],
   [
    "Reroute.065",
    "Output",
-   "Reroute.066",
+   "Reroute.037",
    "Input"
   ],
   [
    "Reroute.066",
    "Output",
-   "Reroute.037",
+   "Reroute.067",
    "Input"
   ],
   [
    "Reroute.067",
    "Output",
-   "Reroute.068",
+   "Inner Height",
+   "Value"
+  ],
+  [
+   "Reroute.067",
+   "Output",
+   "Reroute.133",
    "Input"
   ],
   [
    "Reroute.068",
    "Output",
-   "Reroute.075",
+   "Reroute.039",
    "Input"
   ],
   [
    "Reroute.069",
    "Output",
-   "Grid Material",
-   "Geometry"
+   "Reroute.070",
+   "Input"
   ],
   [
    "Reroute.070",
    "Output",
-   "Reroute.071",
+   "Reroute.040",
    "Input"
   ],
   [
    "Reroute.071",
    "Output",
-   "Reroute.041",
+   "Reroute.072",
    "Input"
   ],
   [
    "Reroute.072",
    "Output",
-   "Y / Cell",
-   "Value"
+   "Reroute.081",
+   "Input"
   ],
   [
    "Reroute.073",
    "Output",
-   "Reroute.074",
-   "Input"
+   "Grid Material",
+   "Geometry"
   ],
   [
    "Reroute.074",
+   "Output",
+   "Y / Cell",
+   "Value"
+  ],
+  [
+   "Reroute.075",
+   "Output",
+   "Reroute.076",
+   "Input"
+  ],
+  [
+   "Reroute.076",
    "Output",
    "Half Height",
    "Value"
   ],
   [
-   "Reroute.074",
+   "Reroute.076",
    "Output",
-   "Reroute.059",
+   "Reroute.066",
    "Input"
   ],
   [
-   "Reroute.074",
+   "Reroute.076",
    "Output",
    "Smaller Side.001",
    "Value_001"
   ],
   [
-   "Reroute.075",
+   "Reroute.077",
+   "Output",
+   "Bottom",
+   "Value"
+  ],
+  [
+   "Reroute.078",
+   "Output",
+   "Left",
+   "Value"
+  ],
+  [
+   "Reroute.079",
+   "Output",
+   "Reroute.080",
+   "Input"
+  ],
+  [
+   "Reroute.080",
+   "Output",
+   "Inner Width",
+   "Value"
+  ],
+  [
+   "Reroute.080",
+   "Output",
+   "Reroute.129",
+   "Input"
+  ],
+  [
+   "Reroute.081",
    "Output",
    "Signed Distance",
    "Value_001"
   ],
   [
-   "Reroute.076",
+   "Reroute.082",
    "Output",
-   "Reroute.073",
+   "Reroute.075",
    "Input"
   ],
   [
-   "Reroute.077",
+   "Reroute.083",
    "Output",
-   "Reroute.078",
+   "Reroute.084",
    "Input"
   ],
   [
-   "Reroute.078",
+   "Reroute.084",
+   "Output",
+   "Reroute.044",
+   "Input"
+  ],
+  [
+   "Reroute.085",
+   "Output",
+   "Reroute.086",
+   "Input"
+  ],
+  [
+   "Reroute.086",
    "Output",
    "Side / Cell",
    "Value_001"
   ],
   [
-   "Reroute.079",
+   "Reroute.087",
+   "Output",
+   "Reroute.088",
+   "Input"
+  ],
+  [
+   "Reroute.088",
+   "Output",
+   "Reroute.107",
+   "Input"
+  ],
+  [
+   "Reroute.089",
+   "Output",
+   "Reroute.090",
+   "Input"
+  ],
+  [
+   "Reroute.090",
+   "Output",
+   "Half Width.001",
+   "Value"
+  ],
+  [
+   "Reroute.090",
+   "Output",
+   "Plate U",
+   "Value_001"
+  ],
+  [
+   "Reroute.091",
+   "Output",
+   "Reroute.092",
+   "Input"
+  ],
+  [
+   "Reroute.092",
+   "Output",
+   "Half Height.001",
+   "Value"
+  ],
+  [
+   "Reroute.092",
+   "Output",
+   "Plate V",
+   "Value_001"
+  ],
+  [
+   "Reroute.093",
    "Output",
    "Text + Plate",
    "Geometry"
   ],
   [
-   "Reroute.080",
-   "Output",
-   "Plate Material Fallback",
-   "False"
-  ],
-  [
-   "Reroute.080",
-   "Output",
-   "Plate Material Is None",
-   "A"
-  ],
-  [
-   "Reroute.081",
+   "Reroute.094",
    "Output",
    "Half Width",
    "Value"
   ],
   [
-   "Reroute.081",
+   "Reroute.094",
    "Output",
-   "Reroute.057",
+   "Reroute.079",
    "Input"
   ],
   [
-   "Reroute.081",
+   "Reroute.094",
    "Output",
    "Smaller Side.001",
    "Value"
   ],
   [
-   "Reroute.082",
-   "Output",
-   "Reroute.083",
-   "Input"
-  ],
-  [
-   "Reroute.083",
-   "Output",
-   "Relief Face +Z",
-   "Selection"
-  ],
-  [
-   "Reroute.084",
-   "Output",
-   "Reroute.085",
-   "Input"
-  ],
-  [
-   "Reroute.085",
-   "Output",
-   "Join Plate",
-   "Geometry"
-  ],
-  [
-   "Reroute.086",
-   "Output",
-   "Reroute.087",
-   "Input"
-  ],
-  [
-   "Reroute.087",
-   "Output",
-   "Bevel Rim",
-   "Mesh"
-  ],
-  [
-   "Reroute.087",
-   "Output",
-   "Rim Bevel",
-   "False"
-  ],
-  [
-   "Reroute.088",
-   "Output",
-   "Reroute.089",
-   "Input"
-  ],
-  [
-   "Reroute.089",
-   "Output",
-   "Reroute.082",
-   "Input"
-  ],
-  [
-   "Reroute.090",
-   "Output",
-   "Reroute.091",
-   "Input"
-  ],
-  [
-   "Reroute.091",
-   "Output",
-   "Place Relief Top",
-   "Translation"
-  ],
-  [
-   "Reroute.092",
-   "Output",
-   "Reroute.093",
-   "Input"
-  ],
-  [
-   "Reroute.093",
-   "Output",
-   "Relief?",
-   "False"
-  ],
-  [
-   "Reroute.094",
-   "Output",
-   "Reroute.095",
-   "Input"
-  ],
-  [
    "Reroute.095",
    "Output",
-   "Reroute.090",
+   "Reroute.096",
    "Input"
   ],
   [
    "Reroute.096",
    "Output",
-   "Rim Loop",
-   "Mesh"
+   "Relief Face +Z",
+   "Selection"
   ],
   [
    "Reroute.097",
@@ -2219,8 +2219,8 @@
   [
    "Reroute.098",
    "Output",
-   "Set Plate Material",
-   "Material"
+   "Join Plate",
+   "Geometry"
   ],
   [
    "Reroute.099",
@@ -2231,7 +2231,7 @@
   [
    "Reroute.100",
    "Output",
-   "Reroute.092",
+   "Reroute.095",
    "Input"
   ],
   [
@@ -2243,14 +2243,14 @@
   [
    "Reroute.102",
    "Output",
-   "On Top Plane",
-   "Z"
+   "Bevel Rim",
+   "Mesh"
   ],
   [
    "Reroute.102",
    "Output",
-   "Top Z - ε",
-   "Value"
+   "Rim Bevel",
+   "False"
   ],
   [
    "Reroute.103",
@@ -2261,14 +2261,8 @@
   [
    "Reroute.104",
    "Output",
-   "Half Height.001",
-   "Value"
-  ],
-  [
-   "Reroute.104",
-   "Output",
-   "Plate V",
-   "Value_001"
+   "Place Relief Top",
+   "Translation"
   ],
   [
    "Reroute.105",
@@ -2291,20 +2285,170 @@
   [
    "Reroute.108",
    "Output",
-   "Rim Width",
-   "True"
+   "Set Plate Material",
+   "Material"
   ],
   [
    "Reroute.109",
    "Output",
-   "Reroute.110",
-   "Input"
+   "Rim Loop",
+   "Mesh"
   ],
   [
    "Reroute.110",
    "Output",
+   "Reroute.123",
+   "Input"
+  ],
+  [
+   "Reroute.111",
+   "Output",
+   "Reroute.112",
+   "Input"
+  ],
+  [
+   "Reroute.112",
+   "Output",
+   "Reroute.121",
+   "Input"
+  ],
+  [
+   "Reroute.113",
+   "Output",
+   "Reroute.114",
+   "Input"
+  ],
+  [
+   "Reroute.114",
+   "Output",
+   "Reroute.077",
+   "Input"
+  ],
+  [
+   "Reroute.115",
+   "Output",
+   "Reroute.116",
+   "Input"
+  ],
+  [
+   "Reroute.116",
+   "Output",
+   "Reroute.078",
+   "Input"
+  ],
+  [
+   "Reroute.117",
+   "Output",
+   "Reroute.118",
+   "Input"
+  ],
+  [
+   "Reroute.118",
+   "Output",
+   "Reroute.089",
+   "Input"
+  ],
+  [
+   "Reroute.119",
+   "Output",
+   "Reroute.120",
+   "Input"
+  ],
+  [
+   "Reroute.120",
+   "Output",
+   "Reroute.091",
+   "Input"
+  ],
+  [
+   "Reroute.121",
+   "Output",
+   "Reroute.122",
+   "Input"
+  ],
+  [
+   "Reroute.122",
+   "Output",
+   "Reroute.060",
+   "Input"
+  ],
+  [
+   "Reroute.123",
+   "Output",
+   "Reroute.124",
+   "Input"
+  ],
+  [
+   "Reroute.124",
+   "Output",
    "Rim Width",
-   "False"
+   "True"
+  ],
+  [
+   "Reroute.125",
+   "Output",
+   "Reroute.126",
+   "Input"
+  ],
+  [
+   "Reroute.126",
+   "Output",
+   "Reroute.113",
+   "Input"
+  ],
+  [
+   "Reroute.127",
+   "Output",
+   "Reroute.128",
+   "Input"
+  ],
+  [
+   "Reroute.128",
+   "Output",
+   "On Top Plane",
+   "Z"
+  ],
+  [
+   "Reroute.128",
+   "Output",
+   "Top Z - ε",
+   "Value"
+  ],
+  [
+   "Reroute.129",
+   "Output",
+   "Reroute.130",
+   "Input"
+  ],
+  [
+   "Reroute.130",
+   "Output",
+   "Reroute.117",
+   "Input"
+  ],
+  [
+   "Reroute.131",
+   "Output",
+   "Reroute.132",
+   "Input"
+  ],
+  [
+   "Reroute.132",
+   "Output",
+   "Reroute.115",
+   "Input"
+  ],
+  [
+   "Reroute.133",
+   "Output",
+   "Reroute.134",
+   "Input"
+  ],
+  [
+   "Reroute.134",
+   "Output",
+   "Reroute.119",
+   "Input"
   ],
   [
    "Rim",
@@ -2399,7 +2543,7 @@
   [
    "Rim in Corners",
    "Value",
-   "Reroute.109",
+   "Reroute.111",
    "Input"
   ],
   [
@@ -2411,7 +2555,7 @@
   [
    "Rim with Relief",
    "Value",
-   "Reroute.107",
+   "Reroute.110",
    "Input"
   ],
   [
@@ -2441,7 +2585,7 @@
   [
    "Sharp Rim",
    "Geometry",
-   "Reroute.079",
+   "Reroute.093",
    "Input"
   ],
   [
@@ -2459,8 +2603,8 @@
   [
    "Signed Distance",
    "Value",
-   "Too Near the Rim",
-   "A"
+   "Reroute.058",
+   "Input"
   ],
   [
    "Smaller Side",
@@ -2477,7 +2621,7 @@
   [
    "Smaller Side.001",
    "Value",
-   "Reroute.018",
+   "Reroute.019",
    "Input"
   ],
   [
@@ -2555,7 +2699,7 @@
   [
    "Top Faces",
    "Geometry",
-   "Reroute.084",
+   "Reroute.097",
    "Input"
   ],
   [
@@ -2573,7 +2717,7 @@
   [
    "Top Z",
    "Value",
-   "Reroute.016",
+   "Reroute.052",
    "Input"
   ],
   [
@@ -2591,8 +2735,8 @@
   [
    "Vertices X",
    "Value",
-   "Grid Columns",
-   "Count"
+   "Reroute.013",
+   "Input"
   ],
   [
    "Vertices Y",
@@ -2621,7 +2765,7 @@
   [
    "Width",
    "Output",
-   "Reroute.025",
+   "Reroute.030",
    "Input"
   ],
   [
@@ -2666,8 +2810,8 @@
    },
    "label": "-Half Inner Height",
    "location": [
-    -1260,
-    740
+    -1580,
+    1060
    ],
    "mute": false,
    "name": "-Half Inner Height",
@@ -2696,8 +2840,8 @@
    },
    "label": "-Half Inner Width",
    "location": [
-    -1020,
-    900
+    -1320,
+    1280
    ],
    "mute": false,
    "name": "-Half Inner Width",
@@ -2726,8 +2870,8 @@
    },
    "label": "-Thickness",
    "location": [
-    4040,
-    720
+    3760,
+    -940
    ],
    "mute": false,
    "name": "-Thickness",
@@ -2756,8 +2900,8 @@
    },
    "label": "2 × Band",
    "location": [
-    -1240,
-    860
+    -1560,
+    1200
    ],
    "mute": false,
    "name": "2 × Band",
@@ -2786,8 +2930,8 @@
    },
    "label": "2 × Margin X",
    "location": [
-    -4440,
-    -1000
+    -4760,
+    -600
    ],
    "mute": false,
    "name": "2 × Margin X",
@@ -2816,8 +2960,8 @@
    },
    "label": "2 × Margin Y",
    "location": [
-    -4440,
-    -1240
+    -4760,
+    -980
    ],
    "mute": false,
    "name": "2 × Margin Y",
@@ -2846,8 +2990,8 @@
    },
    "label": "2 × Rim",
    "location": [
-    -1500,
-    -60
+    -1800,
+    260
    ],
    "mute": false,
    "name": "2 × Rim",
@@ -2876,8 +3020,8 @@
    },
    "label": "2^Detail",
    "location": [
-    -600,
-    1140
+    -900,
+    1480
    ],
    "mute": false,
    "name": "2^Detail",
@@ -2906,8 +3050,8 @@
    },
    "label": "Above Top?",
    "location": [
-    7060,
-    -1540
+    6980,
+    -1120
    ],
    "mute": false,
    "name": "Above Top?",
@@ -2937,8 +3081,8 @@
    },
    "label": "Band",
    "location": [
-    -1240,
-    900
+    -1560,
+    1240
    ],
    "mute": false,
    "name": "Band",
@@ -2971,8 +3115,8 @@
    },
    "label": "Band Material",
    "location": [
-    1060,
-    1980
+    780,
+    2240
    ],
    "mute": false,
    "name": "Band Material",
@@ -2997,8 +3141,8 @@
    },
    "label": "Band, a Hair Less",
    "location": [
-    -1020,
-    720
+    -1100,
+    1040
    ],
    "mute": false,
    "name": "Band, a Hair Less",
@@ -3070,8 +3214,8 @@
    },
    "label": "Bevel Rim",
    "location": [
-    5920,
-    100
+    5660,
+    -680
    ],
    "mute": false,
    "name": "Bevel Rim",
@@ -3100,8 +3244,8 @@
    },
    "label": "Bevel?",
    "location": [
-    5960,
-    220
+    5700,
+    -560
    ],
    "mute": false,
    "name": "Bevel?",
@@ -3131,8 +3275,8 @@
    },
    "label": "Border Edge",
    "location": [
-    20,
-    360
+    -260,
+    620
    ],
    "mute": false,
    "name": "Border Edge",
@@ -3158,8 +3302,8 @@
    },
    "label": "Border Edges",
    "location": [
-    2380,
-    1100
+    2300,
+    -380
    ],
    "mute": false,
    "name": "Border Edges",
@@ -3192,8 +3336,8 @@
    },
    "label": "Border as Number",
    "location": [
-    2180,
-    1100
+    2120,
+    -380
    ],
    "mute": false,
    "name": "Border as Number",
@@ -3221,8 +3365,8 @@
    },
    "label": "Bottom",
    "location": [
-    7060,
-    -1340
+    6840,
+    -920
    ],
    "mute": false,
    "name": "Bottom",
@@ -3259,8 +3403,8 @@
    },
    "label": "Bottom Faces",
    "location": [
-    4200,
-    980
+    3920,
+    -680
    ],
    "mute": false,
    "name": "Bottom Faces",
@@ -3280,8 +3424,8 @@
    "inputs": {},
    "label": "Bottom Position",
    "location": [
-    3440,
-    820
+    3180,
+    -840
    ],
    "mute": false,
    "name": "Bottom Position",
@@ -3302,8 +3446,8 @@
    },
    "label": "Bottom XYZ",
    "location": [
-    3640,
-    820
+    3380,
+    -840
    ],
    "mute": false,
    "name": "Bottom XYZ",
@@ -3326,8 +3470,8 @@
    },
    "label": "Bounds Max",
    "location": [
-    -4840,
-    -1380
+    -5160,
+    -1140
    ],
    "mute": false,
    "name": "Bounds Max",
@@ -3350,8 +3494,8 @@
    },
    "label": "Bounds Min",
    "location": [
-    -4840,
-    -1260
+    -5160,
+    -1020
    ],
    "mute": false,
    "name": "Bounds Min",
@@ -3390,8 +3534,8 @@
    },
    "label": "Bump",
    "location": [
-    2560,
-    920
+    2300,
+    -560
    ],
    "mute": false,
    "name": "Bump",
@@ -3425,8 +3569,8 @@
    },
    "label": "Bump Offset",
    "location": [
-    2740,
-    920
+    2480,
+    -560
    ],
    "mute": false,
    "name": "Bump Offset",
@@ -3451,8 +3595,8 @@
    },
    "label": "Cell Size",
    "location": [
-    -600,
-    1020
+    -900,
+    1360
    ],
    "mute": false,
    "name": "Cell Size",
@@ -3481,8 +3625,8 @@
    },
    "label": "Cell Too Near",
    "location": [
-    20,
-    760
+    -260,
+    1040
    ],
    "mute": false,
    "name": "Cell Too Near",
@@ -3512,8 +3656,8 @@
    },
    "label": "Cells",
    "location": [
-    -600,
-    1060
+    -900,
+    1400
    ],
    "mute": false,
    "name": "Cells",
@@ -3538,8 +3682,8 @@
    },
    "label": "Cells X",
    "location": [
-    -600,
-    920
+    -900,
+    1260
    ],
    "mute": false,
    "name": "Cells X",
@@ -3568,8 +3712,8 @@
    },
    "label": "Cells X Capped",
    "location": [
-    -620,
-    880
+    -920,
+    1220
    ],
    "mute": false,
    "name": "Cells X Capped",
@@ -3594,8 +3738,8 @@
    },
    "label": "Cells Y",
    "location": [
-    -380,
-    1640
+    -680,
+    1880
    ],
    "mute": false,
    "name": "Cells Y",
@@ -3624,8 +3768,8 @@
    },
    "label": "Cells Y Capped",
    "location": [
-    -400,
-    1580
+    -700,
+    1840
    ],
    "mute": false,
    "name": "Cells Y Capped",
@@ -3658,8 +3802,8 @@
    },
    "label": "Centre X",
    "location": [
-    -4260,
-    -1340
+    -4560,
+    -900
    ],
    "mute": false,
    "name": "Centre X",
@@ -3687,8 +3831,8 @@
    },
    "label": "Centre X fit",
    "location": [
-    -4660,
-    -1280
+    -4960,
+    -1060
    ],
    "mute": false,
    "name": "Centre X fit",
@@ -3721,8 +3865,8 @@
    },
    "label": "Centre Y",
    "location": [
-    -4460,
-    -1520
+    -4780,
+    -1140
    ],
    "mute": false,
    "name": "Centre Y",
@@ -3750,8 +3894,8 @@
    },
    "label": "Centre Y fit",
    "location": [
-    -4660,
-    -1640
+    -4960,
+    -1360
    ],
    "mute": false,
    "name": "Centre Y fit",
@@ -3788,8 +3932,8 @@
    },
    "label": "Close Pill Ends",
    "location": [
-    -2880,
-    -660
+    -3180,
+    -280
    ],
    "mute": false,
    "name": "Close Pill Ends",
@@ -3822,8 +3966,8 @@
    },
    "label": "Close Plate",
    "location": [
-    4760,
-    1020
+    4480,
+    -640
    ],
    "mute": false,
    "name": "Close Plate",
@@ -3852,8 +3996,8 @@
    },
    "label": "",
    "location": [
-    -1020,
-    1820
+    -900,
+    2060
    ],
    "mute": false,
    "name": "Combine XYZ",
@@ -3882,8 +4026,8 @@
    },
    "label": "",
    "location": [
-    -780,
-    1400
+    -900,
+    1640
    ],
    "mute": false,
    "name": "Combine XYZ.001",
@@ -3912,8 +4056,8 @@
    },
    "label": "",
    "location": [
-    -1720,
-    1520
+    -2000,
+    1860
    ],
    "mute": false,
    "name": "Combine XYZ.002",
@@ -3942,8 +4086,8 @@
    },
    "label": "",
    "location": [
-    4220,
-    720
+    3940,
+    -940
    ],
    "mute": false,
    "name": "Combine XYZ.003",
@@ -3968,8 +4112,8 @@
    },
    "label": "Core",
    "location": [
-    -1500,
-    1540
+    -1800,
+    1900
    ],
    "mute": false,
    "name": "Core",
@@ -3997,8 +4141,8 @@
    },
    "label": "Corner Room",
    "location": [
-    -1940,
-    -60
+    -2240,
+    140
    ],
    "mute": false,
    "name": "Corner Room",
@@ -4027,8 +4171,8 @@
    },
    "label": "Corners Round",
    "location": [
-    -3440,
-    -1040
+    -3760,
+    -700
    ],
    "mute": false,
    "name": "Corners Round",
@@ -4058,8 +4202,8 @@
    },
    "label": "Cut Corners",
    "location": [
-    200,
-    1880
+    -60,
+    2140
    ],
    "mute": false,
    "name": "Cut Corners",
@@ -4088,8 +4232,8 @@
    },
    "label": "Cuts",
    "location": [
-    220,
-    440
+    -40,
+    780
    ],
    "mute": false,
    "name": "Cuts",
@@ -4130,8 +4274,8 @@
    },
    "label": "Distance to Text",
    "location": [
-    2380,
-    960
+    2120,
+    -560
    ],
    "mute": false,
    "name": "Distance to Text",
@@ -4165,8 +4309,8 @@
    },
    "label": "Drop plate_part",
    "location": [
-    6320,
-    240
+    6060,
+    -540
    ],
    "mute": false,
    "name": "Drop plate_part",
@@ -4182,8 +4326,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -200,
-    360
+    -480,
+    620
    ],
    "mute": false,
    "name": "Edge Neighbors",
@@ -4220,8 +4364,8 @@
    },
    "label": "Extrude Down",
    "location": [
-    4400,
-    980
+    4120,
+    -680
    ],
    "mute": false,
    "name": "Extrude Down",
@@ -4251,8 +4395,8 @@
    },
    "label": "Face +Z",
    "location": [
-    -2640,
-    -660
+    -2940,
+    -280
    ],
    "mute": false,
    "name": "Face +Z",
@@ -4277,8 +4421,8 @@
    },
    "label": "Faces Down",
    "location": [
-    -2860,
-    -1220
+    -3160,
+    -880
    ],
    "mute": false,
    "name": "Faces Down",
@@ -4316,8 +4460,8 @@
    },
    "label": "Fill Band",
    "location": [
-    860,
-    1980
+    560,
+    2240
    ],
    "mute": false,
    "name": "Fill Band",
@@ -4350,8 +4494,8 @@
    },
    "label": "Fill Plate",
    "location": [
-    -3060,
-    -660
+    -3380,
+    -280
    ],
    "mute": false,
    "name": "Fill Plate",
@@ -4376,8 +4520,8 @@
    },
    "label": "Fitted Height",
    "location": [
-    -4440,
-    -1280
+    -4760,
+    -1020
    ],
    "mute": false,
    "name": "Fitted Height",
@@ -4406,8 +4550,8 @@
    },
    "label": "Fitted Width",
    "location": [
-    -4440,
-    -1040
+    -4760,
+    -640
    ],
    "mute": false,
    "name": "Fitted Width",
@@ -4448,8 +4592,8 @@
    },
    "label": "Flatten Bottom",
    "location": [
-    4020,
-    980
+    3740,
+    -680
    ],
    "mute": false,
    "name": "Flatten Bottom",
@@ -4474,8 +4618,8 @@
    },
    "label": "Flip Bottom",
    "location": [
-    3840,
-    980
+    3560,
+    -680
    ],
    "mute": false,
    "name": "Flip Bottom",
@@ -4496,8 +4640,8 @@
    },
    "label": "Grid + Band",
    "location": [
-    1240,
-    2040
+    960,
+    2300
    ],
    "mute": false,
    "name": "Grid + Band",
@@ -4522,8 +4666,8 @@
    },
    "label": "Grid Border",
    "location": [
-    440,
-    1880
+    180,
+    2140
    ],
    "mute": false,
    "name": "Grid Border",
@@ -4563,8 +4707,8 @@
    },
    "label": "Grid Columns",
    "location": [
-    -400,
-    1460
+    -480,
+    1940
    ],
    "mute": false,
    "name": "Grid Columns",
@@ -4596,8 +4740,8 @@
    },
    "label": "Grid Material",
    "location": [
-    1060,
-    2140
+    780,
+    2400
    ],
    "mute": false,
    "name": "Grid Material",
@@ -4613,8 +4757,8 @@
    "inputs": {},
    "label": "Grid Position",
    "location": [
-    -1940,
-    1400
+    -2260,
+    1640
    ],
    "mute": false,
    "name": "Grid Position",
@@ -4651,8 +4795,8 @@
    },
    "label": "Grid Rows",
    "location": [
-    -200,
-    1880
+    -480,
+    2140
    ],
    "mute": false,
    "name": "Grid Rows",
@@ -4680,8 +4824,8 @@
    },
    "label": "Grid Rung",
    "location": [
-    -620,
-    1460
+    -700,
+    1320
    ],
    "mute": false,
    "name": "Grid Rung",
@@ -4709,8 +4853,8 @@
    },
    "label": "Grid Spine",
    "location": [
-    -800,
-    1860
+    -700,
+    2080
    ],
    "mute": false,
    "name": "Grid Spine",
@@ -4729,8 +4873,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    3840,
-    720
+    3560,
+    -940
    ],
    "mute": false,
    "name": "Group Input (Body)",
@@ -4762,8 +4906,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    8140,
-    -1260
+    7900,
+    -840
    ],
    "mute": false,
    "name": "Group Input (Join)",
@@ -4795,8 +4939,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -3860,
-    -1220
+    -4160,
+    -660
    ],
    "mute": false,
    "name": "Group Input (Outline)",
@@ -4828,8 +4972,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1720,
-    240
+    -2020,
+    500
    ],
    "mute": false,
    "name": "Group Input (Relief Top)",
@@ -4861,8 +5005,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    2180,
-    880
+    1920,
+    -640
    ],
    "mute": false,
    "name": "Group Input (Relief)",
@@ -4894,8 +5038,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    5520,
-    -20
+    5220,
+    -720
    ],
    "mute": false,
    "name": "Group Input (Rim)",
@@ -4927,8 +5071,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -5260,
-    -760
+    -5580,
+    -360
    ],
    "mute": false,
    "name": "Group Input (Size)",
@@ -4968,8 +5112,8 @@
    },
    "label": "",
    "location": [
-    8720,
-    -1200
+    8480,
+    -780
    ],
    "mute": false,
    "name": "Group Output",
@@ -5003,8 +5147,8 @@
    },
    "label": "Group Plate",
    "location": [
-    4940,
-    1020
+    4660,
+    -640
    ],
    "mute": false,
    "name": "Group Plate",
@@ -5033,8 +5177,8 @@
    },
    "label": "Half Band",
    "location": [
-    -1000,
-    -320
+    -1300,
+    -40
    ],
    "mute": false,
    "name": "Half Band",
@@ -5063,8 +5207,8 @@
    },
    "label": "Half Height",
    "location": [
-    -1940,
-    1480
+    -2240,
+    1700
    ],
    "mute": false,
    "name": "Half Height",
@@ -5093,8 +5237,8 @@
    },
    "label": "Half Height",
    "location": [
-    7060,
-    -1280
+    6840,
+    -880
    ],
    "mute": false,
    "name": "Half Height.001",
@@ -5123,8 +5267,8 @@
    },
    "label": "Half Inner Height",
    "location": [
-    -1260,
-    780
+    -1580,
+    1100
    ],
    "mute": false,
    "name": "Half Inner Height",
@@ -5153,8 +5297,8 @@
    },
    "label": "Half Inner Width",
    "location": [
-    -1020,
-    940
+    -1300,
+    1320
    ],
    "mute": false,
    "name": "Half Inner Width",
@@ -5183,8 +5327,8 @@
    },
    "label": "Half Side",
    "location": [
-    -3640,
-    -1140
+    -3960,
+    -700
    ],
    "mute": false,
    "name": "Half Side",
@@ -5213,8 +5357,8 @@
    },
    "label": "Half Width",
    "location": [
-    -1940,
-    1540
+    -2240,
+    1860
    ],
    "mute": false,
    "name": "Half Width",
@@ -5243,8 +5387,8 @@
    },
    "label": "Half Width",
    "location": [
-    7060,
-    -1060
+    6840,
+    -660
    ],
    "mute": false,
    "name": "Half Width.001",
@@ -5277,8 +5421,8 @@
    },
    "label": "Height",
    "location": [
-    -4260,
-    -1140
+    -4560,
+    -720
    ],
    "mute": false,
    "name": "Height",
@@ -5306,8 +5450,8 @@
    },
    "label": "Inner Height",
    "location": [
-    -1240,
-    820
+    -1560,
+    1140
    ],
    "mute": false,
    "name": "Inner Height",
@@ -5336,8 +5480,8 @@
    },
    "label": "Inner Smaller",
    "location": [
-    -780,
-    1000
+    -1080,
+    1360
    ],
    "mute": false,
    "name": "Inner Smaller",
@@ -5366,8 +5510,8 @@
    },
    "label": "Inner Width",
    "location": [
-    -1000,
-    980
+    -1300,
+    1360
    ],
    "mute": false,
    "name": "Inner Width",
@@ -5396,8 +5540,8 @@
    },
    "label": "Inside Part",
    "location": [
-    -1000,
-    540
+    -1300,
+    820
    ],
    "mute": false,
    "name": "Inside Part",
@@ -5422,8 +5566,8 @@
    },
    "label": "Join Plate",
    "location": [
-    4580,
-    1020
+    4300,
+    -640
    ],
    "mute": false,
    "name": "Join Plate",
@@ -5448,8 +5592,8 @@
    },
    "label": "Least Band",
    "location": [
-    -1720,
-    -160
+    -2000,
+    100
    ],
    "mute": false,
    "name": "Least Band",
@@ -5478,8 +5622,8 @@
    },
    "label": "Left",
    "location": [
-    7060,
-    -1120
+    6840,
+    -700
    ],
    "mute": false,
    "name": "Left",
@@ -5504,8 +5648,8 @@
    },
    "label": "",
    "location": [
-    -600,
-    1100
+    -900,
+    1440
    ],
    "mute": false,
    "name": "Math",
@@ -5530,8 +5674,8 @@
    },
    "label": "",
    "location": [
-    220,
-    540
+    -40,
+    860
    ],
    "mute": false,
    "name": "Math.001",
@@ -5560,8 +5704,8 @@
    },
    "label": "",
    "location": [
-    220,
-    500
+    -40,
+    820
    ],
    "mute": false,
    "name": "Math.002",
@@ -5590,8 +5734,8 @@
    },
    "label": "Max Radius",
    "location": [
-    -3640,
-    -1180
+    -3960,
+    -740
    ],
    "mute": false,
    "name": "Max Radius",
@@ -5620,8 +5764,8 @@
    },
    "label": "Max Rim",
    "location": [
-    -1500,
-    80
+    -1800,
+    380
    ],
    "mute": false,
    "name": "Max Rim",
@@ -5650,8 +5794,8 @@
    },
    "label": "Min + Max X",
    "location": [
-    -4660,
-    -1240
+    -4960,
+    -1020
    ],
    "mute": false,
    "name": "Min + Max X",
@@ -5680,8 +5824,8 @@
    },
    "label": "Min + Max Y",
    "location": [
-    -4660,
-    -1580
+    -4960,
+    -1320
    ],
    "mute": false,
    "name": "Min + Max Y",
@@ -5706,8 +5850,8 @@
    },
    "label": "Mirrored",
    "location": [
-    -1700,
-    1400
+    -2000,
+    1640
    ],
    "mute": false,
    "name": "Mirrored",
@@ -5735,8 +5879,8 @@
    },
    "label": "Most Band",
    "location": [
-    -1240,
-    960
+    -1560,
+    1280
    ],
    "mute": false,
    "name": "Most Band",
@@ -5761,8 +5905,8 @@
    },
    "label": "Near Corners",
    "location": [
-    -400,
-    840
+    -480,
+    1120
    ],
    "mute": false,
    "name": "Near Corners",
@@ -5795,8 +5939,8 @@
    },
    "label": "Near as Number",
    "location": [
-    -620,
-    620
+    -700,
+    1120
    ],
    "mute": false,
    "name": "Near as Number",
@@ -5824,8 +5968,8 @@
    },
    "label": "Nearer Side",
    "location": [
-    -1000,
-    580
+    -1300,
+    860
    ],
    "mute": false,
    "name": "Nearer Side",
@@ -5854,8 +5998,8 @@
    },
    "label": "Next Rim Point",
    "location": [
-    -220,
-    640
+    -480,
+    820
    ],
    "mute": false,
    "name": "Next Rim Point",
@@ -5881,8 +6025,8 @@
    },
    "label": "Next Rim Position",
    "location": [
-    0,
-    640
+    -260,
+    960
    ],
    "mute": false,
    "name": "Next Rim Position",
@@ -5919,8 +6063,8 @@
    },
    "label": "No Character",
    "location": [
-    5140,
-    1020
+    4860,
+    -640
    ],
    "mute": false,
    "name": "No Character",
@@ -5940,8 +6084,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -3240,
-    -1200
+    -3580,
+    -860
    ],
    "mute": false,
    "name": "Normal",
@@ -5966,8 +6110,8 @@
    },
    "label": "Normal XYZ",
    "location": [
-    -3040,
-    -1220
+    -3360,
+    -880
    ],
    "mute": false,
    "name": "Normal XYZ",
@@ -5994,8 +6138,8 @@
    },
    "label": "Not on Rim",
    "location": [
-    2580,
-    1040
+    2480,
+    -500
    ],
    "mute": false,
    "name": "Not on Rim",
@@ -6029,8 +6173,8 @@
    },
    "label": "On Top Plane",
    "location": [
-    3860,
-    820
+    3580,
+    -840
    ],
    "mute": false,
    "name": "On Top Plane",
@@ -6059,8 +6203,8 @@
    },
    "label": "Outside Part",
    "location": [
-    -1500,
-    1440
+    -1800,
+    1800
    ],
    "mute": false,
    "name": "Outside Part",
@@ -6088,8 +6232,8 @@
    },
    "label": "Past Core",
    "location": [
-    -1500,
-    1500
+    -1800,
+    1840
    ],
    "mute": false,
    "name": "Past Core",
@@ -6113,8 +6257,8 @@
    },
    "label": "Past Core XYZ",
    "location": [
-    -1260,
-    560
+    -1560,
+    840
    ],
    "mute": false,
    "name": "Past Core XYZ",
@@ -6164,8 +6308,8 @@
    },
    "label": "Place Plate",
    "location": [
-    -2460,
-    -700
+    -2760,
+    -320
    ],
    "mute": false,
    "name": "Place Plate",
@@ -6213,8 +6357,8 @@
    },
    "label": "Place Relief Top",
    "location": [
-    1800,
-    2040
+    1520,
+    2300
    ],
    "mute": false,
    "name": "Place Relief Top",
@@ -6243,8 +6387,8 @@
    },
    "label": "Plate Centre",
    "location": [
-    -2640,
-    -1460
+    -2940,
+    -1120
    ],
    "mute": false,
    "name": "Plate Centre",
@@ -6276,8 +6420,8 @@
    },
    "label": "Plate Material Fallback",
    "location": [
-    860,
-    460
+    560,
+    980
    ],
    "mute": false,
    "name": "Plate Material Fallback",
@@ -6305,8 +6449,8 @@
    },
    "label": "Plate Material Is None",
    "location": [
-    640,
-    400
+    360,
+    920
    ],
    "mute": false,
    "name": "Plate Material Is None",
@@ -6340,8 +6484,8 @@
    },
    "label": "Plate Outline",
    "location": [
-    -3240,
-    -660
+    -3580,
+    -280
    ],
    "mute": false,
    "name": "Plate Outline",
@@ -6365,8 +6509,8 @@
    },
    "label": "Plate Part",
    "location": [
-    5520,
-    -120
+    5220,
+    -840
    ],
    "mute": false,
    "name": "Plate Part",
@@ -6395,8 +6539,8 @@
    },
    "label": "Plate U",
    "location": [
-    7060,
-    -1200
+    6840,
+    -780
    ],
    "mute": false,
    "name": "Plate U",
@@ -6429,8 +6573,8 @@
    },
    "label": "Plate UV",
    "location": [
-    7220,
-    -1320
+    7000,
+    -800
    ],
    "mute": false,
    "name": "Plate UV",
@@ -6455,8 +6599,8 @@
    },
    "label": "Plate V",
    "location": [
-    7060,
-    -1420
+    6840,
+    -1000
    ],
    "mute": false,
    "name": "Plate V",
@@ -6489,8 +6633,8 @@
    },
    "label": "Plate?",
    "location": [
-    8500,
-    -1200
+    8260,
+    -780
    ],
    "mute": false,
    "name": "Plate?",
@@ -6509,8 +6653,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    6700,
-    -1440
+    6480,
+    -1020
    ],
    "mute": false,
    "name": "Position",
@@ -6531,8 +6675,8 @@
    },
    "label": "Position XYZ",
    "location": [
-    6880,
-    -1440
+    6660,
+    -1040
    ],
    "mute": false,
    "name": "Position XYZ",
@@ -6559,8 +6703,8 @@
    },
    "label": "Radius",
    "location": [
-    -3640,
-    -1220
+    -3960,
+    -780
    ],
    "mute": false,
    "name": "Radius",
@@ -6593,8 +6737,8 @@
    },
    "label": "Radius XY",
    "location": [
-    -1920,
-    1620
+    -2240,
+    1940
    ],
    "mute": false,
    "name": "Radius XY",
@@ -6619,8 +6763,8 @@
    },
    "label": "Radius at Maximum",
    "location": [
-    -3460,
-    -980
+    -3380,
+    -460
    ],
    "mute": false,
    "name": "Radius at Maximum",
@@ -6662,8 +6806,8 @@
    },
    "label": "Raise Top",
    "location": [
-    2900,
-    1180
+    2660,
+    -300
    ],
    "mute": false,
    "name": "Raise Top",
@@ -6688,8 +6832,8 @@
    },
    "label": "Rectangle",
    "location": [
-    -3860,
-    -760
+    -4160,
+    -380
    ],
    "mute": false,
    "name": "Rectangle",
@@ -6717,8 +6861,8 @@
    },
    "label": "Relief Face +Z",
    "location": [
-    1620,
-    2040
+    1320,
+    2300
    ],
    "mute": false,
    "name": "Relief Face +Z",
@@ -6740,6 +6884,14 @@
      "name": "Fill Caps",
      "value": false
     },
+    "Miter Scale": {
+     "name": "Miter Scale",
+     "value": false
+    },
+    "Miter Scale Limit": {
+     "name": "Miter Scale Limit",
+     "value": 2.35619
+    },
     "Profile Curve": {
      "linked": true,
      "name": "Profile Curve"
@@ -6751,8 +6903,8 @@
    },
    "label": "Relief Grid",
    "location": [
-    0,
-    1880
+    -260,
+    2140
    ],
    "mute": false,
    "name": "Relief Grid",
@@ -6781,8 +6933,8 @@
    },
    "label": "Relief?",
    "location": [
-    3080,
-    1320
+    2840,
+    -160
    ],
    "mute": false,
    "name": "Relief?",
@@ -6806,17 +6958,17 @@
    },
    "label": "",
    "location": [
-    -3640,
-    -969
+    -1090,
+    1560
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Outline]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketFloatDistance"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -6831,17 +6983,17 @@
    },
    "label": "",
    "location": [
-    5700,
-    215
+    -1085,
+    1640
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rim]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketFloatDistance"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -6856,8 +7008,8 @@
    },
    "label": "",
    "location": [
-    -1271,
-    487
+    -1571,
+    769
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -6881,8 +7033,8 @@
    },
    "label": "",
    "location": [
-    148,
-    685
+    -272,
+    993
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -6906,17 +7058,17 @@
    },
    "label": "",
    "location": [
-    2370,
-    687
+    -132,
+    993
    ],
    "mute": false,
    "name": "Reroute.004",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketFloatDistance"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -6931,8 +7083,8 @@
    },
    "label": "",
    "location": [
-    2520,
-    687
+    2120,
+    -811
    ],
    "mute": false,
    "name": "Reroute.005",
@@ -6956,8 +7108,8 @@
    },
    "label": "",
    "location": [
-    2380,
-    730
+    2260,
+    -811
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -6981,8 +7133,8 @@
    },
    "label": "",
    "location": [
-    2520,
-    730
+    2120,
+    -793
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -7006,11 +7158,161 @@
    },
    "label": "",
    "location": [
-    340,
-    349
+    2260,
+    -793
    ],
    "mute": false,
    "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4772,
+    -1093
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Size]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4632,
+    -1093
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Size]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1314,
+    1983
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1306,
+    2050
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -560,
+    1167
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    80,
+    621
+   ],
+   "mute": false,
+   "name": "Reroute.014",
    "outputs": [
     "Output"
    ],
@@ -7031,165 +7333,15 @@
    },
    "label": "",
    "location": [
-    -5040,
-    -1006
-   ],
-   "mute": false,
-   "name": "Reroute.009",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Size]",
-   "props": {
-    "socket_idname": "NodeSocketFloatDistance"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1952,
-    -21
-   ],
-   "mute": false,
-   "name": "Reroute.010",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -50,
-    1401
-   ],
-   "mute": false,
-   "name": "Reroute.011",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4453,
-    -1196
-   ],
-   "mute": false,
-   "name": "Reroute.012",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Size]",
-   "props": {
-    "socket_idname": "NodeSocketFloatDistance"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4313,
-    -1196
-   ],
-   "mute": false,
-   "name": "Reroute.013",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Size]",
-   "props": {
-    "socket_idname": "NodeSocketFloatDistance"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4454,
-    -1151
-   ],
-   "mute": false,
-   "name": "Reroute.014",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Size]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4314,
-    -1151
+    -2252,
+    239
    ],
    "mute": false,
    "name": "Reroute.015",
    "outputs": [
     "Output"
    ],
-   "parent": "[Size]",
+   "parent": "[Relief Top]",
    "props": {
     "socket_idname": "NodeSocketBool"
    },
@@ -7206,8 +7358,8 @@
    },
    "label": "",
    "location": [
-    -2655,
-    -1539
+    -3767,
+    -662
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -7231,15 +7383,15 @@
    },
    "label": "",
    "location": [
-    -2305,
-    -1539
+    -3440,
+    -662
    ],
    "mute": false,
    "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Outline]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -7256,11 +7408,36 @@
    },
    "label": "",
    "location": [
-    -1504,
-    955
+    -4630,
+    -801
    ],
    "mute": false,
    "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Size]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1814,
+    1275
+   ],
+   "mute": false,
+   "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
@@ -7281,33 +7458,8 @@
    },
    "label": "",
    "location": [
-    -5040,
-    -1072
-   ],
-   "mute": false,
-   "name": "Reroute.019",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Size]",
-   "props": {
-    "socket_idname": "NodeSocketFloatDistance"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4552,
-    -1072
+    -5360,
+    -559
    ],
    "mute": false,
    "name": "Reroute.020",
@@ -7331,8 +7483,8 @@
    },
    "label": "",
    "location": [
-    -5040,
-    -1090
+    -4852,
+    -559
    ],
    "mute": false,
    "name": "Reroute.021",
@@ -7356,8 +7508,8 @@
    },
    "label": "",
    "location": [
-    -4552,
-    -1090
+    -5360,
+    -596
    ],
    "mute": false,
    "name": "Reroute.022",
@@ -7381,8 +7533,8 @@
    },
    "label": "",
    "location": [
-    -5041,
-    -1205
+    -4852,
+    -596
    ],
    "mute": false,
    "name": "Reroute.023",
@@ -7391,7 +7543,7 @@
    ],
    "parent": "[Size]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -7406,8 +7558,8 @@
    },
    "label": "",
    "location": [
-    -4548,
-    -1196
+    -5361,
+    -801
    ],
    "mute": false,
    "name": "Reroute.024",
@@ -7431,17 +7583,17 @@
    },
    "label": "",
    "location": [
-    -3860,
-    -576
+    -4852,
+    -801
    ],
    "mute": false,
    "name": "Reroute.025",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Size]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -7456,15 +7608,65 @@
    },
    "label": "",
    "location": [
-    -3720,
-    -576
+    -3960,
+    -616
    ],
    "mute": false,
    "name": "Reroute.026",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3440,
+    -611
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1090,
+    1301
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -7481,11 +7683,11 @@
    },
    "label": "",
    "location": [
-    -1512,
-    1123
+    -1810,
+    1463
    ],
    "mute": false,
-   "name": "Reroute.027",
+   "name": "Reroute.029",
    "outputs": [
     "Output"
    ],
@@ -7506,67 +7708,17 @@
    },
    "label": "",
    "location": [
-    -3864,
-    -1721
-   ],
-   "mute": false,
-   "name": "Reroute.028",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -3720,
-    -1721
-   ],
-   "mute": false,
-   "name": "Reroute.029",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2916,
-    -990
+    -4160,
+    -200
    ],
    "mute": false,
    "name": "Reroute.030",
    "outputs": [
     "Output"
    ],
-   "parent": "[Outline]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -7581,11 +7733,86 @@
    },
    "label": "",
    "location": [
-    -2305,
-    -1470
+    -4020,
+    -200
    ],
    "mute": false,
    "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4320,
+    -1388
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4272,
+    -1388
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2605,
+    -1130
+   ],
+   "mute": false,
+   "name": "Reroute.034",
    "outputs": [
     "Output"
    ],
@@ -7606,83 +7833,8 @@
    },
    "label": "",
    "location": [
-    -2155,
-    -1610
-   ],
-   "mute": false,
-   "name": "Reroute.032",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2107,
-    -1610
-   ],
-   "mute": false,
-   "name": "Reroute.033",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2155,
-    -1629
-   ],
-   "mute": false,
-   "name": "Reroute.034",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2107,
-    -1629
+    -2455,
+    -1258
    ],
    "mute": false,
    "name": "Reroute.035",
@@ -7691,7 +7843,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -7706,8 +7858,8 @@
    },
    "label": "",
    "location": [
-    -2136,
-    1620
+    -2407,
+    -1258
    ],
    "mute": false,
    "name": "Reroute.036",
@@ -7716,7 +7868,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -7731,8 +7883,8 @@
    },
    "label": "",
    "location": [
-    -2136,
-    589
+    -2455,
+    -1276
    ],
    "mute": false,
    "name": "Reroute.037",
@@ -7756,8 +7908,8 @@
    },
    "label": "",
    "location": [
-    -2088,
-    589
+    -2407,
+    -1276
    ],
    "mute": false,
    "name": "Reroute.038",
@@ -7781,8 +7933,8 @@
    },
    "label": "",
    "location": [
-    -2155,
-    -1647
+    -2456,
+    1940
    ],
    "mute": false,
    "name": "Reroute.039",
@@ -7791,7 +7943,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketVector"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -7806,8 +7958,8 @@
    },
    "label": "",
    "location": [
-    -2107,
-    -1647
+    -2446,
+    929
    ],
    "mute": false,
    "name": "Reroute.040",
@@ -7816,7 +7968,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketVector"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -7831,8 +7983,8 @@
    },
    "label": "",
    "location": [
-    -1272,
-    -1082
+    -2398,
+    929
    ],
    "mute": false,
    "name": "Reroute.041",
@@ -7856,8 +8008,8 @@
    },
    "label": "",
    "location": [
-    -1128,
-    -1082
+    -2455,
+    -1295
    ],
    "mute": false,
    "name": "Reroute.042",
@@ -7865,31 +8017,6 @@
     "Output"
    ],
    "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1590,
-    1610
-   ],
-   "mute": false,
-   "name": "Reroute.043",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
    "props": {
     "socket_idname": "NodeSocketVector"
    },
@@ -7906,17 +8033,42 @@
    },
    "label": "",
    "location": [
-    -5040,
-    -954
+    -2407,
+    -1295
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    180,
+    830
    ],
    "mute": false,
    "name": "Reroute.044",
    "outputs": [
     "Output"
    ],
-   "parent": "[Size]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketFloatDistance"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -7931,14 +8083,39 @@
    },
    "label": "",
    "location": [
-    -4313,
-    -953
+    320,
+    826
    ],
    "mute": false,
    "name": "Reroute.045",
    "outputs": [
     "Output"
    ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -5360,
+    -540
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
    "parent": "[Size]",
    "props": {
     "socket_idname": "NodeSocketFloatDistance"
@@ -7956,42 +8133,17 @@
    },
    "label": "",
    "location": [
-    -2450,
-    -660
-   ],
-   "mute": false,
-   "name": "Reroute.046",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Outline]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2300,
-    -660
+    -4633,
+    -538
    ],
    "mute": false,
    "name": "Reroute.047",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Size]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -8006,17 +8158,17 @@
    },
    "label": "",
    "location": [
-    2380,
-    1286
+    -3966,
+    -1044
    ],
    "mute": false,
    "name": "Reroute.048",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief]",
+   "parent": "[Outline]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -8031,14 +8183,39 @@
    },
    "label": "",
    "location": [
-    3040,
-    1286
+    -3230,
+    -1048
    ],
    "mute": false,
    "name": "Reroute.049",
    "outputs": [
     "Output"
    ],
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2120,
+    -199
+   ],
+   "mute": false,
+   "name": "Reroute.050",
+   "outputs": [
+    "Output"
+   ],
    "parent": "[Relief]",
    "props": {
     "socket_idname": "NodeSocketBool"
@@ -8056,40 +8233,15 @@
    },
    "label": "",
    "location": [
-    -2655,
-    -1363
-   ],
-   "mute": false,
-   "name": "Reroute.050",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Outline]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2107,
-    -1363
+    2800,
+    -199
    ],
    "mute": false,
    "name": "Reroute.051",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Relief]",
    "props": {
     "socket_idname": "NodeSocketBool"
    },
@@ -8106,15 +8258,15 @@
    },
    "label": "",
    "location": [
-    -1272,
-    -1064
+    -2955,
+    -1186
    ],
    "mute": false,
    "name": "Reroute.052",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Outline]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8131,8 +8283,8 @@
    },
    "label": "",
    "location": [
-    -1128,
-    -1064
+    -2605,
+    -1186
    ],
    "mute": false,
    "name": "Reroute.053",
@@ -8156,11 +8308,111 @@
    },
    "label": "",
    "location": [
-    -879,
-    812
+    -2750,
+    -280
    ],
    "mute": false,
    "name": "Reroute.054",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2600,
+    -280
+   ],
+   "mute": false,
+   "name": "Reroute.055",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2955,
+    -1011
+   ],
+   "mute": false,
+   "name": "Reroute.056",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2407,
+    -1011
+   ],
+   "mute": false,
+   "name": "Reroute.057",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1100,
+    1076
+   ],
+   "mute": false,
+   "name": "Reroute.058",
    "outputs": [
     "Output"
    ],
@@ -8181,115 +8433,15 @@
    },
    "label": "",
    "location": [
-    -3240,
-    -1382
-   ],
-   "mute": false,
-   "name": "Reroute.055",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Outline]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2305,
-    -1382
-   ],
-   "mute": false,
-   "name": "Reroute.056",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1734,
-    -1116
-   ],
-   "mute": false,
-   "name": "Reroute.057",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1392,
-    -1110
-   ],
-   "mute": false,
-   "name": "Reroute.058",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1734,
-    -1079
+    -964,
+    1076
    ],
    "mute": false,
    "name": "Reroute.059",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Relief Top]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8306,15 +8458,15 @@
    },
    "label": "",
    "location": [
-    -1392,
-    -1073
+    5220,
+    -1023
    ],
    "mute": false,
    "name": "Reroute.060",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Rim]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8331,15 +8483,15 @@
    },
    "label": "",
    "location": [
-    -3454,
-    -1414
+    -1179,
+    1140
    ],
    "mute": false,
    "name": "Reroute.061",
    "outputs": [
     "Output"
    ],
-   "parent": "[Outline]",
+   "parent": "[Relief Top]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8356,17 +8508,17 @@
    },
    "label": "",
    "location": [
-    -2305,
-    -1419
+    -3580,
+    -1030
    ],
    "mute": false,
    "name": "Reroute.062",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Outline]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -8381,14 +8533,39 @@
    },
    "label": "",
    "location": [
-    -3452,
-    -1135
+    -2605,
+    -1030
    ],
    "mute": false,
    "name": "Reroute.063",
    "outputs": [
     "Output"
    ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3784,
+    -1062
+   ],
+   "mute": false,
+   "name": "Reroute.064",
+   "outputs": [
+    "Output"
+   ],
    "parent": "[Outline]",
    "props": {
     "socket_idname": "NodeSocketFloat"
@@ -8406,11 +8583,11 @@
    },
    "label": "",
    "location": [
-    -2300,
-    -1135
+    -2605,
+    -1066
    ],
    "mute": false,
-   "name": "Reroute.064",
+   "name": "Reroute.065",
    "outputs": [
     "Output"
    ],
@@ -8431,33 +8608,8 @@
    },
    "label": "",
    "location": [
-    -3452,
-    -1154
-   ],
-   "mute": false,
-   "name": "Reroute.065",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Outline]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2300,
-    -1154
+    -2024,
+    -598
    ],
    "mute": false,
    "name": "Reroute.066",
@@ -8481,15 +8633,15 @@
    },
    "label": "",
    "location": [
-    -3454,
-    -1329
+    -1682,
+    -589
    ],
    "mute": false,
    "name": "Reroute.067",
    "outputs": [
     "Output"
    ],
-   "parent": "[Outline]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8506,8 +8658,8 @@
    },
    "label": "",
    "location": [
-    -2305,
-    -1334
+    -2600,
+    -794
    ],
    "mute": false,
    "name": "Reroute.068",
@@ -8531,17 +8683,17 @@
    },
    "label": "",
    "location": [
-    440,
-    2105
+    -3767,
+    -812
    ],
    "mute": false,
    "name": "Reroute.069",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": "[Outline]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8556,8 +8708,8 @@
    },
    "label": "",
    "location": [
-    -2155,
-    -1666
+    -2600,
+    -812
    ],
    "mute": false,
    "name": "Reroute.070",
@@ -8581,11 +8733,36 @@
    },
    "label": "",
    "location": [
-    -1395,
-    -1666
+    -3784,
+    -988
    ],
    "mute": false,
    "name": "Reroute.071",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2605,
+    -992
+   ],
+   "mute": false,
+   "name": "Reroute.072",
    "outputs": [
     "Output"
    ],
@@ -8606,11 +8783,36 @@
    },
    "label": "",
    "location": [
-    -1020,
-    1661
+    180,
+    2365
    ],
    "mute": false,
-   "name": "Reroute.072",
+   "name": "Reroute.073",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1314,
+    1929
+   ],
+   "mute": false,
+   "name": "Reroute.074",
    "outputs": [
     "Output"
    ],
@@ -8631,58 +8833,8 @@
    },
    "label": "",
    "location": [
-    -2655,
-    -1592
-   ],
-   "mute": false,
-   "name": "Reroute.073",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2107,
-    -1592
-   ],
-   "mute": false,
-   "name": "Reroute.074",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2136,
-    434
+    -2955,
+    -1240
    ],
    "mute": false,
    "name": "Reroute.075",
@@ -8706,8 +8858,8 @@
    },
    "label": "",
    "location": [
-    -2740,
-    -1721
+    -2407,
+    -1240
    ],
    "mute": false,
    "name": "Reroute.076",
@@ -8731,15 +8883,15 @@
    },
    "label": "",
    "location": [
-    -400,
-    480
+    6480,
+    -926
    ],
    "mute": false,
    "name": "Reroute.077",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": "[UV + Shading]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8756,15 +8908,15 @@
    },
    "label": "",
    "location": [
-    140,
-    480
+    6480,
+    -706
    ],
    "mute": false,
    "name": "Reroute.078",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": "[UV + Shading]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -8781,8 +8933,8 @@
    },
    "label": "",
    "location": [
-    8014,
-    -1375
+    -2024,
+    -635
    ],
    "mute": false,
    "name": "Reroute.079",
@@ -8791,7 +8943,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8806,17 +8958,17 @@
    },
    "label": "",
    "location": [
-    590,
-    161
+    -1428,
+    -626
    ],
    "mute": false,
    "name": "Reroute.080",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8831,8 +8983,8 @@
    },
    "label": "",
    "location": [
-    -2102,
-    -576
+    -2446,
+    716
    ],
    "mute": false,
    "name": "Reroute.081",
@@ -8856,17 +9008,17 @@
    },
    "label": "",
    "location": [
-    442,
-    509
+    -3040,
+    -1388
    ],
    "mute": false,
    "name": "Reroute.082",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8881,8 +9033,8 @@
    },
    "label": "",
    "location": [
-    1570,
-    494
+    -1812,
+    424
    ],
    "mute": false,
    "name": "Reroute.083",
@@ -8891,7 +9043,7 @@
    ],
    "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -8906,17 +9058,17 @@
    },
    "label": "",
    "location": [
-    3840,
-    1018
+    76,
+    426
    ],
    "mute": false,
    "name": "Reroute.084",
    "outputs": [
     "Output"
    ],
-   "parent": "[Body]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -8931,17 +9083,17 @@
    },
    "label": "",
    "location": [
-    4540,
-    1018
+    -700,
+    665
    ],
    "mute": false,
    "name": "Reroute.085",
    "outputs": [
     "Output"
    ],
-   "parent": "[Body]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8956,17 +9108,17 @@
    },
    "label": "",
    "location": [
-    5394,
-    137
+    -134,
+    665
    ],
    "mute": false,
    "name": "Reroute.086",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -8981,17 +9133,17 @@
    },
    "label": "",
    "location": [
-    5870,
-    137
+    770,
+    194
    ],
    "mute": false,
    "name": "Reroute.087",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rim]",
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -9006,17 +9158,17 @@
    },
    "label": "",
    "location": [
-    -1940,
-    280
+    1674,
+    194
    ],
    "mute": false,
    "name": "Reroute.088",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -9031,386 +9183,11 @@
    },
    "label": "",
    "location": [
-    340,
-    279
+    6480,
+    -802
    ],
    "mute": false,
    "name": "Reroute.089",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    440,
-    117
-   ],
-   "mute": false,
-   "name": "Reroute.090",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1744,
-    119
-   ],
-   "mute": false,
-   "name": "Reroute.091",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2132,
-    1225
-   ],
-   "mute": false,
-   "name": "Reroute.092",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3040,
-    1225
-   ],
-   "mute": false,
-   "name": "Reroute.093",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1952,
-    -248
-   ],
-   "mute": false,
-   "name": "Reroute.094",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    346,
-    -248
-   ],
-   "mute": false,
-   "name": "Reroute.095",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2136,
-    1959
-   ],
-   "mute": false,
-   "name": "Reroute.096",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1070,
-    -206
-   ],
-   "mute": false,
-   "name": "Reroute.097",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Relief Top]",
-   "props": {
-    "socket_idname": "NodeSocketMaterial"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3352,
-    -206
-   ],
-   "mute": false,
-   "name": "Reroute.098",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketMaterial"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2136,
-    2207
-   ],
-   "mute": false,
-   "name": "Reroute.099",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2050,
-    2207
-   ],
-   "mute": false,
-   "name": "Reroute.100",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1028,
-    -1054
-   ],
-   "mute": false,
-   "name": "Reroute.101",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3770,
-    -1060
-   ],
-   "mute": false,
-   "name": "Reroute.102",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3840,
-    -1300
-   ],
-   "mute": false,
-   "name": "Reroute.103",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    6998,
-    -1285
-   ],
-   "mute": false,
-   "name": "Reroute.104",
    "outputs": [
     "Output"
    ],
@@ -9431,17 +9208,392 @@
    },
    "label": "",
    "location": [
-    -1272,
-    -1147
+    6778,
+    -795
+   ],
+   "mute": false,
+   "name": "Reroute.090",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV + Shading]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6480,
+    -948
+   ],
+   "mute": false,
+   "name": "Reroute.091",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV + Shading]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6778,
+    -948
+   ],
+   "mute": false,
+   "name": "Reroute.092",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV + Shading]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    7774,
+    -955
+   ],
+   "mute": false,
+   "name": "Reroute.093",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2402,
+    -200
+   ],
+   "mute": false,
+   "name": "Reroute.094",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    184,
+    1026
+   ],
+   "mute": false,
+   "name": "Reroute.095",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1270,
+    1027
+   ],
+   "mute": false,
+   "name": "Reroute.096",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3560,
+    -641
+   ],
+   "mute": false,
+   "name": "Reroute.097",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Body]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4260,
+    -641
+   ],
+   "mute": false,
+   "name": "Reroute.098",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Body]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2250,
+    545
+   ],
+   "mute": false,
+   "name": "Reroute.099",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    80,
+    556
+   ],
+   "mute": false,
+   "name": "Reroute.100",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5090,
+    -643
+   ],
+   "mute": false,
+   "name": "Reroute.101",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5590,
+    -643
+   ],
+   "mute": false,
+   "name": "Reroute.102",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Rim]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    182,
+    815
+   ],
+   "mute": false,
+   "name": "Reroute.103",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1460,
+    807
+   ],
+   "mute": false,
+   "name": "Reroute.104",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2252,
+    17
    ],
    "mute": false,
    "name": "Reroute.105",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Relief Top]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -9456,14 +9608,114 @@
    },
    "label": "",
    "location": [
-    3770,
-    -1153
+    76,
+    17
    ],
    "mute": false,
    "name": "Reroute.106",
    "outputs": [
     "Output"
    ],
+   "parent": "[Relief Top]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1774,
+    -851
+   ],
+   "mute": false,
+   "name": "Reroute.107",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3102,
+    -851
+   ],
+   "mute": false,
+   "name": "Reroute.108",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2456,
+    2217
+   ],
+   "mute": false,
+   "name": "Reroute.109",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1674,
+    -99
+   ],
+   "mute": false,
+   "name": "Reroute.110",
+   "outputs": [
+    "Output"
+   ],
    "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
@@ -9481,11 +9733,11 @@
    },
    "label": "",
    "location": [
-    -800,
-    -330
+    -1570,
+    8
    ],
    "mute": false,
-   "name": "Reroute.107",
+   "name": "Reroute.111",
    "outputs": [
     "Output"
    ],
@@ -9506,11 +9758,311 @@
    },
    "label": "",
    "location": [
-    5660,
-    -333
+    1674,
+    -2
    ],
    "mute": false,
-   "name": "Reroute.108",
+   "name": "Reroute.112",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3560,
+    -1276
+   ],
+   "mute": false,
+   "name": "Reroute.113",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6352,
+    -1276
+   ],
+   "mute": false,
+   "name": "Reroute.114",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3560,
+    -1240
+   ],
+   "mute": false,
+   "name": "Reroute.115",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6352,
+    -1240
+   ],
+   "mute": false,
+   "name": "Reroute.116",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3560,
+    -1258
+   ],
+   "mute": false,
+   "name": "Reroute.117",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6352,
+    -1258
+   ],
+   "mute": false,
+   "name": "Reroute.118",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3560,
+    -1295
+   ],
+   "mute": false,
+   "name": "Reroute.119",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    6352,
+    -1295
+   ],
+   "mute": false,
+   "name": "Reroute.120",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1774,
+    -1031
+   ],
+   "mute": false,
+   "name": "Reroute.121",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5142,
+    -1031
+   ],
+   "mute": false,
+   "name": "Reroute.122",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1774,
+    -1050
+   ],
+   "mute": false,
+   "name": "Reroute.123",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5220,
+    -1050
+   ],
+   "mute": false,
+   "name": "Reroute.124",
    "outputs": [
     "Output"
    ],
@@ -9531,15 +10083,15 @@
    },
    "label": "",
    "location": [
-    -1260,
-    -276
+    -2955,
+    -1369
    ],
    "mute": false,
-   "name": "Reroute.109",
+   "name": "Reroute.125",
    "outputs": [
     "Output"
    ],
-   "parent": "[Relief Top]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -9556,15 +10108,215 @@
    },
    "label": "",
    "location": [
-    5660,
-    -279
+    3510,
+    -1369
    ],
    "mute": false,
-   "name": "Reroute.110",
+   "name": "Reroute.126",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rim]",
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2455,
+    -1314
+   ],
+   "mute": false,
+   "name": "Reroute.127",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3510,
+    -1314
+   ],
+   "mute": false,
+   "name": "Reroute.128",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1308,
+    -1342
+   ],
+   "mute": false,
+   "name": "Reroute.129",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3510,
+    -1350
+   ],
+   "mute": false,
+   "name": "Reroute.130",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2955,
+    -1332
+   ],
+   "mute": false,
+   "name": "Reroute.131",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3510,
+    -1332
+   ],
+   "mute": false,
+   "name": "Reroute.132",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1585,
+    -1388
+   ],
+   "mute": false,
+   "name": "Reroute.133",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3510,
+    -1388
+   ],
+   "mute": false,
+   "name": "Reroute.134",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -9585,8 +10337,8 @@
    },
    "label": "Rim",
    "location": [
-    -1500,
-    40
+    -1800,
+    340
    ],
    "mute": false,
    "name": "Rim",
@@ -9611,8 +10363,8 @@
    },
    "label": "Rim + Grid Border",
    "location": [
-    660,
-    1960
+    380,
+    2220
    ],
    "mute": false,
    "name": "Rim + Grid Border",
@@ -9641,8 +10393,8 @@
    },
    "label": "Rim Bevel",
    "location": [
-    6140,
-    240
+    5880,
+    -540
    ],
    "mute": false,
    "name": "Rim Bevel",
@@ -9666,8 +10418,8 @@
    },
    "label": "Rim Edges",
    "location": [
-    5700,
-    0
+    5420,
+    -820
    ],
    "mute": false,
    "name": "Rim Edges",
@@ -9692,8 +10444,8 @@
    },
    "label": "Rim Loop",
    "location": [
-    200,
-    2040
+    -60,
+    2300
    ],
    "mute": false,
    "name": "Rim Loop",
@@ -9712,8 +10464,8 @@
    "inputs": {},
    "label": "Rim Point",
    "location": [
-    -400,
-    640
+    -700,
+    820
    ],
    "mute": false,
    "name": "Rim Point",
@@ -9738,8 +10490,8 @@
    },
    "label": "Rim Points",
    "location": [
-    440,
-    2040
+    180,
+    2300
    ],
    "mute": false,
    "name": "Rim Points",
@@ -9755,8 +10507,8 @@
    "inputs": {},
    "label": "Rim Position",
    "location": [
-    -200,
-    720
+    -480,
+    900
    ],
    "mute": false,
    "name": "Rim Position",
@@ -9785,8 +10537,8 @@
    },
    "label": "Rim Width",
    "location": [
-    5720,
-    -100
+    5440,
+    -920
    ],
    "mute": false,
    "name": "Rim Width",
@@ -9814,8 +10566,8 @@
    },
    "label": "Rim in Corners",
    "location": [
-    -1500,
-    0
+    -1820,
+    300
    ],
    "mute": false,
    "name": "Rim in Corners",
@@ -9844,8 +10596,8 @@
    },
    "label": "Rim with Relief",
    "location": [
-    -1020,
-    -360
+    -1300,
+    -80
    ],
    "mute": false,
    "name": "Rim with Relief",
@@ -9878,8 +10630,8 @@
    },
    "label": "Room or None",
    "location": [
-    -1720,
-    60
+    -2020,
+    320
    ],
    "mute": false,
    "name": "Room or None",
@@ -9919,8 +10671,8 @@
    },
    "label": "Round Corners",
    "location": [
-    -3460,
-    -800
+    -3780,
+    -420
    ],
    "mute": false,
    "name": "Round Corners",
@@ -9949,8 +10701,8 @@
    },
    "label": "Rung End",
    "location": [
-    -780,
-    1320
+    -900,
+    1560
    ],
    "mute": false,
    "name": "Rung End",
@@ -9979,8 +10731,8 @@
    },
    "label": "Set Plate Material",
    "location": [
-    3440,
-    1000
+    3180,
+    -660
    ],
    "mute": false,
    "name": "Set Plate Material",
@@ -10009,8 +10761,8 @@
    },
    "label": "Sharp Rim",
    "location": [
-    7800,
-    -940
+    7560,
+    -540
    ],
    "mute": false,
    "name": "Sharp Rim",
@@ -10038,8 +10790,8 @@
    },
    "label": "Side / Cell",
    "location": [
-    220,
-    580
+    -40,
+    900
    ],
    "mute": false,
    "name": "Side / Cell",
@@ -10068,8 +10820,8 @@
    },
    "label": "Side Length",
    "location": [
-    220,
-    620
+    -40,
+    940
    ],
    "mute": false,
    "name": "Side Length",
@@ -10097,8 +10849,8 @@
    },
    "label": "Signed Distance",
    "location": [
-    -1020,
-    460
+    -1300,
+    740
    ],
    "mute": false,
    "name": "Signed Distance",
@@ -10127,8 +10879,8 @@
    },
    "label": "Smaller Side",
    "location": [
-    -3640,
-    -1080
+    -3960,
+    -660
    ],
    "mute": false,
    "name": "Smaller Side",
@@ -10157,8 +10909,8 @@
    },
    "label": "Smaller Side",
    "location": [
-    -1720,
-    -120
+    -2000,
+    140
    ],
    "mute": false,
    "name": "Smaller Side.001",
@@ -10191,8 +10943,8 @@
    },
    "label": "Smooth Plate",
    "location": [
-    7600,
-    -940
+    7360,
+    -540
    ],
    "mute": false,
    "name": "Smooth Plate",
@@ -10224,8 +10976,8 @@
    },
    "label": "Spine End",
    "location": [
-    -1000,
-    1740
+    -900,
+    1980
    ],
    "mute": false,
    "name": "Spine End",
@@ -10258,8 +11010,8 @@
    },
    "label": "Store UVMap",
    "location": [
-    7400,
-    -940
+    7140,
+    -540
    ],
    "mute": false,
    "name": "Store UVMap",
@@ -10284,8 +11036,8 @@
    },
    "label": "Text + Plate",
    "location": [
-    8320,
-    -1340
+    8080,
+    -920
    ],
    "mute": false,
    "name": "Text + Plate",
@@ -10310,8 +11062,8 @@
    },
    "label": "Text Bounds",
    "location": [
-    -5040,
-    -760
+    -5360,
+    -360
    ],
    "mute": false,
    "name": "Text Bounds",
@@ -10338,8 +11090,8 @@
    },
    "label": "Text Height",
    "location": [
-    -4660,
-    -1360
+    -4960,
+    -1140
    ],
    "mute": false,
    "name": "Text Height",
@@ -10368,8 +11120,8 @@
    },
    "label": "Text Width",
    "location": [
-    -4660,
-    -1140
+    -4960,
+    -640
    ],
    "mute": false,
    "name": "Text Width",
@@ -10398,8 +11150,8 @@
    },
    "label": "To Core",
    "location": [
-    -1000,
-    500
+    -1300,
+    780
    ],
    "mute": false,
    "name": "To Core",
@@ -10428,8 +11180,8 @@
    },
    "label": "Too Near the Rim",
    "location": [
-    -800,
-    540
+    -920,
+    1060
    ],
    "mute": false,
    "name": "Too Near the Rim",
@@ -10455,8 +11207,8 @@
    },
    "label": "Top Boundary",
    "location": [
-    7600,
-    -1440
+    7340,
+    -1040
    ],
    "mute": false,
    "name": "Top Boundary",
@@ -10489,8 +11241,8 @@
    },
    "label": "Top Faces",
    "location": [
-    3620,
-    1040
+    3360,
+    -620
    ],
    "mute": false,
    "name": "Top Faces",
@@ -10523,8 +11275,8 @@
    },
    "label": "Top Set",
    "location": [
-    7200,
-    -1460
+    7160,
+    -1040
    ],
    "mute": false,
    "name": "Top Set",
@@ -10552,8 +11304,8 @@
    },
    "label": "Top Z",
    "location": [
-    -2860,
-    -1500
+    -3160,
+    -1140
    ],
    "mute": false,
    "name": "Top Z",
@@ -10582,8 +11334,8 @@
    },
    "label": "Top Z - ε",
    "location": [
-    6720,
-    -1580
+    6840,
+    -1140
    ],
    "mute": false,
    "name": "Top Z - ε",
@@ -10608,8 +11360,8 @@
    },
    "label": "",
    "location": [
-    -1500,
-    1400
+    -1800,
+    1760
    ],
    "mute": false,
    "name": "Vector Math",
@@ -10637,8 +11389,8 @@
    },
    "label": "Vertices X",
    "location": [
-    -600,
-    840
+    -900,
+    1180
    ],
    "mute": false,
    "name": "Vertices X",
@@ -10667,8 +11419,8 @@
    },
    "label": "Vertices Y",
    "location": [
-    -380,
-    1540
+    -680,
+    1800
    ],
    "mute": false,
    "name": "Vertices Y",
@@ -10697,8 +11449,8 @@
    },
    "label": "Wanted Band",
    "location": [
-    -1500,
-    -100
+    -1800,
+    220
    ],
    "mute": false,
    "name": "Wanted Band",
@@ -10735,8 +11487,8 @@
    },
    "label": "Weld Band",
    "location": [
-    1420,
-    2040
+    1140,
+    2300
    ],
    "mute": false,
    "name": "Weld Band",
@@ -10765,8 +11517,8 @@
    },
    "label": "Width",
    "location": [
-    -4260,
-    -920
+    -4560,
+    -520
    ],
    "mute": false,
    "name": "Width",
@@ -10794,8 +11546,8 @@
    },
    "label": "X - Left",
    "location": [
-    7060,
-    -1160
+    6840,
+    -740
    ],
    "mute": false,
    "name": "X - Left",
@@ -10824,8 +11576,8 @@
    },
    "label": "X / Cell",
    "location": [
-    -600,
-    980
+    -900,
+    1320
    ],
    "mute": false,
    "name": "X / Cell",
@@ -10854,8 +11606,8 @@
    },
    "label": "Y - Bottom",
    "location": [
-    7060,
-    -1380
+    6840,
+    -960
    ],
    "mute": false,
    "name": "Y - Bottom",
@@ -10884,8 +11636,8 @@
    },
    "label": "Y / Cell",
    "location": [
-    -380,
-    1680
+    -680,
+    1920
    ],
    "mute": false,
    "name": "Y / Cell",

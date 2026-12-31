@@ -8,9 +8,10 @@ license = { text = "GPL-3.0-or-later" }
 
 [project.optional-dependencies]
 dev = ["ruff>=0.6", "pytest>=8"]
-# Headless Blender as a Python module, pinned to the target version (5.2.0 LTS) so the files load there,
-# plus nodebpy for its headless node layout (Sugiyama, port of the Node Arrange add-on).
-bpy = ["bpy==5.2.0", "nodebpy==520.35.1"]
+# Headless Blender as a Python module, pinned to the build version (5.3.1, the owner's Blender) so the files
+# load there, plus nodebpy for its headless node layout (Sugiyama, port of the Node Arrange add-on); the
+# nodebpy series follows the Blender version (530.x for 5.3).
+bpy = ["bpy==5.3.1", "nodebpy==530.0.3"]
 
 [build-system]
 requires = ["setuptools>=68"]

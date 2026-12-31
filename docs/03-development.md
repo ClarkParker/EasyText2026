@@ -549,3 +549,47 @@ Looked up in research round 6 (2026-12-31, tag `v5.2.0`, read from the tag, not 
 - Matrix: `SOCK_MATRIX` (`source/blender/makesdna/DNA_node_types.h:103`) and the function nodes Combine Matrix,
   Combine Transform, Separate Transform, Transform Point, Transform Direction, Multiply, Invert, Transpose
   (`source/blender/nodes/function/nodes/node_fn_*.cc`) exist in 5.2.0.
+
+## New in Blender 5.3 that Easy Text should use first (tag `v5.3.1`, order 18, 2026-12-31)
+
+The build moved to `bpy==5.3.1` and `nodebpy==530.0.3` (order 18). Read from the diff of the Blender source
+between tags `v5.2.0` and `v5.3.1` (`git diff v5.2.0 v5.3.1 -- source/blender/nodes`): 18 new geometry node
+files, one new function node, five shader light nodes, and changed declarations in Curve to Mesh, Realize
+Instances, Set Material, Index Switch, Extrude Mesh. Ten of them bear on Easy Text, in this order:
+
+1. **Curve to Mesh, panel "Miter Scale" with `Miter Scale` and `Miter Scale Limit` (135°)**: a profile swept
+   along a sharp corner keeps a constant visual width. For the neon tubes and the wires (docs/08 §3g idea 10)
+   and any outline-as-tube look. `source/blender/nodes/geometry/nodes/node_geo_curve_to_mesh.cc:42-48`.
+2. **Set Material with a field selection on curves**: 5.2 warned "Curves only support a single material;
+   selection input cannot be a field"; 5.3 assigns per curve through `assign_material_to_id_geometry` with a
+   `CurvesFieldContext`. Lets the layer rules paint outline and tube looks per letter before any mesh exists.
+   `source/blender/nodes/geometry/nodes/node_geo_set_material.cc` (the curves branch).
+3. **Construct Curves** (`Positions` list, `Curve Offsets` list, one larger than the number of curves): wires
+   and bolts from computed point lists without Points → Points to Curves. `G/node_geo_construct_curves.cc`.
+4. **Combine List** (items of one data type, an extend socket, output `List`): the eight layer slots or the
+   per-channel offsets of the engine as one list read by index, in place of Index Switch chains. Lists
+   themselves exist since 5.2 (Field to List, List Get Item, List Length, Sort List, Filter List); 5.3 adds the
+   way to build one from sockets. `G/node_geo_combine_list.cc`.
+5. **Geometry Materials** (`Component Type` menu, output `Materials` list): the materials a text uses, read from
+   the evaluated geometry, for the sidebar's layer stack and the update's material carry.
+   `G/node_geo_geometry_materials.cc`.
+6. **Realize Instances `Preserve Normals`** (default off): a mirrored glyph instance keeps its face orientation.
+   Needed the day Easy Text mirrors letters (negative scale); until then the default keeps the 5.2 result.
+   `G/node_geo_realize_instances.cc:43-45`.
+7. **Get Vector Component** (`Vector`, `Index` 0 to 2 → `Value`): axis picks in the engine (the Origin axis of
+   Order From Object, the per-channel offsets) without Separate XYZ plus a switch.
+   `source/blender/nodes/function/nodes/node_fn_get_vector_component.cc`.
+8. **Rasterize Points** (`Grid Transform Mode` Voxel Size or Matrix, `Kernel Type` Constant / Linear /
+   Quadratic, items per attribute): the direct route from the letters' points to a grid for the volume looks
+   of §3g idea 20 (melt, dust, liquid join). `G/node_geo_rasterize_points.cc`.
+9. **`UILayout.label_multiline()`** (text, icon, alignment, max lines): the sidebar's help lines (layer mode
+   hints, update messages) wrap instead of being cut. `source/blender/makesrna/intern/rna_ui_api.cc:1903`.
+10. **`NodeTreeInterface.root_panel`**: the builder's panels and the update's socket map can walk the interface
+    from the root instead of filtering `items_tree`. `source/blender/makesrna/intern/rna_node_tree_interface.cc:833`.
+
+Not for Easy Text: Set Point Cloud Type and Import SPZ (Gaussian splats), NURBS Order and Weight, the Grease
+Pencil nodes, Grid Solve Poisson, Grid Topology Boolean, Grid Deactivate Voxels, Get Grid Names, the shader light
+nodes, the Attribute node's new Light type. To watch, not a feature: Extrude Mesh changed how attributes of new
+faces are mixed ("groups without any source values get the default value", `mix_groups_or_default` in
+`G/node_geo_extrude_mesh.cc`); smoke and verify give the same numbers with 5.3.1 as with 5.2.0. Here "G/" is
+`source/blender/nodes/geometry/nodes/`.

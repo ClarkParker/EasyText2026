@@ -106,7 +106,7 @@ Blender gives the same facts as text. Details: `docs/07-handover.md`.
 
 ## Building
 
-Requires Python 3.13 (like Blender 5.2). The `bpy` wheel is Blender as a Python module (~400 MB), pinned to 5.2.0.
+Requires Python 3.13 (like Blender 5.3). The `bpy` wheel is Blender as a Python module (~400 MB), pinned to 5.3.1.
 
 ```bash
 python -m pip install -e ".[dev,bpy]"
@@ -118,7 +118,7 @@ pytest                             # tests without Blender
 ```
 
 The window layout of the demo file (workspace, editors, camera view) needs a real Blender window; headless Blender
-does not keep such changes. With a Blender 5.2.0 installation and a display (or Xvfb):
+does not keep such changes. With a Blender 5.3.1 installation and a display (or Xvfb):
 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" blender assets/easytext_v3_demo.blend \

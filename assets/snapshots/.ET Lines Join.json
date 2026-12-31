@@ -142,14 +142,14 @@
   [
    "Group Input (Lines)",
    "Socket_1",
-   "Length 2",
-   "String"
+   "Break + Line 2",
+   "Strings"
   ],
   [
    "Group Input (Lines)",
    "Socket_1",
-   "Reroute",
-   "Input"
+   "Length 2",
+   "String"
   ],
   [
    "Group Input (Lines)",
@@ -160,7 +160,7 @@
   [
    "Group Input (Lines)",
    "Socket_2",
-   "Reroute.002",
+   "Reroute",
    "Input"
   ],
   [
@@ -172,7 +172,7 @@
   [
    "Group Input (Lines)",
    "Socket_3",
-   "Reroute.001",
+   "Reroute.002",
    "Input"
   ],
   [
@@ -238,13 +238,13 @@
   [
    "Reroute",
    "Output",
-   "Break + Line 2",
-   "Strings"
+   "Reroute.001",
+   "Input"
   ],
   [
    "Reroute.001",
    "Output",
-   "Break + Line 4",
+   "Break + Line 3",
    "Strings"
   ],
   [
@@ -256,7 +256,7 @@
   [
    "Reroute.003",
    "Output",
-   "Break + Line 3",
+   "Break + Line 4",
    "Strings"
   ],
   [
@@ -313,8 +313,8 @@
    },
    "label": "Break + Line 2",
    "location": [
-    -20,
-    140
+    -40,
+    100
    ],
    "mute": false,
    "name": "Break + Line 2",
@@ -339,7 +339,7 @@
    },
    "label": "Break + Line 3",
    "location": [
-    -20,
+    -40,
     -80
    ],
    "mute": false,
@@ -365,7 +365,7 @@
    },
    "label": "Break + Line 4",
    "location": [
-    -20,
+    -40,
     -180
    ],
    "mute": false,
@@ -383,7 +383,7 @@
    "label": "",
    "location": [
     -460,
-    20
+    180
    ],
    "mute": false,
    "name": "Group Input (Lines)",
@@ -411,8 +411,8 @@
    },
    "label": "",
    "location": [
-    760,
-    120
+    740,
+    180
    ],
    "mute": false,
    "name": "Group Output",
@@ -438,7 +438,7 @@
    },
    "label": "Has Text 2",
    "location": [
-    0,
+    -20,
     180
    ],
    "mute": false,
@@ -469,8 +469,8 @@
    },
    "label": "Has Text 3",
    "location": [
-    0,
-    0
+    -20,
+    -20
    ],
    "mute": false,
    "name": "Has Text 3",
@@ -500,7 +500,7 @@
    },
    "label": "Has Text 4",
    "location": [
-    0,
+    -20,
     -320
    ],
    "mute": false,
@@ -532,7 +532,7 @@
    "label": "Join",
    "location": [
     360,
-    120
+    180
    ],
    "mute": false,
    "name": "Join",
@@ -553,8 +553,8 @@
    },
    "label": "Length 2",
    "location": [
-    -220,
-    220
+    -240,
+    200
    ],
    "mute": false,
    "name": "Length 2",
@@ -575,7 +575,7 @@
    },
    "label": "Length 3",
    "location": [
-    -220,
+    -240,
     40
    ],
    "mute": false,
@@ -597,7 +597,7 @@
    },
    "label": "Length 4",
    "location": [
-    -220,
+    -240,
     -280
    ],
    "mute": false,
@@ -614,8 +614,8 @@
    "inputs": {},
    "label": "Line Break",
    "location": [
-    -220,
-    -60
+    -240,
+    -80
    ],
    "mute": false,
    "name": "Line Break",
@@ -637,8 +637,8 @@
    },
    "label": "",
    "location": [
-    -220,
-    83
+    -240,
+    -209
    ],
    "mute": false,
    "name": "Reroute",
@@ -662,8 +662,8 @@
    },
    "label": "",
    "location": [
-    -220,
-    -237
+    -100,
+    -209
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -687,8 +687,8 @@
    },
    "label": "",
    "location": [
-    -220,
-    -164
+    -240,
+    -247
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -712,8 +712,8 @@
    },
    "label": "",
    "location": [
-    -80,
-    -164
+    -100,
+    -247
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -737,8 +737,8 @@
    },
    "label": "",
    "location": [
-    -220,
-    279
+    -240,
+    286
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -763,7 +763,7 @@
    "label": "",
    "location": [
     300,
-    279
+    286
    ],
    "mute": false,
    "name": "Reroute.005",
@@ -804,7 +804,7 @@
    "label": "Trim",
    "location": [
     540,
-    120
+    180
    ],
    "mute": false,
    "name": "Trim",
@@ -867,7 +867,7 @@
    "label": "Use Line 3",
    "location": [
     160,
-    20
+    60
    ],
    "mute": false,
    "name": "Use Line 3",
@@ -900,7 +900,7 @@
    "label": "Use Line 4",
    "location": [
     160,
-    -180
+    -240
    ],
    "mute": false,
    "name": "Use Line 4",
