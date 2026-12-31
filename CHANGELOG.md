@@ -3,6 +3,19 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.17 - 2026-12-31
+
+### Added
+
+- Material library: 35 materials come with the add-on (metals, paints, glass, glow, plastics, stylized). The
+  library button beside a material field, in every layer and at the base materials, lists them by category and
+  appends the chosen one. Sources and licences: `assets/materials/CREDITS.md`.
+
+### Changed
+
+- Licence: from this version the node assets are GPL-3.0-or-later like the code (owner's decision); the assets of
+  the versions up to 3.0.16 stay CC0. The bundled materials keep their own licences (CC0 1.0, MIT, GPL-3.0).
+
 ## 3.0.16 - 2026-12-31
 
 ### Added

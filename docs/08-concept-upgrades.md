@@ -110,7 +110,7 @@ Rough effort: v3.1 ≈ 9 medium + 4 small items, v3.2 ≈ 7 medium + 2 small, v3
 - Add-on data model: `Object.easytext` PropertyGroup (layers, profile points, variant seed, presets in use),
   mirrored into hidden modifier inputs so the node assets stay self-contained and the panel-tree users keep
   working without the add-on.
-- Materials: "ET Tint" (reads `et_color`/`et_alpha`), layer preset materials, all CC0 in the asset file.
+- Materials: "ET Tint" (reads `et_color`/`et_alpha`), layer preset materials, all in the asset file.
 - Extension: fontTools (MIT) and later uharfbuzz (Apache-2.0) as wheels; still no network permission.
 - Sidebar: new panels "Material Layers" (UIList), "Edge Profile", "Variants", "Fonts" (browser grid); the main
   panel keeps drawing the node group inputs automatically.

@@ -388,6 +388,10 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
   feature of ours it improves and its path in the Blender source at the 5.3 tag. No report beyond that list.
 - Also decided by the owner on 12-31 (ledger): from 3.0.17 the whole tool is GPL-3.0-or-later, the node assets
   included; the local session makes that switch together with a bundled material library.
+- Answer to the cloud session's two questions (12-31): this order's list and API facts are anchored to the Blender
+  source at tag `v5.3.1` (the owner's Blender and the `bpy` on PyPI are 5.3.1), and CI pins `bpy==5.3.1`. The
+  target line in `docs/03` stays as it is until the owner confirms the minimum. Order 14 was started by the owner
+  in the cloud chat: the owner's word goes before the local session's request to hold it, so finish order 14 first.
 - Branch `claude/cloud-blender-5.3`, cut from the main branch with 3.0.16 in it. Done: the checks above, CI
   green, the answer here in a few lines.
 
@@ -395,6 +399,12 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, `claude/local-materials-3.0.17`: 3.0.17. A bundled material library (35 materials from the
+  owner's collection in `assets/easytext_materials.blend`, made by `easytext_build.material_import` on the PC,
+  listed in `assets/materials/`), a library button beside every material field (`extension/easy_text/
+  materials.py`), the licence switch of the node assets to GPL-3.0-or-later. CI needs no collection: it packages
+  and checks the committed library. Build with 5.2.0; smoke, verify, update check and add-on check in 5.2.0
+  and 5.3.1; pytest.
 - 2026-12-31, the same branch, on top of the merge: `layers.available()` tests every field of a slot (a 3.0.14
   or 3.0.15 text has no Mode, `count()` raised KeyError there and the Layers panel failed until the update),
   with a case for every old text in `addon_check`. Add-on check in 5.2.0 and 5.3.1.

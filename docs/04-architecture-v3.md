@@ -142,7 +142,7 @@ Users with a node editor assemble the groups directly.
 | `easy_text/assets.py` | Append node groups from the bundled `assets/easytext_v3.blend` on first use and share what comes in with the file's own data (sub-groups of the same version, materials, font, notes); raises `OtherVersion` instead of mixing versions. Version helpers: `built` (the group carries the socket map), `group_version`, `is_outdated`. |
 | `easy_text/update.py` | Update path for files made with an older version: `update_file` replaces the file's Easy Text groups (built by Easy Text, under their own names) with the bundled ones and carries the values over by name (modifier inputs, control-panel nodes); materials stay in their places, fonts stay, a note the user wrote into is kept as a text. Stops before the first change when keyframes or drivers use Easy Text inputs. Operator `easytext.update_groups`, offered in the sidebar when the groups of the active text are older. |
 | `easy_text/rigs.py` | Camera orbit, camera fit, light rig objects, modifier input helpers; also used by the demo build. |
-| `blender_manifest.toml` | Extension manifest (5.2, GPL-3.0-or-later code, CC0 assets, files permission for fonts). |
+| `blender_manifest.toml` | Extension manifest (5.2, GPL-3.0-or-later for code and assets, files permission for fonts). |
 
 ## 4. Modifier UI of `ET Text Mesh` (Phase 1, as built)
 
@@ -179,5 +179,5 @@ Warnings via `Warning` node: empty text, bevel larger than half the depth (plann
    Set Instance Transform with matrix nodes.
 3. Fill Curve over all glyphs at once: overlapping glyphs (negative tracking) fill each other out with
    Even-Odd. Option: Fill inside a For Each zone per instance (slower) as a switch "Allow overlap".
-4. Materials belong as CC0 assets in the same .blend (Front/Side/Bevel with Attribute node for `et_alpha`
+4. Materials belong as assets in the same .blend (Front/Side/Bevel with Attribute node for `et_alpha`
    and color gradient by `et_char_index`).

@@ -143,5 +143,6 @@ blender -b --python-expr "import sys; sys.path.insert(0, 'src'); import easytext
 
 ## License
 
-Code (builder, extension, tools): GPL-3.0-or-later, see `LICENSE`.
-Node assets and example scenes under `assets/`: CC0 1.0, see `assets/LICENSE`.
+Code (builder, extension, tools) and, from version 3.0.17, the node assets and example scenes under `assets/`:
+GPL-3.0-or-later, see `LICENSE`. The assets of the versions up to 3.0.16 are CC0 1.0. The bundled materials keep
+their own licences (CC0 1.0, MIT, GPL-3.0), see `assets/materials/CREDITS.md`.
