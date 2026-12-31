@@ -65,6 +65,50 @@ def check_presets(errors: list[str]) -> None:
                 errors.append(f"{where}: the plate stays after Sign, then {key} (input {on}, {faces} plate faces)")
         print(f"[addon] {where}: Sign gives the plate, checked that {len(others)} other presets remove it")
 
+        grouped = [key for _name, keys in ops.PRESET_GROUPS for key in keys]
+        for key in ops.PRESETS:
+            if grouped.count(key) != 1:
+                errors.append(f"{where}: {key} is in {grouped.count(key)} preset groups")
+        for key in grouped:
+            if key not in ops.PRESETS:
+                errors.append(f"{where}: a preset group names the unknown preset {key}")
+        for key in dict(ops.PRESET_GROUPS)["Motion"]:
+            if "Center" not in ops.PRESETS[key][2]:
+                errors.append(f"{where}: {key} does not set Center and would keep the one of the preset before")
+        applied = 0
+        for key in ops.PRESETS:
+            frame = None
+            try:
+                unknown = ops.apply_preset(mod, key)
+                if unknown:
+                    errors.append(f"{where}: {key} was refused ({unknown})")
+                    continue
+                faces = []
+                for frame in (1, 20, 200):
+                    bpy.context.scene.frame_set(frame)
+                    faces.append(_face_count(ob))
+            except Exception as exc:  # name the preset and the frame, then go on with the next one
+                at = "applying" if frame is None else f"frame {frame}"
+                errors.append(f"{where}: {key}, {at}: {type(exc).__name__}: {exc}")
+                continue
+            if not any(faces):
+                errors.append(f"{where}: {key} has no faces at frames 1, 20 and 200")
+                continue
+            applied += 1
+        bpy.context.scene.frame_set(1)
+        print(f"[addon] {where}: {applied} presets applied and evaluated at 3 frames")
+
+
+def _face_count(ob) -> int:
+    """Number of faces of the evaluated mesh."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+    mesh = geometry.mesh
+    return len(mesh.polygons) if mesh else 0
+
 
 def _faces_with(ob, material) -> int:
     """Number of faces of the evaluated mesh that carry `material`."""

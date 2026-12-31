@@ -3,6 +3,17 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.15 - 2026-12-31
+
+### Added
+
+- Fifteen more motion presets: Rise, Slide In, Line Reveal, Word Pop, Elastic Pop, Spring Up, Flip, Door, Spin In,
+  Scatter In, Close In, Wave, Pulse, Untype, Sink Out. The Presets panel shows two groups, Look and Motion.
+
+### Fixed
+
+- Every motion preset sets the centre of rotation and scale, so Reveal does not keep "Word" after Word Pop.
+
 ## 3.0.14 - 2026-12-31
 
 ### Added

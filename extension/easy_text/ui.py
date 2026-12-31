@@ -177,9 +177,14 @@ class EASYTEXT_PT_presets(bpy.types.Panel):
         return assets.text_modifier(context.active_object) is not None
 
     def draw(self, context):
-        col = self.layout.column(align=True)
-        for key, (label, _description, _values) in ops.PRESETS.items():
-            col.operator(ops.EASYTEXT_OT_preset.bl_idname, text=label).preset = key
+        for name, keys in ops.PRESET_GROUPS:
+            header, body = self.layout.panel(f"easytext/presets/{name.lower()}", default_closed=False)
+            header.label(text=name)
+            if body is None:
+                continue
+            col = body.column(align=True)
+            for key in keys:
+                col.operator(ops.EASYTEXT_OT_preset.bl_idname, text=ops.PRESETS[key][0]).preset = key
 
 
 class EASYTEXT_PT_scene(bpy.types.Panel):

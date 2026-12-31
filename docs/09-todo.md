@@ -132,7 +132,7 @@ into the main branch and the releases.
       surface; the second Studio window, gizmos and Asset Shelf stay options.
 - [ ] v3.2 Motion and flow: **animation engine** (unit letter/word/line, order separate from selector, stagger
       Step/Total/Overlap, In/Loop/Out slots, Lottie-style range selector plus spatial falloffs, easing set with
-      Penner, Material tokens, Spring, Steps, custom curve), the **29-preset library** (bucket 6 table), text on
+      Penner, Material tokens, Spring, Steps, custom curve), the **29-preset library** (bucket 6 table) (21 motion presets exist since 3.0.15), text on
       path, counters and generators, **CSV list → batch render** with automatic file names, format presets
       16:9 / 1:1 / 9:16 with safe areas, draft/final switch, auto-fit of long names; benchmarks.
 - [ ] v3.3 Type: font browser, family index and filters, favourites, missing-glyph warning and licence check,

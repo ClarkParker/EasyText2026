@@ -58,6 +58,7 @@ PRESETS = {
             "Offset": (0.0, -1.0, 0.0),
             "Rotation": (0.0, 0.0, math.radians(90.0)),
             "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
             "Hide Before Start": True,
             "Bounce": False,
         },
@@ -81,6 +82,7 @@ PRESETS = {
             "Offset": (0.0, 0.0, 0.0),
             "Rotation": (0.0, 0.0, 0.0),
             "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
             "Hide Before Start": True,
             "Bounce": False,
         },
@@ -94,6 +96,7 @@ PRESETS = {
             "Offset": (0.0, 0.0, 0.0),
             "Rotation": (0.0, 0.0, 0.0),
             "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
             "Hide Before Start": False,
             "Bounce": True,
             "Bounce Strength": (0.0, 0.08, 0.0),
@@ -120,6 +123,7 @@ PRESETS = {
             "Offset": (0.0, 1.5, 0.0),
             "Rotation": (0.0, 0.0, 0.0),
             "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
             "Selector": False,
             "Falloff": "None",
             "Hide Before Start": True,
@@ -173,6 +177,7 @@ PRESETS = {
             "Offset": (0.0, -0.6, 0.0),
             "Rotation": (0.0, 0.0, 0.0),
             "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
             "Selector": False,
             "Falloff": "None",
             "Hide Before Start": True,
@@ -180,6 +185,181 @@ PRESETS = {
         },
     ),
 }
+
+# What every motion preset below starts from; each entry then names what differs.
+_MOTION_BASE = {
+    "Plate": False,
+    "Animate": True,
+    "Direction": "In",
+    "Order": "Left to Right",
+    "Basis": "Letters",
+    "Easing": "Cubic",
+    "Ease Direction": "Out",
+    "Loop": "Once",
+    "Start": 1,
+    "Duration": 18,
+    "Stagger": 2.0,
+    "Stagger Mode": "Frames per Element",
+    "Offset": (0.0, 0.0, 0.0),
+    "Rotation": (0.0, 0.0, 0.0),
+    "Scale": (1.0, 1.0, 1.0),
+    "Center": "Letter",
+    "Selector": False,
+    "Falloff": "None",
+    "Hide Before Start": True,
+    "Bounce": False,
+}
+
+PRESETS.update(
+    {
+        "RISE": (
+            "Rise",
+            "Letters rise from below, one after the other",
+            {**_MOTION_BASE, "Offset": (0.0, -0.6, 0.0)},
+        ),
+        "SLIDE_IN": (
+            "Slide In",
+            "Letters slide in from the left",
+            {**_MOTION_BASE, "Offset": (-1.5, 0.0, 0.0), "Easing": "Expo", "Duration": 20, "Stagger": 1.5},
+        ),
+        "LINE_REVEAL": (
+            "Line Reveal",
+            "Whole lines rise in, one after the other",
+            {
+                **_MOTION_BASE,
+                "Basis": "Lines",
+                "Offset": (0.0, -0.5, 0.0),
+                "Duration": 20,
+                "Stagger": 0.6,
+                "Stagger Mode": "Fraction of Duration",
+            },
+        ),
+        "WORD_POP": (
+            "Word Pop",
+            "Words pop up one after the other",
+            {
+                **_MOTION_BASE,
+                "Basis": "Words",
+                "Center": "Word",
+                "Scale": (0.0, 0.0, 0.0),
+                "Easing": "Back",
+                "Duration": 14,
+                "Stagger": 0.6,
+                "Stagger Mode": "Fraction of Duration",
+            },
+        ),
+        "ELASTIC": (
+            "Elastic Pop",
+            "Letters snap in and ring out",
+            {**_MOTION_BASE, "Scale": (0.0, 0.0, 0.0), "Easing": "Elastic", "Duration": 30, "Stagger": 1.5},
+        ),
+        "SPRING_UP": (
+            "Spring Up",
+            "Letters jump up from below and settle",
+            {
+                **_MOTION_BASE,
+                "Offset": (0.0, -0.8, 0.0),
+                "Easing": "Spring",
+                "Spring Bounce": 0.5,
+                "Duration": 28,
+            },
+        ),
+        "FLIP": (
+            "Flip",
+            "Letters flip up around their base line",
+            {**_MOTION_BASE, "Rotation": (math.radians(90.0), 0.0, 0.0)},
+        ),
+        "DOOR": (
+            "Door",
+            "Letters swing in like doors",
+            {**_MOTION_BASE, "Rotation": (0.0, math.radians(90.0), 0.0)},
+        ),
+        "SPIN_IN": (
+            "Spin In",
+            "Letters spin in and grow",
+            {
+                **_MOTION_BASE,
+                "Rotation": (0.0, 0.0, math.radians(360.0)),
+                "Scale": (0.0, 0.0, 0.0),
+                "Easing": "Quart",
+                "Duration": 24,
+            },
+        ),
+        "SCATTER_IN": (
+            "Scatter In",
+            "Letters arrive in random order from the front",
+            {
+                **_MOTION_BASE,
+                "Order": "Random",
+                "Offset": (0.0, 0.0, 1.5),
+                "Easing": "Expo",
+                "Duration": 20,
+                "Stagger": 1.0,
+            },
+        ),
+        "CLOSE_IN": (
+            "Close In",
+            "Letters grow in from both ends towards the middle",
+            {**_MOTION_BASE, "Order": "Edges In", "Scale": (0.0, 0.0, 0.0), "Duration": 16},
+        ),
+        "WAVE": (
+            "Wave",
+            "A wave runs through the letters, again and again",
+            {
+                **_MOTION_BASE,
+                "Loop": "Ping-Pong",
+                "Offset": (0.0, 0.25, 0.0),
+                "Easing": "Sine",
+                "Ease Direction": "In-Out",
+                "Duration": 20,
+                "Hide Before Start": False,
+            },
+        ),
+        "PULSE": (
+            "Pulse",
+            "Letters swell in turn, again and again",
+            {
+                **_MOTION_BASE,
+                "Loop": "Ping-Pong",
+                "Scale": (1.25, 1.25, 1.25),
+                "Easing": "Sine",
+                "Ease Direction": "In-Out",
+                "Duration": 16,
+                "Hide Before Start": False,
+            },
+        ),
+        "UNTYPE": (
+            "Untype",
+            "Letters vanish one by one, from the end",
+            {
+                **_MOTION_BASE,
+                "Direction": "Out",
+                "Order": "Right to Left",
+                "Scale": (0.0, 0.0, 0.0),
+                "Easing": "Linear",
+                "Duration": 2,
+                "Stagger": 3.0,
+            },
+        ),
+        "SINK_OUT": (
+            "Sink Out",
+            "Letters shrink and sink away, one after the other",
+            {
+                **_MOTION_BASE,
+                "Direction": "Out",
+                "Offset": (0.0, -0.6, 0.0),
+                "Scale": (0.0, 0.0, 0.0),
+                "Ease Direction": "In",
+            },
+        ),
+    }
+)
+
+# The two groups of the Presets panel; every preset is in exactly one of them.
+PRESET_GROUPS = (
+    ("Look", ("HEADLINE", "SIGN")),
+    ("Motion", tuple(key for key in PRESETS if key not in ("HEADLINE", "SIGN"))),
+)
 
 
 def _own(value):

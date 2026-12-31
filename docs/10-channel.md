@@ -84,8 +84,8 @@ of the sidebar, `extension/easy_text/layers.py`).
 
 ### Order 16 (2026-12-31): the preset library of the animation
 
-Taken by the local session with a helper (2026-12-31), beside order 15; not for the cloud. Branch
-`claude/local-animation-presets`.
+Closed by the local session, 2026-12-31, as 3.0.15 (branch `claude/local-animation-presets`): fifteen presets
+in `PRESETS`, groups Look and Motion, `addon_check` applies all 23 on both kinds of text at three frames.
 
 - The presets of the plan (the v3.2 item in docs/09 names the table) as entries of `PRESETS` in
   `extension/easy_text/ops.py`, grouped in the Presets panel; each sets only inputs that exist.
@@ -326,6 +326,8 @@ one day, the owner's file wins.
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2026-12-31, `claude/local-animation-presets`: 3.0.15. Fifteen more motion presets and the grouped Presets
+  panel (order 16). Built with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1.
 - 2026-12-31, `claude/local-layers-ui`: 3.0.14. The layer stack in the sidebar (`extension/easy_text/layers.py`:
   panel, add, move, remove, five presets; a case in `addon_check`).
   Built with 5.2.0; smoke, verify, update check and add-on check in 5.2.0 and 5.3.1. Orders 15 to 17 are new.
