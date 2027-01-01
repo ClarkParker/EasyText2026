@@ -29,9 +29,11 @@ means the file is as it was. Limits, each a stop or a line in the report, never 
 - Panels that share an action part when their paths part: a tree that stays keeps the action as it is, the
   moving one gets its own copy of it (`_Carry._rewrite_actions`).
 - Other copies of Easy Text groups (a numbered name) are left as they are.
-- The modules inside the Easy Text groups ("FN Deform") carry no socket map. They are known by what the update
-  brings in (`_old_modules`): an old one that nothing uses any more goes and the new one takes its name; one that
-  the user's own trees use, or that has a fake user, stays as it is, next to the new one under a number.
+- The modules inside the Easy Text groups ("FN Deform") carry no socket map. They are the groups of the bundled
+  names that the replaced groups stand on (`_old_modules`): an old one that nothing uses any more goes and the new
+  one takes its name; one that the user's own trees use, or that has a fake user, stays as it is, next to the new
+  one under a number. Animation inside one stops the update. A group that only has the name of a module is the
+  user's and is not touched.
 - Changes made inside the Easy Text groups themselves are replaced with the groups.
 - A menu option that a version renamed is carried over through `RENAMED_OPTIONS` (the old option becomes the new
   one, with the companion inputs it needs); an option that is not in that table is lost and reported."""
@@ -101,14 +103,18 @@ def _plain(value):
         return value
 
 
+_SLOT_SOURCE = ("type", "attribute_name", "layer_name")  # where an input reads from: its value, an attribute, a layer
+
+
 def _modifier_values(mod: bpy.types.NodesModifier) -> dict[str, tuple]:
-    """{input name: (value, attribute name)} of a modifier, by the logical names of its group. Geometry and closure
-    inputs (ET Effect has them) are slots without a value: there is nothing to carry."""
+    """{input name: (value, {setting of _SLOT_SOURCE: its value})} of a modifier, by the logical names of its group.
+    Geometry and closure inputs (ET Effect has them) are slots without a value: there is nothing to carry."""
     found = {}
     for name, identifier in (mod.node_group.get(rigs.SOCKET_MAP_KEY) or {}).items():
         slot = getattr(mod.properties.inputs, identifier, None)
         if hasattr(slot, "value"):
-            found[name] = (_plain(slot.value), getattr(slot, "attribute_name", None))
+            source = {setting: getattr(slot, setting) for setting in _SLOT_SOURCE if hasattr(slot, setting)}
+            found[name] = (_plain(slot.value), source)
     return found
 
 
@@ -150,10 +156,12 @@ def _renamed(name: str, value) -> tuple[object, dict[str, object]] | None:
     return RENAMED_OPTIONS.get(name, {}).get(value)
 
 
-def _set_slot(slot, value, attribute_name) -> None:
+def _set_slot(slot, value, source: dict[str, str]) -> None:
+    """Raises if the input cannot read from there any more (an attribute, for an input that takes one value)."""
     slot.value = value
-    if attribute_name is not None and hasattr(slot, "attribute_name"):
-        slot.attribute_name = attribute_name
+    for setting, name in source.items():
+        if hasattr(slot, setting):
+            setattr(slot, setting, name)
 
 
 def _apply_modifier(mod: bpy.types.NodesModifier, old: dict[str, tuple], fresh: dict[str, tuple]) -> tuple[int, list]:
@@ -166,13 +174,13 @@ def _apply_modifier(mod: bpy.types.NodesModifier, old: dict[str, tuple], fresh: 
         if slot is None:
             continue
         if name in old:
-            value, attribute_name = old[name]
+            value, source = old[name]
             renamed = _renamed(name, value)
             if renamed is not None:
                 value, with_values = renamed
                 companions.update(with_values)
             try:
-                _set_slot(slot, value, attribute_name)
+                _set_slot(slot, value, source)
                 carried += 1
                 continue
             except (TypeError, ValueError, AttributeError):  # the type changed or a menu option is gone
@@ -475,6 +483,11 @@ def _edits(tree: bpy.types.NodeTree, template: bpy.types.NodeTree) -> list[str]:
     return found
 
 
+def _animated(tree: bpy.types.NodeTree) -> bool:
+    data = tree.animation_data
+    return data is not None and bool(data.action is not None or len(data.nla_tracks) or len(data.drivers))
+
+
 class _Carry:
     """Keyframes and drivers that use Easy Text inputs: noted before the groups are replaced (`__init__`), checked
     against the new groups once they are in (`missing`, `doubts`), rewritten after the values are back (`carry`);
@@ -561,7 +574,7 @@ class _Carry:
             if data is None:
                 continue
             if tree.session_uid not in self.panels:
-                if data.action is not None or len(data.nla_tracks) or len(data.drivers):
+                if _animated(tree):
                     self.stops.append(f"animation inside the Easy Text group {tree.name!r}")
                 continue
             label = self.labels[tree.session_uid]
@@ -974,29 +987,37 @@ def _leftovers(copies: list[bpy.types.NodeTree]) -> list[bpy.types.NodeTree]:
     return found
 
 
-def _old_modules(going: list[bpy.types.NodeTree], fresh: dict[str, bpy.types.NodeTree]) -> list[bpy.types.NodeTree]:
-    """The file's own counterparts of the modules that came in (`fresh`, by plain name): the group of that name, and
-    a numbered one if the groups in `going` stand on it."""
-    fresh_uids = {tree.session_uid for tree in fresh.values()}
-    found = [
-        tree
-        for tree in bpy.data.node_groups
-        if tree.name in fresh
-        and tree.session_uid not in fresh_uids
-        and tree.library is None
-        and tree.override_library is None
-        and not built(tree)
-    ]
-    todo = going + found
+def _old_modules(old: list[bpy.types.NodeTree], bundled: set[str]) -> list[bpy.types.NodeTree]:
+    """The modules the groups in `old` stand on, directly or through each other: local groups without a socket map
+    under a bundled name, also with a number. The name alone is not enough: a group they do not use is the user's."""
+    found: list[bpy.types.NodeTree] = []
+    seen = {tree.session_uid for tree in old}
+    todo = list(old)
     while todo:
         for node in todo.pop().nodes:
             tree = node.node_tree if node.type == "GROUP" else None
-            if tree is None or tree in found or tree.library is not None or tree.override_library is not None:
+            if tree is None or tree.session_uid in seen:
                 continue
-            if not built(tree) and assets.base_name(tree) in fresh:
+            seen.add(tree.session_uid)
+            if built(tree):
+                todo.append(tree)
+            elif tree.library is None and tree.override_library is None and assets.base_name(tree) in bundled:
                 found.append(tree)
                 todo.append(tree)
     return found
+
+
+def _show_new(back: _StepBack, successors: dict[int, bpy.types.NodeTree]) -> None:
+    """A pinned node editor would keep showing an old group, or nothing once that is removed: it shows the new one.
+    `successors`: {session id of the old group: the new group}."""
+    window_manager = bpy.context.window_manager
+    for window in window_manager.windows if window_manager is not None else ():
+        for area in window.screen.areas:
+            space = area.spaces.active
+            if area.type == "NODE_EDITOR" and space.pin and space.node_tree is not None:
+                successor = successors.get(space.node_tree.session_uid)
+                if successor is not None:
+                    back.set(space, "node_tree", successor)
 
 
 def _modifier_state(mod: bpy.types.NodesModifier) -> list[tuple[str, str, dict[str, object]]]:
@@ -1170,8 +1191,10 @@ def _update(asset: pathlib.Path) -> dict:
         if mod.type == "NODES" and mod.node_group is not None and mod.node_group.session_uid in old_uids
     ]
     carry = _Carry(mods, old)
-    if carry.stops:
-        raise UpdateError(f"Not carried over by the update: {'; '.join(carry.stops)}")
+    modules = _old_modules(old, asset_names)
+    stops = carry.stops + [f"animation inside the Easy Text group {tree.name!r}" for tree in modules if _animated(tree)]
+    if stops:
+        raise UpdateError(f"Not carried over by the update: {'; '.join(stops)}")
 
     modifier_values = [(ob, mod, names[mod.node_group.session_uid], _modifier_values(mod)) for ob, mod in mods]
     panel_values = {names[uid]: _panel_values(tree) for uid, tree in carry.panels.items()}
@@ -1254,29 +1277,26 @@ def _update(asset: pathlib.Path) -> dict:
         in_place = {material for tree in new.values() for material in _material_places(tree).values()}
         for _ob, mod, name, _values in modifier_values:
             if name in new:
-                in_place |= {v for v, _attribute in _modifier_values(mod).values() if isinstance(v, bpy.types.Material)}
+                in_place |= {v for v, _source in _modifier_values(mod).values() if isinstance(v, bpy.types.Material)}
         for material in {material for name in new for material in places[name].values()}:
             if material is not None and material not in in_place:
                 back.set(material, "use_fake_user", True)
                 lost.append(f"material {material.name}")
 
-        window_manager = bpy.context.window_manager
-        for window in window_manager.windows if window_manager is not None else ():
-            for area in window.screen.areas:
-                space = area.spaces.active
-                if area.type == "NODE_EDITOR" and space.pin and space.node_tree is not None:
-                    name = names.get(space.node_tree.session_uid)
-                    if name in new:  # a pinned editor would keep showing the old group
-                        back.set(space, "node_tree", new[name])
         going = old + [tree for tree in _leftovers(variants) if tree not in old]
-        modules = {assets.base_name(tree): tree for tree in assets.arrivals("node_groups", known) if not built(tree)}
-        going += _old_modules(going, modules)
+        arrived = {assets.base_name(tree): tree for tree in assets.arrivals("node_groups", known) if not built(tree)}
+        modules = [tree for tree in modules if assets.base_name(tree) in arrived]
+        going += modules
         needed, kept = _still_needed(going)
-        for tree in going:
+        modules = [tree for tree in modules if tree.session_uid not in needed]
+        successors = {uid: new[name] for uid, name in names.items() if name in new}
+        successors |= {tree.session_uid: arrived[assets.base_name(tree)] for tree in modules}
+        _show_new(back, successors)
+        for tree in modules:
             name = tree.name
-            if name in modules and tree.session_uid not in needed:  # the old module goes, the new one is the module
+            if name in arrived:  # the old module goes, the new one takes its name
                 back.set(tree, "name", name + OLD_SUFFIX)
-                back.set(modules[name], "name", name)
+                back.set(arrived[name], "name", name)
     except Exception as exc:  # the new groups step out again: the file is as it was
         failed = back.run()
         if failed:
