@@ -1,12 +1,12 @@
 """Mesh generation ("Mesh Generation" on the control panel): glyph curves -> clean, export-ready mesh.
 
-Seven stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
-Plate, Layers.
+Eight stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
+Levels, Plate, Layers. The outline probe of the levels is joined last, so the plate and the layers never see it.
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_layers, et_outline, et_plate, et_profile, et_solid, et_uv
+from . import et_bevel, et_finish, et_layers, et_levels, et_outline, et_plate, et_profile, et_solid, et_uv
 
 NAME = ".ET Mesh Generation"
 MESH_INPUTS = (
@@ -30,6 +30,7 @@ MESH_INPUTS = (
     "UV Scale",
     *et_plate.PLATE_INPUTS,
     *et_layers.LAYER_INPUTS,
+    *et_levels.LEVEL_INPUTS,
 )
 
 
@@ -96,6 +97,7 @@ def build():
         )
         g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
+    et_levels.declare_inputs(g, decorated=True)  # last: the identifiers of the inputs before it stay
     g.output("Mesh", "geometry")
     for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
         g.menu_default(name, value)
@@ -174,6 +176,21 @@ def build():
             },
         )["Mesh"]
 
+    with g.frame("Levels"):
+        gi = g.inputs("Fill Mode", "Front Material", "Smooth Angle", *et_levels.LEVEL_INPUTS, label="Levels")
+        levels = g.group(
+            et_levels.NAME,
+            inputs={
+                "Mesh": final,
+                "Outline": outline,
+                "Fill Mode": gi["Fill Mode"],
+                "Front Material": gi["Front Material"],
+                "Smooth Angle": gi["Smooth Angle"],
+                **{name: gi[name] for name in et_levels.LEVEL_INPUTS},
+            },
+        )
+        final = levels["Mesh"]
+
     with g.frame("Plate"):
         gi = g.inputs(*et_plate.PLATE_INPUTS, label="Plate")
         final = g.group(et_plate.NAME, inputs={"Mesh": final, **{name: gi[name] for name in et_plate.PLATE_INPUTS}})[
@@ -185,5 +202,9 @@ def build():
         final = g.group(et_layers.NAME, inputs={"Mesh": final, **{name: gi[name] for name in et_layers.LAYER_INPUTS}})[
             "Mesh"
         ]
+
+    with g.frame("Probe"):
+        # the probe rides along as an instance; .ET Animation sets it aside and hands it on untouched
+        final = g.node("GeometryNodeJoinGeometry", "Mesh + Probe", inputs={"Geometry": [final, levels["Probe"]]})[0]
     g.set_output("Mesh", final)
     return g.finish()

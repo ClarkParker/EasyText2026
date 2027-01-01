@@ -68,7 +68,7 @@ TIPS = (
 )
 EXPORT = "Apply the modifier on the modifier tab.\nThe mesh keeps UVMap and materials."
 EXPORT_H = 128.0  # label, two lines and the reserve for a third
-FOOTER = "Easy Text 2026  ·  Blender 5.2 LTS  ·  node assets CC0"
+FOOTER = "Easy Text 2026  ·  Blender 5.3  ·  GPL-3.0-or-later"
 FOOTER_SIZE = (WIDE_W + 2 * PAD, 30.0)
 
 

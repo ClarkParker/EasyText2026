@@ -3,6 +3,37 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.20 - 2027-01-01
+
+### Added
+
+- Levels: up to five stacked copies of the text inside the same object, in the new Levels panel of the sidebar.
+  A level has an Offset (its outline wider or narrower than the text's), Round Corners, a Shift along the
+  depth, a Depth, a Scale from the centre of the text and a Material (with the library button). Add Level puts
+  a wider step behind the last one; the presets are Outline, Frame, Steps and Inlay. New levels and presets
+  are measured in the text's Size and get one colour that darkens from level to level. The row of a level
+  shows the preview of its material and its offset; Refresh Outlines and Remove All Levels are in the menu
+  beside the stack. A level moves with its letter in every animation, a fitted plate encloses the levels,
+  and layers leave them alone.
+- The offset outlines are made by the add-on with pyclipper 1.4.0 (MIT, bundled as wheels for Windows, Linux
+  x86-64 and macOS) whenever the text or an Offset changes, and are saved with the file. A text made with an
+  earlier version gets the Levels panel after Update.
+
+### Fixed
+
+- The footer of the control panel names Blender 5.3 and GPL-3.0-or-later (it still said 5.2 LTS and CC0).
+
+### Known limits
+
+- A level has no bevel and no UV map; its own profile and image are not built yet.
+- Outlines are offset letter by letter: the levels of two letters overlap where they meet instead of merging.
+- In a render a level keeps the outlines of its last bake: a keyframed Offset, Size, font or spacing moves the
+  levels in the viewport only.
+- Linux on ARM has no bundled pyclipper: the Levels panel says so there.
+- The levels follow a text that changes through keyframes or drivers; a text fed by a Scene Time node
+  without either follows only after another change. A modifier behind Easy Text that realizes instances
+  stops the levels from following.
+
 ## 3.0.19 - 2027-01-01
 
 ### Changed

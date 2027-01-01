@@ -125,7 +125,9 @@ into the main branch and the releases.
 - [ ] **Levels (new wish 2026-12-28)**: stacked copies of the text inside one object, each level inset or outset
       from the outline, shifted in depth, scaled from a common centre (innermost smallest, growing outward or the
       reverse), each with its own profile, material and optional image; a large profile library plus a profile
-      editor. Engine decided: pyclipper bake in the add-on (concept §3c). Goes into v3.1 Look after the layers.
+      editor. Engine decided: pyclipper bake in the add-on (concept §3c). First version in 3.0.20 (five levels:
+      Offset, Round Corners, Shift, Depth, Scale, Material); open: bevel, UV, own profile and image per level,
+      outlines merged across letters, levels in renders of keyframed outlines, the profile library and editor.
 - [ ] **Neon sign (new wish 2026-12-29, "for a later extension")**: tubes along the letter outlines with ends
       bent to the wall, stands on every Nth point, a sagging wire between the letters. Recorded only: no version
       assigned, nothing built. Outline and open points in `docs/reference/neon-sign-generator.md`.
@@ -179,7 +181,7 @@ written down, so another session carried it as open. From now on this table is t
 | Version rule: last number +1 every build, same number in three places (local chat, 12-28) | CLAUDE.md | rule, followed since 3.0.1 |
 | Sidebar looks cheap: main settings in a window with graphics and previews, sidebar only deep config, big button on top (cloud, 12-28) | docs/08 §3b, this file "UI split" | decided, not built (v3.1b) |
 | Branding: own colours, frames, textures on the Studio surface (cloud, 12-28) | docs/08 §3b branding | decided, not built (v3.1b) |
-| Levels: stacked copies, inset/outset, depth, scale from centre, own profile/material/image; profile library and editor (cloud, 12-28) | docs/08 P4, this file | decided (pyclipper); first version in work by the local session since 2027-01-01 (owner: "Ja, Levels bauen", with the download of the three pyclipper 1.4.0 wheels from pypi.org): up to five levels with Offset, Shift, Depth, Scale, Material; own profile and image per level, the large profile library and the editor stay open |
+| Levels: stacked copies, inset/outset, depth, scale from centre, own profile/material/image; profile library and editor (cloud, 12-28) | docs/08 P4, this file | first version done in 3.0.20 by the local session (owner 2027-01-01: "Ja, Levels bauen", with the download of the three pyclipper 1.4.0 wheels from pypi.org): five levels with Offset, Round Corners, Shift, Depth, Scale, Material; their look and panel after the owner called the design-elevation, ui-screen-design and frontend-design skills (2027-01-01): one colour ramp, sizes per metre of the text's Size, presets Outline, Frame, Steps, Inlay; open: bevel, UV, own profile and image per level, merged outlines, renders of keyframed outlines, the profile library and the editor; the cloud session's parallel build and what is taken from it: channel, orders 20 and 22 |
 | Material layers like Blender's slots, assign materials individually (cloud, 12-28) | `.ET Layers`, docs/08 L1–L5 | built in 3.0.5; layer UI (L2) open |
 | Research by buckets, repeat until 10 good hits; distribute to agents and chats (cloud, 12-28) | this file header, docs/08 §3c, docs/reference/research-round2 | done for round 2; rule |
 | A to-do list so nothing gets lost (cloud, 12-28) | this file | done |

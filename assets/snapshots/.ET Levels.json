@@ -1,0 +1,7166 @@
+{
+ "asset_catalog_id": null,
+ "description": "Stacked copies of the text from baked outline offsets, and the outline probe for the bake.",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 200,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "Text and levels joined.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_48",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mesh",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The outlines as one instance of scale zero; empty without a level.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_49",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Probe",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The finished text, before the plate.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mesh",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The clean outlines of the text, for the probe.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Outline",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "N-gons",
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Fill Mode",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": {
+    "id": "ET Front",
+    "type": "Material"
+   },
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Front Material",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 30.0,
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 180.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Smooth Angle",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "default_closed": true,
+   "description": "Up to five stacked copies of the text from inset or outset outlines.",
+   "item_type": "PANEL",
+   "name": "-=| Levels |=-",
+   "parent": null
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Number of levels in use.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 5,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Level Count",
+   "optional_label": false,
+   "parent": "-=| Levels |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Helper object with the baked outlines of the levels; the add-on makes and fills it.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_7",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level Outlines",
+   "optional_label": false,
+   "parent": "-=| Levels |=-",
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Level 1.",
+   "item_type": "PANEL",
+   "name": "-- Level 1 --",
+   "parent": "-=| Levels |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "-- Level 1 --",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.04,
+   "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_10",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": -10.0,
+   "name": "Level 1 Offset",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "Round corners on the offset outline instead of sharp ones.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_11",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 1 Round",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the level along the depth: negative behind the text, positive in front.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_12",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": -100.0,
+   "name": "Level 1 Shift",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.1,
+   "description": "Thickness of the level.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_13",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Level 1 Depth",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Scales the level from the text's centre.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_14",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": 0.01,
+   "name": "Level 1 Scale",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the level; empty = the front material.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_15",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 1 Material",
+   "optional_label": false,
+   "parent": "-- Level 1 --",
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Level 2.",
+   "item_type": "PANEL",
+   "name": "-- Level 2 --",
+   "parent": "-=| Levels |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_17",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "-- Level 2 --",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.04,
+   "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_18",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": -10.0,
+   "name": "Level 2 Offset",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "Round corners on the offset outline instead of sharp ones.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_19",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 2 Round",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the level along the depth: negative behind the text, positive in front.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_20",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": -100.0,
+   "name": "Level 2 Shift",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.1,
+   "description": "Thickness of the level.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_21",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Level 2 Depth",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Scales the level from the text's centre.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_22",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": 0.01,
+   "name": "Level 2 Scale",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the level; empty = the front material.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_23",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 2 Material",
+   "optional_label": false,
+   "parent": "-- Level 2 --",
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Level 3.",
+   "item_type": "PANEL",
+   "name": "-- Level 3 --",
+   "parent": "-=| Levels |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_25",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "-- Level 3 --",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.04,
+   "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_26",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": -10.0,
+   "name": "Level 3 Offset",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "Round corners on the offset outline instead of sharp ones.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_27",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 3 Round",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the level along the depth: negative behind the text, positive in front.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_28",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": -100.0,
+   "name": "Level 3 Shift",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.1,
+   "description": "Thickness of the level.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_29",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Level 3 Depth",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Scales the level from the text's centre.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_30",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": 0.01,
+   "name": "Level 3 Scale",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the level; empty = the front material.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_31",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 3 Material",
+   "optional_label": false,
+   "parent": "-- Level 3 --",
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Level 4.",
+   "item_type": "PANEL",
+   "name": "-- Level 4 --",
+   "parent": "-=| Levels |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_33",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "-- Level 4 --",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.04,
+   "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_34",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": -10.0,
+   "name": "Level 4 Offset",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "Round corners on the offset outline instead of sharp ones.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_35",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 4 Round",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the level along the depth: negative behind the text, positive in front.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_36",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": -100.0,
+   "name": "Level 4 Shift",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.1,
+   "description": "Thickness of the level.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_37",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Level 4 Depth",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Scales the level from the text's centre.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_38",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": 0.01,
+   "name": "Level 4 Scale",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the level; empty = the front material.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_39",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 4 Material",
+   "optional_label": false,
+   "parent": "-- Level 4 --",
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Level 5.",
+   "item_type": "PANEL",
+   "name": "-- Level 5 --",
+   "parent": "-=| Levels |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_41",
+   "in_out": "INPUT",
+   "is_panel_toggle": true,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "-- Level 5 --",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.04,
+   "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_42",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": -10.0,
+   "name": "Level 5 Offset",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "Round corners on the offset outline instead of sharp ones.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_43",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 5 Round",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Moves the level along the depth: negative behind the text, positive in front.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_44",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": -100.0,
+   "name": "Level 5 Shift",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.1,
+   "description": "Thickness of the level.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_45",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Level 5 Depth",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Scales the level from the text's centre.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_46",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100.0,
+   "menu_expanded": false,
+   "min_value": 0.01,
+   "name": "Level 5 Scale",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the level; empty = the front material.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_47",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 5 Material",
+   "optional_label": false,
+   "parent": "-- Level 5 --",
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  }
+ ],
+ "links": [
+  [
+   "Any Level",
+   "Result",
+   "Probe Wanted",
+   "Boolean"
+  ],
+  [
+   "Any Level",
+   "Result",
+   "Reroute.073",
+   "Input"
+  ],
+  [
+   "Back to Centre",
+   "Vector",
+   "Level Position",
+   "Vector"
+  ],
+  [
+   "Baked Index",
+   "Attribute",
+   "Level",
+   "Value"
+  ],
+  [
+   "Baked Index",
+   "Attribute",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Baked Outlines",
+   "Geometry",
+   "Levels in Use",
+   "Geometry"
+  ],
+  [
+   "From Centre",
+   "Vector",
+   "Scaled",
+   "Vector"
+  ],
+  [
+   "Front Material Fallback",
+   "Output",
+   "Level Solids",
+   "Socket_4"
+  ],
+  [
+   "Front Material Fallback",
+   "Output",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Front Material Is None",
+   "Result",
+   "Front Material Fallback",
+   "Switch"
+  ],
+  [
+   "Group Input (Join)",
+   "Socket_0",
+   "Levels?",
+   "False"
+  ],
+  [
+   "Group Input (Join)",
+   "Socket_0",
+   "Text + Levels",
+   "Geometry"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_12",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_13",
+   "Level Depth",
+   "Item_1"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_14",
+   "Level Scale",
+   "Item_1"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_17",
+   "L2 On",
+   "Boolean_001"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_20",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_21",
+   "Level Depth",
+   "Item_2"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_22",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_25",
+   "L3 On",
+   "Boolean_001"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_28",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_29",
+   "Level Depth",
+   "Item_3"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_30",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_33",
+   "L4 On",
+   "Boolean_001"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_36",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_37",
+   "Level Depth",
+   "Item_4"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_38",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_41",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_44",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_45",
+   "Level Depth",
+   "Item_5"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_46",
+   "Level Scale",
+   "Item_5"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "L1 In Stack",
+   "A"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "L2 In Stack",
+   "A"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "L3 In Stack",
+   "A"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "L4 In Stack",
+   "A"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "L5 In Stack",
+   "A"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_6",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_9",
+   "L1 On",
+   "Boolean_001"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_15",
+   "L1 Material",
+   "False"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_15",
+   "L1 No Material",
+   "A"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_23",
+   "L2 No Material",
+   "A"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_23",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_31",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_39",
+   "L4 No Material",
+   "A"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_39",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Group Input (Materials)",
+   "Socket_47",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Group Input (Place)",
+   "Socket_0",
+   "Text Bounds",
+   "Geometry"
+  ],
+  [
+   "Group Input (Probe)",
+   "Socket_1",
+   "Outline Bounds",
+   "Geometry"
+  ],
+  [
+   "Group Input (Probe)",
+   "Socket_1",
+   "Outline Instance",
+   "Geometry"
+  ],
+  [
+   "Group Input (Solids)",
+   "Socket_2",
+   "Level Solids",
+   "Socket_2"
+  ],
+  [
+   "Group Input (Solids)",
+   "Socket_3",
+   "Front Material Is None",
+   "A"
+  ],
+  [
+   "Group Input (Solids)",
+   "Socket_3",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Group Input (Solids)",
+   "Socket_4",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Group Input (Solids)",
+   "Socket_7",
+   "Baked Outlines",
+   "Object"
+  ],
+  [
+   "Group Level",
+   "Geometry",
+   "Place Levels",
+   "Geometry"
+  ],
+  [
+   "Is Level 1",
+   "Result",
+   "Set Level 1",
+   "Selection"
+  ],
+  [
+   "Is Level 2",
+   "Result",
+   "Set Level 2",
+   "Selection"
+  ],
+  [
+   "Is Level 3",
+   "Result",
+   "Set Level 3",
+   "Selection"
+  ],
+  [
+   "Is Level 4",
+   "Result",
+   "Set Level 4",
+   "Selection"
+  ],
+  [
+   "Is Level 5",
+   "Result",
+   "Set Level 5",
+   "Selection"
+  ],
+  [
+   "Is Viewport",
+   "Is Viewport",
+   "Probe Wanted",
+   "Boolean_001"
+  ],
+  [
+   "L1 In Stack",
+   "Result",
+   "L1 On",
+   "Boolean"
+  ],
+  [
+   "L1 Material",
+   "Output",
+   "Set Level 1",
+   "Material"
+  ],
+  [
+   "L1 No Material",
+   "Result",
+   "L1 Material",
+   "Switch"
+  ],
+  [
+   "L1 On",
+   "Boolean",
+   "Level On",
+   "Item_1"
+  ],
+  [
+   "L1 On",
+   "Boolean",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "L1 Painted",
+   "Output",
+   "L2 Painted",
+   "False"
+  ],
+  [
+   "L1 Painted",
+   "Output",
+   "Set Level 2",
+   "Geometry"
+  ],
+  [
+   "L2 In Stack",
+   "Result",
+   "L2 On",
+   "Boolean"
+  ],
+  [
+   "L2 Material",
+   "Output",
+   "Set Level 2",
+   "Material"
+  ],
+  [
+   "L2 No Material",
+   "Result",
+   "L2 Material",
+   "Switch"
+  ],
+  [
+   "L2 On",
+   "Boolean",
+   "L2 Painted",
+   "Switch"
+  ],
+  [
+   "L2 On",
+   "Boolean",
+   "Level On",
+   "Item_2"
+  ],
+  [
+   "L2 Painted",
+   "Output",
+   "L3 Painted",
+   "False"
+  ],
+  [
+   "L2 Painted",
+   "Output",
+   "Set Level 3",
+   "Geometry"
+  ],
+  [
+   "L3 In Stack",
+   "Result",
+   "L3 On",
+   "Boolean"
+  ],
+  [
+   "L3 Material",
+   "Output",
+   "Set Level 3",
+   "Material"
+  ],
+  [
+   "L3 No Material",
+   "Result",
+   "L3 Material",
+   "Switch"
+  ],
+  [
+   "L3 On",
+   "Boolean",
+   "L3 Painted",
+   "Switch"
+  ],
+  [
+   "L3 On",
+   "Boolean",
+   "Level On",
+   "Item_3"
+  ],
+  [
+   "L3 Painted",
+   "Output",
+   "L4 Painted",
+   "False"
+  ],
+  [
+   "L3 Painted",
+   "Output",
+   "Set Level 4",
+   "Geometry"
+  ],
+  [
+   "L4 In Stack",
+   "Result",
+   "L4 On",
+   "Boolean"
+  ],
+  [
+   "L4 Material",
+   "Output",
+   "Set Level 4",
+   "Material"
+  ],
+  [
+   "L4 No Material",
+   "Result",
+   "L4 Material",
+   "Switch"
+  ],
+  [
+   "L4 On",
+   "Boolean",
+   "L4 Painted",
+   "Switch"
+  ],
+  [
+   "L4 On",
+   "Boolean",
+   "Level On",
+   "Item_4"
+  ],
+  [
+   "L4 Painted",
+   "Output",
+   "L5 Painted",
+   "False"
+  ],
+  [
+   "L4 Painted",
+   "Output",
+   "Set Level 5",
+   "Geometry"
+  ],
+  [
+   "L5 In Stack",
+   "Result",
+   "L5 On",
+   "Boolean"
+  ],
+  [
+   "L5 Material",
+   "Output",
+   "Set Level 5",
+   "Material"
+  ],
+  [
+   "L5 No Material",
+   "Result",
+   "L5 Material",
+   "Switch"
+  ],
+  [
+   "L5 On",
+   "Boolean",
+   "L5 Painted",
+   "Switch"
+  ],
+  [
+   "L5 On",
+   "Boolean",
+   "Level On",
+   "Item_5"
+  ],
+  [
+   "L5 Painted",
+   "Output",
+   "Letter Index Back",
+   "Geometry"
+  ],
+  [
+   "Letter Index Back",
+   "Geometry",
+   "Text + Levels",
+   "Geometry"
+  ],
+  [
+   "Letter of Level",
+   "Value",
+   "Letter Index Back",
+   "Value"
+  ],
+  [
+   "Level",
+   "Value",
+   "Level Depth",
+   "Index"
+  ],
+  [
+   "Level",
+   "Value",
+   "Level Scale",
+   "Index"
+  ],
+  [
+   "Level",
+   "Value",
+   "Level Shift",
+   "Index"
+  ],
+  [
+   "Level",
+   "Value",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Level Depth",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Level Finish",
+   "Socket_4",
+   "Group Level",
+   "Geometry"
+  ],
+  [
+   "Level On",
+   "Output",
+   "Reroute.040",
+   "Input"
+  ],
+  [
+   "Level Position",
+   "Vector",
+   "Place Levels",
+   "Position"
+  ],
+  [
+   "Level Scale",
+   "Output",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Level Shift",
+   "Output",
+   "Shift Z",
+   "Z"
+  ],
+  [
+   "Level Solids",
+   "Socket_5",
+   "Level Finish",
+   "Socket_0"
+  ],
+  [
+   "Levels in Use",
+   "Selection",
+   "Outline Loops",
+   "Mesh"
+  ],
+  [
+   "Levels?",
+   "Output",
+   "Group Output",
+   "Socket_48"
+  ],
+  [
+   "Middle",
+   "Vector",
+   "To the Middle",
+   "Translation"
+  ],
+  [
+   "Min + Max",
+   "Vector",
+   "Text Centre",
+   "Vector"
+  ],
+  [
+   "Outline Bounds",
+   "Max",
+   "Outline Min + Max",
+   "Vector_001"
+  ],
+  [
+   "Outline Bounds",
+   "Min",
+   "Outline Min + Max",
+   "Vector"
+  ],
+  [
+   "Outline Instance",
+   "Instances",
+   "Scale Zero",
+   "Instances"
+  ],
+  [
+   "Outline Loops",
+   "Curve",
+   "Level Solids",
+   "Socket_0"
+  ],
+  [
+   "Outline Min + Max",
+   "Vector",
+   "Middle",
+   "Vector"
+  ],
+  [
+   "Place Levels",
+   "Geometry",
+   "L1 Painted",
+   "False"
+  ],
+  [
+   "Place Levels",
+   "Geometry",
+   "Set Level 1",
+   "Geometry"
+  ],
+  [
+   "Position",
+   "Position",
+   "From Centre",
+   "Vector"
+  ],
+  [
+   "Probe Wanted",
+   "Boolean",
+   "Probe?",
+   "Switch"
+  ],
+  [
+   "Probe?",
+   "Output",
+   "Group Output",
+   "Socket_49"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Level Shift",
+   "Item_2"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Level Shift",
+   "Item_3"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Level Shift",
+   "Item_4"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Level Shift",
+   "Item_5"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Level Scale",
+   "Item_3"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Level Scale",
+   "Item_4"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Any Level",
+   "A"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Level Shift",
+   "Item_1"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Level Scale",
+   "Item_2"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "L5 On",
+   "Boolean_001"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Front Material Fallback",
+   "False"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "L2 Material",
+   "False"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "L4 Material",
+   "False"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Level On",
+   "Index"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Reroute.044",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Reroute.060",
+   "Input"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Reroute.052",
+   "Input"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Reroute.069",
+   "Input"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Level Finish",
+   "Socket_1"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Level Finish",
+   "Socket_2"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Scale XY",
+   "X"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Scale XY",
+   "Y"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "L3 Material",
+   "False"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "L3 No Material",
+   "A"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Reroute.075",
+   "Input"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "L5 No Material",
+   "A"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Reroute.036",
+   "Input"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "L5 Material",
+   "False"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Reroute.038",
+   "Input"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Level Finish",
+   "Socket_3"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Reroute.067",
+   "Input"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Reroute.041",
+   "Input"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Levels in Use",
+   "Selection"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "Reroute.043",
+   "Input"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "L2 Material",
+   "True"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "Reroute.050",
+   "Input"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Reroute.045",
+   "Input"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Reroute.071",
+   "Input"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Reroute.047",
+   "Input"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "Reroute.049",
+   "Input"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Is Level 1",
+   "A"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Reroute.054",
+   "Input"
+  ],
+  [
+   "Reroute.050",
+   "Output",
+   "Reroute.051",
+   "Input"
+  ],
+  [
+   "Reroute.051",
+   "Output",
+   "L3 Material",
+   "True"
+  ],
+  [
+   "Reroute.051",
+   "Output",
+   "Reroute.055",
+   "Input"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Reroute.063",
+   "Input"
+  ],
+  [
+   "Reroute.054",
+   "Output",
+   "Is Level 2",
+   "A"
+  ],
+  [
+   "Reroute.054",
+   "Output",
+   "Reroute.056",
+   "Input"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "L4 Material",
+   "True"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Reroute.058",
+   "Input"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Reroute.057",
+   "Input"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "Is Level 3",
+   "A"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "Reroute.062",
+   "Input"
+  ],
+  [
+   "Reroute.058",
+   "Output",
+   "Reroute.059",
+   "Input"
+  ],
+  [
+   "Reroute.059",
+   "Output",
+   "L5 Material",
+   "True"
+  ],
+  [
+   "Reroute.060",
+   "Output",
+   "Reroute.061",
+   "Input"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Level Solids",
+   "Socket_1"
+  ],
+  [
+   "Reroute.062",
+   "Output",
+   "Is Level 4",
+   "A"
+  ],
+  [
+   "Reroute.062",
+   "Output",
+   "Is Level 5",
+   "A"
+  ],
+  [
+   "Reroute.063",
+   "Output",
+   "Reroute.064",
+   "Input"
+  ],
+  [
+   "Reroute.064",
+   "Output",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Reroute.065",
+   "Output",
+   "Reroute.066",
+   "Input"
+  ],
+  [
+   "Reroute.066",
+   "Output",
+   "Levels?",
+   "Switch"
+  ],
+  [
+   "Reroute.067",
+   "Output",
+   "Reroute.068",
+   "Input"
+  ],
+  [
+   "Reroute.068",
+   "Output",
+   "L1 Material",
+   "True"
+  ],
+  [
+   "Reroute.068",
+   "Output",
+   "Reroute.042",
+   "Input"
+  ],
+  [
+   "Reroute.069",
+   "Output",
+   "Reroute.070",
+   "Input"
+  ],
+  [
+   "Reroute.070",
+   "Output",
+   "Reroute.048",
+   "Input"
+  ],
+  [
+   "Reroute.071",
+   "Output",
+   "Reroute.072",
+   "Input"
+  ],
+  [
+   "Reroute.072",
+   "Output",
+   "L1 Painted",
+   "Switch"
+  ],
+  [
+   "Reroute.073",
+   "Output",
+   "Reroute.074",
+   "Input"
+  ],
+  [
+   "Reroute.074",
+   "Output",
+   "Reroute.065",
+   "Input"
+  ],
+  [
+   "Reroute.075",
+   "Output",
+   "Reroute.076",
+   "Input"
+  ],
+  [
+   "Reroute.076",
+   "Output",
+   "Letter of Level",
+   "Value"
+  ],
+  [
+   "Scale XY",
+   "Vector",
+   "Scaled",
+   "Vector_001"
+  ],
+  [
+   "Scale Zero",
+   "Instances",
+   "To the Middle",
+   "Instances"
+  ],
+  [
+   "Scaled",
+   "Vector",
+   "Back to Centre",
+   "Vector_001"
+  ],
+  [
+   "Set Level 1",
+   "Geometry",
+   "L1 Painted",
+   "True"
+  ],
+  [
+   "Set Level 2",
+   "Geometry",
+   "L2 Painted",
+   "True"
+  ],
+  [
+   "Set Level 3",
+   "Geometry",
+   "L3 Painted",
+   "True"
+  ],
+  [
+   "Set Level 4",
+   "Geometry",
+   "L4 Painted",
+   "True"
+  ],
+  [
+   "Set Level 5",
+   "Geometry",
+   "L5 Painted",
+   "True"
+  ],
+  [
+   "Shift Z",
+   "Vector",
+   "Level Position",
+   "Vector_001"
+  ],
+  [
+   "Text + Levels",
+   "Geometry",
+   "Levels?",
+   "True"
+  ],
+  [
+   "Text Bounds",
+   "Max",
+   "Min + Max",
+   "Vector_001"
+  ],
+  [
+   "Text Bounds",
+   "Min",
+   "Min + Max",
+   "Vector"
+  ],
+  [
+   "Text Centre",
+   "Vector",
+   "Back to Centre",
+   "Vector"
+  ],
+  [
+   "Text Centre",
+   "Vector",
+   "From Centre",
+   "Vector_001"
+  ],
+  [
+   "To the Middle",
+   "Instances",
+   "Probe?",
+   "True"
+  ]
+ ],
+ "name": ".ET Levels",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0
+    }
+   },
+   "label": "Any Level",
+   "location": [
+    -2320,
+    -40
+   ],
+   "mute": false,
+   "name": "Any Level",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Back to Centre",
+   "location": [
+    460,
+    -60
+   ],
+   "mute": false,
+   "name": "Back to Centre",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 123.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "Baked Index",
+   "location": [
+    -3080,
+    -440
+   ],
+   "mute": false,
+   "name": "Baked Index",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeObjectInfo",
+   "inputs": {
+    "As Instance": {
+     "name": "As Instance",
+     "value": false
+    },
+    "Object": {
+     "linked": true,
+     "name": "Object"
+    }
+   },
+   "label": "Baked Outlines",
+   "location": [
+    -1700,
+    360
+   ],
+   "mute": false,
+   "name": "Baked Outlines",
+   "outputs": [
+    "Transform",
+    "Location",
+    "Rotation",
+    "Scale",
+    "Geometry"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "transform_space": "ORIGINAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "From Centre",
+   "location": [
+    300,
+    40
+   ],
+   "mute": false,
+   "name": "From Centre",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 112.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": {
+      "id": "ET Front",
+      "type": "Material"
+     }
+    }
+   },
+   "label": "Front Material Fallback",
+   "location": [
+    -1220,
+    -20
+   ],
+   "mute": false,
+   "name": "Front Material Fallback",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "Front Material Is None",
+   "location": [
+    -1520,
+    -80
+   ],
+   "mute": false,
+   "name": "Front Material Is None",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 165.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    4040,
+    240
+   ],
+   "mute": false,
+   "name": "Group Input (Join)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -3080,
+    180
+   ],
+   "mute": false,
+   "name": "Group Input (Levels)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Slots]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    980,
+    -360
+   ],
+   "mute": false,
+   "name": "Group Input (Materials)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -60,
+    240
+   ],
+   "mute": false,
+   "name": "Group Input (Place)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Place]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -1920,
+    -1000
+   ],
+   "mute": false,
+   "name": "Group Input (Probe)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Probe]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -1920,
+    60
+   ],
+   "mute": false,
+   "name": "Group Input (Solids)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_6",
+    "Socket_7",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_30",
+    "Socket_31",
+    "Socket_33",
+    "Socket_34",
+    "Socket_35",
+    "Socket_36",
+    "Socket_37",
+    "Socket_38",
+    "Socket_39",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "__extend__"
+   ],
+   "parent": "[Solids]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_face_group"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "name": "Value",
+     "value": 5
+    }
+   },
+   "label": "Group Level",
+   "location": [
+    -460,
+    360
+   ],
+   "mute": false,
+   "name": "Group Level",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "data_type": "INT",
+    "domain": "FACE"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_48": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Socket_49": {
+     "linked": true,
+     "name": "Probe"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    4640,
+    -600
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1
+    }
+   },
+   "label": "Is Level 1",
+   "location": [
+    1380,
+    100
+   ],
+   "mute": false,
+   "name": "Is Level 1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2
+    }
+   },
+   "label": "Is Level 2",
+   "location": [
+    1840,
+    300
+   ],
+   "mute": false,
+   "name": "Is Level 2",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 3
+    }
+   },
+   "label": "Is Level 3",
+   "location": [
+    2260,
+    400
+   ],
+   "mute": false,
+   "name": "Is Level 3",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 4
+    }
+   },
+   "label": "Is Level 4",
+   "location": [
+    2700,
+    500
+   ],
+   "mute": false,
+   "name": "Is Level 4",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 5
+    }
+   },
+   "label": "Is Level 5",
+   "location": [
+    3140,
+    620
+   ],
+   "mute": false,
+   "name": "Is Level 5",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIsViewport",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -1500,
+    -700
+   ],
+   "mute": false,
+   "name": "Is Viewport",
+   "outputs": [
+    "Is Viewport"
+   ],
+   "parent": "[Probe]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1
+    }
+   },
+   "label": "L1 In Stack",
+   "location": [
+    -2820,
+    40
+   ],
+   "mute": false,
+   "name": "L1 In Stack",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L1 Material",
+   "location": [
+    1360,
+    40
+   ],
+   "mute": false,
+   "name": "L1 Material",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "L1 No Material",
+   "location": [
+    1180,
+    0
+   ],
+   "mute": false,
+   "name": "L1 No Material",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "L1 On",
+   "location": [
+    -2580,
+    40
+   ],
+   "mute": false,
+   "name": "L1 On",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L1 Painted",
+   "location": [
+    1820,
+    480
+   ],
+   "mute": false,
+   "name": "L1 Painted",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2
+    }
+   },
+   "label": "L2 In Stack",
+   "location": [
+    -2820,
+    640
+   ],
+   "mute": false,
+   "name": "L2 In Stack",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L2 Material",
+   "location": [
+    1820,
+    240
+   ],
+   "mute": false,
+   "name": "L2 Material",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "L2 No Material",
+   "location": [
+    1580,
+    -320
+   ],
+   "mute": false,
+   "name": "L2 No Material",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "L2 On",
+   "location": [
+    -2580,
+    640
+   ],
+   "mute": false,
+   "name": "L2 On",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L2 Painted",
+   "location": [
+    2240,
+    580
+   ],
+   "mute": false,
+   "name": "L2 Painted",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 3
+    }
+   },
+   "label": "L3 In Stack",
+   "location": [
+    -2820,
+    740
+   ],
+   "mute": false,
+   "name": "L3 In Stack",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L3 Material",
+   "location": [
+    2240,
+    340
+   ],
+   "mute": false,
+   "name": "L3 Material",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "L3 No Material",
+   "location": [
+    2020,
+    -360
+   ],
+   "mute": false,
+   "name": "L3 No Material",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "L3 On",
+   "location": [
+    -2580,
+    740
+   ],
+   "mute": false,
+   "name": "L3 On",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L3 Painted",
+   "location": [
+    2680,
+    700
+   ],
+   "mute": false,
+   "name": "L3 Painted",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 4
+    }
+   },
+   "label": "L4 In Stack",
+   "location": [
+    -2820,
+    840
+   ],
+   "mute": false,
+   "name": "L4 In Stack",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L4 Material",
+   "location": [
+    2680,
+    460
+   ],
+   "mute": false,
+   "name": "L4 Material",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "L4 No Material",
+   "location": [
+    2440,
+    -380
+   ],
+   "mute": false,
+   "name": "L4 No Material",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "L4 On",
+   "location": [
+    -2580,
+    840
+   ],
+   "mute": false,
+   "name": "L4 On",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L4 Painted",
+   "location": [
+    3120,
+    800
+   ],
+   "mute": false,
+   "name": "L4 Painted",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 5
+    }
+   },
+   "label": "L5 In Stack",
+   "location": [
+    -2820,
+    940
+   ],
+   "mute": false,
+   "name": "L5 In Stack",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L5 Material",
+   "location": [
+    3120,
+    560
+   ],
+   "mute": false,
+   "name": "L5 Material",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "MATERIAL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": null
+    }
+   },
+   "label": "L5 No Material",
+   "location": [
+    2900,
+    -500
+   ],
+   "mute": false,
+   "name": "L5 No Material",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "data_type": "MATERIAL",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "L5 On",
+   "location": [
+    -2580,
+    940
+   ],
+   "mute": false,
+   "name": "L5 On",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "L5 Painted",
+   "location": [
+    3520,
+    900
+   ],
+   "mute": false,
+   "name": "L5 Painted",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Letter Index Back",
+   "location": [
+    4040,
+    160
+   ],
+   "mute": false,
+   "name": "Letter Index Back",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 8
+    }
+   },
+   "label": "Letter of Level",
+   "location": [
+    3880,
+    20
+   ],
+   "mute": false,
+   "name": "Letter of Level",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "operation": "DIVIDE_FLOOR"
+   },
+   "width": 120.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 8
+    }
+   },
+   "label": "Level",
+   "location": [
+    -2820,
+    -420
+   ],
+   "mute": false,
+   "name": "Level",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "operation": "FLOORED_MODULO"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": 0.0
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Level Depth",
+   "location": [
+    -2600,
+    -240
+   ],
+   "mute": false,
+   "name": "Level Depth",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Socket_1": {
+     "linked": true,
+     "name": "Side Material"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Bevel Material"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Smooth Angle"
+    }
+   },
+   "label": "Level Finish",
+   "location": [
+    -700,
+    360
+   ],
+   "mute": false,
+   "name": "Level Finish",
+   "outputs": [
+    "Socket_4"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "node_tree": {
+     "id": ".ET Finish",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 200.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": false
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Level On",
+   "location": [
+    -2340,
+    580
+   ],
+   "mute": false,
+   "name": "Level On",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "BOOLEAN"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Level Position",
+   "location": [
+    460,
+    -100
+   ],
+   "mute": false,
+   "name": "Level Position",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 120.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": 1.0
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Level Scale",
+   "location": [
+    -2600,
+    320
+   ],
+   "mute": false,
+   "name": "Level Scale",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": 0.0
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Level Shift",
+   "location": [
+    -2600,
+    -560
+   ],
+   "mute": false,
+   "name": "Level Shift",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Curves"
+    },
+    "Socket_1": {
+     "linked": true,
+     "name": "Depth"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Fill Mode"
+    },
+    "Socket_3": {
+     "name": "Fill Rule",
+     "value": "Even-Odd"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "Front Material"
+    }
+   },
+   "label": "Level Solids",
+   "location": [
+    -1000,
+    360
+   ],
+   "mute": false,
+   "name": "Level Solids",
+   "outputs": [
+    "Socket_5"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "node_tree": {
+     "id": ".ET Solid",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 200.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSeparateGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Levels in Use",
+   "location": [
+    -1500,
+    360
+   ],
+   "mute": false,
+   "name": "Levels in Use",
+   "outputs": [
+    "Selection",
+    "Inverted"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Levels?",
+   "location": [
+    4420,
+    320
+   ],
+   "mute": false,
+   "name": "Levels?",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": 0.5
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Middle",
+   "location": [
+    -1480,
+    -1140
+   ],
+   "mute": false,
+   "name": "Middle",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Probe]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Min + Max",
+   "location": [
+    300,
+    120
+   ],
+   "mute": false,
+   "name": "Min + Max",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "Outline Bounds",
+   "location": [
+    -1700,
+    -1040
+   ],
+   "mute": false,
+   "name": "Outline Bounds",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": "[Probe]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGeometryToInstance",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Outline Instance",
+   "location": [
+    -1720,
+    -780
+   ],
+   "mute": false,
+   "name": "Outline Instance",
+   "outputs": [
+    "Instances"
+   ],
+   "parent": "[Probe]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshToCurve",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Outline Loops",
+   "location": [
+    -1220,
+    360
+   ],
+   "mute": false,
+   "name": "Outline Loops",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "mode": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Outline Min + Max",
+   "location": [
+    -1500,
+    -1100
+   ],
+   "mute": false,
+   "name": "Outline Min + Max",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Probe]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 142.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetPosition",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Offset": {
+     "name": "Offset",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Place Levels",
+   "location": [
+    640,
+    320
+   ],
+   "mute": false,
+   "name": "Place Levels",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Place]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "",
+   "location": [
+    120,
+    60
+   ],
+   "mute": false,
+   "name": "Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": "[Place]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Probe Wanted",
+   "location": [
+    -1220,
+    -720
+   ],
+   "mute": false,
+   "name": "Probe Wanted",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Probe]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 121.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Probe?",
+   "location": [
+    -980,
+    -780
+   ],
+   "mute": false,
+   "name": "Probe?",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Probe]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2823,
+    -706
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2826,
+    -731
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2826,
+    -749
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2826,
+    -772
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2820,
+    153
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2820,
+    135
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2820,
+    -40
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2823,
+    -633
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2720,
+    -633
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2820,
+    280
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2720,
+    280
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2820,
+    875
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2714,
+    875
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1520,
+    -144
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1355,
+    -144
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1570,
+    -143
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1711,
+    -143
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2431,
+    -282
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2571,
+    -282
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2600,
+    -528
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2460,
+    -528
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2340,
+    301
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    301
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    -275
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    283
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    -528
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -800,
+    -55
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -108,
+    -10
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1821,
+    -223
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1961,
+    -223
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2826,
+    -848
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Slots]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    -848
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1180,
+    -445
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1711,
+    -445
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2671,
+    -391
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2821,
+    -391
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3031,
+    -391
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1710,
+    24
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -800,
+    24
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -306,
+    -55
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2046,
+    120
+   ],
+   "mute": false,
+   "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1550,
+    120
+   ],
+   "mute": false,
+   "name": "Reroute.041",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1361,
+    -373
+   ],
+   "mute": false,
+   "name": "Reroute.042",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1711,
+    -373
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2050,
+    885
+   ],
+   "mute": false,
+   "name": "Reroute.044",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1348,
+    885
+   ],
+   "mute": false,
+   "name": "Reroute.045",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1180,
+    -533
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2571,
+    -533
+   ],
+   "mute": false,
+   "name": "Reroute.047",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    986,
+    139
+   ],
+   "mute": false,
+   "name": "Reroute.048",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1300,
+    139
+   ],
+   "mute": false,
+   "name": "Reroute.049",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1821,
+    -443
+   ],
+   "mute": false,
+   "name": "Reroute.050",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2151,
+    -443
+   ],
+   "mute": false,
+   "name": "Reroute.051",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2050,
+    858
+   ],
+   "mute": false,
+   "name": "Reroute.052",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1348,
+    858
+   ],
+   "mute": false,
+   "name": "Reroute.053",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1720,
+    139
+   ],
+   "mute": false,
+   "name": "Reroute.054",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2571,
+    -443
+   ],
+   "mute": false,
+   "name": "Reroute.055",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1820,
+    -85
+   ],
+   "mute": false,
+   "name": "Reroute.056",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2151,
+    -85
+   ],
+   "mute": false,
+   "name": "Reroute.057",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2671,
+    -551
+   ],
+   "mute": false,
+   "name": "Reroute.058",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3031,
+    -551
+   ],
+   "mute": false,
+   "name": "Reroute.059",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2046,
+    92
+   ],
+   "mute": false,
+   "name": "Reroute.060",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1080,
+    92
+   ],
+   "mute": false,
+   "name": "Reroute.061",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solids]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2571,
+    -85
+   ],
+   "mute": false,
+   "name": "Reroute.062",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1220,
+    417
+   ],
+   "mute": false,
+   "name": "Reroute.063",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -210,
+    417
+   ],
+   "mute": false,
+   "name": "Reroute.064",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3870,
+    280
+   ],
+   "mute": false,
+   "name": "Reroute.065",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4380,
+    280
+   ],
+   "mute": false,
+   "name": "Reroute.066",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -216,
+    -278
+   ],
+   "mute": false,
+   "name": "Reroute.067",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1302,
+    -278
+   ],
+   "mute": false,
+   "name": "Reroute.068",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2050,
+    -260
+   ],
+   "mute": false,
+   "name": "Reroute.069",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    892,
+    -260
+   ],
+   "mute": false,
+   "name": "Reroute.070",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1220,
+    454
+   ],
+   "mute": false,
+   "name": "Reroute.071",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1710,
+    454
+   ],
+   "mute": false,
+   "name": "Reroute.072",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Materials]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1220,
+    968
+   ],
+   "mute": false,
+   "name": "Reroute.073",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3788,
+    968
+   ],
+   "mute": false,
+   "name": "Reroute.074",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2046,
+    -647
+   ],
+   "mute": false,
+   "name": "Reroute.075",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3782,
+    -647
+   ],
+   "mute": false,
+   "name": "Reroute.076",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "linked": true,
+     "name": "X"
+    },
+    "Y": {
+     "linked": true,
+     "name": "Y"
+    },
+    "Z": {
+     "name": "Z",
+     "value": 1.0
+    }
+   },
+   "label": "Scale XY",
+   "location": [
+    -40,
+    0
+   ],
+   "mute": false,
+   "name": "Scale XY",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeScaleInstances",
+   "inputs": {
+    "Center": {
+     "name": "Center",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Instances": {
+     "linked": true,
+     "name": "Instances"
+    },
+    "Local Space": {
+     "name": "Local Space",
+     "value": true
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Scale Zero",
+   "location": [
+    -1500,
+    -780
+   ],
+   "mute": false,
+   "name": "Scale Zero",
+   "outputs": [
+    "Instances"
+   ],
+   "parent": "[Probe]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Scaled",
+   "location": [
+    300,
+    0
+   ],
+   "mute": false,
+   "name": "Scaled",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "MULTIPLY"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Set Level 1",
+   "location": [
+    1580,
+    260
+   ],
+   "mute": false,
+   "name": "Set Level 1",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Set Level 2",
+   "location": [
+    2020,
+    380
+   ],
+   "mute": false,
+   "name": "Set Level 2",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Set Level 3",
+   "location": [
+    2440,
+    340
+   ],
+   "mute": false,
+   "name": "Set Level 3",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Set Level 4",
+   "location": [
+    2880,
+    300
+   ],
+   "mute": false,
+   "name": "Set Level 4",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Set Level 5",
+   "location": [
+    3320,
+    260
+   ],
+   "mute": false,
+   "name": "Set Level 5",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Materials]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 0.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 0.0
+    },
+    "Z": {
+     "linked": true,
+     "name": "Z"
+    }
+   },
+   "label": "Shift Z",
+   "location": [
+    300,
+    -100
+   ],
+   "mute": false,
+   "name": "Shift Z",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Text + Levels",
+   "location": [
+    4240,
+    160
+   ],
+   "mute": false,
+   "name": "Text + Levels",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "Text Bounds",
+   "location": [
+    120,
+    240
+   ],
+   "mute": false,
+   "name": "Text Bounds",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": "[Place]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": 0.5
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Text Centre",
+   "location": [
+    300,
+    80
+   ],
+   "mute": false,
+   "name": "Text Centre",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Place]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTranslateInstances",
+   "inputs": {
+    "Instances": {
+     "linked": true,
+     "name": "Instances"
+    },
+    "Local Space": {
+     "name": "Local Space",
+     "value": false
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Translation": {
+     "linked": true,
+     "name": "Translation"
+    }
+   },
+   "label": "To the Middle",
+   "location": [
+    -1220,
+    -780
+   ],
+   "mute": false,
+   "name": "To the Middle",
+   "outputs": [
+    "Instances"
+   ],
+   "parent": "[Probe]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Join",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Join]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Materials",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Materials]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Place",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Place]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Probe",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Probe]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Slots",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Slots]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Solids",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Solids]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

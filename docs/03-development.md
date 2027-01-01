@@ -190,6 +190,24 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   `draw/intern/mesh_extractors/extract_mesh_vbo_attributes.cc`), and the material ET Tint reads `et_color` with
   the Attribute node (type Geometry).
 
+### Levels (found while building .ET Levels and the bake, 3.0.20; measured in Blender 5.3.1)
+
+- No node offsets a curve in 2D (349 geometry and function nodes listed); the offset is pyclipper 1.4.0 in the
+  add-on. An extension bundles wheels in `wheels/` and names them in `blender_manifest.toml` (`wheels = [...]`);
+  Blender installs the one that fits the platform.
+- Reading geometry back: `object.evaluated_get(depsgraph).evaluated_geometry()` is a `GeometrySet`;
+  `instance_references()` lists what its instances point at, and a reference that is a `GeometrySet` has
+  `.curves` with `curve_offset_data`, `attributes["position"]` and the curve attributes. An instance of scale
+  zero keeps the real coordinates there and does not change the object's bounding box. Instance attributes of
+  String to Curves arrive on the curve domain after Realize Instances.
+- Is Viewport (`GeometryNodeIsViewport`) is false in a render depsgraph: the probe is switched by it.
+- Mesh to Curve keeps point attributes; Fill Curve drops them (`.ET Solid` fetches them by index). Extrude Mesh
+  takes Offset Scale as a field, so one `.ET Solid` extrudes every level by its own depth.
+- Set Material adds its material as a slot even when its selection is empty (as in the layers): a level that
+  is off is switched out.
+- A helper object in no collection is evaluated through Object Info and saved with the file (the modifier input
+  or the panel's socket is its user). `bpy.app.timers` do not run in background mode: checks call the bake.
+
 ### Rigs (found while building ET Light Rig and the camera orbit)
 
 - Geometry Nodes instances of Light objects (Object Info with As Instance → Instance on Points) render as lights:

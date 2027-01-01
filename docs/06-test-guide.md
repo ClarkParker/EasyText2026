@@ -68,6 +68,11 @@ wrong place.
    every letter its own hue; the presets Sunset Gradient and Confetti do the same in one click. Every Nth Letter
    and Letter Range count letters without the spaces. The modifier panel shows no Layer slots any more; the
    node editor and the sidebar still do.
+6b. **Levels**: open the Levels panel, Add Level. Expected: an amber rim behind every letter, a little wider than
+   the letter; a second Add Level puts a wider, darker step behind it; the presets Outline, Frame, Steps and
+   Inlay do it in one
+   click. Change the text, its size or a level's Offset: the levels follow a moment later. A negative Offset
+   makes a level narrower than the letter; play an animation: a level moves with its letter.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.

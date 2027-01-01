@@ -259,8 +259,15 @@ def build():
     g.output("Mesh", "geometry")
 
     # ------------------------------------------------------------------ element index and count
+    # The mesh may bring the outline probe of the levels along, as an instance (.ET Levels). Every node below
+    # would reach into it, so it is set aside here and joined again at the end, untouched.
+    with g.frame("Parts"):
+        gi = g.inputs("Mesh", label="Parts")
+        parts = g.node("GeometryNodeSeparateComponents", "Mesh and Probe", inputs={"Geometry": gi["Mesh"]})
+        body, probe = parts["Mesh"], parts["Instances"]
+
     with g.frame("Elements"):
-        gi = g.inputs("Mesh", "Basis", label="Elements")
+        gi = g.inputs("Basis", label="Elements")
         char = g.named("et_char_index", "INT", name="Letter Index")["Attribute"]
         word = g.named("et_word_index", "INT", name="Word Index")["Attribute"]
         line = g.named("et_line_index", "INT", name="Line Index")["Attribute"]
@@ -268,7 +275,7 @@ def build():
         last = g.node(
             "GeometryNodeAttributeStatistic",
             "Last Index",
-            inputs={"Geometry": gi["Mesh"], "Attribute": idx},
+            inputs={"Geometry": body, "Attribute": idx},
             props={"data_type": "FLOAT", "domain": "POINT"},
         )["Max"]  # highest index; the count is one more
         span = g.math("MAXIMUM", last, 1.0, name="Index Span")[0]
@@ -276,7 +283,7 @@ def build():
 
     # ------------------------------------------------------------------ origin object: location and axis
     with g.frame("Origin"):
-        gi = g.inputs("Mesh", "Origin", label="Origin")
+        gi = g.inputs("Origin", label="Origin")
         info = g.node(
             "GeometryNodeObjectInfo",
             "Origin Info",
@@ -300,7 +307,7 @@ def build():
         d_max = g.node(
             "GeometryNodeAttributeStatistic",
             "Farthest Element",
-            inputs={"Geometry": gi["Mesh"], "Attribute": d_sphere},
+            inputs={"Geometry": body, "Attribute": d_sphere},
             props={"data_type": "FLOAT", "domain": "POINT"},
         )["Max"]
 
@@ -669,7 +676,7 @@ def build():
 
     # ------------------------------------------------------------------ pivot per element
     with g.frame("Pivot"):
-        gi = g.inputs("Mesh", "Center", label="Pivot")
+        gi = g.inputs("Center", label="Pivot")
 
         def group_mean(group, label):
             total = g.node(
@@ -693,7 +700,7 @@ def build():
         text_pivot = g.node(
             "GeometryNodeAttributeStatistic",
             "Text Pivot",
-            inputs={"Geometry": gi["Mesh"], "Attribute": glyph_pivot},
+            inputs={"Geometry": body, "Attribute": glyph_pivot},
             props={"data_type": "FLOAT_VECTOR", "domain": "POINT"},
         )["Mean"]
         pivot = g.menu(
@@ -739,12 +746,12 @@ def build():
 
     # ------------------------------------------------------------------ apply, reveal, cleanup
     with g.frame("Apply"):
-        gi = g.inputs("Mesh", "Animate", "Hide Before Start", "Keep Helper Attributes", label="Apply")
+        gi = g.inputs("Animate", "Hide Before Start", "Keep Helper Attributes", label="Apply")
         is_letter = g.compare("GREATER_EQUAL", char, 0, data_type="INT", name="Is Letter")[0]  # the plate is -1
         animated = g.node(
             "GeometryNodeSetPosition",
             "Animate Position",
-            inputs={"Geometry": gi["Mesh"], "Selection": is_letter, "Position": final_position},
+            inputs={"Geometry": body, "Selection": is_letter, "Position": final_position},
         )[0]
         animated = g.store(animated, "et_weight", weight, name="Store et_weight")[0]
         not_started = g.compare("LESS_EQUAL", t_raw, 0.0, name="Not Started")[0]
@@ -759,7 +766,7 @@ def build():
             inputs={"Geometry": animated, "Selection": hide},
             props={"domain": "POINT", "mode": "ALL"},
         )[0]
-        mesh = g.switch("GEOMETRY", gi["Animate"], gi["Mesh"], revealed, name="Animate?")[0]
+        mesh = g.switch("GEOMETRY", gi["Animate"], body, revealed, name="Animate?")[0]
         # et_color (the colour layers) stays on the finished mesh: captured before the wildcard removes it and
         # stored again after, but only when a layer stored it (the Exists output of Named Attribute is a field,
         # so Attribute Statistic turns it into the single value the Switch needs).
@@ -794,5 +801,6 @@ def build():
         )[0]
         stripped = g.switch("GEOMETRY", has_color, stripped, recoloured, name="Colour Layers?")[0]
         final = g.switch("GEOMETRY", gi["Keep Helper Attributes"], stripped, mesh, name="Keep Attributes")[0]
+        final = g.node("GeometryNodeJoinGeometry", "Mesh + Probe", inputs={"Geometry": [final, probe]})[0]
     g.set_output("Mesh", final)
     return g.finish()

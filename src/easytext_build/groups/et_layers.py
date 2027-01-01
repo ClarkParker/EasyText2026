@@ -20,6 +20,7 @@ made with Index Switch nodes."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
+from .et_levels import FACE_LEVEL
 from .et_plate import FACE_PLATE
 from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT, FACE_SIDE
 
@@ -170,8 +171,10 @@ def _slot(g: GroupBuilder, slot: int, mesh, face_group, char, letter, letter_t, 
         enabled = g.boolean("AND", gi[n("")], usable, name=f"{tag} Enabled")[0]
         paint = g.switch("MATERIAL", is_material, None, gi[n("Material")], name=f"{tag} Paint With")
         paint.node.inputs["False"].default_value = materials.ensure(materials.TINT)
-        # face target: the checkbox of the face's group (et_face_group: 0 side, 1 front, 2 back, 3 bevel, 4 plate)
-        targets = [None] * 5
+        # face target: the checkbox of the face's group (et_face_group: 0 side, 1 front, 2 back, 3 bevel,
+        # 4 plate, 5 level)
+        targets = [None] * 6
+        targets[FACE_LEVEL] = False  # the faces of a level (.ET Levels) keep the level's material
         for group, field in (
             (FACE_SIDE, "Side"),
             (FACE_FRONT, "Front"),

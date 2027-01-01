@@ -198,6 +198,236 @@ def check_layers(errors: list[str]) -> None:
         print(f"[addon] {where}: add, move, remove, the colour modes and {len(layers.PRESETS)} presets")
 
 
+def _shape(ob) -> tuple[int, tuple, tuple]:
+    """(faces, lowest corner, highest corner) of the evaluated mesh."""
+    import bpy
+    import numpy as np
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+    mesh = geometry.mesh
+    if not mesh or not len(mesh.vertices):
+        return 0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)
+    co = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    low, high = co.min(axis=0), co.max(axis=0)
+    return len(mesh.polygons), tuple(round(float(v), 4) for v in low), tuple(round(float(v), 4) for v in high)
+
+
+def _open_edges(ob, material) -> int:
+    """Number of edges of the faces with `material` that do not lie between exactly two of those faces."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    uses: dict[tuple, int] = {}
+    for polygon in mesh.polygons:
+        if polygon.material_index in slots:
+            for key in polygon.edge_keys:
+                uses[key] = uses.get(key, 0) + 1
+    return sum(1 for used in uses.values() if used != 2)
+
+
+def _highest_letter(ob) -> int:
+    """The highest et_char_index on the evaluated mesh (Keep Helper Attributes has to be on)."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    layer = geometry.mesh.attributes.get("et_char_index") if geometry.mesh else None
+    return max((item.value for item in layer.data), default=-1) if layer else -1
+
+
+def check_levels(errors: list[str]) -> None:
+    """The levels of the sidebar on both kinds of text: no probe and no bake without a level; a level is a
+    closed body with its own material, as much wider as its offset and behind the text; the bake runs once per
+    change and follows a new size; an inset wider than the strokes leaves nothing; round corners, the on/off
+    toggle, a second level, a layer that leaves the levels alone, the letter indices, save and reopen, a copy
+    of the text, remove, and every preset."""
+    import tempfile
+
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    levels = importlib.import_module("easy_text.levels")
+    layers = importlib.import_module("easy_text.layers")
+    if levels.pyclipper is None:
+        errors.append("levels: pyclipper is not installed in this Python")
+        return
+
+    def bake(ob) -> bool:
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        return levels.refresh(ob, depsgraph)
+
+    def probe(ob) -> bool:
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        return levels.outline(ob, depsgraph) is not None
+
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"levels, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        if not levels.available(mod):
+            errors.append(f"{where}: the groups have no level inputs")
+            continue
+        rigs.set_modifier_input(mod, "Keep Helper Attributes", True)
+        plain, letters = _shape(ob), _highest_letter(ob)
+        if probe(ob) or bake(ob):
+            errors.append(f"{where}: a text without a level has a probe or a bake")
+        # one level: a rim behind the text
+        slot, baked = levels.add(mod), bake(ob)
+        mat = levels.get(mod, 1, "Material")
+        faces, low, high = _shape(ob)
+        rim, grow = _faces_with(ob, mat), levels.STEP_OFFSET
+        wider = (plain[1][0] - low[0], high[0] - plain[2][0])
+        if slot != 1 or not baked or not rim or faces != plain[0] + rim or _open_edges(ob, mat):
+            errors.append(
+                f"{where}: first level: slot {slot}, baked {baked}, {rim} faces, {_open_edges(ob, mat)} open edges"
+            )
+        if not all(grow - 1e-3 <= w <= levels.MITER_LIMIT * grow + 1e-3 for w in wider):
+            errors.append(f"{where}: an offset of {grow} makes the text {wider} wider")
+        if abs(low[2] - (plain[1][2] - levels.STEP_DEPTH)) > 1e-3 or abs(high[2] - plain[2][2]) > 1e-3:
+            errors.append(f"{where}: the level is not behind the text: z {low[2]} to {high[2]}")
+        if _highest_letter(ob) != letters:
+            errors.append(f"{where}: a level has letter indices up to {_highest_letter(ob)}, the text up to {letters}")
+        if bake(ob):
+            errors.append(f"{where}: a second bake without a change")
+        # other outlines: the bake follows
+        size = rigs.get_modifier_input(mod, "Size")
+        rigs.set_modifier_input(mod, "Size", size * 2.0)
+        followed, big = bake(ob), _shape(ob)
+        if not followed or big[2][0] - big[1][0] < 1.9 * (plain[2][0] - plain[1][0]) or _open_edges(ob, mat):
+            errors.append(f"{where}: after doubling the size: baked {followed}, width {big[2][0] - big[1][0]}")
+        rigs.set_modifier_input(mod, "Size", size)
+        bake(ob)
+        # a mesh of the user in the Level Outlines input is never written to: the text gets a helper of its own
+        own = rigs.get_modifier_input(mod, levels.SOURCE)
+        foreign = bpy.data.objects.new("Foreign", bpy.data.meshes.new("Foreign"))
+        foreign.data.from_pydata([(0, 0, 0), (1, 0, 0), (0, 1, 0)], [], [(0, 1, 2)])
+        rigs.set_modifier_input(mod, levels.SOURCE, foreign)
+        bake(ob)
+        fresh = rigs.get_modifier_input(mod, levels.SOURCE)
+        if len(foreign.data.vertices) != 3 or fresh in (foreign, None) or not _faces_with(ob, mat):
+            errors.append(
+                f"{where}: a foreign mesh as Level Outlines: it has {len(foreign.data.vertices)} of 3 vertices, "
+                f"the input holds {getattr(fresh, 'name', None)}, the level has {_faces_with(ob, mat)} faces"
+            )
+        bpy.data.objects.remove(foreign)
+        if own is not None and own != fresh:
+            bpy.data.objects.remove(own)
+        # a text without letters has no levels either, and gets them back with its letters
+        words = {}
+        for name in ("Text", "Line 1", "Line 2", "Line 3", "Line 4"):
+            try:
+                words[name] = rigs.get_modifier_input(mod, name)
+            except KeyError:
+                continue
+            rigs.set_modifier_input(mod, name, "")
+        bake(ob)
+        bare = _faces_with(ob, mat)
+        for name, value in words.items():
+            rigs.set_modifier_input(mod, name, value)
+        bake(ob)
+        if not words or bare or not _faces_with(ob, mat):
+            errors.append(f"{where}: without letters the level has {bare} faces, with them {_faces_with(ob, mat)}")
+        # an inset wider than any stroke leaves nothing, and nothing fails
+        levels.write(mod, 1, {"Offset": -5.0})
+        bake(ob)
+        if _faces_with(ob, mat) or _shape(ob) != plain:
+            errors.append(f"{where}: an inset of 5 leaves {_faces_with(ob, mat)} faces")
+        # round corners have more points than sharp ones
+        target = levels.helper(ob, mod, create=False)
+        levels.write(mod, 1, {"Offset": 0.05, "Round": False})
+        bake(ob)
+        sharp = len(target.data.vertices)
+        levels.write(mod, 1, {"Round": True})
+        bake(ob)
+        if not sharp or len(target.data.vertices) <= sharp or _open_edges(ob, mat):
+            errors.append(f"{where}: round corners: {len(target.data.vertices)} points, sharp {sharp}")
+        # off and on again without a bake
+        levels.write(mod, 1, {"": False})
+        if bake(ob) or _faces_with(ob, mat) or not probe(ob):
+            errors.append(f"{where}: a level that is off still has {_faces_with(ob, mat)} faces, or was baked again")
+        levels.write(mod, 1, {"": True})
+        # a second level with its own material; a layer on every face leaves both alone
+        levels.add(mod)
+        bake(ob)
+        second = levels.get(mod, 2, "Material")
+        counts = _faces_with(ob, mat), _faces_with(ob, second)
+        if levels.count(mod) != 2 or not all(counts) or second == mat or _open_edges(ob, second):
+            errors.append(f"{where}: two levels: count {levels.count(mod)}, faces {counts}")
+        layers.add(mod)
+        layers.write(mod, 1, {"Front": True, "Back": True, "Side": True, "Bevel": True})
+        if (_faces_with(ob, mat), _faces_with(ob, second)) != counts or not _faces_with(
+            ob, layers.get(mod, 1, "Material")
+        ):
+            errors.append(f"{where}: a layer changes the faces of the levels")
+        layers.remove(mod, 1)
+        # the baked outlines are saved with the file
+        with tempfile.TemporaryDirectory() as folder:
+            path = str(pathlib.Path(folder) / "levels.blend")
+            bpy.ops.wm.save_as_mainfile(filepath=path, check_existing=False)
+            bpy.ops.wm.open_mainfile(filepath=path)
+            ob = bpy.data.objects["text"]
+            mod = ob.modifiers[0]
+            mat, second = levels.get(mod, 1, "Material"), levels.get(mod, 2, "Material")
+            if (_faces_with(ob, mat), _faces_with(ob, second)) != counts or bake(ob):
+                errors.append(f"{where}: after save and reopen: {_faces_with(ob, mat)} faces, or a new bake")
+        # a copy of a modifier text gets outlines of its own
+        if group == registry.MAIN:
+            twin = ob.copy()
+            bpy.context.scene.collection.objects.link(twin)
+            bake(twin)
+            own = levels.helper(twin, twin.modifiers[0], create=False)
+            if own is None or own == levels.helper(ob, mod, create=False) or not _faces_with(twin, mat):
+                errors.append(f"{where}: a copy of the text shares the baked outlines")
+            bpy.data.objects.remove(twin)
+        # remove: the levels after it move up, and without a level the text is what it was
+        levels.remove(mod, 1)
+        bake(ob)
+        if levels.count(mod) != 1 or levels.get(mod, 1, "Material") != second or not _faces_with(ob, second):
+            errors.append(f"{where}: after removing level 1 the stack is {levels.count(mod)} levels")
+        levels.remove(mod, 1)
+        if levels.count(mod) or _shape(ob) != plain or probe(ob):
+            errors.append(f"{where}: without levels the text is {_shape(ob)}, before {plain}")
+        # a new level is measured in the text's Size, and its colour gets darker slot by slot
+        rigs.set_modifier_input(mod, "Size", size * 2.0)
+        levels.add(mod)
+        wide = levels.get(mod, 1, "Offset")
+        levels.remove(mod, 1)
+        rigs.set_modifier_input(mod, "Size", size)
+        if abs(wide - 2.0 * size * levels.STEP_OFFSET) > 1e-6:
+            errors.append(f"{where}: a level of a text twice the size has the offset {wide}")
+        light = [0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in map(levels.color, range(1, levels.SLOTS + 1))]
+        if any(far >= near for near, far in zip(light, light[1:], strict=False)):
+            errors.append(f"{where}: the colours of the levels do not get darker: {light}")
+        for key, (label, _description, spec) in levels.PRESETS.items():
+            made = levels.apply_preset(mod, key)
+            bake(ob)
+            solid = [_faces_with(ob, levels.get(mod, slot, "Material")) for slot in range(1, made + 1)]
+            gaps = sum(_open_edges(ob, levels.get(mod, slot, "Material")) for slot in range(1, made + 1))
+            if levels.count(mod) != len(spec) or not all(solid) or gaps:
+                errors.append(f"{where}: preset {label}: {levels.count(mod)} levels, faces {solid}, {gaps} open edges")
+        levels.clear(mod)
+        if levels.count(mod) or _shape(ob) != plain or probe(ob):
+            errors.append(f"{where}: after Remove All Levels the text is {_shape(ob)}, before {plain}")
+        print(
+            f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, toggle, layer, save, copy, "
+            f"remove, clear, "
+            f"{len(levels.PRESETS)} presets"
+        )
+
+
 def check_material_library(errors: list[str]) -> None:
     """The bundled material library on both kinds of text: every material appends once, complete and without a
     library entry, and the menu's operator puts it on a layer and on a base material input."""
@@ -333,6 +563,7 @@ def main() -> int:
     errors: list[str] = []
     check_presets(errors)
     check_layers(errors)
+    check_levels(errors)
     check_material_library(errors)
     check_old_texts(errors)
     if errors:

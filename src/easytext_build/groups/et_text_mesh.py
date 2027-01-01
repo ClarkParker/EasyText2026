@@ -6,7 +6,16 @@ Lines Join, Text Source ("Text Settings") and Mesh Generation.
 
 from .. import catalog, materials
 from ..core import GroupBuilder, builtin_font
-from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_plate, et_profile, et_text_source
+from . import (
+    et_animation,
+    et_layers,
+    et_levels,
+    et_lines_join,
+    et_mesh_generation,
+    et_plate,
+    et_profile,
+    et_text_source,
+)
 
 NAME = "ET Text Mesh"
 LINE_INPUTS = ("Text", "Line 2", "Line 3", "Line 4")
@@ -102,6 +111,7 @@ def build():
             description="Keep the et_* attributes (character, letter, word, line index, pivot, weight) on the mesh; "
             "et_color stays either way.",
         )
+    et_levels.declare_inputs(g, decorated=False)  # last: the identifiers of the inputs before it stay
     g.output("Geometry", "geometry")
     for name, value in (
         ("Align X", "Center"),

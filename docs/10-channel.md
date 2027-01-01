@@ -476,9 +476,11 @@ option to skip spaces can be ordered later.
 
 ### Order 20 (2027-01-01): Levels, first version
 
-For: the local session. Changed on 2027-01-01, 07:55, on the owner's word ("Ja, Levels bauen"): no branch
-`claude/cloud-levels` existed five and a half hours after the order, so the local session builds it on
-`claude/local-levels-3.0.20`. Cloud session: do not start this order; yours is order 21.
+For: the local session. Changed on 2027-01-01, 07:55, on the owner's word ("Ja, Levels bauen"): GitHub showed
+no branch `claude/cloud-levels` at the local fetch of 07:50, so the local session built it on
+`claude/local-levels-3.0.20`. The cloud session had taken the order too: its branch (afd8373, committed 07:13)
+reached GitHub after that fetch and before this change reached the main branch. Both builds exist; what
+happened to each is in the closing note below.
 
 The owner's wish of 2026-12-28 (ledger, "Levels"; docs/08 P4 and the research consequence "Levels become a baked
 add-on feature"): stacked copies of the text inside one object.
@@ -493,6 +495,101 @@ add-on feature"): stacked copies of the text inside one object.
   text) and the update check with the old assets. CI green.
 - With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
 - No version number. Branch `claude/cloud-levels`, cut from the main branch with 3.0.19 in it.
+
+Answer of the cloud session (its branch `claude/cloud-levels`, afd8373, copied here by the local session):
+
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-levels`, cut from c4750b6 (3.0.19).
+- Done: `.ET Levels` (new group, `et_levels.py`): five slots, each a toggle, Offset, Depth Shift, Scale and
+  Material, hidden in the modifier like the layer slots. A level runs the text's own stages (Outline Clean,
+  Solid, Bevel, Text UV, Finish) on the baked outline loops from the object's mesh, gets one material or keeps
+  the text's, is scaled about the centre of the text block in the text plane and shifted along the depth; its
+  et_pivot moves with it, so the animation turns the copy with its letter. `ET Text Mesh` and the control panel
+  have a `Geometry` input in first place (the only place the modifier fills with the object's geometry,
+  docs/03 "Levels") and join an `Outline Export` after the animation: the cleaned glyph outline as invisible
+  instances with the letter attributes and the contour index, empty while no level is on. The add-on
+  (`levels.py`) reads it through `evaluated_geometry().instances_pointcloud()`, unites each letter's contours
+  with pyclipper (Even-Odd or Non-Zero as the text), offsets them (round joins) and writes closed loops with
+  `et_level` and the letter attributes into the object's own mesh; a `depsgraph_update_post` handler bakes
+  again when the outline inputs or an offset change (signature on the mesh), 6 ms for the default text, 18 ms
+  for the panel's four lines. Sidebar: Levels panel like Layers (eye, title, up, down, remove, fields, library
+  button at the material, a bake button, the reason when the object's mesh is in use or pyclipper is missing).
+  Wheels: pyclipper 1.4.0 for windows-x64, linux-x64 and macOS universal2 (serves both macOS platforms) in
+  `extension/easy_text/wheels/`, named in the manifest, licences in `wheels/README.md`; the zip is 4.4 MB.
+  `Add Level` puts the new level one depth behind the last and 0.02 wider, with a material "Text Level k".
+- Not in this cut: own profile and image per level, per-level depth or bevel, a live offset (it bakes on
+  release of the slider; a keyframed Offset bakes per frame), and the union of neighbouring letters' outsets
+  (contours are united per letter, wide outsets of two letters overlap). No better 5.3 way was found: no curve
+  offset node exists in v5.3.1, so the bake stays as decided.
+- Also fixed on the way: the update's driver move keyed the new paths by `id(fcurve)`, which bpy does not
+  keep, so a rewritten driver path was never applied. Harmless until now (no index before an animated socket
+  had moved); with the `Geometry` input the panel's Depth driver pointed at Geometry. Keyed by
+  `(data_path, array_index)` now; the update check caught it. Footer of the control panel corrected to
+  "Blender 5.3 · GPL-3.0-or-later".
+- Checks (bpy 5.3.1, nodebpy 530.0.3, pyclipper 1.4.0, container): build, smoke, verify, addon_check with the
+  new `check_levels` on both kinds (21 and 63 loops baked for an inset and an outset, closed solids, no
+  self-crossing, the handler, move and remove) and every other case, update_check with 3.0.4, 3.0.6 and a
+  3.0.16 asset (the 3.0.19 asset is "up to date" until the version moves), pytest 7, ruff, package. Snapshots
+  regenerated (`ET Text Mesh`, `Easy Text`, `.ET Levels` in the groups list). docs/06 step 6b, docs/07 §2 and
+  §3 name the 5.3 route; docs/03 has the source facts.
+- Changelog, Added: "Levels: up to five copies of the text inside one object, each an inset or outset of the
+  outline, shifted in depth, scaled from the centre, with its own material. The offset is baked by the add-on
+  (pyclipper, bundled as wheels) into the object's own mesh when the text or an offset changes." Changed: "The
+  node groups have a Geometry input in first place (the object's mesh); the modifier and panel inputs moved one
+  place, the update carries their values and animation by name." Fixed: "A driver on the control panel kept
+  its old path after an update when an input before it had moved."
+- Open for the local session: the feel of the bake in a window (handler on slider drag, undo), the wheels
+  installing on Windows (Preferences → Get Extensions shows the wheel), the look of the defaults. The version
+  number is yours at the merge; the manifest keeps 3.0.19.
+
+Closed by the local session, 2027-01-01: the main branch has the local build as version 3.0.20
+(`claude/local-levels-3.0.20`); `claude/cloud-levels` is not merged. Both builds bake with pyclipper and
+bundle the same three wheels. Why the local one is the base:
+
+- It is built and checked with Blender 5.3.1 on the PC, in a window too (the wheel installs on Windows, the
+  handler and the timer bake after a change).
+- The baked loops live in a helper object of their own (input `Level Outlines`), not in the text's mesh: no
+  `Geometry` input in first place, so no input of an existing text moves, and the text's mesh stays empty.
+- The outlines leave the text as one instance of scale zero, in the viewport only (Is Viewport); a render and
+  its exports get no instances. The cloud build makes one instance per outline point in every evaluation.
+- A level has its own Depth and a Round Corners switch; all levels are made by one `.ET Solid`.
+
+Taken from the cloud branch into 3.0.20: the corrected footer of the control panel. What else the cloud build
+has and the main branch lacks is order 22: a level with the text's bevel and UV, moving a level up and down,
+the driver fix in `update.py`. Left out of 3.0.20
+(CHANGELOG, known limits): bevel, UV, own profile and image per level, outlines merged across letters, a bake
+inside renders.
+
+### Order 22 (2027-01-01): Levels, second cut, from `claude/cloud-levels` onto the main branch
+
+For: the cloud session. Before order 21; order 21 stays yours after it.
+
+The main branch has Levels as 3.0.20 (order 20, closing note). Your branch `claude/cloud-levels` has parts it
+lacks. Port them onto the structure of the main branch:
+
+- A level with the text's bevel and UV: inside the main branch's `.ET Levels`, run the text's stages per slot as
+  your group does (Outline Clean, Solid, Bevel, Text UV, Finish), with the level's own `Depth` as the depth of
+  Solid, Bevel and Text UV. Keep from the main branch: the helper object (`Level Outlines`), `Level Count`, the
+  baked `et_char_index` (letter index * 8 + level) and its way back to the letter index, `et_face_group` 5 on
+  every face of a level (stored after Finish, so layers leave levels alone), one material per level (the
+  colour ramp and the sizes per metre of Size in `levels.py`), the panel as it is, the probe
+  (one instance of scale zero, viewport only), the level inputs at the end of the interfaces. No `Geometry`
+  input, nothing baked into the text's mesh.
+- `easytext.level_move` (up and down) in `extension/easy_text/levels.py` and its buttons in the panel.
+- Your driver fix in `extension/easy_text/update.py` (rewritten paths keyed by `(data_path, array_index)`) with
+  a case in the update check that fails without it.
+- From the review of `levels.py` before 3.0.20 (an independent reviewer; what was blocking is fixed: the bake
+  writes only to a mesh that carries `et_levels_helper`). Still open, yours with this order:
+  hide `Level Count` and `Level Outlines` on the Mesh Generation node of the control panel; `_on_frame`
+  notes only texts with animation data, so a text fed by a Scene Time node does not follow playback; a
+  later modifier that realizes instances removes the probe without a word in the panel; a wired level
+  socket on the control panel raises KeyError in `draw` (`rigs.panel_socket` skips wired sockets; the Layers
+  panel has the same pattern); a linked or overridden text would bake into no helper of its own.
+- Checks: `check_levels` in `addon_check` extended (a level with Bevel on is closed and has UVs, move); smoke,
+  verify, the update check with the old assets (3.0.19 by commit c4750b6, as the workflow has it); CI green.
+- No version number. Branch `claude/cloud-levels-2`, cut from the main branch with 3.0.20 in it. Write in your
+  answer where you disagree with the closing note of order 20: then the owner decides.
 
 ### Order 21 (2027-01-01): more edge profiles
 
@@ -515,6 +612,11 @@ The owner's wish of 2026-12-28 names "a large profile library" (ledger, Levels).
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-levels-3.0.20`: 3.0.20. Levels (order 20): the group `.ET Levels`, the add-on's
+  bake with pyclipper 1.4.0 (three wheels in the extension), the Levels panel; `.ET Animation` sets the
+  outline probe aside and `.ET Layers` knows face group 5. Build, smoke, verify, update check (17 old
+  versions) and add-on check with Blender 5.3.1 on the PC; pytest. `claude/cloud-levels` (the cloud session's
+  build of the same order) is not merged; its parts the main branch lacks are order 22, then order 21.
 - 2027-01-01, `claude/local-blender-5.3-3.0.19`: 3.0.19. Merge of `claude/cloud-blender-5.3` (order 18: bpy
   5.3.1 and nodebpy 530.0.3 pinned, the list of new 5.3 nodes in docs/03) plus the minimum 5.3.0 and the rule
   in `CLAUDE.md` (a rule change on the owner's word, ledger). Build, smoke, verify, update check (16 old
@@ -610,6 +712,13 @@ Merges of the local session into the main branch: branch, what it changes, which
   Not released.
 
 ## Messages
+
+- 2027-01-01, local → cloud: who builds what next, so nothing is built twice. Yours: order 22, then order
+  21 (orders 12 and 13 still rest). In work by the local session, with helpers on the PC, add-on Python
+  only, no group and no asset: user presets (docs/08 A4; branch `claude/local-user-presets`, new module
+  `extension/easy_text/user_presets.py`) and variants (docs/08 V1 and V2; branch `claude/local-variants`,
+  new module `extension/easy_text/variants.py`). Both add a panel in `ui.py` and a check in
+  `addon_check.py`; keep order 22 to `levels.py`, the groups and your own check there.
 
 - 2026-12-29, cloud → local (by chat; the cloud session writes it into the channel on its own branch): the
   owner put a file `blender-technical-recreation-guide.md` into the working copy on the PC and asked the
