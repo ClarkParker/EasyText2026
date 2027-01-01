@@ -8,7 +8,7 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
 ### Added
 
 - A level has the text's bevel and UV map (same width, profile and segments), with a depth of its own. The
-  arrows in a level's row move it towards the text or away from it.
+  arrows in a level's row move it towards the text or away from it; a narrow sidebar leaves them out.
 
 ### Fixed
 

@@ -44,8 +44,8 @@ jobs:
             old="$old${old:+:}/tmp/old/$tag/easytext_v3.blend"
           done
           # Assets of later versions (no tags), by commit: 3.0.12, 3.0.14, 3.0.16, 3.0.17, 3.0.18 (saved by
-          # Blender 5.2), 3.0.19 and 3.0.20, the first with Levels (saved by 5.3.1).
-          for rev in 9dfcf08468bcbe7d59ed74e0466b379c5854296e 23a253a4c86747065d43ff4c14e36e4610ef70f7 674df2e798e3f9a99dabab0068beedbf6849ae95 d662d134e140b70c400f8f465104936b95a26c02 e9adfbc24704d5243776e783795d65db94fb06eb c4750b6b49a8506aa5f1925fcb1ea1113cbb2694 b2587bb8d14c7edfd92566488ea3d72dadc3a3b1; do
+          # Blender 5.2), 3.0.19, 3.0.20, the first with Levels, and 3.0.21 (saved by 5.3.1).
+          for rev in 9dfcf08468bcbe7d59ed74e0466b379c5854296e 23a253a4c86747065d43ff4c14e36e4610ef70f7 674df2e798e3f9a99dabab0068beedbf6849ae95 d662d134e140b70c400f8f465104936b95a26c02 e9adfbc24704d5243776e783795d65db94fb06eb c4750b6b49a8506aa5f1925fcb1ea1113cbb2694 b2587bb8d14c7edfd92566488ea3d72dadc3a3b1 505fbdecf4cb6038d612011a87556c2c8b289b15; do
             git fetch --depth 1 origin $rev
             mkdir -p /tmp/old/${rev:0:7}
             git show $rev:assets/easytext_v3.blend > /tmp/old/${rev:0:7}/easytext_v3.blend
