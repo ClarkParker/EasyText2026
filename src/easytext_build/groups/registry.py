@@ -3,6 +3,7 @@
 from . import (
     et_animation,
     et_bevel,
+    et_dense_caps,
     et_dense_fill,
     et_easy_text,
     et_effects,
@@ -31,6 +32,7 @@ MODULES = [
     et_solid,
     et_profile,
     et_bevel,
+    et_dense_caps,
     et_uv,
     et_finish,
     et_levels,

@@ -6,12 +6,13 @@ the node assets never disagree."""
 
 import bpy
 
-from . import layers, levels, materials, ops, ui, user_presets, variants
+from . import effects, layers, levels, materials, ops, ui, user_presets, variants
 
 CLASSES = (
     *ops.CLASSES,
     *layers.CLASSES,
     *levels.CLASSES,
+    *effects.CLASSES,
     *materials.CLASSES,
     *user_presets.CLASSES,
     *variants.CLASSES,

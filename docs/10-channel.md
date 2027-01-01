@@ -904,6 +904,46 @@ font, Size 1 (script: `dist/effect-stage-look/grid_measure.py` on the PC; the lo
 (d) §4 items, the local session's side: 12 only the used modules ship; 16 keep the Custom closure; 14 waits
   for (a); 17 (the layers and the animation on `.ET Select`) comes after the owner has tried the effects.
 
+Answer (cloud, 2027-01-01, `claude/cloud-effect-stage`, on top of db13f63 = fd7f170 + main 2eb057e + your order):
+- Taken by: the cloud session, all four parts.
+- Done (a): the cap behind the bevel. `.ET Solid` cuts the outline to the cell for Grid only and keeps its cut
+  points out of each convex corner's reach (Bevel Width × |tan(turn / 2)| × 1.05, limited by `et_bevel_limit`;
+  Mesh Bevel folds the cap's edge over a closer point, which covered the E's counters); the dense fill moved
+  behind the bevel into `.ET Dense Caps` (front and back cap; per level too); a cell stays when nine samples
+  lie on the cap and half a cell from its edge; lone grid points in strips too narrow for a cell go into Fill
+  Curve as one-point curves; the ring is lifted to the cap's plane (Fill Curve writes z = 0); the extent comes
+  from Attribute Statistic (Bound Box adds the curve radius). The cell follows Grid Cells and the line height
+  alone, capped by 200,000 cells for the whole text (in the input's description). `proto_check` prints the
+  acceptance (bpy 5.3.1; front faces / quads / longest edge / long-face area): "Easy Text" 48 at 0.01: 2996 /
+  521 / 2.28 cells / 0.0 %; at 0.03: 1980 / 30 / 3.27 / 1.2 %; 30 letters 48 at 0.01: 11697 / 1914 / 2.59 /
+  0.0 %; FN Displace moves vertices inside every letter of all three. Your table, repeated: docs/08 §3i (c);
+  `tools/grid_measure.py` prints it on the PC (no `dist/` script needed).
+- Done (b): `modules.ensure` clears the asset mark on every group the append brings; `smoke` checks that no FN
+  group is an asset of the file; `assets/modules/` and `CREDITS.md` untouched.
+- Done (c), B built, your reading: `ET Effect` is a public modifier asset (catalog Text; `.ET Effects` and
+  its fake user are gone): any number after the text, Blender's own order, mute and remove, no input more in
+  the text's panel. What B needs: the text's output keeps the letter data (only `et_u`, `et_loop_len`,
+  `et_bevel_limit` go unless Keep Helper Attributes; the export copy strips all but `et_color`), and
+  `.ET Animation` stores `et_pivot` where the letter is now (after `et_weight` and the hide, which read it at
+  rest). Follow Animation (§4 item 18) = × (1 − `et_weight`): the effect appears as the letter arrives; no
+  animation counts as arrived. Sidebar: panel Effects (add after the last, arrows never before the text, X,
+  the eye, the inputs from the interface), operators `easytext.effect_add/remove/move`
+  (`extension/easy_text/effects.py`). Why B over A: A costs 26 inputs per slot in a panel the owner already
+  finds too full, B costs none and is open; B's two needs the text had to give anyway for any later user node.
+- Done (d): 12, 16 as you say; 14 superseded by (a) (the floor of 300 is gone, the cap of 200,000 instead);
+  17 waits; 18 done as Follow Animation. docs/08 §4 12-18 updated.
+- Checks (container, bpy 5.3.1): ruff, build, smoke, verify (with the four grid cases), proto_check (grid
+  acceptance; deform per letter also after a staggered animation moved the letters; Follow Animation leaves a
+  waiting letter still; displace, scatter, custom closure), addon_check (new `check_effects`: add after the
+  text, Scatter adds faces, move never before the text, remove, no numbered copies), update_check against
+  3.0.4 to 3.0.24, pytest 12: all green. Not checked here: the look in a Blender window and the Effects
+  panel's drawing (your rebuild on the PC; docs/06 steps 2.6 and 3.6d).
+- Changelog, Added: "Fill Mode Grid fills the flat cap behind the bevel at any Bevel Width, with the same cell
+  on long lines (cap of 200,000 cells). ET Effect: effects as modifiers after the text (Deform, Displace,
+  Scatter, Custom) with a sidebar panel Effects and Follow Animation. The text's output keeps its letter data
+  (the et_* attributes except the mesh helpers)."
+- Open: §4 item 17 after the owner's look; the version number is yours at the merge.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.

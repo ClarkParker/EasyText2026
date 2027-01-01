@@ -8,7 +8,7 @@ import sys
 
 from . import __version__, paths
 from .core import DIGEST_KEY, VERSION_KEY
-from .groups import registry
+from .groups import et_animation, registry
 
 
 def main() -> int:
@@ -29,6 +29,9 @@ def main() -> int:
             errors.append(f"{name}: not marked as asset")
         if tree.get(VERSION_KEY) != __version__:  # the add-on's update path reads it
             errors.append(f"{name}: version stamp {tree.get(VERSION_KEY)!r}, expected {__version__!r}")
+    for tree in bpy.data.node_groups:  # the owner's modules ride along unmarked (order 26 b)
+        if tree.name.startswith("FN ") and tree.asset_data is not None:
+            errors.append(f"{tree.name}: a module copy marked as asset")
     for text in bpy.data.texts:  # the update path tells an edited note by it
         if text.get(DIGEST_KEY) != hashlib.sha256(text.as_string().encode("utf-8")).hexdigest():
             errors.append(f"note {text.name!r}: the digest does not match its wording")
@@ -95,7 +98,6 @@ def main() -> int:
             errors.append(f"animation: attribute {attr} missing on the mesh")
 
     # engine: order and stagger mode, selector, direction In and Out, every easing family
-    from .groups import et_animation
 
     def set_animation(**overrides):
         for name, value in {**base, **overrides}.items():
@@ -253,8 +255,9 @@ def main() -> int:
     def near(value, expected, tolerance=0.02):
         return abs(value - expected) <= tolerance
 
+    set_animation(Animate=False)  # the pivots at rest: the engine measures its falloff from them (on the output,
+    pivots = letter_pivots()  # et_pivot sits where the animation has moved the letter, order 26)
     set_animation()
-    pivots = letter_pivots()
     letters = sorted(pivots)
     origin = bpy.data.objects.new("smoke origin", None)
     bpy.context.scene.collection.objects.link(origin)
@@ -418,7 +421,8 @@ def main() -> int:
             errors.append(f"layers: the letter index does not skip the one space: {sorted(letters.items())}")
 
     # colour layer (order 15): Layer 1 = Gradient from red to blue over every letter, with the helper attributes
-    # removed: et_color must stay on the faces, ET Tint be their material, the first letter red, the last blue
+    # removed: et_color must stay on the faces (with the letter data, order 26), ET Tint be their material, the
+    # first letter red, the last blue
     for name, value in (
         ("Keep Helper Attributes", False),
         ("Layer 1 Mode", "Gradient"),
@@ -431,8 +435,9 @@ def main() -> int:
     cgeo = obj.evaluated_get(depsgraph).evaluated_geometry()
     cmesh = cgeo.mesh
     cattrs = sorted(a.name for a in cmesh.attributes if a.name.startswith("et_"))
+    helpers_left = [name for name in cattrs if name in et_animation.HELPER_ATTRIBUTES]
     tint = next((i for i, m in enumerate(cmesh.materials) if m is not None and m.name == "ET Tint"), None)
-    if tint is None or cattrs != ["et_color"] or cmesh.attributes["et_color"].domain != "FACE":
+    if tint is None or "et_color" not in cattrs or helpers_left or cmesh.attributes["et_color"].domain != "FACE":
         errors.append(f"colour layer: ET Tint slot {tint}, et_* attributes left {cattrs}")
     else:
         colors = [tuple(round(c, 3) for c in d.color) for d in cmesh.attributes["et_color"].data]

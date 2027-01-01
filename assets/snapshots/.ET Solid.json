@@ -31,6 +31,49 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Grid fill: the edge of a cell (the line height over Grid Cells, capped).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_8",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Cell",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "True when Fill Mode is Grid: .ET Dense Caps then rebuilds the caps.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Grid",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
@@ -137,7 +180,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 48,
-   "description": "Fill Mode Grid: cells per line height (the cell is the cap's height over lines × cells).",
+   "description": "Grid fill: cells over the height of a line. The cell grows when the whole text would need more than 200 000 cells, so a long line stays fast.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_5",
@@ -160,7 +203,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 0.0,
-   "description": "Grid fill: the cells keep this distance from the outline (the bevel width) on top of 0.75 cells.",
+   "description": "Grid fill: the bevel's width (0 when off); the outline's cut points keep clear of each corner by its reach.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_6",
@@ -168,10 +211,10 @@
    "is_panel_toggle": false,
    "item_type": "SOCKET",
    "layer_selection_field": false,
-   "max_value": 10.0,
+   "max_value": 1.0,
    "menu_expanded": false,
    "min_value": 0.0,
-   "name": "Cap Margin",
+   "name": "Bevel Width",
    "optional_label": false,
    "parent": null,
    "socket_type": "NodeSocketFloat",
@@ -181,25 +224,43 @@
  ],
  "links": [
   [
-   "Cap Bounds",
-   "Max",
-   "Cap Size",
-   "Vector"
+   "- 1",
+   "Value",
+   "≥ 0",
+   "Value"
   ],
   [
-   "Cap Bounds",
-   "Min",
-   "Cap Size",
+   "Along",
+   "Value",
+   "Segment Parameter",
+   "Value"
+  ],
+  [
+   "Along Vector",
+   "Vector",
+   "Moved Position",
    "Vector_001"
   ],
   [
-   "Cap Size",
-   "Vector",
-   "Size XYZ",
-   "Vector"
+   "Area / Max",
+   "Value",
+   "Smallest Cell",
+   "Value"
   ],
   [
-   "Cell",
+   "Bevel Limit",
+   "Attribute",
+   "Limit or None",
+   "True"
+  ],
+  [
+   "Bevel Limit",
+   "Exists",
+   "Limit or None",
+   "Switch"
+  ],
+  [
+   "Capped",
    "Value",
    "Cell Size",
    "Value"
@@ -207,13 +268,25 @@
   [
    "Cell Size",
    "Value",
-   "ET Dense Fill",
-   "Socket_1"
+   "Group Output",
+   "Socket_8"
+  ],
+  [
+   "Cell Size",
+   "Value",
+   "Reroute.070",
+   "Input"
+  ],
+  [
+   "Cell Wanted",
+   "Value",
+   "Capped",
+   "Value"
   ],
   [
    "Cells over the Height",
    "Value",
-   "Cell",
+   "Cell Wanted",
    "Value_001"
   ],
   [
@@ -223,16 +296,118 @@
    "Geometry"
   ],
   [
-   "Dense Cap?",
-   "Output",
-   "Group Back",
+   "Closing Segment",
+   "Result",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Closing Segment",
+   "Result",
+   "Start (local)",
+   "Switch"
+  ],
+  [
+   "Closing Segment",
+   "Result",
+   "t",
+   "Switch"
+  ],
+  [
+   "Count",
+   "Attribute",
+   "Last in Curve",
+   "Value"
+  ],
+  [
+   "Curve of Point",
+   "Curve Index",
+   "Points of Curve",
+   "Curve Index"
+  ],
+  [
+   "Curve of Point",
+   "Index in Curve",
+   "First Index",
+   "Value_001"
+  ],
+  [
+   "Curve of Point",
+   "Index in Curve",
+   "Stash et_cut_seg",
+   "Value"
+  ],
+  [
+   "Cut Outline",
+   "Curve",
+   "Move Cut Points",
    "Geometry"
   ],
   [
-   "ET Dense Fill",
-   "Socket_4",
-   "Dense Cap?",
+   "Cuts",
+   "Integer",
+   "Cuts if Grid",
    "True"
+  ],
+  [
+   "Cuts if Grid",
+   "Output",
+   "Cut Outline",
+   "Cuts"
+  ],
+  [
+   "Drop Cut Helpers",
+   "Geometry",
+   "Reroute.060",
+   "Input"
+  ],
+  [
+   "End (local)",
+   "Output",
+   "First + End",
+   "Value_001"
+  ],
+  [
+   "End + Loop",
+   "Value",
+   "et_u at End (unwrapped)",
+   "True"
+  ],
+  [
+   "End Before Start",
+   "Result",
+   "et_u at End (unwrapped)",
+   "Switch"
+  ],
+  [
+   "End Index",
+   "Integer",
+   "End Position",
+   "Index"
+  ],
+  [
+   "End Index",
+   "Integer",
+   "Limit at End",
+   "Index"
+  ],
+  [
+   "End Index",
+   "Integer",
+   "Reach at End",
+   "Index"
+  ],
+  [
+   "End Index",
+   "Integer",
+   "et_u at End",
+   "Index"
+  ],
+  [
+   "End Position",
+   "Value",
+   "Segment Vector",
+   "Vector"
   ],
   [
    "Extrude",
@@ -243,7 +418,7 @@
   [
    "Extrude",
    "Side",
-   "Reroute.023",
+   "Reroute.051",
    "Input"
   ],
   [
@@ -315,13 +490,13 @@
   [
    "Fill Mode",
    "Output",
-   "Fill by Mode",
-   "Index"
+   "Grid Fill?",
+   "A"
   ],
   [
    "Fill Mode",
    "Output",
-   "Reroute.010",
+   "Reroute.011",
    "Input"
   ],
   [
@@ -349,16 +524,76 @@
    "Mesh"
   ],
   [
+   "First",
+   "Attribute",
+   "First + End",
+   "Value"
+  ],
+  [
+   "First",
+   "Attribute",
+   "First + Start",
+   "Value"
+  ],
+  [
+   "First + End",
+   "Value",
+   "End Index",
+   "Float"
+  ],
+  [
+   "First + Start",
+   "Value",
+   "Start Index",
+   "Float"
+  ],
+  [
+   "First Index",
+   "Value",
+   "Stash et_cut_first",
+   "Value"
+  ],
+  [
    "Flip Back",
    "Mesh",
    "Join Solid",
    "Geometry"
   ],
   [
-   "Front Material Fallback",
-   "Output",
-   "Reroute.002",
-   "Input"
+   "Floor Seg",
+   "Value",
+   "Seg Fraction",
+   "Value_001"
+  ],
+  [
+   "Free Here",
+   "Value",
+   "Free Here ≥ 0",
+   "Value"
+  ],
+  [
+   "Free Here ≥ 0",
+   "Value",
+   "t × Free",
+   "Value_001"
+  ],
+  [
+   "Free Length",
+   "Value",
+   "Free ≥ 0",
+   "Value"
+  ],
+  [
+   "Free per Cell",
+   "Value",
+   "- 1",
+   "Value"
+  ],
+  [
+   "Free ≥ 0",
+   "Value",
+   "Free per Cell",
+   "Value"
   ],
   [
    "Front Material Fallback",
@@ -375,8 +610,8 @@
   [
    "Grid Fill?",
    "Result",
-   "Dense Cap?",
-   "Switch"
+   "Reroute.068",
+   "Input"
   ],
   [
    "Group Back",
@@ -387,7 +622,7 @@
   [
    "Group Back",
    "Geometry",
-   "Reroute.022",
+   "Reroute.058",
    "Input"
   ],
   [
@@ -397,46 +632,34 @@
    "Geometry"
   ],
   [
-   "Group Input (Curves)",
+   "Group Input (Cell)",
    "Socket_0",
-   "Outline Points",
-   "Curve"
+   "Outline Extent",
+   "Geometry"
   ],
   [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
+   "Group Input (Cell)",
    "Socket_0",
-   "Fill N-gons",
-   "Curve"
-  ],
-  [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
-   "Socket_0",
-   "Fill Triangles",
-   "Curve"
-  ],
-  [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
-   "Socket_2",
-   "Fill Mode",
-   "Menu"
-  ],
-  [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
-   "Socket_3",
-   "Fill N-gons",
-   "Fill Rule"
-  ],
-  [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
-   "Socket_3",
-   "Fill Triangles",
-   "Fill Rule"
-  ],
-  [
-   "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
-   "Socket_4",
-   "Reroute",
+   "Reroute.001",
    "Input"
+  ],
+  [
+   "Group Input (Cell)",
+   "Socket_5",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Group Input (Cut)",
+   "Socket_0",
+   "Stash et_cut_seg",
+   "Geometry"
+  ],
+  [
+   "Group Input (Cut)",
+   "Socket_6",
+   "Width at Corner",
+   "Value"
   ],
   [
    "Group Input (Depth)",
@@ -445,16 +668,28 @@
    "Offset Scale"
   ],
   [
-   "Group Input (Grid Fill)",
-   "Socket_5",
-   "Cells over the Height",
-   "Value_001"
+   "Group Input (Fill)",
+   "Socket_3",
+   "Fill N-gons",
+   "Fill Rule"
   ],
   [
-   "Group Input (Grid Fill)",
-   "Socket_6",
-   "ET Dense Fill",
-   "Socket_2"
+   "Group Input (Fill)",
+   "Socket_3",
+   "Fill Triangles",
+   "Fill Rule"
+  ],
+  [
+   "Group Input (Fill)",
+   "Socket_4",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Group Input (Mode)",
+   "Socket_2",
+   "Fill Mode",
+   "Menu"
   ],
   [
    "Group Side",
@@ -463,22 +698,64 @@
    "Geometry"
   ],
   [
+   "Index",
+   "Index",
+   "Next Point",
+   "Point Index"
+  ],
+  [
+   "Index",
+   "Index",
+   "Point After (cut)",
+   "Point Index"
+  ],
+  [
+   "Index",
+   "Index",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Is Last Point",
+   "Result",
+   "Original Point",
+   "True"
+  ],
+  [
    "Join Solid",
    "Geometry",
    "Lift Letters",
    "Geometry"
   ],
   [
-   "Larger Side",
-   "Value",
-   "Smallest Cell",
-   "Value"
-  ],
-  [
    "Last Line",
    "Max",
    "Lines",
    "Value"
+  ],
+  [
+   "Last in Curve",
+   "Value",
+   "Last ≥ 1",
+   "Value"
+  ],
+  [
+   "Last in Curve",
+   "Value",
+   "Math.003",
+   "Value_001"
+  ],
+  [
+   "Last in Curve",
+   "Value",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Last ≥ 1",
+   "Value",
+   "Seg / Last",
+   "Value_001"
   ],
   [
    "Letter Lift",
@@ -529,6 +806,48 @@
    "Geometry"
   ],
   [
+   "Limit (stash)",
+   "Attribute",
+   "Limit at End",
+   "Value"
+  ],
+  [
+   "Limit (stash)",
+   "Attribute",
+   "Limit at Start",
+   "Value"
+  ],
+  [
+   "Limit Moved",
+   "Value",
+   "Store Limit (moved)",
+   "Value"
+  ],
+  [
+   "Limit at End",
+   "Value",
+   "Math.008",
+   "Value"
+  ],
+  [
+   "Limit at Start",
+   "Value",
+   "Limit Moved",
+   "Value"
+  ],
+  [
+   "Limit at Start",
+   "Value",
+   "Math.008",
+   "Value_001"
+  ],
+  [
+   "Limit or None",
+   "Output",
+   "Width at Corner",
+   "Value_001"
+  ],
+  [
    "Line of Point",
    "Attribute",
    "Last Line",
@@ -541,10 +860,124 @@
    "Value"
   ],
   [
+   "Loop Length (cut)",
+   "Attribute",
+   "End + Loop",
+   "Value_001"
+  ],
+  [
+   "Math",
+   "Value",
+   "Turn 1 + cos",
+   "Value"
+  ],
+  [
+   "Math.001",
+   "Value",
+   "Math.002",
+   "Value"
+  ],
+  [
+   "Math.002",
+   "Value",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Math.003",
+   "Value",
+   "Math.004",
+   "Value"
+  ],
+  [
+   "Math.004",
+   "Value",
+   "Is Last Point",
+   "A"
+  ],
+  [
+   "Math.005",
+   "Value",
+   "Free Here",
+   "Value"
+  ],
+  [
+   "Math.006",
+   "Value",
+   "Math.007",
+   "Value_001"
+  ],
+  [
+   "Math.007",
+   "Value",
+   "et_u Moved",
+   "Value_001"
+  ],
+  [
+   "Math.008",
+   "Value",
+   "Math.009",
+   "Value_001"
+  ],
+  [
+   "Math.009",
+   "Value",
+   "Limit Moved",
+   "Value_001"
+  ],
+  [
+   "Move Cut Points",
+   "Geometry",
+   "Store et_u (moved)",
+   "Geometry"
+  ],
+  [
+   "Moved Position",
+   "Vector",
+   "Move Cut Points",
+   "Position"
+  ],
+  [
    "Nearest Outline Point",
    "Index",
    "Outline Point of Vertex",
    "False"
+  ],
+  [
+   "New Point",
+   "Boolean",
+   "Move Cut Points",
+   "Selection"
+  ],
+  [
+   "New Point",
+   "Boolean",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "New Point",
+   "Boolean",
+   "Store et_u (moved)",
+   "Selection"
+  ],
+  [
+   "Next Point",
+   "Point Index",
+   "Next Position",
+   "Index"
+  ],
+  [
+   "Next Point",
+   "Point Index",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Next Position",
+   "Value",
+   "Segment Length",
+   "Vector_001"
   ],
   [
    "Normal",
@@ -559,16 +992,16 @@
    "A"
   ],
   [
-   "Outline Point of Vertex",
+   "Original Point",
    "Output",
-   "Fetch et_bevel_limit",
-   "Index"
+   "New Point",
+   "Boolean"
   ],
   [
-   "Outline Point of Vertex",
-   "Output",
-   "Fetch et_loop_len",
-   "Index"
+   "Outline Extent",
+   "Range",
+   "Size XYZ",
+   "Vector"
   ],
   [
    "Outline Point of Vertex",
@@ -579,7 +1012,7 @@
   [
    "Outline Point of Vertex",
    "Output",
-   "Reroute.005",
+   "Reroute.044",
    "Input"
   ],
   [
@@ -591,8 +1024,14 @@
   [
    "Outline Points",
    "Points",
-   "Reroute.003",
+   "Reroute.055",
    "Input"
+  ],
+  [
+   "Point After (cut)",
+   "Point Index",
+   "Seg After",
+   "Index"
   ],
   [
    "Point at Index",
@@ -601,208 +1040,226 @@
    "Vector_001"
   ],
   [
-   "Position",
-   "Position",
-   "Nearest Outline Point",
-   "Sample Position"
-  ],
-  [
-   "Position",
-   "Position",
-   "Point at Index",
+   "Points of Curve",
+   "Total",
+   "Stash et_cut_count",
    "Value"
   ],
   [
    "Position",
    "Position",
-   "Vertex to Point",
-   "Vector"
+   "Outline Extent",
+   "Attribute"
+  ],
+  [
+   "Position",
+   "Position",
+   "Reroute.066",
+   "Input"
+  ],
+  [
+   "Reach",
+   "Value",
+   "Reach + Margin",
+   "Value"
+  ],
+  [
+   "Reach (stash)",
+   "Attribute",
+   "Reach at End",
+   "Value"
+  ],
+  [
+   "Reach (stash)",
+   "Attribute",
+   "Reach at Start",
+   "Value"
+  ],
+  [
+   "Reach + Margin",
+   "Value",
+   "Reach at Next",
+   "Value"
+  ],
+  [
+   "Reach + Margin",
+   "Value",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Reach + Margin",
+   "Value",
+   "Segment - Reach",
+   "Value_001"
+  ],
+  [
+   "Reach Factor",
+   "Output",
+   "Reach",
+   "Value_001"
+  ],
+  [
+   "Reach at End",
+   "Value",
+   "Free Here",
+   "Value_001"
+  ],
+  [
+   "Reach at Next",
+   "Value",
+   "Free Length",
+   "Value_001"
+  ],
+  [
+   "Reach at Start",
+   "Value",
+   "Along",
+   "Value"
+  ],
+  [
+   "Reach at Start",
+   "Value",
+   "Math.005",
+   "Value_001"
   ],
   [
    "Reroute",
    "Output",
-   "Reroute.001",
-   "Input"
+   "Turn Dot",
+   "Vector_001"
   ],
   [
    "Reroute.001",
    "Output",
-   "Front Material Fallback",
-   "False"
-  ],
-  [
-   "Reroute.001",
-   "Output",
-   "Front Material Is None",
-   "A"
+   "Last Line",
+   "Geometry"
   ],
   [
    "Reroute.002",
    "Output",
-   "Reroute.033",
+   "Reroute.003",
    "Input"
   ],
   [
    "Reroute.003",
    "Output",
-   "Reroute.004",
-   "Input"
+   "Turn Area Term",
+   "Vector"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Turn In",
+   "Vector"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Turn Out",
+   "Vector_001"
   ],
   [
    "Reroute.004",
    "Output",
-   "Nearest Outline Point",
-   "Geometry"
-  ],
-  [
-   "Reroute.004",
-   "Output",
-   "Reroute.012",
+   "Reroute.005",
    "Input"
   ],
   [
    "Reroute.005",
    "Output",
-   "Reroute.006",
-   "Input"
+   "Closing Segment",
+   "B"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Math.003",
+   "Value"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Seg Floor",
+   "Value"
   ],
   [
    "Reroute.006",
    "Output",
-   "Fetch et_char_index",
-   "Index"
-  ],
-  [
-   "Reroute.006",
-   "Output",
-   "Reroute.008",
-   "Input"
+   "Math",
+   "Value_001"
   ],
   [
    "Reroute.007",
    "Output",
-   "Fetch et_loop_len",
-   "Geometry"
-  ],
-  [
-   "Reroute.007",
-   "Output",
-   "Reroute.009",
+   "Reroute.008",
    "Input"
   ],
   [
    "Reroute.008",
    "Output",
-   "Fetch et_letter_index",
-   "Index"
+   "Front Material Fallback",
+   "False"
   ],
   [
    "Reroute.008",
    "Output",
-   "Reroute.011",
-   "Input"
+   "Front Material Is None",
+   "A"
   ],
   [
    "Reroute.009",
    "Output",
-   "Fetch et_bevel_limit",
-   "Geometry"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Reroute.013",
+   "Reroute.010",
    "Input"
   ],
   [
    "Reroute.010",
    "Output",
-   "Reroute.031",
-   "Input"
+   "Stash et_cut_reach",
+   "Value"
   ],
   [
    "Reroute.011",
    "Output",
-   "Fetch et_word_index",
-   "Index"
-  ],
-  [
-   "Reroute.011",
-   "Output",
-   "Reroute.014",
+   "Reroute.012",
    "Input"
   ],
   [
    "Reroute.012",
    "Output",
-   "Fetch et_u",
-   "Geometry"
-  ],
-  [
-   "Reroute.012",
-   "Output",
-   "Reroute.007",
+   "Reroute.073",
    "Input"
   ],
   [
    "Reroute.013",
    "Output",
-   "Fetch et_char_index",
-   "Geometry"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "Reroute.015",
+   "Reroute.014",
    "Input"
   ],
   [
    "Reroute.014",
    "Output",
-   "Fetch et_line_index",
-   "Index"
+   "Start (local)",
+   "True"
   ],
   [
-   "Reroute.014",
+   "Reroute.015",
    "Output",
    "Reroute.016",
    "Input"
   ],
   [
-   "Reroute.015",
-   "Output",
-   "Fetch et_letter_index",
-   "Geometry"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Reroute.017",
-   "Input"
-  ],
-  [
    "Reroute.016",
    "Output",
-   "Fetch et_pivot",
-   "Index"
-  ],
-  [
-   "Reroute.017",
-   "Output",
-   "Fetch et_word_index",
-   "Geometry"
-  ],
-  [
-   "Reroute.017",
-   "Output",
-   "Reroute.018",
+   "Reroute.020",
    "Input"
   ],
   [
-   "Reroute.018",
+   "Reroute.017",
    "Output",
-   "Fetch et_line_index",
-   "Geometry"
+   "Moved Position",
+   "Vector"
   ],
   [
    "Reroute.018",
@@ -813,8 +1270,8 @@
   [
    "Reroute.019",
    "Output",
-   "Fetch et_pivot",
-   "Geometry"
+   "Cells over the Height",
+   "Value_001"
   ],
   [
    "Reroute.020",
@@ -825,68 +1282,86 @@
   [
    "Reroute.021",
    "Output",
-   "Cell",
+   "First Index",
    "Value"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Outline Point of Vertex",
+   "True"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Point at Index",
+   "Index"
   ],
   [
    "Reroute.022",
    "Output",
-   "Flip Back",
-   "Mesh"
+   "Reroute.023",
+   "Input"
   ],
   [
    "Reroute.023",
    "Output",
-   "Reroute.024",
+   "Reroute.033",
    "Input"
   ],
   [
    "Reroute.024",
    "Output",
-   "Group Side",
-   "Selection"
+   "Reroute.025",
+   "Input"
   ],
   [
    "Reroute.025",
    "Output",
-   "Reroute.026",
-   "Input"
+   "End (local)",
+   "Switch"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Original Point",
+   "Switch"
   ],
   [
    "Reroute.026",
    "Output",
-   "Dense Cap?",
-   "False"
-  ],
-  [
-   "Reroute.026",
-   "Output",
-   "ET Dense Fill",
-   "Socket_0"
+   "Cut Outline",
+   "Curve"
   ],
   [
    "Reroute.027",
    "Output",
-   "Reroute.028",
-   "Input"
+   "Store Limit (moved)",
+   "Selection"
   ],
   [
    "Reroute.028",
    "Output",
-   "Grid Fill?",
-   "A"
+   "Reroute.029",
+   "Input"
   ],
   [
    "Reroute.029",
    "Output",
+   "et_u at End (unwrapped)",
+   "False"
+  ],
+  [
    "Reroute.030",
+   "Output",
+   "Reroute.049",
    "Input"
   ],
   [
    "Reroute.030",
    "Output",
-   "ET Dense Fill",
-   "Socket_3"
+   "Segment Length",
+   "Vector"
   ],
   [
    "Reroute.031",
@@ -897,20 +1372,410 @@
   [
    "Reroute.032",
    "Output",
-   "Reroute.027",
-   "Input"
+   "First + Start",
+   "Value_001"
   ],
   [
    "Reroute.033",
    "Output",
-   "Reroute.034",
-   "Input"
+   "Seg Is Integer",
+   "A"
   ],
   [
    "Reroute.034",
    "Output",
-   "Reroute.029",
+   "Reach at Next",
+   "Index"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Fetch et_bevel_limit",
+   "Geometry"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Reroute.036",
    "Input"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Fetch et_char_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.038",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Vertex to Point",
+   "Vector"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Fetch et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Reroute.040",
+   "Input"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Nearest Outline Point",
+   "Sample Position"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Fetch et_word_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Reroute.043",
+   "Input"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Reroute.042",
+   "Input"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "Math.006",
+   "Value_001"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "et_u Moved",
+   "Value"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "Fetch et_line_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "Reroute.045",
+   "Input"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Fetch et_loop_len",
+   "Index"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Fetch et_pivot",
+   "Geometry"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Fetch et_bevel_limit",
+   "Index"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Fetch et_char_index",
+   "Index"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Reroute.047",
+   "Input"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Fetch et_letter_index",
+   "Index"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Fetch et_word_index",
+   "Index"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Reroute.048",
+   "Input"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "Fetch et_line_index",
+   "Index"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "Fetch et_pivot",
+   "Index"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Reroute.050",
+   "Input"
+  ],
+  [
+   "Reroute.050",
+   "Output",
+   "Reroute.062",
+   "Input"
+  ],
+  [
+   "Reroute.051",
+   "Output",
+   "Reroute.052",
+   "Input"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Group Side",
+   "Selection"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Reroute.054",
+   "Input"
+  ],
+  [
+   "Reroute.054",
+   "Output",
+   "Fill by Mode",
+   "Index"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Reroute.056",
+   "Input"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Fetch et_loop_len",
+   "Geometry"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Fetch et_u",
+   "Geometry"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Nearest Outline Point",
+   "Geometry"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "t × Free",
+   "Value"
+  ],
+  [
+   "Reroute.058",
+   "Output",
+   "Reroute.059",
+   "Input"
+  ],
+  [
+   "Reroute.059",
+   "Output",
+   "Flip Back",
+   "Mesh"
+  ],
+  [
+   "Reroute.060",
+   "Output",
+   "Reroute.061",
+   "Input"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Fill N-gons",
+   "Curve"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Fill Triangles",
+   "Curve"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Outline Points",
+   "Curve"
+  ],
+  [
+   "Reroute.062",
+   "Output",
+   "Reroute.063",
+   "Input"
+  ],
+  [
+   "Reroute.063",
+   "Output",
+   "End Position",
+   "Value"
+  ],
+  [
+   "Reroute.063",
+   "Output",
+   "Reroute.075",
+   "Input"
+  ],
+  [
+   "Reroute.063",
+   "Output",
+   "Start Position",
+   "Value"
+  ],
+  [
+   "Reroute.064",
+   "Output",
+   "Reroute.065",
+   "Input"
+  ],
+  [
+   "Reroute.065",
+   "Output",
+   "Cuts if Grid",
+   "Switch"
+  ],
+  [
+   "Reroute.065",
+   "Output",
+   "Group Output",
+   "Socket_9"
+  ],
+  [
+   "Reroute.066",
+   "Output",
+   "Reroute.067",
+   "Input"
+  ],
+  [
+   "Reroute.067",
+   "Output",
+   "Next Position",
+   "Value"
+  ],
+  [
+   "Reroute.067",
+   "Output",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Reroute.068",
+   "Output",
+   "Reroute.069",
+   "Input"
+  ],
+  [
+   "Reroute.069",
+   "Output",
+   "Reroute.064",
+   "Input"
+  ],
+  [
+   "Reroute.070",
+   "Output",
+   "Reroute.071",
+   "Input"
+  ],
+  [
+   "Reroute.071",
+   "Output",
+   "Free per Cell",
+   "Value_001"
+  ],
+  [
+   "Reroute.072",
+   "Output",
+   "Store et_u",
+   "Geometry"
+  ],
+  [
+   "Reroute.073",
+   "Output",
+   "Reroute.074",
+   "Input"
+  ],
+  [
+   "Reroute.074",
+   "Output",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "Reroute.075",
+   "Output",
+   "Point at Index",
+   "Value"
+  ],
+  [
+   "Reroute.075",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Round Seg",
+   "Value",
+   "Math.001",
+   "Value_001"
   ],
   [
    "Same Place?",
@@ -919,10 +1784,136 @@
    "Switch"
   ],
   [
+   "Seg",
+   "Attribute",
+   "Floor Seg",
+   "Value"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Math.001",
+   "Value"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Round Seg",
+   "Value"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Seg / Last",
+   "Value"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Seg After",
+   "Value"
+  ],
+  [
+   "Seg",
+   "Attribute",
+   "Seg Fraction",
+   "Value"
+  ],
+  [
+   "Seg / Last",
+   "Value",
+   "t (closing)",
+   "Value_001"
+  ],
+  [
+   "Seg After",
+   "Value",
+   "Closing Segment",
+   "A"
+  ],
+  [
+   "Seg Floor",
+   "Value",
+   "Start (local)",
+   "False"
+  ],
+  [
+   "Seg Fraction",
+   "Value",
+   "t",
+   "False"
+  ],
+  [
+   "Seg Is Integer",
+   "Result",
+   "Original Point",
+   "False"
+  ],
+  [
+   "Segment - Reach",
+   "Value",
+   "Free Length",
+   "Value"
+  ],
+  [
+   "Segment Length",
+   "Value",
+   "Segment - Reach",
+   "Value"
+  ],
+  [
+   "Segment Length (cut)",
+   "Value",
+   "Math.005",
+   "Value"
+  ],
+  [
+   "Segment Length (cut)",
+   "Value",
+   "Segment Parameter",
+   "Value_001"
+  ],
+  [
+   "Segment Parameter",
+   "Value",
+   "Along Vector",
+   "Scale"
+  ],
+  [
+   "Segment Parameter",
+   "Value",
+   "Math.007",
+   "Value"
+  ],
+  [
+   "Segment Parameter",
+   "Value",
+   "Math.009",
+   "Value"
+  ],
+  [
+   "Segment Vector",
+   "Value",
+   "Segment Length (cut)",
+   "Value"
+  ],
+  [
+   "Segment Vector",
+   "Vector",
+   "Along Vector",
+   "Vector"
+  ],
+  [
    "Set Front Material",
    "Geometry",
-   "Store et_u",
-   "Geometry"
+   "Reroute.072",
+   "Input"
   ],
   [
    "Set Letters Back",
@@ -933,26 +1924,158 @@
   [
    "Size XYZ",
    "X",
-   "Larger Side",
+   "Text Area",
    "Value"
   ],
   [
    "Size XYZ",
    "Y",
-   "Larger Side",
-   "Value_001"
+   "Cell Wanted",
+   "Value"
   ],
   [
    "Size XYZ",
    "Y",
-   "Reroute.020",
-   "Input"
+   "Text Area",
+   "Value_001"
   ],
   [
    "Smallest Cell",
    "Value",
-   "Cell Size",
+   "Capped",
    "Value_001"
+  ],
+  [
+   "Start (local)",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Start (local)",
+   "Output",
+   "Start + 1",
+   "Value"
+  ],
+  [
+   "Start + 1",
+   "Value",
+   "End (local)",
+   "False"
+  ],
+  [
+   "Start Index",
+   "Integer",
+   "Limit at Start",
+   "Index"
+  ],
+  [
+   "Start Index",
+   "Integer",
+   "Reach at Start",
+   "Index"
+  ],
+  [
+   "Start Index",
+   "Integer",
+   "Start Position",
+   "Index"
+  ],
+  [
+   "Start Index",
+   "Integer",
+   "et_u at Start",
+   "Index"
+  ],
+  [
+   "Start Position",
+   "Value",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Start Position",
+   "Value",
+   "Segment Vector",
+   "Vector_001"
+  ],
+  [
+   "Stash et_cut_count",
+   "Geometry",
+   "Stash et_cut_reach",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_first",
+   "Geometry",
+   "Stash et_cut_count",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "End Position",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Limit at End",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Limit at Start",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Reach at End",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Reach at Start",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "Start Position",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "et_u at End",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_reach",
+   "Geometry",
+   "et_u at Start",
+   "Geometry"
+  ],
+  [
+   "Stash et_cut_seg",
+   "Geometry",
+   "Stash et_cut_first",
+   "Geometry"
+  ],
+  [
+   "Store Limit (moved)",
+   "Geometry",
+   "Drop Cut Helpers",
+   "Geometry"
   ],
   [
    "Store et_bevel_limit",
@@ -987,20 +2110,8 @@
   [
    "Store et_pivot",
    "Geometry",
-   "Cap Bounds",
+   "Group Back",
    "Geometry"
-  ],
-  [
-   "Store et_pivot",
-   "Geometry",
-   "Last Line",
-   "Geometry"
-  ],
-  [
-   "Store et_pivot",
-   "Geometry",
-   "Reroute.025",
-   "Input"
   ],
   [
    "Store et_u",
@@ -1009,28 +2120,238 @@
    "Geometry"
   ],
   [
+   "Store et_u (moved)",
+   "Geometry",
+   "Store Limit (moved)",
+   "Geometry"
+  ],
+  [
    "Store et_word_index",
    "Geometry",
    "Store et_line_index",
    "Geometry"
   ],
   [
-   "Vertex Index",
+   "Text Area",
+   "Value",
+   "Area / Max",
+   "Value"
+  ],
+  [
+   "Turn 1 + cos",
+   "Value",
+   "Turn tan(turn / 2)",
+   "Value_001"
+  ],
+  [
+   "Turn After",
+   "Point Index",
+   "Turn Next (area)",
+   "Index"
+  ],
+  [
+   "Turn After",
+   "Point Index",
+   "Turn Position After",
+   "Index"
+  ],
+  [
+   "Turn Area Term",
+   "Vector",
+   "Turn Area XYZ",
+   "Vector"
+  ],
+  [
+   "Turn Area XYZ",
+   "Z",
+   "Turn Glyph Area",
+   "Value"
+  ],
+  [
+   "Turn Before",
+   "Point Index",
+   "Turn Position Before",
+   "Index"
+  ],
+  [
+   "Turn Character",
+   "Attribute",
+   "Turn Glyph Area",
+   "Group Index"
+  ],
+  [
+   "Turn Convex",
+   "Result",
+   "Reach Factor",
+   "Switch"
+  ],
+  [
+   "Turn Cross",
+   "Vector",
+   "Turn Cross XYZ",
+   "Vector"
+  ],
+  [
+   "Turn Cross XYZ",
+   "Z",
+   "Turn Turn × Area",
+   "Value"
+  ],
+  [
+   "Turn Cross XYZ",
+   "Z",
+   "Turn |Cross|",
+   "Value"
+  ],
+  [
+   "Turn Dot",
+   "Value",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Turn Glyph Area",
+   "Total",
+   "Turn Turn × Area",
+   "Value_001"
+  ],
+  [
+   "Turn In",
+   "Vector",
+   "Turn Cross",
+   "Vector"
+  ],
+  [
+   "Turn In",
+   "Vector",
+   "Turn Dot",
+   "Vector"
+  ],
+  [
+   "Turn In",
+   "Vector",
+   "Turn |In|",
+   "Vector"
+  ],
+  [
+   "Turn Index",
    "Index",
-   "Outline Point of Vertex",
+   "Turn After",
+   "Point Index"
+  ],
+  [
+   "Turn Index",
+   "Index",
+   "Turn Before",
+   "Point Index"
+  ],
+  [
+   "Turn Next (area)",
+   "Value",
+   "Turn Area Term",
+   "Vector_001"
+  ],
+  [
+   "Turn Out",
+   "Vector",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Turn Out",
+   "Vector",
+   "Turn Cross",
+   "Vector_001"
+  ],
+  [
+   "Turn Out",
+   "Vector",
+   "Turn |Out|",
+   "Vector"
+  ],
+  [
+   "Turn Position",
+   "Position",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Turn Position",
+   "Position",
+   "Turn Next (area)",
+   "Value"
+  ],
+  [
+   "Turn Position",
+   "Position",
+   "Turn Position After",
+   "Value"
+  ],
+  [
+   "Turn Position",
+   "Position",
+   "Turn Position Before",
+   "Value"
+  ],
+  [
+   "Turn Position After",
+   "Value",
+   "Turn Out",
+   "Vector"
+  ],
+  [
+   "Turn Position Before",
+   "Value",
+   "Turn In",
+   "Vector_001"
+  ],
+  [
+   "Turn Turn × Area",
+   "Value",
+   "Turn Convex",
+   "A"
+  ],
+  [
+   "Turn tan(turn / 2)",
+   "Value",
+   "Reach Factor",
    "True"
   ],
   [
-   "Vertex Index",
-   "Index",
-   "Point at Index",
-   "Index"
+   "Turn |Cross|",
+   "Value",
+   "Turn tan(turn / 2)",
+   "Value"
+  ],
+  [
+   "Turn |In|",
+   "Value",
+   "Turn |In| |Out|",
+   "Value"
+  ],
+  [
+   "Turn |In| |Out|",
+   "Value",
+   "Math",
+   "Value"
+  ],
+  [
+   "Turn |Out|",
+   "Value",
+   "Turn |In| |Out|",
+   "Value_001"
   ],
   [
    "Vertex to Point",
    "Value",
    "Same Place?",
    "A"
+  ],
+  [
+   "Width at Corner",
+   "Value",
+   "Reach",
+   "Value"
   ],
   [
    "et_bevel_limit (points)",
@@ -1075,71 +2396,92 @@
    "Value"
   ],
   [
+   "et_u (stash)",
+   "Attribute",
+   "et_u at End",
+   "Value"
+  ],
+  [
+   "et_u (stash)",
+   "Attribute",
+   "et_u at Start",
+   "Value"
+  ],
+  [
+   "et_u Moved",
+   "Value",
+   "Store et_u (moved)",
+   "Value"
+  ],
+  [
+   "et_u at End",
+   "Value",
+   "End + Loop",
+   "Value"
+  ],
+  [
+   "et_u at End",
+   "Value",
+   "End Before Start",
+   "A"
+  ],
+  [
+   "et_u at End",
+   "Value",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "et_u at End (unwrapped)",
+   "Output",
+   "Math.006",
+   "Value"
+  ],
+  [
+   "et_u at Start",
+   "Value",
+   "End Before Start",
+   "B"
+  ],
+  [
+   "et_u at Start",
+   "Value",
+   "Reroute.041",
+   "Input"
+  ],
+  [
    "et_word_index (points)",
    "Attribute",
    "Fetch et_word_index",
    "Value"
+  ],
+  [
+   "t",
+   "Output",
+   "Reroute.057",
+   "Input"
+  ],
+  [
+   "t (closing)",
+   "Value",
+   "t",
+   "True"
+  ],
+  [
+   "t × Free",
+   "Value",
+   "Along",
+   "Value_001"
+  ],
+  [
+   "≥ 0",
+   "Value",
+   "Cuts",
+   "Float"
   ]
  ],
  "name": ".ET Solid",
  "nodes": [
-  {
-   "hide": false,
-   "idname": "GeometryNodeBoundBox",
-   "inputs": {
-    "Geometry": {
-     "linked": true,
-     "name": "Geometry"
-    },
-    "Use Radius": {
-     "name": "Use Radius",
-     "value": true
-    }
-   },
-   "label": "Cap Bounds",
-   "location": [
-    1020,
-    -380
-   ],
-   "mute": false,
-   "name": "Cap Bounds",
-   "outputs": [
-    "Bounding Box",
-    "Min",
-    "Max"
-   ],
-   "parent": "[Grid Fill]",
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    },
-    "Vector_001": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Cap Size",
-   "location": [
-    1200,
-    -440
-   ],
-   "mute": false,
-   "name": "Cap Size",
-   "outputs": [
-    "Vector"
-   ],
-   "parent": "[Grid Fill]",
-   "props": {
-    "operation": "SUBTRACT"
-   },
-   "width": 100.0
-  },
   {
    "hide": true,
    "idname": "ShaderNodeMath",
@@ -1149,23 +2491,23 @@
      "name": "Value"
     },
     "Value_001": {
-     "linked": true,
-     "name": "Value"
+     "name": "Value",
+     "value": 1.0
     }
    },
-   "label": "Cell",
+   "label": "- 1",
    "location": [
-    1760,
-    -180
+    -780,
+    2040
    ],
    "mute": false,
-   "name": "Cell",
+   "name": "- 1",
    "outputs": [
     "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "operation": "DIVIDE",
+    "operation": "SUBTRACT",
     "use_clamp": false
    },
    "width": 100.0
@@ -1183,17 +2525,162 @@
      "name": "Value"
     }
    },
+   "label": "Along",
+   "location": [
+    -240,
+    -320
+   ],
+   "mute": false,
+   "name": "Along",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Along Vector",
+   "location": [
+    -20,
+    -560
+   ],
+   "mute": false,
+   "name": "Along Vector",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 116.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 200000.0
+    }
+   },
+   "label": "Area / Max",
+   "location": [
+    -4020,
+    -2180
+   ],
+   "mute": false,
+   "name": "Area / Max",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    }
+   },
+   "label": "Bevel Limit",
+   "location": [
+    -1800,
+    2060
+   ],
+   "mute": false,
+   "name": "Bevel Limit",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Capped",
+   "location": [
+    -3800,
+    -1900
+   ],
+   "mute": false,
+   "name": "Capped",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
    "label": "Cell Size",
    "location": [
-    1760,
-    -220
+    -3800,
+    -1940
    ],
    "mute": false,
    "name": "Cell Size",
    "outputs": [
     "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "props": {
     "operation": "MAXIMUM",
     "use_clamp": false
@@ -1213,17 +2700,47 @@
      "name": "Value"
     }
    },
+   "label": "Cell Wanted",
+   "location": [
+    -3800,
+    -1860
+   ],
+   "mute": false,
+   "name": "Cell Wanted",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Cells over the Height",
    "location": [
-    1740,
-    -140
+    -3820,
+    -1820
    ],
    "mute": false,
    "name": "Cells over the Height",
    "outputs": [
     "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
@@ -1253,8 +2770,8 @@
    },
    "label": "Close Solid",
    "location": [
-    3760,
-    60
+    6680,
+    -1000
    ],
    "mute": false,
    "name": "Close Solid",
@@ -1263,6 +2780,200 @@
    ],
    "parent": "[Back Face + Extrude]",
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "Closing Segment",
+   "location": [
+    -2040,
+    60
+   ],
+   "mute": false,
+   "name": "Closing Segment",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 137.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_count"
+    }
+   },
+   "label": "Count",
+   "location": [
+    -2560,
+    -980
+   ],
+   "mute": false,
+   "name": "Count",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveOfPoint",
+   "inputs": {
+    "Point Index": {
+     "name": "Point Index",
+     "value": 0
+    }
+   },
+   "label": "",
+   "location": [
+    -1800,
+    60
+   ],
+   "mute": false,
+   "name": "Curve of Point",
+   "outputs": [
+    "Curve Index",
+    "Index in Curve"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSubdivideCurve",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Cuts": {
+     "linked": true,
+     "name": "Cuts"
+    }
+   },
+   "label": "Cut Outline",
+   "location": [
+    -20,
+    2200
+   ],
+   "mute": false,
+   "name": "Cut Outline",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "Cuts",
+   "location": [
+    -520,
+    2080
+   ],
+   "mute": false,
+   "name": "Cuts",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "rounding_mode": "CEILING"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Cuts if Grid",
+   "location": [
+    -260,
+    2080
+   ],
+   "mute": false,
+   "name": "Cuts if Grid",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRemoveAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_*"
+    },
+    "Pattern Mode": {
+     "name": "Pattern Mode",
+     "value": "Wildcard"
+    }
+   },
+   "label": "Drop Cut Helpers",
+   "location": [
+    820,
+    2200
+   ],
+   "mute": false,
+   "name": "Drop Cut Helpers",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 180.0
   },
   {
    "hide": false,
@@ -1277,65 +2988,146 @@
      "name": "Switch"
     },
     "True": {
-     "linked": true,
-     "name": "True"
+     "name": "True",
+     "value": 0.0
     }
    },
-   "label": "Dense Cap?",
+   "label": "End (local)",
    "location": [
-    2220,
-    420
+    -1260,
+    -80
    ],
    "mute": false,
-   "name": "Dense Cap?",
+   "name": "End (local)",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "input_type": "GEOMETRY"
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "End + Loop",
+   "location": [
+    -240,
+    1300
+   ],
+   "mute": false,
+   "name": "End + Loop",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 107.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "End Before Start",
+   "location": [
+    -240,
+    1460
+   ],
+   "mute": false,
+   "name": "End Before Start",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 132.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "End Index",
+   "location": [
+    -800,
+    -40
+   ],
+   "mute": false,
+   "name": "End Index",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "rounding_mode": "ROUND"
    },
    "width": 140.0
   },
   {
    "hide": false,
-   "idname": "GeometryNodeGroup",
+   "idname": "GeometryNodeSampleIndex",
    "inputs": {
-    "Socket_0": {
+    "Geometry": {
      "linked": true,
-     "name": "Cap"
+     "name": "Geometry"
     },
-    "Socket_1": {
+    "Index": {
      "linked": true,
-     "name": "Cell Size"
+     "name": "Index"
     },
-    "Socket_2": {
+    "Value": {
      "linked": true,
-     "name": "Margin"
-    },
-    "Socket_3": {
-     "linked": true,
-     "name": "Material"
+     "name": "Value"
     }
    },
-   "label": "ET Dense Fill",
+   "label": "End Position",
    "location": [
-    1960,
-    120
+    -520,
+    760
    ],
    "mute": false,
-   "name": "ET Dense Fill",
+   "name": "End Position",
    "outputs": [
-    "Socket_4"
+    "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "node_tree": {
-     "id": ".ET Dense Fill",
-     "type": "GeometryNodeTree"
-    }
+    "clamp": false,
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
    },
-   "width": 200.0
+   "width": 140.0
   },
   {
    "hide": false,
@@ -1368,8 +3160,8 @@
    },
    "label": "Extrude",
    "location": [
-    2780,
-    20
+    5700,
+    -820
    ],
    "mute": false,
    "name": "Extrude",
@@ -1399,8 +3191,8 @@
    },
    "label": "Face +Z",
    "location": [
-    -2960,
-    100
+    1880,
+    -640
    ],
    "mute": false,
    "name": "Face +Z",
@@ -1425,8 +3217,8 @@
    },
    "label": "Faces Down",
    "location": [
-    -3160,
-    -380
+    1660,
+    -1040
    ],
    "mute": false,
    "name": "Faces Down",
@@ -1460,8 +3252,8 @@
    },
    "label": "Fetch et_bevel_limit",
    "location": [
-    -780,
-    -80
+    3800,
+    120
    ],
    "mute": false,
    "name": "Fetch et_bevel_limit",
@@ -1495,8 +3287,8 @@
    },
    "label": "Fetch et_char_index",
    "location": [
-    -540,
-    -80
+    4020,
+    120
    ],
    "mute": false,
    "name": "Fetch et_char_index",
@@ -1530,8 +3322,8 @@
    },
    "label": "Fetch et_letter_index",
    "location": [
-    -300,
-    -80
+    4260,
+    120
    ],
    "mute": false,
    "name": "Fetch et_letter_index",
@@ -1565,8 +3357,8 @@
    },
    "label": "Fetch et_line_index",
    "location": [
-    180,
-    -80
+    4720,
+    120
    ],
    "mute": false,
    "name": "Fetch et_line_index",
@@ -1600,8 +3392,8 @@
    },
    "label": "Fetch et_loop_len",
    "location": [
-    -1020,
-    -500
+    3560,
+    120
    ],
    "mute": false,
    "name": "Fetch et_loop_len",
@@ -1635,8 +3427,8 @@
    },
    "label": "Fetch et_pivot",
    "location": [
-    420,
-    -80
+    4940,
+    120
    ],
    "mute": false,
    "name": "Fetch et_pivot",
@@ -1670,8 +3462,8 @@
    },
    "label": "Fetch et_u",
    "location": [
-    -1260,
-    140
+    3340,
+    160
    ],
    "mute": false,
    "name": "Fetch et_u",
@@ -1705,8 +3497,8 @@
    },
    "label": "Fetch et_word_index",
    "location": [
-    -60,
-    -80
+    4480,
+    120
    ],
    "mute": false,
    "name": "Fetch et_word_index",
@@ -1747,8 +3539,8 @@
    },
    "label": "Fill Mode",
    "location": [
-    -3380,
-    320
+    -4040,
+    300
    ],
    "mute": false,
    "name": "Fill Mode",
@@ -1758,7 +3550,7 @@
     "Item_3",
     "Item_4"
    ],
-   "parent": "[Fill]",
+   "parent": "[Mode]",
    "props": {
     "active_index": 2,
     "active_item": {
@@ -1792,8 +3584,8 @@
    },
    "label": "Fill N-gons",
    "location": [
-    -3380,
-    100
+    1460,
+    -640
    ],
    "mute": false,
    "name": "Fill N-gons",
@@ -1826,8 +3618,8 @@
    },
    "label": "Fill Triangles",
    "location": [
-    -3380,
-    -80
+    1460,
+    -820
    ],
    "mute": false,
    "name": "Fill Triangles",
@@ -1863,8 +3655,8 @@
    },
    "label": "Fill by Mode",
    "location": [
-    -3160,
-    100
+    1640,
+    -640
    ],
    "mute": false,
    "name": "Fill by Mode",
@@ -1876,6 +3668,121 @@
     "data_type": "GEOMETRY"
    },
    "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_first"
+    }
+   },
+   "label": "First",
+   "location": [
+    -1260,
+    -460
+   ],
+   "mute": false,
+   "name": "First",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "First + End",
+   "location": [
+    -980,
+    -100
+   ],
+   "mute": false,
+   "name": "First + End",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 104.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "First + Start",
+   "location": [
+    -980,
+    -500
+   ],
+   "mute": false,
+   "name": "First + Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 108.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "First Index",
+   "location": [
+    -1520,
+    -100
+   ],
+   "mute": false,
+   "name": "First Index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 104.0
   },
   {
    "hide": false,
@@ -1892,8 +3799,8 @@
    },
    "label": "Flip Back",
    "location": [
-    3180,
-    120
+    6120,
+    -1020
    ],
    "mute": false,
    "name": "Flip Back",
@@ -1902,6 +3809,182 @@
    ],
    "parent": "[Back Face + Extrude]",
    "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Floor Seg",
+   "location": [
+    -2280,
+    -800
+   ],
+   "mute": false,
+   "name": "Floor Seg",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "FLOOR",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Free Here",
+   "location": [
+    -240,
+    -180
+   ],
+   "mute": false,
+   "name": "Free Here",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Free Here ≥ 0",
+   "location": [
+    -240,
+    -240
+   ],
+   "mute": false,
+   "name": "Free Here ≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 116.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Free Length",
+   "location": [
+    -780,
+    2180
+   ],
+   "mute": false,
+   "name": "Free Length",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Free per Cell",
+   "location": [
+    -780,
+    2080
+   ],
+   "mute": false,
+   "name": "Free per Cell",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 112.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Free ≥ 0",
+   "location": [
+    -780,
+    2120
+   ],
+   "mute": false,
+   "name": "Free ≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
   },
   {
    "hide": false,
@@ -1925,8 +4008,8 @@
    },
    "label": "Front Material Fallback",
    "location": [
-    -2960,
-    -220
+    1880,
+    -740
    ],
    "mute": false,
    "name": "Front Material Fallback",
@@ -1954,8 +4037,8 @@
    },
    "label": "Front Material Is None",
    "location": [
-    -3180,
-    -280
+    1640,
+    -1120
    ],
    "mute": false,
    "name": "Front Material Is None",
@@ -1985,15 +4068,15 @@
    },
    "label": "Grid Fill?",
    "location": [
-    2020,
-    180
+    -3800,
+    280
    ],
    "mute": false,
    "name": "Grid Fill?",
    "outputs": [
     "Result"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Mode]",
    "props": {
     "data_type": "INT",
     "mode": "ELEMENT",
@@ -2024,8 +4107,8 @@
    },
    "label": "Group Back",
    "location": [
-    2580,
-    100
+    5500,
+    -940
    ],
    "mute": false,
    "name": "Group Back",
@@ -2062,8 +4145,8 @@
    },
    "label": "Group Front",
    "location": [
-    2980,
-    20
+    5900,
+    -820
    ],
    "mute": false,
    "name": "Group Front",
@@ -2083,11 +4166,11 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2400,
-    280
+    -4640,
+    -1880
    ],
    "mute": false,
-   "name": "Group Input (Curves)",
+   "name": "Group Input (Cell)",
    "outputs": [
     "Socket_0",
     "Socket_1",
@@ -2098,7 +4181,7 @@
     "Socket_6",
     "__extend__"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cell]",
    "width": 140.0
   },
   {
@@ -2107,11 +4190,11 @@
    "inputs": {},
    "label": "",
    "location": [
-    -3600,
-    20
+    -1800,
+    500
    ],
    "mute": false,
-   "name": "Group Input (Curves, Fill Mode, Fill Rule, Front Material)",
+   "name": "Group Input (Cut)",
    "outputs": [
     "Socket_0",
     "Socket_1",
@@ -2122,7 +4205,7 @@
     "Socket_6",
     "__extend__"
    ],
-   "parent": "[Fill]",
+   "parent": "[Cut to the Cell]",
    "width": 140.0
   },
   {
@@ -2131,8 +4214,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    2580,
-    -100
+    5500,
+    -820
    ],
    "mute": false,
    "name": "Group Input (Depth)",
@@ -2155,11 +4238,11 @@
    "inputs": {},
    "label": "",
    "location": [
-    1540,
-    120
+    1220,
+    -920
    ],
    "mute": false,
-   "name": "Group Input (Grid Fill)",
+   "name": "Group Input (Fill)",
    "outputs": [
     "Socket_0",
     "Socket_1",
@@ -2170,7 +4253,31 @@
     "Socket_6",
     "__extend__"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Fill]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -4220,
+    300
+   ],
+   "mute": false,
+   "name": "Group Input (Mode)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "__extend__"
+   ],
+   "parent": "[Mode]",
    "width": 140.0
   },
   {
@@ -2181,14 +4288,22 @@
      "linked": true,
      "name": "Mesh"
     },
+    "Socket_8": {
+     "linked": true,
+     "name": "Cell"
+    },
+    "Socket_9": {
+     "linked": true,
+     "name": "Grid"
+    },
     "__extend__": {
      "name": ""
     }
    },
    "label": "",
    "location": [
-    4140,
-    60
+    7080,
+    -1300
    ],
    "mute": false,
    "name": "Group Output",
@@ -2222,8 +4337,8 @@
    },
    "label": "Group Side",
    "location": [
-    3180,
-    20
+    6100,
+    -820
    ],
    "mute": false,
    "name": "Group Side",
@@ -2239,6 +4354,54 @@
   },
   {
    "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -2800,
+    -1260
+   ],
+   "mute": false,
+   "name": "Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0001
+    }
+   },
+   "label": "Is Last Point",
+   "location": [
+    -500,
+    820
+   ],
+   "mute": false,
+   "name": "Is Last Point",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 113.0
+  },
+  {
+   "hide": false,
    "idname": "GeometryNodeJoinGeometry",
    "inputs": {
     "Geometry": {
@@ -2248,8 +4411,8 @@
    },
    "label": "Join Solid",
    "location": [
-    3380,
-    60
+    6320,
+    -1000
    ],
    "mute": false,
    "name": "Join Solid",
@@ -2258,36 +4421,6 @@
    ],
    "parent": "[Back Face + Extrude]",
    "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Larger Side",
-   "location": [
-    1540,
-    -420
-   ],
-   "mute": false,
-   "name": "Larger Side",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Grid Fill]",
-   "props": {
-    "operation": "MAXIMUM",
-    "use_clamp": false
-   },
-   "width": 105.0
   },
   {
    "hide": false,
@@ -2308,8 +4441,8 @@
    },
    "label": "Last Line",
    "location": [
-    1540,
-    20
+    -4040,
+    -1420
    ],
    "mute": false,
    "name": "Last Line",
@@ -2323,7 +4456,7 @@
     "Standard Deviation",
     "Variance"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "props": {
     "data_type": "FLOAT",
     "domain": "POINT"
@@ -2340,13 +4473,73 @@
     },
     "Value_001": {
      "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Last in Curve",
+   "location": [
+    -2280,
+    -1000
+   ],
+   "mute": false,
+   "name": "Last in Curve",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 115.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Last ≥ 1",
+   "location": [
+    -2280,
+    -1040
+   ],
+   "mute": false,
+   "name": "Last ≥ 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
      "value": 0.001
     }
    },
    "label": "Letter Lift",
    "location": [
-    3200,
-    -260
+    6140,
+    -1220
    ],
    "mute": false,
    "name": "Letter Lift",
@@ -2371,8 +4564,8 @@
    },
    "label": "Letter of Curve",
    "location": [
-    -3600,
-    -160
+    1220,
+    -700
    ],
    "mute": false,
    "name": "Letter of Curve",
@@ -2397,8 +4590,8 @@
    },
    "label": "Letter of Point",
    "location": [
-    2980,
-    -220
+    5900,
+    -1180
    ],
    "mute": false,
    "name": "Letter of Point",
@@ -2431,8 +4624,8 @@
    },
    "label": "Lift",
    "location": [
-    3400,
-    -260
+    6340,
+    -1220
    ],
    "mute": false,
    "name": "Lift",
@@ -2457,8 +4650,8 @@
    },
    "label": "Lift Back",
    "location": [
-    3780,
-    -100
+    6700,
+    -1160
    ],
    "mute": false,
    "name": "Lift Back",
@@ -2498,8 +4691,8 @@
    },
    "label": "Lift Letters",
    "location": [
-    3560,
-    60
+    6500,
+    -1000
    ],
    "mute": false,
    "name": "Lift Letters",
@@ -2515,13 +4708,172 @@
    "inputs": {
     "Name": {
      "name": "Name",
+     "value": "et_bevel_limit"
+    }
+   },
+   "label": "Limit (stash)",
+   "location": [
+    -800,
+    -640
+   ],
+   "mute": false,
+   "name": "Limit (stash)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Limit Moved",
+   "location": [
+    220,
+    -840
+   ],
+   "mute": false,
+   "name": "Limit Moved",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 111.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Limit at End",
+   "location": [
+    -520,
+    -460
+   ],
+   "mute": false,
+   "name": "Limit at End",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Limit at Start",
+   "location": [
+    -520,
+    -680
+   ],
+   "mute": false,
+   "name": "Limit at Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1000.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Limit or None",
+   "location": [
+    -1540,
+    2060
+   ],
+   "mute": false,
+   "name": "Limit or None",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
      "value": "et_line_index"
     }
    },
    "label": "Line of Point",
    "location": [
-    1340,
-    -20
+    -4220,
+    -1720
    ],
    "mute": false,
    "name": "Line of Point",
@@ -2529,7 +4881,7 @@
     "Attribute",
     "Exists"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "props": {
     "data_type": "INT"
    },
@@ -2550,20 +4902,405 @@
    },
    "label": "Lines",
    "location": [
-    1760,
-    -100
+    -3800,
+    -1780
    ],
    "mute": false,
    "name": "Lines",
    "outputs": [
     "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "props": {
     "operation": "ADD",
     "use_clamp": false
    },
    "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_loop_len"
+    }
+   },
+   "label": "Loop Length (cut)",
+   "location": [
+    -520,
+    1120
+   ],
+   "mute": false,
+   "name": "Loop Length (cut)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -1780,
+    1460
+   ],
+   "mute": false,
+   "name": "Math",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2280,
+    40
+   ],
+   "mute": false,
+   "name": "Math.001",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2280,
+    0
+   ],
+   "mute": false,
+   "name": "Math.002",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ABSOLUTE",
+    "use_clamp": false
+   },
+   "width": 104.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2020,
+    1020
+   ],
+   "mute": false,
+   "name": "Math.003",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2020,
+    980
+   ],
+   "mute": false,
+   "name": "Math.004",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ABSOLUTE",
+    "use_clamp": false
+   },
+   "width": 104.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -240,
+    -140
+   ],
+   "mute": false,
+   "name": "Math.005",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    220,
+    1220
+   ],
+   "mute": false,
+   "name": "Math.006",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    220,
+    1180
+   ],
+   "mute": false,
+   "name": "Math.007",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    220,
+    -760
+   ],
+   "mute": false,
+   "name": "Math.008",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    220,
+    -800
+   ],
+   "mute": false,
+   "name": "Math.009",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetPosition",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Offset": {
+     "name": "Offset",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Move Cut Points",
+   "location": [
+    200,
+    2200
+   ],
+   "mute": false,
+   "name": "Move Cut Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Moved Position",
+   "location": [
+    -20,
+    -600
+   ],
+   "mute": false,
+   "name": "Moved Position",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 129.0
   },
   {
    "hide": false,
@@ -2580,8 +5317,8 @@
    },
    "label": "Nearest Outline Point",
    "location": [
-    -1640,
-    60
+    2960,
+    -1000
    ],
    "mute": false,
    "name": "Nearest Outline Point",
@@ -2595,13 +5332,95 @@
    "width": 140.0
   },
   {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "New Point",
+   "location": [
+    0,
+    960
+   ],
+   "mute": false,
+   "name": "New Point",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "NOT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": 1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Next Point",
+   "location": [
+    -2580,
+    1280
+   ],
+   "mute": false,
+   "name": "Next Point",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Next Position",
+   "location": [
+    -2300,
+    1280
+   ],
+   "mute": false,
+   "name": "Next Position",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeInputNormal",
    "inputs": {},
    "label": "",
    "location": [
-    -3600,
-    -360
+    1220,
+    -1020
    ],
    "mute": false,
    "name": "Normal",
@@ -2626,8 +5445,8 @@
    },
    "label": "Normal XYZ",
    "location": [
-    -3360,
-    -400
+    1480,
+    -1040
    ],
    "mute": false,
    "name": "Normal XYZ",
@@ -2656,10 +5475,84 @@
      "name": "True"
     }
    },
+   "label": "Original Point",
+   "location": [
+    -260,
+    980
+   ],
+   "mute": false,
+   "name": "Original Point",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "BOOLEAN"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeStatistic",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Outline Extent",
+   "location": [
+    -4440,
+    -1720
+   ],
+   "mute": false,
+   "name": "Outline Extent",
+   "outputs": [
+    "Mean",
+    "Median",
+    "Sum",
+    "Min",
+    "Max",
+    "Range",
+    "Standard Deviation",
+    "Variance"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
    "label": "Outline Point of Vertex",
    "location": [
-    -1440,
-    -40
+    3140,
+    -1100
    ],
    "mute": false,
    "name": "Outline Point of Vertex",
@@ -2683,8 +5576,8 @@
    },
    "label": "Outline Points",
    "location": [
-    -2220,
-    280
+    2400,
+    -1020
    ],
    "mute": false,
    "name": "Outline Points",
@@ -2699,6 +5592,33 @@
     "mode": "EVALUATED"
    },
    "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": 1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Point After (cut)",
+   "location": [
+    -2580,
+    740
+   ],
+   "mute": false,
+   "name": "Point After (cut)",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 160.0
   },
   {
    "hide": false,
@@ -2719,8 +5639,8 @@
    },
    "label": "Point at Index",
    "location": [
-    -2020,
-    240
+    2580,
+    -1020
    ],
    "mute": false,
    "name": "Point at Index",
@@ -2737,19 +5657,269 @@
   },
   {
    "hide": false,
+   "idname": "GeometryNodePointsOfCurve",
+   "inputs": {
+    "Curve Index": {
+     "linked": true,
+     "name": "Curve Index"
+    },
+    "Sort Index": {
+     "name": "Sort Index",
+     "value": 0
+    },
+    "Weights": {
+     "name": "Weights",
+     "value": 0.0
+    }
+   },
+   "label": "",
+   "location": [
+    -1260,
+    100
+   ],
+   "mute": false,
+   "name": "Points of Curve",
+   "outputs": [
+    "Point Index",
+    "Total"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
    "idname": "GeometryNodeInputPosition",
    "inputs": {},
    "label": "",
    "location": [
-    -2220,
-    60
+    -4640,
+    -1300
    ],
    "mute": false,
    "name": "Position",
    "outputs": [
     "Position"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Reach",
+   "location": [
+    -1240,
+    1660
+   ],
+   "mute": false,
+   "name": "Reach",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_reach"
+    }
+   },
+   "label": "Reach (stash)",
+   "location": [
+    -800,
+    -180
+   ],
+   "mute": false,
+   "name": "Reach (stash)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.05
+    }
+   },
+   "label": "Reach + Margin",
+   "location": [
+    -1260,
+    1600
+   ],
+   "mute": false,
+   "name": "Reach + Margin",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 128.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Reach Factor",
+   "location": [
+    -1540,
+    1800
+   ],
+   "mute": false,
+   "name": "Reach Factor",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Reach at End",
+   "location": [
+    -520,
+    540
+   ],
+   "mute": false,
+   "name": "Reach at End",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Reach at Next",
+   "location": [
+    -1000,
+    2280
+   ],
+   "mute": false,
+   "name": "Reach at Next",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Reach at Start",
+   "location": [
+    -520,
+    20
+   ],
+   "mute": false,
+   "name": "Reach at Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
    "width": 140.0
   },
   {
@@ -2763,17 +5933,17 @@
    },
    "label": "",
    "location": [
-    -3376,
-    -341
+    -2570,
+    1325
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -2788,14 +5958,164 @@
    },
    "label": "",
    "location": [
-    -3236,
-    -341
+    -4440,
+    -1677
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
+   "parent": "[Cell]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3000,
+    1659
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2860,
+    1659
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2300,
+    -649
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2160,
+    -649
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2032,
+    1443
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1464,
+    -1174
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
    "parent": "[Fill]",
    "props": {
     "socket_idname": "NodeSocketMaterial"
@@ -2813,167 +6133,17 @@
    },
    "label": "",
    "location": [
-    -2630,
-    -255
-   ],
-   "mute": false,
-   "name": "Reroute.002",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketMaterial"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2010,
-    510
-   ],
-   "mute": false,
-   "name": "Reroute.003",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Transfer Attributes]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1695,
-    510
-   ],
-   "mute": false,
-   "name": "Reroute.004",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Transfer Attributes]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -790,
-    -42
-   ],
-   "mute": false,
-   "name": "Reroute.005",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Transfer Attributes]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -630,
-    -42
-   ],
-   "mute": false,
-   "name": "Reroute.006",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Transfer Attributes]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1120,
-    510
-   ],
-   "mute": false,
-   "name": "Reroute.007",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Transfer Attributes]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -390,
-    -42
+    1600,
+    -1174
    ],
    "mute": false,
    "name": "Reroute.008",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Fill]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -2988,17 +6158,17 @@
    },
    "label": "",
    "location": [
-    -870,
-    510
+    -1020,
+    580
    ],
    "mute": false,
    "name": "Reroute.009",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3013,17 +6183,17 @@
    },
    "label": "",
    "location": [
-    -2640,
-    285
+    -860,
+    580
    ],
    "mute": false,
    "name": "Reroute.010",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3038,15 +6208,15 @@
    },
    "label": "",
    "location": [
-    -150,
-    -42
+    -3828,
+    319
    ],
    "mute": false,
    "name": "Reroute.011",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Mode]",
    "props": {
     "socket_idname": "NodeSocketInt"
    },
@@ -3063,17 +6233,17 @@
    },
    "label": "",
    "location": [
-    -1310,
-    510
+    -3672,
+    319
    ],
    "mute": false,
    "name": "Reroute.012",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3088,17 +6258,17 @@
    },
    "label": "",
    "location": [
-    -630,
-    510
+    -2034,
+    -879
    ],
    "mute": false,
    "name": "Reroute.013",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3113,17 +6283,17 @@
    },
    "label": "",
    "location": [
-    90,
-    -42
+    -1910,
+    -884
    ],
    "mute": false,
    "name": "Reroute.014",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3138,17 +6308,17 @@
    },
    "label": "",
    "location": [
-    -390,
-    510
+    -2580,
+    -1758
    ],
    "mute": false,
    "name": "Reroute.015",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3163,15 +6333,15 @@
    },
    "label": "",
    "location": [
-    330,
-    -42
+    -2160,
+    -1764
    ],
    "mute": false,
    "name": "Reroute.016",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketInt"
    },
@@ -3188,17 +6358,17 @@
    },
    "label": "",
    "location": [
-    -150,
-    510
+    -260,
+    -612
    ],
    "mute": false,
    "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -3213,17 +6383,17 @@
    },
    "label": "",
    "location": [
-    90,
-    510
+    -4440,
+    -2083
    ],
    "mute": false,
    "name": "Reroute.018",
    "outputs": [
     "Output"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cell]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3238,14 +6408,414 @@
    },
    "label": "",
    "location": [
-    330,
-    510
+    -3900,
+    -2078
    ],
    "mute": false,
    "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
+   "parent": "[Cell]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2040,
+    -1347
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1660,
+    -1341
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2036,
+    1064
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1381,
+    1073
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1790,
+    922
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1400,
+    920
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -520,
+    2165
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    564,
+    956
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -267,
+    1351
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -106,
+    1351
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2160,
+    -1347
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1560,
+    -814
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1110,
+    -814
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1280,
+    875
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2300,
+    2175
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3710,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
    "parent": "[Transfer Attributes]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
@@ -3263,65 +6833,15 @@
    },
    "label": "",
    "location": [
-    1527,
-    -533
+    3950,
+    -930
    ],
    "mute": false,
-   "name": "Reroute.020",
+   "name": "Reroute.036",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1667,
-    -533
-   ],
-   "mute": false,
-   "name": "Reroute.021",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Grid Fill]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2790,
-    85
-   ],
-   "mute": false,
-   "name": "Reroute.022",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Back Face + Extrude]",
+   "parent": "[Transfer Attributes]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -3338,11 +6858,361 @@
    },
    "label": "",
    "location": [
-    2970,
-    -181
+    2720,
+    -1269
    ],
    "mute": false,
-   "name": "Reroute.023",
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4170,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2885,
+    -1269
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4400,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -267,
+    1205
+   ],
+   "mute": false,
+   "name": "Reroute.041",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    112,
+    1205
+   ],
+   "mute": false,
+   "name": "Reroute.042",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4630,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3480,
+    -1135
+   ],
+   "mute": false,
+   "name": "Reroute.044",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4870,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.045",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3710,
+    -1135
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4170,
+    -1135
+   ],
+   "mute": false,
+   "name": "Reroute.047",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4640,
+    -1135
+   ],
+   "mute": false,
+   "name": "Reroute.048",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2040,
+    -1366
+   ],
+   "mute": false,
+   "name": "Reroute.049",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1660,
+    -1360
+   ],
+   "mute": false,
+   "name": "Reroute.050",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5890,
+    -1076
+   ],
+   "mute": false,
+   "name": "Reroute.051",
    "outputs": [
     "Output"
    ],
@@ -3363,11 +7233,11 @@
    },
    "label": "",
    "location": [
-    3130,
-    -181
+    6060,
+    -1076
    ],
    "mute": false,
-   "name": "Reroute.024",
+   "name": "Reroute.052",
    "outputs": [
     "Output"
    ],
@@ -3388,15 +7258,65 @@
    },
    "label": "",
    "location": [
-    1540,
-    219
+    1220,
+    -608
    ],
    "mute": false,
-   "name": "Reroute.025",
+   "name": "Reroute.053",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Fill]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1600,
+    -608
+   ],
+   "mute": false,
+   "name": "Reroute.054",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Fill]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2580,
+    -930
+   ],
+   "mute": false,
+   "name": "Reroute.055",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Transfer Attributes]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -3413,15 +7333,15 @@
    },
    "label": "",
    "location": [
-    1900,
-    219
+    2900,
+    -930
    ],
    "mute": false,
-   "name": "Reroute.026",
+   "name": "Reroute.056",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Transfer Attributes]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -3438,17 +7358,17 @@
    },
    "label": "",
    "location": [
-    962,
-    280
+    -380,
+    -895
    ],
    "mute": false,
-   "name": "Reroute.027",
+   "name": "Reroute.057",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3463,17 +7383,17 @@
    },
    "label": "",
    "location": [
-    1900,
-    280
+    5710,
+    -1116
    ],
    "mute": false,
-   "name": "Reroute.028",
+   "name": "Reroute.058",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Back Face + Extrude]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3488,17 +7408,17 @@
    },
    "label": "",
    "location": [
-    962,
-    -565
+    6060,
+    -1116
    ],
    "mute": false,
-   "name": "Reroute.029",
+   "name": "Reroute.059",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Back Face + Extrude]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3513,17 +7433,17 @@
    },
    "label": "",
    "location": [
-    1893,
-    -552
+    1084,
+    -1230
    ],
    "mute": false,
-   "name": "Reroute.030",
+   "name": "Reroute.060",
    "outputs": [
     "Output"
    ],
-   "parent": "[Grid Fill]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3538,11 +7458,311 @@
    },
    "label": "",
    "location": [
-    -2526,
-    700
+    1360,
+    -1230
    ],
    "mute": false,
-   "name": "Reroute.031",
+   "name": "Reroute.061",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1560,
+    -1269
+   ],
+   "mute": false,
+   "name": "Reroute.062",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -1269
+   ],
+   "mute": false,
+   "name": "Reroute.063",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1560,
+    -1350
+   ],
+   "mute": false,
+   "name": "Reroute.064",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -380,
+    -1350
+   ],
+   "mute": false,
+   "name": "Reroute.065",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4430,
+    -1341
+   ],
+   "mute": false,
+   "name": "Reroute.066",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2420,
+    -1347
+   ],
+   "mute": false,
+   "name": "Reroute.067",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3572,
+    -1779
+   ],
+   "mute": false,
+   "name": "Reroute.068",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1660,
+    -1776
+   ],
+   "mute": false,
+   "name": "Reroute.069",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3566,
+    2102
+   ],
+   "mute": false,
+   "name": "Reroute.070",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -860,
+    2094
+   ],
+   "mute": false,
+   "name": "Reroute.071",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2280,
+    234
+   ],
+   "mute": false,
+   "name": "Reroute.072",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3566,
+    2343
+   ],
+   "mute": false,
+   "name": "Reroute.073",
    "outputs": [
     "Output"
    ],
@@ -3563,11 +7783,11 @@
    },
    "label": "",
    "location": [
-    860,
-    700
+    1128,
+    2343
    ],
    "mute": false,
-   "name": "Reroute.032",
+   "name": "Reroute.074",
    "outputs": [
     "Output"
    ],
@@ -3588,44 +7808,45 @@
    },
    "label": "",
    "location": [
-    -2526,
-    -742
+    2540,
+    -1269
    ],
    "mute": false,
-   "name": "Reroute.033",
+   "name": "Reroute.075",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Transfer Attributes]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
   {
-   "hide": false,
-   "idname": "NodeReroute",
+   "hide": true,
+   "idname": "ShaderNodeMath",
    "inputs": {
-    "Input": {
+    "Value": {
      "linked": true,
-     "name": "Input"
+     "name": "Value"
     }
    },
-   "label": "",
+   "label": "Round Seg",
    "location": [
-    864,
-    -742
+    -2280,
+    80
    ],
    "mute": false,
-   "name": "Reroute.034",
+   "name": "Round Seg",
    "outputs": [
-    "Output"
+    "Value"
    ],
-   "parent": null,
+   "parent": "[Cut to the Cell]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "operation": "ROUND",
+    "use_clamp": false
    },
-   "width": 140.0
+   "width": 104.0
   },
   {
    "hide": true,
@@ -3642,8 +7863,8 @@
    },
    "label": "Same Place?",
    "location": [
-    -1640,
-    -100
+    2960,
+    -1160
    ],
    "mute": false,
    "name": "Same Place?",
@@ -3657,6 +7878,327 @@
     "operation": "LESS_THAN"
    },
    "width": 112.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_seg"
+    }
+   },
+   "label": "Seg",
+   "location": [
+    -2560,
+    -20
+   ],
+   "mute": false,
+   "name": "Seg",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Seg / Last",
+   "location": [
+    -2280,
+    -1100
+   ],
+   "mute": false,
+   "name": "Seg / Last",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Seg After",
+   "location": [
+    -2300,
+    660
+   ],
+   "mute": false,
+   "name": "Seg After",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Seg Floor",
+   "location": [
+    -2020,
+    -640
+   ],
+   "mute": false,
+   "name": "Seg Floor",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "FLOOR",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Seg Fraction",
+   "location": [
+    -2280,
+    -840
+   ],
+   "mute": false,
+   "name": "Seg Fraction",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 113.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0001
+    }
+   },
+   "label": "Seg Is Integer",
+   "location": [
+    -520,
+    880
+   ],
+   "mute": false,
+   "name": "Seg Is Integer",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Segment - Reach",
+   "location": [
+    -1260,
+    1560
+   ],
+   "mute": false,
+   "name": "Segment - Reach",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 138.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Segment Length",
+   "location": [
+    -2040,
+    1200
+   ],
+   "mute": false,
+   "name": "Segment Length",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DISTANCE"
+   },
+   "width": 133.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Segment Length (cut)",
+   "location": [
+    -260,
+    -100
+   ],
+   "mute": false,
+   "name": "Segment Length (cut)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 161.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Segment Parameter",
+   "location": [
+    -20,
+    -520
+   ],
+   "mute": false,
+   "name": "Segment Parameter",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 149.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Segment Vector",
+   "location": [
+    -240,
+    -60
+   ],
+   "mute": false,
+   "name": "Segment Vector",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 131.0
   },
   {
    "hide": false,
@@ -3677,8 +8219,8 @@
    },
    "label": "Set Front Material",
    "location": [
-    -2780,
-    100
+    2060,
+    -640
    ],
    "mute": false,
    "name": "Set Front Material",
@@ -3715,8 +8257,8 @@
    },
    "label": "Set Letters Back",
    "location": [
-    3940,
-    60
+    6860,
+    -1000
    ],
    "mute": false,
    "name": "Set Letters Back",
@@ -3737,8 +8279,8 @@
    },
    "label": "Size XYZ",
    "location": [
-    1360,
-    -440
+    -4200,
+    -2160
    ],
    "mute": false,
    "name": "Size XYZ",
@@ -3747,8 +8289,67 @@
     "Y",
     "Z"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cell]",
    "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Smallest Cell",
+   "location": [
+    -4020,
+    -2240
+   ],
+   "mute": false,
+   "name": "Smallest Cell",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "operation": "SQRT",
+    "use_clamp": false
+   },
+   "width": 114.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Start (local)",
+   "location": [
+    -1800,
+    -140
+   ],
+   "mute": false,
+   "name": "Start (local)",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
   },
   {
    "hide": true,
@@ -3760,25 +8361,275 @@
     },
     "Value_001": {
      "name": "Value",
-     "value": 300.0
+     "value": 1.0
     }
    },
-   "label": "Smallest Cell",
+   "label": "Start + 1",
    "location": [
-    1540,
-    -460
+    -1520,
+    -160
    ],
    "mute": false,
-   "name": "Smallest Cell",
+   "name": "Start + 1",
    "outputs": [
     "Value"
    ],
-   "parent": "[Grid Fill]",
+   "parent": "[Cut to the Cell]",
    "props": {
-    "operation": "DIVIDE",
+    "operation": "ADD",
     "use_clamp": false
    },
-   "width": 114.0
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "Start Index",
+   "location": [
+    -800,
+    -440
+   ],
+   "mute": false,
+   "name": "Start Index",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "rounding_mode": "ROUND"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Start Position",
+   "location": [
+    -520,
+    -200
+   ],
+   "mute": false,
+   "name": "Start Position",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_count"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stash et_cut_count",
+   "location": [
+    -1020,
+    540
+   ],
+   "mute": false,
+   "name": "Stash et_cut_count",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_first"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stash et_cut_first",
+   "location": [
+    -1280,
+    540
+   ],
+   "mute": false,
+   "name": "Stash et_cut_first",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_reach"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stash et_cut_reach",
+   "location": [
+    -800,
+    540
+   ],
+   "mute": false,
+   "name": "Stash et_cut_reach",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_cut_seg"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Stash et_cut_seg",
+   "location": [
+    -1560,
+    540
+   ],
+   "mute": false,
+   "name": "Stash et_cut_seg",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store Limit (moved)",
+   "location": [
+    620,
+    2200
+   ],
+   "mute": false,
+   "name": "Store Limit (moved)",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
   },
   {
    "hide": false,
@@ -3803,8 +8654,8 @@
    },
    "label": "Store et_bevel_limit",
    "location": [
-    -560,
-    -300
+    4020,
+    320
    ],
    "mute": false,
    "name": "Store et_bevel_limit",
@@ -3841,8 +8692,8 @@
    },
    "label": "Store et_char_index",
    "location": [
-    -320,
-    -300
+    4240,
+    320
    ],
    "mute": false,
    "name": "Store et_char_index",
@@ -3879,8 +8730,8 @@
    },
    "label": "Store et_letter_index",
    "location": [
-    -80,
-    -300
+    4480,
+    320
    ],
    "mute": false,
    "name": "Store et_letter_index",
@@ -3917,8 +8768,8 @@
    },
    "label": "Store et_line_index",
    "location": [
-    400,
-    -300
+    4940,
+    320
    ],
    "mute": false,
    "name": "Store et_line_index",
@@ -3955,8 +8806,8 @@
    },
    "label": "Store et_loop_len",
    "location": [
-    -800,
-    -300
+    3780,
+    320
    ],
    "mute": false,
    "name": "Store et_loop_len",
@@ -3993,8 +8844,8 @@
    },
    "label": "Store et_pivot",
    "location": [
-    620,
-    -300
+    5140,
+    320
    ],
    "mute": false,
    "name": "Store et_pivot",
@@ -4031,8 +8882,8 @@
    },
    "label": "Store et_u",
    "location": [
-    -1020,
-    -300
+    3560,
+    320
    ],
    "mute": false,
    "name": "Store et_u",
@@ -4040,6 +8891,44 @@
     "Geometry"
    ],
    "parent": "[Transfer Attributes]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_u"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store et_u (moved)",
+   "location": [
+    400,
+    2200
+   ],
+   "mute": false,
+   "name": "Store et_u (moved)",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cut to the Cell]",
    "props": {
     "data_type": "FLOAT",
     "domain": "POINT"
@@ -4069,8 +8958,8 @@
    },
    "label": "Store et_word_index",
    "location": [
-    160,
-    -300
+    4700,
+    320
    ],
    "mute": false,
    "name": "Store et_word_index",
@@ -4085,21 +8974,690 @@
    "width": 160.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Text Area",
+   "location": [
+    -4020,
+    -2140
+   ],
+   "mute": false,
+   "name": "Text Area",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "Turn 1 + cos",
+   "location": [
+    -1780,
+    1420
+   ],
+   "mute": false,
+   "name": "Turn 1 + cos",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 113.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": 1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Turn After",
+   "location": [
+    -3240,
+    1360
+   ],
+   "mute": false,
+   "name": "Turn After",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Area Term",
+   "location": [
+    -2800,
+    1840
+   ],
+   "mute": false,
+   "name": "Turn Area Term",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "CROSS_PRODUCT"
+   },
+   "width": 128.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Area XYZ",
+   "location": [
+    -2560,
+    1840
+   ],
+   "mute": false,
+   "name": "Turn Area XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 123.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": -1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Turn Before",
+   "location": [
+    -3240,
+    40
+   ],
+   "mute": false,
+   "name": "Turn Before",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "Turn Character",
+   "location": [
+    -2560,
+    1780
+   ],
+   "mute": false,
+   "name": "Turn Character",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Turn Convex",
+   "location": [
+    -1780,
+    1740
+   ],
+   "mute": false,
+   "name": "Turn Convex",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 114.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Cross",
+   "location": [
+    -2560,
+    1560
+   ],
+   "mute": false,
+   "name": "Turn Cross",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "CROSS_PRODUCT"
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Cross XYZ",
+   "location": [
+    -2300,
+    1520
+   ],
+   "mute": false,
+   "name": "Turn Cross XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 130.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Dot",
+   "location": [
+    -2280,
+    1340
+   ],
+   "mute": false,
+   "name": "Turn Dot",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DOT_PRODUCT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAccumulateField",
+   "inputs": {
+    "Group Index": {
+     "linked": true,
+     "name": "Group ID"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn Glyph Area",
+   "location": [
+    -2300,
+    1980
+   ],
+   "mute": false,
+   "name": "Turn Glyph Area",
+   "outputs": [
+    "Leading",
+    "Trailing",
+    "Total"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn In",
+   "location": [
+    -2540,
+    1600
+   ],
+   "mute": false,
+   "name": "Turn In",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeInputIndex",
    "inputs": {},
-   "label": "Vertex Index",
+   "label": "Turn Index",
    "location": [
-    -2220,
-    -380
+    -3440,
+    80
    ],
    "mute": false,
-   "name": "Vertex Index",
+   "name": "Turn Index",
    "outputs": [
     "Index"
    ],
-   "parent": "[Transfer Attributes]",
+   "parent": "[Cut to the Cell]",
    "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn Next (area)",
+   "location": [
+    -3000,
+    1920
+   ],
+   "mute": false,
+   "name": "Turn Next (area)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn Out",
+   "location": [
+    -2780,
+    1380
+   ],
+   "mute": false,
+   "name": "Turn Out",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "Turn Position",
+   "location": [
+    -3240,
+    1560
+   ],
+   "mute": false,
+   "name": "Turn Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": "[Cut to the Cell]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn Position After",
+   "location": [
+    -3000,
+    1460
+   ],
+   "mute": false,
+   "name": "Turn Position After",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn Position Before",
+   "location": [
+    -3000,
+    1620
+   ],
+   "mute": false,
+   "name": "Turn Position Before",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn Turn × Area",
+   "location": [
+    -2040,
+    1740
+   ],
+   "mute": false,
+   "name": "Turn Turn × Area",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn tan(turn / 2)",
+   "location": [
+    -1780,
+    1380
+   ],
+   "mute": false,
+   "name": "Turn tan(turn / 2)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 138.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn |Cross|",
+   "location": [
+    -2020,
+    1400
+   ],
+   "mute": false,
+   "name": "Turn |Cross|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ABSOLUTE",
+    "use_clamp": false
+   },
+   "width": 113.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn |In|",
+   "location": [
+    -2280,
+    1640
+   ],
+   "mute": false,
+   "name": "Turn |In|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "LENGTH"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Turn |In| |Out|",
+   "location": [
+    -2280,
+    1600
+   ],
+   "mute": false,
+   "name": "Turn |In| |Out|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 124.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Turn |Out|",
+   "location": [
+    -2540,
+    1380
+   ],
+   "mute": false,
+   "name": "Turn |Out|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "LENGTH"
+   },
+   "width": 101.0
   },
   {
    "hide": true,
@@ -4116,8 +9674,8 @@
    },
    "label": "Vertex to Point",
    "location": [
-    -1820,
-    -100
+    2760,
+    -1160
    ],
    "mute": false,
    "name": "Vertex to Point",
@@ -4131,6 +9689,36 @@
    "width": 125.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Width at Corner",
+   "location": [
+    -1260,
+    1700
+   ],
+   "mute": false,
+   "name": "Width at Corner",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 130.0
+  },
+  {
    "hide": false,
    "idname": "NodeFrame",
    "inputs": {},
@@ -4141,6 +9729,44 @@
    ],
    "mute": false,
    "name": "[Back Face + Extrude]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Cell",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Cell]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Cut to the Cell",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Cut to the Cell]",
    "outputs": [],
    "parent": null,
    "props": {
@@ -4172,13 +9798,13 @@
    "hide": false,
    "idname": "NodeFrame",
    "inputs": {},
-   "label": "Grid Fill",
+   "label": "Mode",
    "location": [
     0,
     0
    ],
    "mute": false,
-   "name": "[Grid Fill]",
+   "name": "[Mode]",
    "outputs": [],
    "parent": null,
    "props": {
@@ -4217,8 +9843,8 @@
    },
    "label": "et_bevel_limit (points)",
    "location": [
-    -1020,
-    480
+    3560,
+    -640
    ],
    "mute": false,
    "name": "et_bevel_limit (points)",
@@ -4243,8 +9869,8 @@
    },
    "label": "et_char_index (points)",
    "location": [
-    -780,
-    480
+    3800,
+    -640
    ],
    "mute": false,
    "name": "et_char_index (points)",
@@ -4269,8 +9895,8 @@
    },
    "label": "et_letter_index (points)",
    "location": [
-    -540,
-    480
+    4020,
+    -640
    ],
    "mute": false,
    "name": "et_letter_index (points)",
@@ -4295,8 +9921,8 @@
    },
    "label": "et_line_index (points)",
    "location": [
-    -60,
-    480
+    4480,
+    -720
    ],
    "mute": false,
    "name": "et_line_index (points)",
@@ -4321,8 +9947,8 @@
    },
    "label": "et_loop_len (points)",
    "location": [
-    -1260,
-    480
+    3340,
+    -640
    ],
    "mute": false,
    "name": "et_loop_len (points)",
@@ -4347,8 +9973,8 @@
    },
    "label": "et_pivot (points)",
    "location": [
-    180,
-    480
+    4720,
+    -980
    ],
    "mute": false,
    "name": "et_pivot (points)",
@@ -4373,8 +9999,8 @@
    },
    "label": "et_u (points)",
    "location": [
-    -1440,
-    140
+    3140,
+    160
    ],
    "mute": false,
    "name": "et_u (points)",
@@ -4394,13 +10020,172 @@
    "inputs": {
     "Name": {
      "name": "Name",
+     "value": "et_u"
+    }
+   },
+   "label": "et_u (stash)",
+   "location": [
+    -800,
+    1260
+   ],
+   "mute": false,
+   "name": "et_u (stash)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "et_u Moved",
+   "location": [
+    220,
+    1140
+   ],
+   "mute": false,
+   "name": "et_u Moved",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "et_u at End",
+   "location": [
+    -520,
+    1560
+   ],
+   "mute": false,
+   "name": "et_u at End",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "et_u at End (unwrapped)",
+   "location": [
+    -20,
+    1520
+   ],
+   "mute": false,
+   "name": "et_u at End (unwrapped)",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "et_u at Start",
+   "location": [
+    -520,
+    1340
+   ],
+   "mute": false,
+   "name": "et_u at Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
      "value": "et_word_index"
     }
    },
    "label": "et_word_index (points)",
    "location": [
-    -300,
-    480
+    4260,
+    -640
    ],
    "mute": false,
    "name": "et_word_index (points)",
@@ -4413,6 +10198,129 @@
     "data_type": "INT"
    },
    "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "t",
+   "location": [
+    -1800,
+    -860
+   ],
+   "mute": false,
+   "name": "t",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "t (closing)",
+   "location": [
+    -2280,
+    -1140
+   ],
+   "mute": false,
+   "name": "t (closing)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "t × Free",
+   "location": [
+    -240,
+    -280
+   ],
+   "mute": false,
+   "name": "t × Free",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "≥ 0",
+   "location": [
+    -780,
+    2000
+   ],
+   "mute": false,
+   "name": "≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cut to the Cell]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
   }
  ],
  "tree_type": "GeometryNodeTree"

@@ -1,18 +1,24 @@
-"""Dense fill: the flat cap of the letters as an even grid of quads with a ring of small triangles at the outline.
+"""Dense fill: a flat cap as an even grid of quads with a ring of small triangles at its edge.
 
-Prototype of order 25 (docs/08 §3i, point c). Fill Curve gives one n-gon (or a fan of long triangles) per letter,
-and nothing bends or displaces such a cap: every vertex sits on the outline (§3h, K04). This group takes the
-filled and attributed cap of .ET Solid and rebuilds it with interior vertices:
+Order 25 made this the Grid fill of the flat cap before the extrusion (docs/08 §3i, point c); order 26 moved it
+behind the bevel, onto the cap the bevel leaves, and into `.ET Dense Caps`. Fill Curve gives one n-gon (or a fan
+of long triangles) per letter, and nothing bends or displaces such a cap: every vertex sits on the outline (§3h,
+K04). This group takes one flat, attributed cap, facing +Z, whose boundary is already cut to the cell (the outline
+was subdivided in `.ET Solid`, so the side walls and the bevel strips share those points), and rebuilds it with
+interior vertices:
 
-  1. the outline of the cap (its boundary edges) as curves, subdivided so no segment is longer than a cell (or
-     than Margin, the bevel's reach, when that is larger: shorter segments make the bevel strips cut each other);
-  2. a grid of Cell Size over the cap's bounds; a cell stays when its four corners lie on the cap and farther
-     than 0.75 cells plus Margin from the outline (then the outline cannot pass through it, and a bevel of
-     Margin has room), and no two kept cells touch at
-     a corner only (Mesh to Curve would split such a boundary there and the ring would not close);
-  3. the ring between the outline and the kept cells, filled with Fill Curve (Triangles, Even-Odd) per letter;
-  4. cells and ring joined, and only the vertices the ring shares with the cells welded: outline vertices stay as
-     the cap has them, so letters or strokes that touch at one point keep a vertex each, as in the n-gon cap.
+  1. the boundary of the cap as curves, as it is: a new point on it would be a T-junction with the bevel;
+  2. a grid of Cell Size over the cap's bounds; a cell stays when nine sample points (corners, edge midpoints,
+     centre) lie on the cap and farther than 0.5 cells from the boundary: every point of a cell is within 0.36
+     cells of a sample, so the boundary cannot pass through such a cell; and no two kept cells touch at a corner
+     only (Mesh to Curve would split such a boundary there and the ring would not close);
+  3. the ring between the boundary and the kept cells, filled with Fill Curve (Triangles, Even-Odd) per letter;
+     the grid vertices that pass the test but belong to no kept cell go in as one-point curves (Fill Curve keeps
+     them as interior vertices, checked in 5.3.1), so a stroke too narrow for a cell still gets vertices inside,
+     and the ring's triangles stay about a cell long instead of spanning the stroke;
+  4. cells and ring joined (the ring lifted to the cap's plane: Fill Curve writes at z = 0), and only the vertices
+     the ring shares with the cells welded: boundary vertices stay as the cap has them, so letters or strokes that
+     touch at one point keep a vertex each, as in the n-gon cap.
 
 A cap without faces (no text) passes through unchanged.
 
@@ -25,7 +31,9 @@ from ..core import GroupBuilder
 
 NAME = ".ET Dense Fill"
 PINCH_PASSES = 2  # dropping a cell at a pinch can leave a new pinch; two passes cover the grids seen
-MARGIN = 0.75  # cells; a corner this far from the outline keeps the outline out of the cell (half diagonal is 0.71)
+MARGIN = (
+    0.5  # cells; nine samples this far from the outline keep it out of the cell (the farthest cell point is 0.36 away)
+)
 TRANSFER = (  # the point attributes .ET Solid stores on the cap, in the same order
     ("et_u", "FLOAT"),
     ("et_loop_len", "FLOAT"),
@@ -39,18 +47,9 @@ TRANSFER = (  # the point attributes .ET Solid stores on the cap, in the same or
 
 
 def build():
-    g = GroupBuilder(NAME, description="The flat cap as a grid of quads with a ring of small triangles at the outline.")
-    g.input("Cap", "geometry", description="The filled cap with its point attributes, flat in XY.")
+    g = GroupBuilder(NAME, description="A flat cap as a grid of quads with a ring of small triangles at its edge.")
+    g.input("Cap", "geometry", description="The flat cap with its point attributes, facing +Z, edge cut to the cell.")
     g.input("Cell Size", "float", 0.02, min=0.0001, max=10.0, subtype="DISTANCE", description="Edge of a grid cell.")
-    g.input(
-        "Margin",
-        "float",
-        0.0,
-        min=0.0,
-        max=10.0,
-        subtype="DISTANCE",
-        description="Extra distance the cells keep from the outline (the bevel's reach), on top of 0.75 cells.",
-    )
     g.input(
         "Material",
         "material",
@@ -67,43 +66,12 @@ def build():
     index = g.node("GeometryNodeInputIndex", "Index")[0]
 
     with g.frame("Outline"):
-        gi = g.inputs("Cap", "Cell Size", "Margin", label="Outline")
-        cell = gi["Cell Size"]
-        # segments no shorter than the bevel's reach (Margin): bevel strips of shorter neighbouring edges cut each other
-        segment_max = g.math("MAXIMUM", cell, gi["Margin"], name="Segment Length Max")[0]
+        gi = g.inputs("Cap", label="Outline")
         outline = boundary_curves(gi["Cap"], "Cap")
-        next_index = g.node("GeometryNodeOffsetPointInCurve", "Next Point", inputs={"Point Index": index, "Offset": 1})[
-            "Point Index"
-        ]
-        next_position = g.node(
-            "GeometryNodeFieldAtIndex",
-            "Next Position",
-            props={"data_type": "FLOAT_VECTOR", "domain": "POINT"},
-            inputs={"Value": position, "Index": next_index},
-        )["Value"]
-        segment = g.vmath("DISTANCE", position, next_position, name="Segment Length")["Value"]
-        cuts = g.node(
-            "FunctionNodeFloatToInt",
-            "Cuts",
-            props={"rounding_mode": "CEILING"},
-            inputs={
-                "Float": g.math(
-                    "MAXIMUM",
-                    g.math(
-                        "SUBTRACT", g.math("DIVIDE", segment, segment_max, name="Segments per Max")[0], 1.0, name="- 1"
-                    )[0],
-                    0.0,
-                    name="≥ 0",
-                )[0]
-            },
-        )["Integer"]
-        fine_outline = g.node(
-            "GeometryNodeSubdivideCurve", "Subdivide Outline", inputs={"Curve": outline, "Cuts": cuts}
-        )[0]
         outline_edges = g.node("GeometryNodeCurveToMesh", "Outline Edges", inputs={"Curve": outline})[0]
 
     with g.frame("Cells"):
-        gi = g.inputs("Cap", "Cell Size", "Margin", "Material", label="Cells")
+        gi = g.inputs("Cap", "Cell Size", "Material", label="Cells")
         cell = gi["Cell Size"]
         bounds = g.node("GeometryNodeBoundBox", "Cap Bounds", inputs={"Geometry": gi["Cap"]})
         size = g.separate_xyz(g.vmath("SUBTRACT", bounds["Max"], bounds["Min"], name="Cap Size")[0], name="Size XYZ")
@@ -152,23 +120,37 @@ def build():
             props={"target_element": "EDGES"},
             inputs={"Target": outline_edges, "Sample Position": position},
         )["Distance"]
-        keep_out = g.math(
-            "ADD", g.math("MULTIPLY", cell, MARGIN, name="Cell Margin")[0], gi["Margin"], name="Keep Out"
-        )[0]
+        keep_out = g.math("MULTIPLY", cell, MARGIN, name="Keep Out")[0]
         clear = g.compare("GREATER_THAN", to_outline, keep_out, name="Clear of Outline")[0]
-        corner_ok = g.switch(
-            "FLOAT", g.boolean("AND", on_cap, clear, name="Corner Inside")[0], 0.0, 1.0, name="1 if Inside"
-        )[0]
-        # Field on Domain POINT pins the test to the corners (in a face context a point field is adapted to the
-        # face first, so position would become the face centre); the face selection then reads the mean over the
-        # corners, 1 only when every corner is inside
-        corner_ok = g.node(
+        inside = g.boolean("AND", on_cap, clear, name="Sample Inside")[0]
+        inside_f = g.switch("FLOAT", inside, 0.0, 1.0, name="1 if Inside")[0]
+        # Field on Domain POINT pins the test to the corners and EDGE to the edge midpoints (position adapted to
+        # an edge is its midpoint); read in the face context each gives the mean over the face's corners or
+        # edges, 1 only when all pass. The same test in the face context itself samples the face centre.
+        at_corners = g.node(
             "GeometryNodeFieldOnDomain",
-            "Corner Inside (points)",
+            "Inside (corners)",
             props={"data_type": "FLOAT", "domain": "POINT"},
-            inputs={"Value": corner_ok},
+            inputs={"Value": inside_f},
         )["Value"]
-        drop = g.compare("LESS_THAN", corner_ok, 0.999, name="Cell Touches Outline")[0]
+        at_edges = g.node(
+            "GeometryNodeFieldOnDomain",
+            "Inside (edge midpoints)",
+            props={"data_type": "FLOAT", "domain": "EDGE"},
+            inputs={"Value": inside_f},
+        )["Value"]
+        cell_ok = g.boolean(
+            "AND",
+            g.boolean(
+                "AND",
+                g.compare("GREATER_THAN", at_corners, 0.999, name="All Corners Inside")[0],
+                g.compare("GREATER_THAN", at_edges, 0.999, name="All Midpoints Inside")[0],
+                name="Corners and Midpoints",
+            )[0],
+            inside,
+            name="Cell Inside",
+        )[0]
+        drop = g.boolean("NOT", cell_ok, name="Cell Touches Outline")[0]
         cells = g.node(
             "GeometryNodeDeleteGeometry",
             "Keep Inner Cells",
@@ -199,6 +181,30 @@ def build():
                     "Selection": g.compare("GREATER_THAN", at_pinch, 0.001, name=f"Pinched {i}")[0],
                 },
             )[0]
+        # grid vertices inside the cap but on no kept cell: supports for the ring (one-point curves)
+        lone = g.node(
+            "GeometryNodeMeshToPoints",
+            "Grid Vertices Inside",
+            props={"mode": "VERTICES"},
+            inputs={"Mesh": grid, "Selection": inside},
+        )["Points"]
+        on_cell = g.compare(
+            "LESS_THAN",
+            g.node(
+                "GeometryNodeProximity",
+                "Distance to Cell Vertices",
+                props={"target_element": "POINTS"},
+                inputs={"Target": cells, "Sample Position": position},
+            )["Distance"],
+            1e-6,
+            name="On a Kept Cell",
+        )[0]
+        lone = g.node(
+            "GeometryNodeDeleteGeometry",
+            "Drop Cell Vertices",
+            props={"domain": "POINT", "mode": "ALL"},
+            inputs={"Geometry": lone, "Selection": on_cell},
+        )[0]
         for attr, data_type in TRANSFER:
             value = g.node(
                 "GeometryNodeSampleNearestSurface",
@@ -211,11 +217,17 @@ def build():
                 },
             )["Value"]
             cells = g.store(cells, attr, value, data_type=data_type, name=f"Cells {attr}")[0]
+            lone = g.store(lone, attr, value, data_type=data_type, name=f"Lone {attr}")[0]
+        lone_curves = g.node(
+            "GeometryNodePointsToCurves", "Lone Points as Curves", inputs={"Points": lone, "Curve Group ID": index}
+        )["Curves"]
 
     with g.frame("Ring"):
         gi = g.inputs("Material", label="Ring")
         inner = boundary_curves(cells, "Cells")
-        curves = g.node("GeometryNodeJoinGeometry", "Outline + Inner", inputs={"Geometry": [fine_outline, inner]})[0]
+        curves = g.node(
+            "GeometryNodeJoinGeometry", "Outline + Inner + Lone", inputs={"Geometry": [outline, inner, lone_curves]}
+        )[0]
         letter = g.named("et_char_index", "INT", name="Letter of Curve")["Attribute"]
         # Fill Curve writes its mesh letter by letter (Group ID), so the curves go in letter by letter too, the
         # outline before the cell boundaries; then vertex i of the ring is point i of the curves, and the
@@ -242,6 +254,15 @@ def build():
         )["Mesh"]
         ring = g.node(
             "GeometryNodeSetMaterial", "Ring Material", inputs={"Geometry": ring, "Material": gi["Material"]}
+        )[0]
+        # Fill Curve writes its mesh at z = 0 (node_geo_curve_fill.cc, v5.3.1): the ring is lifted to the cap's plane
+        ring = g.node(
+            "GeometryNodeSetPosition",
+            "Ring to Cap Plane",
+            inputs={
+                "Geometry": ring,
+                "Offset": g.combine_xyz(0.0, 0.0, g.separate_xyz(centre, name="Centre XYZ")["Z"], name="Cap Height")[0],
+            },
         )[0]
         points = g.node(
             "GeometryNodeCurveToPoints", "Ring Points", inputs={"Curve": curves}, props={"mode": "EVALUATED"}

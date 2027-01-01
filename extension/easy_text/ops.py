@@ -627,6 +627,9 @@ class EASYTEXT_OT_apply_mesh(bpy.types.Operator):
         depsgraph = context.evaluated_depsgraph_get()
         mesh = bpy.data.meshes.new_from_object(ob.evaluated_get(depsgraph), depsgraph=depsgraph)
         mesh.name = f"{ob.name} Mesh"
+        # the letter data is for the modifiers after the text, not for an exporter; the tint colour stays
+        for attr in [a for a in mesh.attributes if a.name.startswith("et_") and a.name != "et_color"]:
+            mesh.attributes.remove(attr)
         copy = bpy.data.objects.new(f"{ob.name} Mesh", mesh)
         copy.matrix_world = ob.matrix_world.copy()
         context.collection.objects.link(copy)

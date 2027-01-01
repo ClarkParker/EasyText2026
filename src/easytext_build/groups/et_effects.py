@@ -1,10 +1,18 @@
-"""Effect stage: operator × selection × strength on the finished text mesh.
+"""ET Effect: one effect on a finished text, as its own modifier after ET Text Mesh (way B of order 26).
 
-Prototype of order 25 (docs/08 §3i, point b). One slot: an Effect menu picks the operator, .ET Select gives the
-weight per element, Strength scales it (a value here; the engine's timing later, so every effect runs per
-letter with the same stagger and easing). The operators are the owner's modules (assets/modules, CC0;
-CREDITS.md there), appended into the build file unchanged (modules.py) and each wrapped in a Closure zone
-(Blender 5.3) of one signature, the contract every operator meets:
+Every effect is a modifier of its own: an Effect menu picks the operator, .ET Select gives the weight per
+element, Strength scales it, and the stack of modifiers is the list of effects (the sidebar adds, removes and
+moves them like levels). The text hands its letter data down as attributes (et_char_index, et_letter_index,
+et_word_index, et_line_index, et_pivot, et_face_group, et_weight, et_color, et_layer; .ET Animation keeps
+them and moves et_pivot with the letter), so a later modifier still knows the letters and their frames.
+Follow Animation multiplies the weight by how far the letter's animation has arrived (1 - et_weight: the engine
+stores how far a letter still is from its rest pose, 1 before an In starts, 0 once it rests, 1 after an Out),
+so an effect appears with its letter, with the same stagger and easing (§4 item 18); a text without animation
+counts as arrived.
+
+The operators are the owner's modules (assets/modules, CC0; CREDITS.md there), appended into the build file
+unchanged and unmarked (modules.py) and each wrapped in a Closure zone (Blender 5.3) of one signature, the
+contract every operator meets:
 
     Geometry, Weight (0..1 per element), Strength, Amount, Scale, Seed, Source  ->  Geometry
 
@@ -22,11 +30,11 @@ its own parameters, set in the wrapper or read from the stage's inputs: a Closur
 from outside the zone (checked in bpy 5.3.1, docs/03).
 """
 
-from .. import modules
-from ..core import GroupBuilder, heading
+from .. import catalog, modules
+from ..core import GroupBuilder
 from . import et_select
 
-NAME = ".ET Effects"
+NAME = "ET Effect"
 EFFECTS = ("None", "Deform", "Displace", "Scatter", "Custom")
 OPERATORS = {"Deform": "FN Deform", "Displace": "FN Displace", "Scatter": "FN Scatter"}  # effect -> module group
 # The operator contract: inputs and outputs of every closure the stage evaluates.
@@ -44,6 +52,7 @@ EFFECT_INPUTS = (
     "Effect",
     "Operator",
     "Strength",
+    "Follow Animation",
     "Deform Mode",
     "Axis",
     "Letter Frame",
@@ -57,15 +66,31 @@ DEFAULT_SCATTER_RADIUS = 0.02
 
 def build():
     fn = modules.ensure(*OPERATORS.values())
-    g = GroupBuilder(NAME, description="One effect on the text: operator × selection × strength.")
-    # prototype: no group uses this one yet, and Blender drops an unused hidden group from the saved file; the
-    # fake user goes when the stage is wired into ET Text Mesh
-    g.tree.use_fake_user = True
-    g.input("Mesh", "geometry")
-    with g.panel(heading("Effect"), description="Operator, its strength and its parameters."):
+    g = GroupBuilder(
+        NAME,
+        description="One effect on an Easy Text: operator × selection × strength, as a modifier after the text.",
+        is_modifier=True,
+        catalog=catalog.TEXT,
+        color_tag="GEOMETRY",
+        default_width=240,
+    )
+    g.input("Geometry", "geometry")
+    with g.panel("Effect", description="Operator, its strength and its parameters."):
         g.input("Effect", "menu", description="None, Deform, Displace, Scatter, or Custom (the Operator closure).")
-        g.input("Operator", "closure", description="Custom: a closure with the operator contract (the group's note).")
-        g.input("Strength", "float", 1.0, min=0.0, max=1.0, description="0..1; a value, or the engine's timing.")
+        g.input(
+            "Operator",
+            "closure",
+            description="Custom: a closure with the operator contract (the group's note); wired in the node editor.",
+            hide_in_modifier=True,
+        )
+        g.input("Strength", "float", 1.0, min=0.0, max=1.0, description="0..1: how much of the effect.")
+        g.input(
+            "Follow Animation",
+            "bool",
+            False,
+            description="Scale the effect by how far each letter's animation has arrived: none while the letter "
+            "is still away, full once it rests (1 - et_weight from ET Text Mesh); no animation counts as arrived.",
+        )
         g.input("Deform Mode", "menu", description="Deform: Bend, Twist, Taper or Stretch (FN Deform).")
         g.input("Axis", "menu", description="Deform: the axis in the text's space (X along the line, Y up, Z depth).")
         g.input(
@@ -92,19 +117,38 @@ def build():
         )
         g.input("Seed", "int", 0, min=0, max=10000, description="Displace and Scatter.")
         g.input("Source", "geometry", description="Scatter: what to place; empty places a small sphere.")
-    et_select.declare_inputs(g, decorated=True)
-    g.output("Mesh", "geometry")
+    et_select.declare_inputs(g, decorated=False)
+    g.output("Geometry", "geometry")
     g.menu_default("Effect", "None")
     g.menu_default("Deform Mode", "Twist")
     g.menu_default("Axis", "Y")
     for field, value in et_select.MENU_DEFAULTS:
         g.menu_default(field, value)
 
+    # The text's output is its mesh plus the outline probe of the levels, an instance (.ET Levels); a text with
+    # Scatter before this one may carry realized instances too. The operators see the mesh alone; the rest
+    # passes by and is joined again at the end.
+    with g.frame("Parts"):
+        gi = g.inputs("Geometry", label="Parts")
+        parts = g.node("GeometryNodeSeparateComponents", "Mesh and Rest", inputs={"Geometry": gi["Geometry"]})
+        mesh_in = parts["Mesh"]
+        rest = g.node(
+            "GeometryNodeJoinGeometry",
+            "Rest",
+            inputs={"Geometry": [parts["Instances"], parts["Curve"], parts["Point Cloud"], parts["Volume"]]},
+        )[0]
+
     with g.frame("Selection"):
-        gi = g.inputs("Mesh", *et_select.SELECT_INPUTS, label="Selection")
-        weight = g.group(
-            et_select.NAME, inputs={"Geometry": gi["Mesh"], **{name: gi[name] for name in et_select.SELECT_INPUTS}}
+        gi = g.inputs("Follow Animation", *et_select.SELECT_INPUTS, label="Selection")
+        selected = g.group(
+            et_select.NAME, inputs={"Geometry": mesh_in, **{name: gi[name] for name in et_select.SELECT_INPUTS}}
         )["Weight"]
+        away = g.named("et_weight", "FLOAT", name="Letter Away")  # 0 at rest, 1 fully displaced
+        arrived = g.switch(
+            "FLOAT", away["Exists"], 1.0, g.math("SUBTRACT", 1.0, away["Attribute"], name="1 - Away")[0], name="Arrived"
+        )[0]
+        follow = g.switch("FLOAT", gi["Follow Animation"], 1.0, arrived, name="Follow?")[0]
+        weight = g.math("MULTIPLY", selected, follow, name="Weight")[0]
 
     def operator(name):
         """A closure zone with the contract, plus the two fields every wrapper hands to its module."""
@@ -214,7 +258,7 @@ def build():
         closures["Scatter"] = zone_out["Closure"]
 
     with g.frame("Apply"):
-        gi = g.inputs("Mesh", "Effect", "Operator", "Strength", "Amount", "Scale", "Seed", "Source", label="Apply")
+        gi = g.inputs("Effect", "Operator", "Strength", "Amount", "Scale", "Seed", "Source", label="Apply")
         closures["Custom"] = gi["Operator"]
         chosen = g.menu("Effect", {name: closures[name] for name in EFFECTS}, type="CLOSURE", select=gi["Effect"])[0]
         result = g.evaluate(
@@ -222,7 +266,7 @@ def build():
             CONTRACT_IN,
             CONTRACT_OUT,
             {
-                "Geometry": gi["Mesh"],
+                "Geometry": mesh_in,
                 "Weight": weight,
                 "Strength": gi["Strength"],
                 "Amount": gi["Amount"],
@@ -232,5 +276,6 @@ def build():
             },
             name="Run Operator",
         )["Geometry"]
-    g.set_output("Mesh", result)
+        out = g.node("GeometryNodeJoinGeometry", "Mesh + Rest", inputs={"Geometry": [result, rest]})[0]
+    g.set_output("Geometry", out)
     return g.finish()

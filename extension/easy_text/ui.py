@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, layers, levels, materials, ops, rigs, update, user_presets, variants
+from . import assets, effects, layers, levels, materials, ops, rigs, update, user_presets, variants
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -194,6 +194,22 @@ class EASYTEXT_PT_levels(bpy.types.Panel):
         levels.draw(self.layout, assets.text_modifier(context.active_object))
 
 
+class EASYTEXT_PT_effects(bpy.types.Panel):
+    bl_label = "Effects"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = CATEGORY
+    bl_options = {"DEFAULT_CLOSED"}
+
+    @classmethod
+    def poll(cls, context):
+        return assets.text_modifier(context.active_object) is not None
+
+    def draw(self, context):
+        ob = context.active_object
+        effects.draw(self.layout, ob, assets.text_modifier(ob), draw_modifier_inputs)
+
+
 class EASYTEXT_PT_presets(bpy.types.Panel):
     bl_label = "Presets"
     bl_space_type = "VIEW_3D"
@@ -270,6 +286,7 @@ CLASSES = (
     EASYTEXT_PT_text,
     EASYTEXT_PT_layers,
     EASYTEXT_PT_levels,
+    EASYTEXT_PT_effects,
     EASYTEXT_PT_presets,
     EASYTEXT_PT_variants,
     EASYTEXT_PT_scene,

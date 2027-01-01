@@ -748,3 +748,53 @@ run in bpy 5.3.1 in the container (`PYTHONPATH=src python -m easytext_build.prot
    Extrude, Mirror. Groups appended with `bpy.data.libraries.load(path, link=False)` keep their asset data and
    catalog id.
 
+## Grid fill behind the bevel, effects as modifiers (order 26, tag `v5.3.1`)
+
+Looked up for `.ET Solid`, `.ET Dense Caps`, `.ET Dense Fill`, `.ET Animation` and `ET Effect` (docs/08 §3i). Paths
+as in the section above; "measured" means run in bpy 5.3.1 in the container (`proto_check`, `smoke`).
+
+1. **Fill Curve** (`G/node_geo_curve_fill.cc`): the mesh it writes lies at z = 0 (line 237, the 2D positions come
+   back with z 0), whatever z the input curves had, so a ring built from the cap's outline sits below a cap at
+   depth: `.ET Dense Fill` lifts it by the cap's z ("Ring to Cap Plane"). Every input curve counts as cyclic. The
+   fill is a constrained Delaunay triangulation per Group ID (`delaunay_2d_calc`). Measured: a curve of one point
+   inside a fill region stays in the output as an interior vertex (a Steiner point): the dense fill hands in the
+   lone grid points of narrow strips that way, so those strips get short triangles instead of long diagonals.
+2. **Bound Box on curves** adds the point radius to every side (`G/node_geo_bound_box.cc` through
+   `source/blender/blenkernel/intern/geometry_set.cc:184-203`, `bounds_min_max(use_radius)`); the curves from
+   String to Curves have radius 1, so the box is 2 m too wide and high. `.ET Solid` measures the text's extent
+   with Attribute Statistic (Range of position) instead.
+3. **Mesh Bevel** (`G/node_geo_mesh_bevel.cc:37-128`): inputs Mesh, Selection, Affect Kind, Start/End Left/Right
+   Offset, Offset, Miter, Spread, Segments, Shape, Profile; outputs Vertex Face, Edge Face, Outer Edge, Mid Edge.
+   No clamp-overlap: at a corner whose neighbouring outline points lie within Offset × |tan(turn / 2)|, the
+   inset vertex moves past them and the cap's edge folds back over them (measured: the counters of "E" covered
+   at Bevel Width 0.03 with cut points 0.019 apart). Collinear runs are handled in
+   `source/blender/geometry/intern/mesh_bevel.cc` (1260, 1419, 2443-2458). `.ET Solid` therefore keeps its cut
+   points out of every convex corner's reach (`et_outline.corner_turn`: |tan(turn / 2)| and the convexity from
+   the turn's sign against the glyph's signed area); a concave corner's vertex moves around the corner and
+   folds nothing.
+4. **Menu sockets**: two sockets of one node tree conflict when their menus are different item sets, compared by
+   the `enum_items` pointer (`source/blender/blenkernel/intern/node_tree_update.cc:1341-1420`). A group input
+   that feeds several Menu Switch nodes is one set; a second Menu Switch of its own items on a socket that
+   already carries the group's menu is a conflict. `.ET Solid` therefore hands out `Cell` and `Grid` as outputs
+   computed from its Fill Mode instead of a second menu downstream.
+5. **`ID.asset_mark()` / `ID.asset_clear()`** (`RNA/rna_ID.cc:772,788`, registered at 2634). A group appended with
+   `bpy.data.libraries.load(path, link=False)` keeps its asset data; the build clears it on every group an
+   append from `assets/modules/` brings in (`modules.ensure`), so only Easy Text's own groups are assets of the
+   file (order 26 b); the module files are not touched.
+6. **Remove Named Attribute** has the pattern modes Exact and Wildcard (`source/blender/nodes/intern/
+   string_pattern.cc:17,22`), set through the input socket "Pattern Mode". `.ET Animation` removes the three
+   mesh helpers (`et_u`, `et_loop_len`, `et_bevel_limit`) by exact name and leaves the letter data on the
+   output (docs/08 §3i c).
+7. **Separate Components** outputs Mesh, Curve, Grease Pencil, Point Cloud, Volume, Instances
+   (`G/node_geo_separate_components.cc:13-20`). `ET Effect` runs its operator on the Mesh output and joins the
+   rest back, so the levels' outline probe (an instance) survives an effect, and a later effect sees what an
+   earlier Scatter realized.
+8. **Order of stores** (measured): a Store Named Attribute evaluates its field on the geometry it receives. The
+   engine stores `et_weight` and deletes the hidden letters before it stores the moved `et_pivot`; stored
+   earlier, the falloff (which reads `et_pivot`) would have measured from the moved pivot and `et_weight` would
+   have disagreed with the positions (smoke caught it: Falloff Sphere and Box, Order From Object, Combine).
+9. **Modifier inputs** (measured): an interface socket with `hide_in_modifier` stays out of the modifier panel
+   and the sidebar (`ui.draw_modifier_inputs` skips it), so the Operator closure of `ET Effect` is a node-editor
+   link only. `ob.modifiers.move(from, to)` reorders the stack; the sidebar keeps every effect after the text.
+10. **The bpy wheel** (measured): `import mathutils` fails before `import bpy` in a script run with the wheel
+    (`ModuleNotFoundError`); import `bpy` first, or stay with the vectors the mesh hands out.

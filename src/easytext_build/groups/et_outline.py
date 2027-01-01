@@ -150,6 +150,66 @@ def build():
     return g.finish()
 
 
+def corner_turn(g: GroupBuilder, label: str = "Turn"):
+    """Two fields on curve points: |tan(turn / 2)| at the point (0 on a straight run; the quantity bevel_limit works
+    with) and whether the corner is convex for the letter. An outline moved inwards by w moves a convex corner's
+    vertex along both its edges by w times the first value, so a point of the outline closer to the corner than
+    that ends up behind the moved vertex and the moved outline folds back over it; at a concave corner the moved
+    vertex sits around the corner instead and nothing folds. .ET Solid keeps its cut points (Fill Mode Grid) out
+    of that reach. Convexity comes from the turn's sign against the glyph's signed area, as in bevel_limit, so
+    it holds for both winding conventions and for holes."""
+    index = g.node("GeometryNodeInputIndex", f"{label} Index")[0]
+    position = g.node("GeometryNodeInputPosition", f"{label} Position")[0]
+    prev_pt = g.node("GeometryNodeOffsetPointInCurve", f"{label} Before", inputs={"Point Index": index, "Offset": -1})
+    next_pt = g.node("GeometryNodeOffsetPointInCurve", f"{label} After", inputs={"Point Index": index, "Offset": 1})
+
+    def at(where, name):
+        return g.node(
+            "GeometryNodeFieldAtIndex",
+            name,
+            props={"domain": "POINT", "data_type": "FLOAT_VECTOR"},
+            inputs={"Value": position, "Index": where},
+        )["Value"]
+
+    d_in = g.vmath("SUBTRACT", position, at(prev_pt["Point Index"], f"{label} Position Before"), name=f"{label} In")[0]
+    d_out = g.vmath("SUBTRACT", at(next_pt["Point Index"], f"{label} Position After"), position, name=f"{label} Out")[0]
+    len_in = g.vmath("LENGTH", d_in, name=f"{label} |In|")["Value"]
+    len_out = g.vmath("LENGTH", d_out, name=f"{label} |Out|")["Value"]
+    cross = g.separate_xyz(g.vmath("CROSS_PRODUCT", d_in, d_out, name=f"{label} Cross")[0], name=f"{label} Cross XYZ")
+    dot = g.vmath("DOT_PRODUCT", d_in, d_out, name=f"{label} Dot")["Value"]
+    denominator = g.math(
+        "MAXIMUM",
+        g.math("ADD", g.math("MULTIPLY", len_in, len_out, name=f"{label} |In| |Out|")[0], dot)[0],
+        1e-9,
+        name=f"{label} 1 + cos",
+    )[0]
+    tan_half = g.math(
+        "DIVIDE", g.math("ABSOLUTE", cross["Z"], name=f"{label} |Cross|")[0], denominator, name=f"{label} tan(turn / 2)"
+    )[0]
+    area_term = g.separate_xyz(
+        g.vmath(
+            "CROSS_PRODUCT", position, at(next_pt["Point Index"], f"{label} Next (area)"), name=f"{label} Area Term"
+        )[0],
+        name=f"{label} Area XYZ",
+    )["Z"]
+    area = g.node(
+        "GeometryNodeAccumulateField",
+        f"{label} Glyph Area",
+        props={"data_type": "FLOAT", "domain": "POINT"},
+        inputs={
+            "Value": area_term,
+            "Group ID": g.named("et_char_index", "INT", name=f"{label} Character")["Attribute"],
+        },
+    )["Total"]
+    convex = g.compare(
+        "GREATER_THAN",
+        g.math("MULTIPLY", cross["Z"], area, name=f"{label} Turn × Area")[0],
+        0.0,
+        name=f"{label} Convex",
+    )[0]
+    return tan_half, convex
+
+
 def bevel_limit(g: GroupBuilder, outline):
     """Per point of `outline`: the widest bevel that does not fold the outline over itself at this point.
 

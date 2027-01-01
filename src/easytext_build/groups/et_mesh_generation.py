@@ -1,13 +1,25 @@
 """Mesh generation ("Mesh Generation" on the control panel): glyph curves -> clean, export-ready mesh.
 
-Eight stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
-Levels, Plate, Layers. The outline probe of the levels is joined last, so the plate and the layers never see it. A level
-runs the same stages with the text's bevel and UV settings and its own depth (order 22).
+Nine stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Dense Caps (Fill
+Mode Grid only, order 26), Text UV, Finish, Levels, Plate, Layers. The outline probe of the levels is joined last, so
+the plate and the layers never see it. A level runs the same stages with the text's bevel and UV settings and its own
+depth (order 22).
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_layers, et_levels, et_outline, et_plate, et_profile, et_solid, et_uv
+from . import (
+    et_bevel,
+    et_dense_caps,
+    et_finish,
+    et_layers,
+    et_levels,
+    et_outline,
+    et_plate,
+    et_profile,
+    et_solid,
+    et_uv,
+)
 
 NAME = ".ET Mesh Generation"
 MESH_INPUTS = (
@@ -103,14 +115,7 @@ def build():
             description="Caps as n-gons, triangles or Grid: even small quads that deformers and displacement can bend.",
         )
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
-        g.input(
-            "Grid Cells",
-            "int",
-            48,
-            min=2,
-            max=200,
-            description="Grid fill: cells over the height of a line (at most 300 across the text).",
-        )
+        g.input("Grid Cells", "int", 48, min=2, max=200, description=et_solid.GRID_CELLS_DESCRIPTION)
     et_levels.declare_inputs(g, decorated=True)  # last: the identifiers of the inputs before it stay
     g.output("Mesh", "geometry")
     for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
@@ -131,27 +136,21 @@ def build():
 
     with g.frame("Solid"):
         gi = g.inputs(
-            "Fill Mode", "Fill Rule", "Grid Cells", "Front Material", "Depth", "Bevel", "Bevel Width", label="Solid"
+            "Fill Mode", "Fill Rule", "Grid Cells", "Bevel", "Bevel Width", "Front Material", "Depth", label="Solid"
         )
-        solid = g.group(
+        solid_node = g.group(
             et_solid.NAME,
             inputs={
                 "Curves": outline,
                 "Fill Mode": gi["Fill Mode"],
                 "Fill Rule": gi["Fill Rule"],
                 "Grid Cells": gi["Grid Cells"],
-                # the bevel reaches Bevel Width into the cap, at a corner up to twice that: the cells start behind it
-                "Cap Margin": g.switch(
-                    "FLOAT",
-                    gi["Bevel"],
-                    0.0,
-                    g.math("MULTIPLY", gi["Bevel Width"], 2.0, name="Corner Reach")[0],
-                    name="Cap Margin",
-                )[0],
+                "Bevel Width": g.switch("FLOAT", gi["Bevel"], 0.0, gi["Bevel Width"], name="Width if Bevel")[0],
                 "Front Material": gi["Front Material"],
                 "Depth": gi["Depth"],
             },
-        )["Mesh"]
+        )
+        solid = solid_node["Mesh"]
 
     with g.frame("Bevel"):
         gi = g.inputs(
@@ -171,12 +170,25 @@ def build():
             },
         )
 
+    with g.frame("Dense Caps"):
+        gi = g.inputs("Front Material", label="Dense Caps")
+        # Fill Mode Grid: the caps the bevel left become small quads; the other modes pass through
+        capped = g.group(
+            et_dense_caps.NAME,
+            inputs={
+                "Mesh": bevel["Mesh"],
+                "Grid": solid_node["Grid"],
+                "Cell Size": solid_node["Cell"],
+                "Front Material": gi["Front Material"],
+            },
+        )["Mesh"]
+
     with g.frame("UV"):
         gi = g.inputs("UV", "Normalize to Text", "UV Scale", "Depth", label="UV")
         mesh = g.group(
             et_uv.NAME,
             inputs={
-                "Mesh": bevel["Mesh"],
+                "Mesh": capped,
                 "Reference": solid,
                 "UV": gi["UV"],
                 "Depth": gi["Depth"],

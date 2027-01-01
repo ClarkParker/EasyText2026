@@ -15,6 +15,7 @@ from __future__ import annotations
 import importlib
 import os
 import pathlib
+import re
 import sys
 
 from . import paths
@@ -22,7 +23,10 @@ from .core import SOCKET_MAP_KEY
 from .groups import registry
 from .update_check import _addon, _norm, _panel_values, _start, _text_object
 
-PLATE_MATERIAL = "ET Plate"  # the material `.ET Plate` uses when none is picked
+PLATE_MATERIAL = "ET Plate"
+_COPY_SUFFIX = re.compile(
+    r"\.\d{3}$"
+)  # the number Blender adds to a name that is taken  # the material `.ET Plate` uses when none is picked
 
 
 def _plate(rigs, ob, mod) -> tuple[bool, int]:
@@ -1244,6 +1248,58 @@ def check_variants(errors: list[str]) -> None:
         bpy.utils.unregister_class(cls)
 
 
+def check_effects(errors: list[str]) -> None:
+    """Effects (order 26, way B): `effects.add` appends ET Effect from the asset file and puts the modifier after
+    the text, a Scatter effect adds faces, the stack moves and removes as the panel asks, and nothing moves an
+    effect before the text; a second add shares the groups the first brought (no numbered copies)."""
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    effects = importlib.import_module("easy_text.effects")
+    where = "effects, modifier text"
+    _start(paths.BLEND_FILE, [registry.MAIN], strip=False)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    rigs.set_modifier_input(mod, "Bevel", False)
+    plain = _face_count(ob)
+    first = effects.add(ob, mod)
+    if first.node_group is None or first.node_group.name != effects.GROUP:
+        errors.append(f"{where}: add gave the group {first.node_group and first.node_group.name!r}")
+        return
+    if [m.name for m in ob.modifiers] != [mod.name, first.name]:
+        errors.append(f"{where}: the effect is not after the text: {[m.name for m in ob.modifiers]}")
+    if _face_count(ob) != plain:
+        errors.append(f"{where}: an effect at its defaults (None) changed the face count {plain} -> {_face_count(ob)}")
+    rigs.set_modifier_input(first, "Effect", "Scatter")
+    rigs.set_modifier_input(first, "Amount", 200.0)
+    scattered = _face_count(ob)
+    if scattered <= plain:
+        errors.append(f"{where}: Scatter gave {scattered} faces, no more than the text's {plain}")
+    second = effects.add(ob, mod)
+    groups = sorted(g.name for g in bpy.data.node_groups if _COPY_SUFFIX.search(g.name))
+    if groups:
+        errors.append(f"{where}: the second effect brought numbered copies {groups}")
+    order = [m.name for m in ob.modifiers]
+    if order != [mod.name, first.name, second.name]:
+        errors.append(f"{where}: two effects, order {order}")
+    if not effects.move(ob, mod, second.name, -1) or [m.name for m in ob.modifiers] != [
+        mod.name,
+        second.name,
+        first.name,
+    ]:
+        errors.append(f"{where}: move up failed: {[m.name for m in ob.modifiers]}")
+    if effects.move(ob, mod, second.name, -1) or list(ob.modifiers)[0] != mod:
+        errors.append(f"{where}: an effect moved before the text: {[m.name for m in ob.modifiers]}")
+    if not effects.remove(ob, first.name) or _face_count(ob) != plain:
+        errors.append(f"{where}: after removing the Scatter effect {_face_count(ob)} faces, expected {plain}")
+    if effects.remove(ob, mod.name):
+        errors.append(f"{where}: remove took the text modifier")
+    if effects.effects(ob, mod) != [second]:
+        errors.append(f"{where}: the stack reads {[m.name for m in effects.effects(ob, mod)]}, expected one effect")
+    print(
+        f"[addon] {where}: add after the text, Scatter {plain} -> {scattered} faces, move, remove, no numbered copies"
+    )
+
+
 def check_old_texts(errors: list[str]) -> None:
     import bpy
 
@@ -1301,6 +1357,7 @@ def main() -> int:
     check_material_library(errors)
     check_user_presets(errors)
     check_variants(errors)
+    check_effects(errors)
     check_old_texts(errors)
     if errors:
         print("[addon] FAILED:\n  " + "\n  ".join(errors))

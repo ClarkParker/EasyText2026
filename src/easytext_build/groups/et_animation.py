@@ -19,10 +19,13 @@ with `interpolation_type` SMOOTHSTEP and `clamp`. Easing constants after Penner 
 
 import math
 
-from .. import materials
 from ..core import GroupBuilder, NodeRef, heading, subheading
 
 NAME = ".ET Animation"
+# Attributes of the mesh build that leave with the text's output unless Keep Helper Attributes holds them; the
+# letter data (et_char_index, et_letter_index, et_word_index, et_line_index, et_pivot, et_face_group, et_weight,
+# et_color, et_layer) stays for the modifiers after the text (ET Effect) and the user's own nodes.
+HELPER_ATTRIBUTES = ("et_u", "et_loop_len", "et_bevel_limit")
 ANIMATION_INPUTS = (
     "Animate",
     "Start",
@@ -253,8 +256,9 @@ def build():
             "Keep Helper Attributes",
             "bool",
             False,
-            description="Keep the et_* attributes (character, letter, word, line index, pivot, weight) on the mesh; "
-            "et_color stays either way.",
+            description="Keep the mesh-building helpers (et_u, et_loop_len, et_bevel_limit) too. The letter data "
+            "(et_char_index, et_letter_index, et_word_index, et_line_index, et_pivot, et_face_group, et_weight, "
+            "et_color, et_layer) stays either way, for ET Effect and your own nodes.",
         )
     g.output("Mesh", "geometry")
 
@@ -766,40 +770,38 @@ def build():
             inputs={"Geometry": animated, "Selection": hide},
             props={"domain": "POINT", "mode": "ALL"},
         )[0]
+        # The letter's pivot goes with its letter (the same transform, applied to the pivot itself), so a
+        # modifier after the text (ET Effect) still has the letter's frame where the letter is now. Stored last:
+        # the weight, the order and the hide above read the pivot at rest through et_pivot.
+        pivot_rel = g.vmath("SUBTRACT", glyph_pivot, pivot, name="Pivot From Center")[0]
+        pivot_rot = g.node(
+            "ShaderNodeVectorRotate",
+            "Pivot Rotated",
+            props={"rotation_type": "EULER_XYZ"},
+            inputs={
+                "Vector": g.vmath("MULTIPLY", pivot_rel, scale_now, name="Pivot Scaled")[0],
+                "Rotation": rotation_now,
+            },
+        )["Vector"]
+        pivot_moved = g.vmath(
+            "ADD",
+            g.vmath("ADD", g.vmath("ADD", pivot, pivot_rot, name="Pivot Back")[0], offset_now, name="Pivot Offset")[0],
+            bounce_on,
+            name="Pivot Moved",
+        )[0]
+        revealed = g.store(
+            revealed, "et_pivot", pivot_moved, data_type="FLOAT_VECTOR", selection=is_letter, name="Move et_pivot"
+        )[0]
         mesh = g.switch("GEOMETRY", gi["Animate"], body, revealed, name="Animate?")[0]
-        # et_color (the colour layers) stays on the finished mesh: captured before the wildcard removes it and
-        # stored again after, but only when a layer stored it (the Exists output of Named Attribute is a field,
-        # so Attribute Statistic turns it into the single value the Switch needs).
-        layer_color = g.named(materials.TINT_ATTRIBUTE, "FLOAT_COLOR", name="Layer Colour")
-        has_color = g.compare(
-            "GREATER_THAN",
-            g.node(
-                "GeometryNodeAttributeStatistic",
-                "Colour Stored?",
-                props={"data_type": "FLOAT", "domain": "FACE"},
-                inputs={"Geometry": mesh, "Attribute": layer_color["Exists"]},
-            )["Max"],
-            0.5,
-            name="Has Colour",
-        )[0]
-        capture = g.node("GeometryNodeCaptureAttribute", "Capture Colour", props={"domain": "FACE"})
-        capture.node.capture_items.new("RGBA", "Color")
-        g.set_input(capture, "Geometry", mesh)
-        g.set_input(capture, "Color", layer_color["Attribute"])
-        stripped = g.node(
-            "GeometryNodeRemoveAttribute",
-            "Remove et_*",
-            inputs={"Geometry": capture["Geometry"], "Pattern Mode": "Wildcard", "Name": "et_*"},
-        )[0]
-        recoloured = g.store(
-            stripped,
-            materials.TINT_ATTRIBUTE,
-            capture["Color"],
-            domain="FACE",
-            data_type="FLOAT_COLOR",
-            name="Keep et_color",
-        )[0]
-        stripped = g.switch("GEOMETRY", has_color, stripped, recoloured, name="Colour Layers?")[0]
+        # The letter data stays on the mesh for the modifiers after the text (ET Effect, order 26) and for the
+        # user's nodes; only the helpers of the mesh build go, unless Keep Helper Attributes holds them too.
+        stripped = mesh
+        for name in HELPER_ATTRIBUTES:
+            stripped = g.node(
+                "GeometryNodeRemoveAttribute",
+                f"Remove {name}",
+                inputs={"Geometry": stripped, "Pattern Mode": "Exact", "Name": name},
+            )[0]
         final = g.switch("GEOMETRY", gi["Keep Helper Attributes"], stripped, mesh, name="Keep Attributes")[0]
         final = g.node("GeometryNodeJoinGeometry", "Mesh + Probe", inputs={"Geometry": [final, probe]})[0]
     g.set_output("Mesh", final)

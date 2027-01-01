@@ -8,7 +8,8 @@ letter of every level on its own, and it tells this group the level of each poin
 
 Every level in use runs through the text's own stages (order 22): Outline Clean gives the loops the bevel
 limit and the u coordinate, Solid fills and extrudes them by the level's Depth, Bevel and Text UV use the text's
-bevel settings with that depth, Finish smooths and splits. So a level has the text's bevel and UV map, its face
+bevel settings with that depth, Dense Caps rebuilds the caps as quads in Fill Mode Grid (order 26), Finish
+smooths and splits. So a level has the text's bevel and UV map, its face
 groups and attributes; et_face_group is set to 5 on all its faces afterwards, outside the groups a layer
 paints. Then the level gets its material (or the front material), is scaled from the centre of the text in the
 text plane and shifted along the depth, with its et_pivot moved the same way, so .ET Animation turns and scales
@@ -24,7 +25,7 @@ gets it.
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_outline, et_profile, et_solid, et_uv
+from . import et_bevel, et_dense_caps, et_finish, et_outline, et_profile, et_solid, et_uv
 
 NAME = ".ET Levels"
 SLOTS = 5
@@ -42,6 +43,7 @@ SHARED_INPUTS = (
     "Resolution",
     "Simplify",
     "Fill Mode",
+    "Grid Cells",
     "Bevel",
     "Bevel Width",
     "Segments",
@@ -128,6 +130,7 @@ def build():
     g.input("Mesh", "geometry", description="The finished text, before the plate.")
     g.input("Outline", "geometry", description="The clean outlines of the text, for the probe.")
     g.input("Fill Mode", "menu")
+    g.input("Grid Cells", "int", 48, min=2, max=200, description=et_solid.GRID_CELLS_DESCRIPTION)
     g.input("Front Material", "material", materials.ensure("ET Front"))
     g.input("Smooth Angle", "float", 30.0, min=0.0, max=180.0)
     g.input("Resolution", "int", 12, min=1, max=64)
@@ -213,11 +216,21 @@ def build():
                     "Bevel": gi["Bevel"],
                 },
             )["Curves"]
-            solid = g.group(
+            solid_node = g.group(
                 et_solid.NAME,
                 f"L{slot} Solid",
-                inputs={"Curves": clean, "Depth": depth, "Fill Mode": gi["Fill Mode"], "Front Material": front},
-            )["Mesh"]
+                inputs={
+                    "Curves": clean,
+                    "Depth": depth,
+                    "Fill Mode": gi["Fill Mode"],
+                    "Grid Cells": gi["Grid Cells"],
+                    "Bevel Width": g.switch(
+                        "FLOAT", gi["Bevel"], 0.0, gi["Bevel Width"], name=f"L{slot} Width if Bevel"
+                    )[0],
+                    "Front Material": front,
+                },
+            )
+            solid = solid_node["Mesh"]
             bevel = g.group(
                 et_bevel.NAME,
                 f"L{slot} Bevel",
@@ -232,11 +245,21 @@ def build():
                     "Depth": depth,
                 },
             )
+            capped = g.group(
+                et_dense_caps.NAME,
+                f"L{slot} Dense Caps",
+                inputs={
+                    "Mesh": bevel["Mesh"],
+                    "Grid": solid_node["Grid"],
+                    "Cell Size": solid_node["Cell"],
+                    "Front Material": front,
+                },
+            )["Mesh"]
             with_uv = g.group(
                 et_uv.NAME,
                 f"L{slot} Text UV",
                 inputs={
-                    "Mesh": bevel["Mesh"],
+                    "Mesh": capped,
                     "Reference": solid,
                     "UV": gi["UV"],
                     "Depth": depth,

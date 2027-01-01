@@ -1,7 +1,8 @@
-"""Checks of the order 25 prototype: .ET Select, the Grid fill and .ET Effects with the module operators.
+"""Checks of the effect stage (orders 25 and 26): .ET Select, the Grid fill behind the bevel and ET Effect with the
+module operators.
 
-Run: python -m easytext_build.proto_check (after build). The text comes from `ET Text Mesh` with Keep Helper
-Attributes on, as the stage will see it; a second modifier holds the stage or the selection under test.
+Run: python -m easytext_build.proto_check (after build). The text comes from `ET Text Mesh` as a user gets it
+(the letter data on its output); a second modifier holds the effect or the selection under test.
 """
 
 from collections import defaultdict
@@ -22,15 +23,26 @@ def _text_object(settings: dict):
     bpy.context.scene.collection.objects.link(ob)
     mod = ob.modifiers.new("Text", "NODES")
     mod.node_group = bpy.data.node_groups[registry.MAIN]
-    rigs.set_modifier_input(mod, "Keep Helper Attributes", True)
     for name, value in settings.items():
         rigs.set_modifier_input(mod, name, value)
     return ob
 
 
 def _stage(ob, effect: dict, select: dict, *, custom: bool = False, weight_only: bool = False) -> None:
-    """The second modifier: .ET Effects with constant inputs, or the weight of .ET Select stored as `w` on faces;
-    `custom` wires a closure of the check (lift by Strength × Weight along Z) into the Operator input."""
+    """The second modifier, fresh each time: `ET Effect` itself with the given inputs set on the modifier (the
+    product path), or the weight of .ET Select stored as `w` on faces; `custom` wraps ET Effect in a small tree
+    that wires a closure of the check (lift by Strength × Weight along Z) into the Operator input."""
+    import bpy
+
+    old = ob.modifiers.get("Stage")
+    if old is not None:
+        ob.modifiers.remove(old)
+    mod = ob.modifiers.new("Stage", "NODES")
+    if not weight_only and not custom:
+        mod.node_group = bpy.data.node_groups[et_effects.NAME]
+        for name, value in {**effect, **select}.items():
+            rigs.set_modifier_input(mod, name, value)
+        return
     g = GroupBuilder(STAGE_TREE, is_modifier=True)
     g.input("Geometry", "geometry")
     g.output("Geometry", "geometry")
@@ -39,23 +51,18 @@ def _stage(ob, effect: dict, select: dict, *, custom: bool = False, weight_only:
         weight = g.group(et_select.NAME, inputs={"Geometry": gi["Geometry"], **select})["Weight"]
         out = g.store(gi["Geometry"], "w", weight, domain="FACE", data_type="FLOAT", name="Store w")[0]
     else:
-        inputs = {"Mesh": gi["Geometry"], **effect, **select}
-        if custom:
-            zone_in, zone_out = g.closure("Lift", et_effects.CONTRACT_IN, et_effects.CONTRACT_OUT)
-            rise = g.math("MULTIPLY", zone_in["Strength"], zone_in["Weight"], name="Rise")[0]
-            lifted = g.node(
-                "GeometryNodeSetPosition",
-                "Lift",
-                inputs={"Geometry": zone_in["Geometry"], "Offset": g.combine_xyz(0.0, 0.0, rise, name="Up")[0]},
-            )[0]
-            g.set_input(zone_out, "Geometry", lifted)
-            inputs["Operator"] = zone_out["Closure"]
-            inputs["Effect"] = "Custom"
-        out = g.group(et_effects.NAME, inputs=inputs)["Mesh"]
+        zone_in, zone_out = g.closure("Lift", et_effects.CONTRACT_IN, et_effects.CONTRACT_OUT)
+        rise = g.math("MULTIPLY", zone_in["Strength"], zone_in["Weight"], name="Rise")[0]
+        lifted = g.node(
+            "GeometryNodeSetPosition",
+            "Lift",
+            inputs={"Geometry": zone_in["Geometry"], "Offset": g.combine_xyz(0.0, 0.0, rise, name="Up")[0]},
+        )[0]
+        g.set_input(zone_out, "Geometry", lifted)
+        inputs = {"Geometry": gi["Geometry"], **effect, **select, "Operator": zone_out["Closure"], "Effect": "Custom"}
+        out = g.group(et_effects.NAME, inputs=inputs)["Geometry"]
     g.set_output("Geometry", out)
-    tree = g.finish()
-    mod = ob.modifiers.get("Stage") or ob.modifiers.new("Stage", "NODES")
-    mod.node_group = tree
+    mod.node_group = g.finish()
 
 
 def _mesh(ob):
@@ -145,33 +152,85 @@ def check_select() -> list[str]:
     return problems
 
 
+LONG_LINE = "Easy Text Geometry Node Tool v3 Grid"  # 30 letters and more on one line
+GRID_CASES = (  # order 26 (a): the cap behind the bevel, whatever the bevel width, on short and long lines
+    ("Easy Text, 48 cells, bevel 0.01", {"Text": "Easy Text", "Bevel": True, "Bevel Width": 0.01}),
+    ("Easy Text, 48 cells, bevel 0.03", {"Text": "Easy Text", "Bevel": True, "Bevel Width": 0.03}),
+    ("30 letters, 48 cells, bevel 0.01", {"Text": LONG_LINE, "Bevel": True, "Bevel Width": 0.01}),
+)
+LONG_EDGE = 2.5  # cells; at most LONG_SHARE of the cap's area may lie in faces with an edge longer than this
+LONG_SHARE = 0.10
+
+
+def _front_faces(mesh):
+    groups = _values(mesh, "et_face_group")
+    return [poly for poly, group in zip(mesh.polygons, groups, strict=True) if group == et_solid.FACE_FRONT]
+
+
 def check_grid() -> list[str]:
+    """Acceptance of order 26 (a), numbers printed: for each case the cell, the front faces and quads, the longest
+    front edge in cells and the share of the cap's area in faces with an edge over 2.5 cells (at most 10 %); and
+    FN Displace moves vertices inside every letter (vertices whose faces are all front faces)."""
     problems: list[str] = []
-    counts = {}
-    # 48 cells over the line height fit quads into the strokes of the built-in font (a cell needs 2.5 cells of
-    # stroke width); the coarser setting only has to give fewer faces
-    for cells in (48, 24):
-        ob = _text_object({"Text": "Easy", "Fill Mode": "Grid", "Grid Cells": cells, "Bevel": False})
+    for label, settings in GRID_CASES:
+        ob = _text_object({"Fill Mode": "Grid", "Grid Cells": 48, **settings})
         _geo, mesh = _mesh(ob)
-        groups = _values(mesh, "et_face_group")
-        front = [poly for poly, group in zip(mesh.polygons, groups, strict=True) if group == et_solid.FACE_FRONT]
-        ys = [mesh.vertices[v].co.y for poly in front for v in poly.vertices]
-        cell = (max(ys) - min(ys)) / cells
-        longest = max((mesh.vertices[a].co - mesh.vertices[b].co).length for poly in front for a, b in poly.edge_keys)
+        front = _front_faces(mesh)
+        ys = [v.co.y for v in mesh.vertices]
+        cell = (max(ys) - min(ys)) / 48  # one line: the line height over Grid Cells
+        longest = 0.0
+        long_area = 0.0
+        area = 0.0
+        for poly in front:
+            edges = max((mesh.vertices[a].co - mesh.vertices[b].co).length for a, b in poly.edge_keys)
+            longest = max(longest, edges)
+            area += poly.area
+            if edges > LONG_EDGE * cell:
+                long_area += poly.area
         quads = sum(1 for poly in front if len(poly.vertices) == 4)
-        counts[cells] = len(front)
-        label = f"grid fill, {cells} cells"
-        if longest > 4 * cell:
-            problems.append(f"{label}: longest front edge {longest:.4f} is more than 4 cells of {cell:.4f}")
-        if cells == 48 and quads < 0.2 * len(front):
-            problems.append(f"{label}: only {quads} quads among {len(front)} front faces")
-        print(f"[proto] {label}: {len(front)} front faces, {quads} quads, longest edge {longest / cell:.2f} cells")
-    if counts[24] >= counts[48]:
-        problems.append(f"grid fill: 24 cells give {counts[24]} front faces, 48 cells {counts[48]}; expected fewer")
+        share = long_area / area if area else 1.0
+        print(
+            f"[proto] grid, {label}: cell {cell:.4f}, {len(front)} front faces, {quads} quads, longest edge "
+            f"{longest / cell:.2f} cells, {share * 100:.1f} % of the cap in faces with an edge over {LONG_EDGE} cells"
+        )
+        if share > LONG_SHARE:
+            problems.append(
+                f"grid, {label}: {share * 100:.1f} % of the cap in long faces, allowed {LONG_SHARE * 100:.0f} %"
+            )
+
+        # vertices inside the strokes: every face around them is a front face; Displace must move some in every letter
+        groups = _values(mesh, "et_face_group")
+        around = defaultdict(set)
+        for poly, group in zip(mesh.polygons, groups, strict=True):
+            for v in poly.vertices:
+                around[v].add(group)
+        inside = {v for v, seen in around.items() if seen == {et_solid.FACE_FRONT}}
+        letters = _values(mesh, "et_char_index")
+        base = _positions(mesh)
+        _stage(ob, {"Effect": "Displace", "Amount": 0.1, "Scale": 3.0, "Strength": 1.0}, {"Rule": "Every Element"})
+        _geo, mesh = _mesh(ob)
+        if len(mesh.vertices) != len(base):
+            problems.append(f"grid, {label}: the vertex count changed under Displace")
+            continue
+        moved_inside = defaultdict(int)
+        inside_count = defaultdict(int)
+        for v in inside:
+            inside_count[letters[v]] += 1
+            if (mesh.vertices[v].co - base[v]).length > TOL:
+                moved_inside[letters[v]] += 1
+        still = sorted(letter for letter in set(letters) if letter >= 0 and moved_inside[letter] == 0)
+        print(
+            f"[proto] grid, {label}: vertices inside the strokes per letter "
+            f"{[inside_count[k] for k in sorted(inside_count)]}, moved by Displace in {len(moved_inside)} letters"
+        )
+        if still:
+            problems.append(f"grid, {label}: Displace moved no vertex inside letters {still}")
     return problems
 
 
 def check_effects() -> list[str]:
+    import bpy
+
     problems: list[str] = []
     twist = {"Effect": "Deform", "Deform Mode": "Twist", "Axis": "Y", "Amount": 90.0, "Strength": 1.0}
 
@@ -189,7 +248,7 @@ def check_effects() -> list[str]:
     ):
         problems.append("effects, none: the mesh is not the text as it came")
 
-    def relative(positions):
+    def relative(positions, pivots=pivots, letters=letters):
         return {
             letter: sorted(tuple(round(c, 4) for c in positions[i] - pivots[i]) for i in indices)
             for letter, indices in letters.items()
@@ -247,6 +306,69 @@ def check_effects() -> list[str]:
         problems.append(f"effects, displace: the Grid fill moved {moved_counts} vertices, no more than the n-gons")
     print(f"[proto] displace: moved vertices {moved_counts}, selected letters only, within Amount")
 
+    # the letter frame after the animation: the stagger leaves the first l under way and the second waiting, so
+    # the text moved them differently; et_pivot went with each letter, and the twist about it is the same for both
+    motion = {"Text": "ll", "Bevel": False, "Depth": 0.2}
+    moving = {
+        **motion,
+        "Animate": True,
+        "Start": 0,
+        "Duration": 40,
+        "Stagger": 30.0,  # frames per letter: at frame 10 the first l is under way, the second still waits
+        "Offset": (0.4, 0.3, 0.0),
+        "Hide Before Start": False,
+    }
+    still = _text_object(motion)
+    _geo, mesh = _mesh(still)
+    rest = _positions(mesh)
+    rest_pivots = _values(mesh, "et_pivot")
+    ob = _text_object(moving)
+    bpy.context.scene.frame_set(10)
+    _geo, mesh = _mesh(ob)
+    base = _positions(mesh)
+    letters = _by_letter(mesh)
+    pivots = _values(mesh, "et_pivot")
+    progress = _values(mesh, "et_weight")
+    if len(base) != len(rest):
+        problems.append(f"effects, frame: the animated text has {len(base)} vertices, the still one {len(rest)}")
+    else:
+        shifts = {}
+        for letter, indices in letters.items():
+            shift = sum((base[i] - rest[i] for i in indices), base[indices[0]] * 0.0) / len(indices)
+            shifts[letter] = shift
+            off = max(((pivots[i] - rest_pivots[i]) - shift).length for i in indices)
+            if off > 1e-4:
+                problems.append(
+                    f"effects, frame: letter {letter} moved by {tuple(shift)}, its et_pivot by another way ({off:.4f})"
+                )
+        if (shifts[0] - shifts[1]).length < 1e-3:
+            problems.append(f"effects, frame: the stagger left both letters at the same place {tuple(shifts[0])}")
+        weights = {letter: round(progress[indices[0]], 3) for letter, indices in letters.items()}
+        _stage(ob, twist, {})
+        _geo, mesh = _mesh(ob)
+        rel = relative(_positions(mesh), pivots, letters)
+        if rel[0] != rel[1]:
+            problems.append("effects, frame: after the animation the two l's twist differently about their pivots")
+        # Follow Animation: the effect scales with how far the letter has arrived (1 - et_weight), so a letter
+        # that has not started (et_weight 1, fully away) does not move and one under way does
+        follow = {"Effect": "Displace", "Amount": 0.1, "Scale": 3.0, "Strength": 1.0, "Follow Animation": True}
+        _stage(ob, follow, {"Rule": "Every Element"})
+        _geo, mesh = _mesh(ob)
+        moved = {
+            letter: max((mesh.vertices[i].co - base[i]).length for i in indices) for letter, indices in letters.items()
+        }
+        if not any(w >= 1 for w in weights.values()) or not any(w < 1 for w in weights.values()):
+            problems.append(
+                f"effects, follow: the test needs one started and one waiting letter, got weights {weights}"
+            )
+        for letter, w in weights.items():
+            if (w >= 1) != (moved[letter] < TOL):
+                problems.append(f"effects, follow: letter {letter} still away by {w} moved {moved[letter]:.4f}")
+        print(
+            f"[proto] frame: letters shifted by {[tuple(round(c, 3) for c in shifts[k]) for k in sorted(shifts)]}, "
+            f"pivots with them, twist alike; Follow Animation with letters away by {weights}: moved {moved}"
+        )
+
     # scatter adds geometry where the weight is above 0 and nothing where it is 0; a custom closure runs
     ob = _text_object({"Text": "Easy", "Bevel": False, "Depth": 0.2})
     _geo, mesh = _mesh(ob)
@@ -280,7 +402,9 @@ def main() -> int:
     if problems:
         print("[proto] FAILED:\n  " + "\n  ".join(problems))
         return 1
-    print("[proto] OK: selection rules, grid fill, deform per letter, displace, scatter, custom operator")
+    print(
+        "[proto] OK: selection rules, grid fill behind the bevel, deform per letter, displace, scatter, custom operator"
+    )
     return 0
 
 

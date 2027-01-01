@@ -14,6 +14,7 @@ from . import (
     et_mesh_generation,
     et_plate,
     et_profile,
+    et_solid,
     et_text_source,
 )
 
@@ -107,21 +108,15 @@ def build():
             description="Caps as n-gons, triangles or Grid: even small quads that deformers and displacement can bend.",
         )
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
-        g.input(
-            "Grid Cells",
-            "int",
-            48,
-            min=2,
-            max=200,
-            description="Grid fill: cells over the height of a line (at most 300 across the text).",
-        )
+        g.input("Grid Cells", "int", 48, min=2, max=200, description=et_solid.GRID_CELLS_DESCRIPTION)
     with g.panel("Output", default_closed=True):
         g.input(
             "Keep Helper Attributes",
             "bool",
             False,
-            description="Keep the et_* attributes (character, letter, word, line index, pivot, weight) on the mesh; "
-            "et_color stays either way.",
+            description="Keep the mesh-building helpers (et_u, et_loop_len, et_bevel_limit) too. The letter data "
+            "(et_char_index, et_letter_index, et_word_index, et_line_index, et_pivot, et_face_group, et_weight, "
+            "et_color, et_layer) stays either way, for ET Effect and your own nodes.",
         )
     et_levels.declare_inputs(g, decorated=False)  # last: the identifiers of the inputs before it stay
     et_text_source.declare_number_inputs(g, decorated=False)  # order 23, after Levels for the same reason

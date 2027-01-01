@@ -54,10 +54,14 @@ wrong place.
 4. Empty text. Expected: a warning on the modifier, no crash.
 5. Your own fonts: load a heavy script font and a thin one, Resolution 6 and 24, Simplify 0 and 2. Expected:
    clean fills even with overlapping outlines (Fill Rule Even-Odd vs Non-Zero).
-6. Fill Mode Grid, Grid Cells 48 (prototype of order 25, in the node group, not in the sidebar yet). Expected:
-   the caps are even small quads with a ring of triangles along the outline, still manifold and without
-   doubles, the bevel sits on them as before, the front material covers them. Grid Cells 16 on a thin font:
-   only the ring remains (strokes narrower than 2.5 cells get no cells), still closed.
+6. Fill Mode Grid, Grid Cells 48, with the bevel on at Bevel Width 0.01 and at 0.03, on "Easy Text" and on a
+   line of 30 letters (order 26). Expected: the flat cap behind the bevel is filled with small cells up to one
+   cell from the bevel's edge, whatever the width; narrow strips show short triangles with points inside them,
+   no long diagonals across a stroke; the 30-letter line gets the same cell as "Easy Text" (the cell follows
+   Grid Cells and the line height alone); still manifold and without doubles, the front material covers the
+   cap. Grid Cells 200 on the long line: the cells grow until the whole text holds 200,000 of them (the
+   tooltip says so) and the evaluation takes a few seconds. Grid Cells 16 on a thin font: only the ring of
+   triangles remains, still closed.
 
 ## 3. Add-on (10 minutes)
 
@@ -97,6 +101,14 @@ wrong place.
    rim with no faces inside each other (a wide outset without the switch shows the letter rims cutting through
    each other); with a staggered animation (Reveal) the rim moves with the first letter of its word; off: one
    rim per letter as before. A text of an older version shows the row after the Update button.
+6d. **Effects** (order 26): open the Effects panel, **Add Effect**. Expected: a modifier "Effect" after the
+   text, its kind None, the text unchanged; Effect → Deform, Twist, Amount 90: every letter twists about its
+   own upright; Displace with Fill Mode Grid: the caps bulge (n-gons only at the rim); Scatter, Amount 300:
+   small spheres on the selected faces. The Selection panel of the effect narrows it (Every Nth, N 2: every
+   second letter). A second Add Effect stacks after the first; the arrows reorder, never before the text; X
+   removes; the eye mutes. With the preset Reveal and **Follow Animation** on, the effect runs in with its
+   letter. A level under an effect keeps working (its outline probe rides through). The mesh copy of Export
+   carries the effect and no et_* attribute but et_color.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.
@@ -114,6 +126,9 @@ Tell me: missing controls, wrong order, labels you would name differently, anyth
 
 - No kerning or OpenType shaping beyond what Blender's String to Curves does (planned as v3.1 with Python
   shaping).
+- An effect is a modifier after the text and sees the text as it leaves ET Text Mesh: Displace bends a Grid
+  cap and only the rim of an n-gon cap; the text's output carries its letter data (et_* attributes) for that,
+  except the mesh helpers, which Keep Helper Attributes holds.
 - The light rig instances share one light data-block per role (key, fill, rim); colour and power are set on
   those three source lights in the hidden collection "Easy Text Light Sources".
 - A camera that follows the orbit cannot be fitted; remove the Orbit constraint first.

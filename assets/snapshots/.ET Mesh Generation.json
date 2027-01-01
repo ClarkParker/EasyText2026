@@ -3836,7 +3836,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 48,
-   "description": "Grid fill: cells over the height of a line (at most 300 across the text).",
+   "description": "Grid fill: cells over the height of a line. The cell grows when the whole text would need more than 200 000 cells, so a long line stays fast.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_186",
@@ -4802,46 +4802,40 @@
  ],
  "links": [
   [
-   "Cap Margin",
-   "Output",
-   "ET Solid",
-   "Socket_6"
-  ],
-  [
-   "Corner Reach",
-   "Value",
-   "Cap Margin",
-   "True"
-  ],
-  [
    "ET Bevel",
    "Socket_11",
-   "ET Text UV",
-   "Socket_5"
+   "Reroute.015",
+   "Input"
   ],
   [
    "ET Bevel",
    "Socket_12",
-   "ET Text UV",
-   "Socket_7"
+   "Reroute.017",
+   "Input"
   ],
   [
    "ET Bevel",
    "Socket_13",
-   "ET Text UV",
-   "Socket_6"
+   "Reroute.044",
+   "Input"
   ],
   [
    "ET Bevel",
    "Socket_8",
-   "ET Text UV",
+   "ET Dense Caps",
    "Socket_0"
   ],
   [
    "ET Bevel",
    "Socket_9",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "ET Dense Caps",
+   "Socket_4",
    "ET Text UV",
-   "Socket_3"
+   "Socket_0"
   ],
   [
    "ET Finish",
@@ -4857,39 +4851,51 @@
   ],
   [
    "ET Levels",
-   "Socket_64",
+   "Socket_65",
    "ET Plate",
    "Socket_0"
   ],
   [
    "ET Levels",
-   "Socket_65",
-   "Reroute.018",
+   "Socket_66",
+   "Reroute.047",
    "Input"
   ],
   [
    "ET Outline Clean",
    "Socket_4",
-   "Reroute.015",
+   "Reroute.011",
    "Input"
   ],
   [
    "ET Plate",
    "Socket_18",
-   "Reroute.017",
+   "Reroute.043",
    "Input"
   ],
   [
    "ET Solid",
    "Socket_7",
-   "Reroute.013",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "ET Solid",
+   "Socket_8",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "ET Solid",
+   "Socket_9",
+   "Reroute.034",
    "Input"
   ],
   [
    "ET Text UV",
    "Socket_10",
-   "ET Finish",
-   "Socket_0"
+   "Reroute.042",
+   "Input"
   ],
   [
    "Group Input (Bevel)",
@@ -4932,6 +4938,12 @@
    "Socket_9",
    "ET Bevel",
    "Socket_6"
+  ],
+  [
+   "Group Input (Dense Caps)",
+   "Socket_12",
+   "ET Dense Caps",
+   "Socket_3"
   ],
   [
    "Group Input (Finish)",
@@ -5771,43 +5783,43 @@
    "Group Input (Levels)",
    "Socket_10",
    "ET Levels",
-   "Socket_4"
+   "Socket_5"
   ],
   [
    "Group Input (Levels)",
    "Socket_12",
    "ET Levels",
-   "Socket_3"
+   "Socket_4"
   ],
   [
    "Group Input (Levels)",
    "Socket_16",
    "ET Levels",
-   "Socket_13"
+   "Socket_14"
   ],
   [
    "Group Input (Levels)",
    "Socket_17",
    "ET Levels",
-   "Socket_14"
+   "Socket_15"
   ],
   [
    "Group Input (Levels)",
    "Socket_18",
    "ET Levels",
-   "Socket_15"
+   "Socket_16"
   ],
   [
    "Group Input (Levels)",
    "Socket_182",
    "ET Levels",
-   "Socket_5"
+   "Socket_6"
   ],
   [
    "Group Input (Levels)",
    "Socket_183",
    "ET Levels",
-   "Socket_6"
+   "Socket_7"
   ],
   [
    "Group Input (Levels)",
@@ -5817,291 +5829,297 @@
   ],
   [
    "Group Input (Levels)",
-   "Socket_188",
+   "Socket_186",
    "ET Levels",
-   "Socket_17"
+   "Socket_3"
   ],
   [
    "Group Input (Levels)",
-   "Socket_189",
+   "Socket_188",
    "ET Levels",
    "Socket_18"
   ],
   [
    "Group Input (Levels)",
-   "Socket_191",
+   "Socket_189",
    "ET Levels",
-   "Socket_20"
+   "Socket_19"
   ],
   [
    "Group Input (Levels)",
-   "Socket_192",
+   "Socket_191",
    "ET Levels",
    "Socket_21"
   ],
   [
    "Group Input (Levels)",
-   "Socket_193",
+   "Socket_192",
    "ET Levels",
    "Socket_22"
   ],
   [
    "Group Input (Levels)",
-   "Socket_194",
+   "Socket_193",
    "ET Levels",
    "Socket_23"
   ],
   [
    "Group Input (Levels)",
-   "Socket_195",
+   "Socket_194",
    "ET Levels",
    "Socket_24"
   ],
   [
    "Group Input (Levels)",
-   "Socket_196",
+   "Socket_195",
    "ET Levels",
    "Socket_25"
   ],
   [
    "Group Input (Levels)",
-   "Socket_197",
+   "Socket_196",
    "ET Levels",
    "Socket_26"
   ],
   [
    "Group Input (Levels)",
-   "Socket_198",
+   "Socket_197",
    "ET Levels",
    "Socket_27"
   ],
   [
    "Group Input (Levels)",
-   "Socket_200",
+   "Socket_198",
    "ET Levels",
-   "Socket_29"
+   "Socket_28"
   ],
   [
    "Group Input (Levels)",
-   "Socket_201",
+   "Socket_200",
    "ET Levels",
    "Socket_30"
   ],
   [
    "Group Input (Levels)",
-   "Socket_202",
+   "Socket_201",
    "ET Levels",
    "Socket_31"
   ],
   [
    "Group Input (Levels)",
-   "Socket_203",
+   "Socket_202",
    "ET Levels",
    "Socket_32"
   ],
   [
    "Group Input (Levels)",
-   "Socket_204",
+   "Socket_203",
    "ET Levels",
    "Socket_33"
   ],
   [
    "Group Input (Levels)",
-   "Socket_205",
+   "Socket_204",
    "ET Levels",
    "Socket_34"
   ],
   [
    "Group Input (Levels)",
-   "Socket_206",
+   "Socket_205",
    "ET Levels",
    "Socket_35"
   ],
   [
    "Group Input (Levels)",
-   "Socket_207",
+   "Socket_206",
    "ET Levels",
    "Socket_36"
   ],
   [
    "Group Input (Levels)",
-   "Socket_209",
+   "Socket_207",
    "ET Levels",
-   "Socket_38"
+   "Socket_37"
   ],
   [
    "Group Input (Levels)",
-   "Socket_210",
+   "Socket_209",
    "ET Levels",
    "Socket_39"
   ],
   [
    "Group Input (Levels)",
-   "Socket_211",
+   "Socket_210",
    "ET Levels",
    "Socket_40"
   ],
   [
    "Group Input (Levels)",
-   "Socket_212",
+   "Socket_211",
    "ET Levels",
    "Socket_41"
   ],
   [
    "Group Input (Levels)",
-   "Socket_213",
+   "Socket_212",
    "ET Levels",
    "Socket_42"
   ],
   [
    "Group Input (Levels)",
-   "Socket_214",
+   "Socket_213",
    "ET Levels",
    "Socket_43"
   ],
   [
    "Group Input (Levels)",
-   "Socket_215",
+   "Socket_214",
    "ET Levels",
    "Socket_44"
   ],
   [
    "Group Input (Levels)",
-   "Socket_216",
+   "Socket_215",
    "ET Levels",
    "Socket_45"
   ],
   [
    "Group Input (Levels)",
-   "Socket_218",
+   "Socket_216",
    "ET Levels",
-   "Socket_47"
+   "Socket_46"
   ],
   [
    "Group Input (Levels)",
-   "Socket_219",
+   "Socket_218",
    "ET Levels",
    "Socket_48"
   ],
   [
    "Group Input (Levels)",
-   "Socket_220",
+   "Socket_219",
    "ET Levels",
    "Socket_49"
   ],
   [
    "Group Input (Levels)",
-   "Socket_221",
+   "Socket_220",
    "ET Levels",
    "Socket_50"
   ],
   [
    "Group Input (Levels)",
-   "Socket_222",
+   "Socket_221",
    "ET Levels",
    "Socket_51"
   ],
   [
    "Group Input (Levels)",
-   "Socket_223",
+   "Socket_222",
    "ET Levels",
    "Socket_52"
   ],
   [
    "Group Input (Levels)",
-   "Socket_224",
+   "Socket_223",
    "ET Levels",
    "Socket_53"
   ],
   [
    "Group Input (Levels)",
-   "Socket_225",
+   "Socket_224",
    "ET Levels",
    "Socket_54"
   ],
   [
    "Group Input (Levels)",
-   "Socket_227",
+   "Socket_225",
    "ET Levels",
-   "Socket_56"
+   "Socket_55"
   ],
   [
    "Group Input (Levels)",
-   "Socket_228",
+   "Socket_227",
    "ET Levels",
    "Socket_57"
   ],
   [
    "Group Input (Levels)",
-   "Socket_229",
+   "Socket_228",
    "ET Levels",
    "Socket_58"
   ],
   [
    "Group Input (Levels)",
-   "Socket_230",
+   "Socket_229",
    "ET Levels",
    "Socket_59"
   ],
   [
    "Group Input (Levels)",
-   "Socket_231",
+   "Socket_230",
    "ET Levels",
    "Socket_60"
   ],
   [
    "Group Input (Levels)",
-   "Socket_232",
+   "Socket_231",
    "ET Levels",
    "Socket_61"
   ],
   [
    "Group Input (Levels)",
-   "Socket_233",
+   "Socket_232",
    "ET Levels",
    "Socket_62"
   ],
   [
    "Group Input (Levels)",
-   "Socket_234",
+   "Socket_233",
    "ET Levels",
    "Socket_63"
   ],
   [
    "Group Input (Levels)",
-   "Socket_4",
+   "Socket_234",
    "ET Levels",
-   "Socket_7"
+   "Socket_64"
   ],
   [
    "Group Input (Levels)",
-   "Socket_5",
+   "Socket_4",
    "ET Levels",
    "Socket_8"
   ],
   [
    "Group Input (Levels)",
-   "Socket_6",
+   "Socket_5",
    "ET Levels",
    "Socket_9"
   ],
   [
    "Group Input (Levels)",
-   "Socket_7",
+   "Socket_6",
    "ET Levels",
    "Socket_10"
   ],
   [
    "Group Input (Levels)",
-   "Socket_8",
+   "Socket_7",
    "ET Levels",
    "Socket_11"
   ],
   [
    "Group Input (Levels)",
-   "Socket_9",
+   "Socket_8",
    "ET Levels",
    "Socket_12"
+  ],
+  [
+   "Group Input (Levels)",
+   "Socket_9",
+   "ET Levels",
+   "Socket_13"
   ],
   [
    "Group Input (Outline)",
@@ -6250,14 +6268,14 @@
   [
    "Group Input (Solid)",
    "Socket_4",
-   "Cap Margin",
+   "Width if Bevel",
    "Switch"
   ],
   [
    "Group Input (Solid)",
    "Socket_5",
-   "Corner Reach",
-   "Value"
+   "Width if Bevel",
+   "True"
   ],
   [
    "Group Input (UV)",
@@ -6352,19 +6370,25 @@
   [
    "Reroute.010",
    "Output",
-   "Reroute.011",
-   "Input"
+   "ET Text UV",
+   "Socket_6"
   ],
   [
    "Reroute.011",
    "Output",
-   "ET Text UV",
-   "Socket_4"
+   "Reroute.012",
+   "Input"
   ],
   [
    "Reroute.012",
    "Output",
-   "Reroute.010",
+   "ET Solid",
+   "Socket_0"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.049",
    "Input"
   ],
   [
@@ -6376,13 +6400,7 @@
   [
    "Reroute.014",
    "Output",
-   "ET Bevel",
-   "Socket_0"
-  ],
-  [
-   "Reroute.014",
-   "Output",
-   "Reroute.012",
+   "Reroute.036",
    "Input"
   ],
   [
@@ -6394,20 +6412,14 @@
   [
    "Reroute.016",
    "Output",
-   "ET Solid",
-   "Socket_0"
-  ],
-  [
-   "Reroute.016",
-   "Output",
-   "Reroute.020",
+   "Reroute.038",
    "Input"
   ],
   [
    "Reroute.017",
    "Output",
-   "ET Layers",
-   "Socket_0"
+   "Reroute.040",
+   "Input"
   ],
   [
    "Reroute.018",
@@ -6418,81 +6430,204 @@
   [
    "Reroute.019",
    "Output",
-   "Mesh + Probe",
-   "Geometry"
+   "ET Dense Caps",
+   "Socket_2"
   ],
   [
    "Reroute.020",
    "Output",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "ET Dense Caps",
+   "Socket_1"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "ET Bevel",
+   "Socket_0"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "ET Text UV",
+   "Socket_3"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "ET Text UV",
+   "Socket_5"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "ET Text UV",
+   "Socket_7"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "ET Text UV",
+   "Socket_4"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Reroute.041",
+   "Input"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "ET Finish",
+   "Socket_0"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "ET Layers",
+   "Socket_0"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Reroute.045",
+   "Input"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Reroute.048",
+   "Input"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "Mesh + Probe",
+   "Geometry"
+  ],
+  [
+   "Reroute.049",
+   "Output",
    "ET Levels",
    "Socket_1"
+  ],
+  [
+   "Width if Bevel",
+   "Output",
+   "ET Solid",
+   "Socket_6"
   ]
  ],
  "name": ".ET Mesh Generation",
  "nodes": [
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "name": "False",
-     "value": 0.0
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "linked": true,
-     "name": "True"
-    }
-   },
-   "label": "Cap Margin",
-   "location": [
-    -1300,
-    180
-   ],
-   "mute": false,
-   "name": "Cap Margin",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Solid]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 2.0
-    }
-   },
-   "label": "Corner Reach",
-   "location": [
-    -1460,
-    60
-   ],
-   "mute": false,
-   "name": "Corner Reach",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Solid]",
-   "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 117.0
-  },
   {
    "hide": false,
    "idname": "GeometryNodeGroup",
@@ -6532,8 +6667,8 @@
    },
    "label": "ET Bevel",
    "location": [
-    -440,
-    160
+    -720,
+    120
    ],
    "mute": false,
    "name": "ET Bevel",
@@ -6564,6 +6699,46 @@
     },
     "Socket_1": {
      "linked": true,
+     "name": "Grid"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Cell Size"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Front Material"
+    }
+   },
+   "label": "ET Dense Caps",
+   "location": [
+    -100,
+    80
+   ],
+   "mute": false,
+   "name": "ET Dense Caps",
+   "outputs": [
+    "Socket_4"
+   ],
+   "parent": "[Dense Caps]",
+   "props": {
+    "node_tree": {
+     "id": ".ET Dense Caps",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 200.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Socket_1": {
+     "linked": true,
      "name": "Side Material"
     },
     "Socket_2": {
@@ -6577,7 +6752,7 @@
    },
    "label": "ET Finish",
    "location": [
-    760,
+    1120,
     300
    ],
    "mute": false,
@@ -7149,7 +7324,7 @@
    },
    "label": "ET Layers",
    "location": [
-    2740,
+    3120,
     400
    ],
    "mute": false,
@@ -7180,33 +7355,37 @@
     },
     "Socket_10": {
      "linked": true,
-     "name": "Profile"
+     "name": "Segments"
     },
     "Socket_11": {
      "linked": true,
-     "name": "Profile Type"
+     "name": "Profile"
     },
     "Socket_12": {
      "linked": true,
-     "name": "Profile Curve"
+     "name": "Profile Type"
     },
     "Socket_13": {
      "linked": true,
-     "name": "UV"
+     "name": "Profile Curve"
     },
     "Socket_14": {
      "linked": true,
-     "name": "Normalize to Text"
+     "name": "UV"
     },
     "Socket_15": {
      "linked": true,
+     "name": "Normalize to Text"
+    },
+    "Socket_16": {
+     "linked": true,
      "name": "UV Scale"
     },
-    "Socket_17": {
+    "Socket_18": {
      "linked": true,
      "name": "Level Count"
     },
-    "Socket_18": {
+    "Socket_19": {
      "linked": true,
      "name": "Level Outlines"
     },
@@ -7214,205 +7393,205 @@
      "linked": true,
      "name": "Fill Mode"
     },
-    "Socket_20": {
+    "Socket_21": {
      "linked": true,
      "name": "-- Level 1 --"
     },
-    "Socket_21": {
+    "Socket_22": {
      "linked": true,
      "name": "Level 1 Offset"
     },
-    "Socket_22": {
+    "Socket_23": {
      "linked": true,
      "name": "Level 1 Round"
     },
-    "Socket_23": {
+    "Socket_24": {
      "linked": true,
      "name": "Level 1 Join Letters"
     },
-    "Socket_24": {
+    "Socket_25": {
      "linked": true,
      "name": "Level 1 Shift"
     },
-    "Socket_25": {
+    "Socket_26": {
      "linked": true,
      "name": "Level 1 Depth"
     },
-    "Socket_26": {
+    "Socket_27": {
      "linked": true,
      "name": "Level 1 Scale"
     },
-    "Socket_27": {
+    "Socket_28": {
      "linked": true,
      "name": "Level 1 Material"
     },
-    "Socket_29": {
-     "linked": true,
-     "name": "-- Level 2 --"
-    },
     "Socket_3": {
      "linked": true,
-     "name": "Front Material"
+     "name": "Grid Cells"
     },
     "Socket_30": {
      "linked": true,
-     "name": "Level 2 Offset"
+     "name": "-- Level 2 --"
     },
     "Socket_31": {
      "linked": true,
-     "name": "Level 2 Round"
+     "name": "Level 2 Offset"
     },
     "Socket_32": {
      "linked": true,
-     "name": "Level 2 Join Letters"
+     "name": "Level 2 Round"
     },
     "Socket_33": {
      "linked": true,
-     "name": "Level 2 Shift"
+     "name": "Level 2 Join Letters"
     },
     "Socket_34": {
      "linked": true,
-     "name": "Level 2 Depth"
+     "name": "Level 2 Shift"
     },
     "Socket_35": {
      "linked": true,
-     "name": "Level 2 Scale"
+     "name": "Level 2 Depth"
     },
     "Socket_36": {
      "linked": true,
-     "name": "Level 2 Material"
+     "name": "Level 2 Scale"
     },
-    "Socket_38": {
+    "Socket_37": {
      "linked": true,
-     "name": "-- Level 3 --"
+     "name": "Level 2 Material"
     },
     "Socket_39": {
      "linked": true,
-     "name": "Level 3 Offset"
+     "name": "-- Level 3 --"
     },
     "Socket_4": {
      "linked": true,
-     "name": "Smooth Angle"
+     "name": "Front Material"
     },
     "Socket_40": {
      "linked": true,
-     "name": "Level 3 Round"
+     "name": "Level 3 Offset"
     },
     "Socket_41": {
      "linked": true,
-     "name": "Level 3 Join Letters"
+     "name": "Level 3 Round"
     },
     "Socket_42": {
      "linked": true,
-     "name": "Level 3 Shift"
+     "name": "Level 3 Join Letters"
     },
     "Socket_43": {
      "linked": true,
-     "name": "Level 3 Depth"
+     "name": "Level 3 Shift"
     },
     "Socket_44": {
      "linked": true,
-     "name": "Level 3 Scale"
+     "name": "Level 3 Depth"
     },
     "Socket_45": {
      "linked": true,
-     "name": "Level 3 Material"
+     "name": "Level 3 Scale"
     },
-    "Socket_47": {
+    "Socket_46": {
      "linked": true,
-     "name": "-- Level 4 --"
+     "name": "Level 3 Material"
     },
     "Socket_48": {
      "linked": true,
-     "name": "Level 4 Offset"
+     "name": "-- Level 4 --"
     },
     "Socket_49": {
      "linked": true,
-     "name": "Level 4 Round"
+     "name": "Level 4 Offset"
     },
     "Socket_5": {
      "linked": true,
-     "name": "Resolution"
+     "name": "Smooth Angle"
     },
     "Socket_50": {
      "linked": true,
-     "name": "Level 4 Join Letters"
+     "name": "Level 4 Round"
     },
     "Socket_51": {
      "linked": true,
-     "name": "Level 4 Shift"
+     "name": "Level 4 Join Letters"
     },
     "Socket_52": {
      "linked": true,
-     "name": "Level 4 Depth"
+     "name": "Level 4 Shift"
     },
     "Socket_53": {
      "linked": true,
-     "name": "Level 4 Scale"
+     "name": "Level 4 Depth"
     },
     "Socket_54": {
      "linked": true,
-     "name": "Level 4 Material"
+     "name": "Level 4 Scale"
     },
-    "Socket_56": {
+    "Socket_55": {
      "linked": true,
-     "name": "-- Level 5 --"
+     "name": "Level 4 Material"
     },
     "Socket_57": {
      "linked": true,
-     "name": "Level 5 Offset"
+     "name": "-- Level 5 --"
     },
     "Socket_58": {
      "linked": true,
-     "name": "Level 5 Round"
+     "name": "Level 5 Offset"
     },
     "Socket_59": {
      "linked": true,
-     "name": "Level 5 Join Letters"
+     "name": "Level 5 Round"
     },
     "Socket_6": {
      "linked": true,
-     "name": "Simplify"
+     "name": "Resolution"
     },
     "Socket_60": {
      "linked": true,
-     "name": "Level 5 Shift"
+     "name": "Level 5 Join Letters"
     },
     "Socket_61": {
      "linked": true,
-     "name": "Level 5 Depth"
+     "name": "Level 5 Shift"
     },
     "Socket_62": {
      "linked": true,
-     "name": "Level 5 Scale"
+     "name": "Level 5 Depth"
     },
     "Socket_63": {
+     "linked": true,
+     "name": "Level 5 Scale"
+    },
+    "Socket_64": {
      "linked": true,
      "name": "Level 5 Material"
     },
     "Socket_7": {
      "linked": true,
-     "name": "Bevel"
+     "name": "Simplify"
     },
     "Socket_8": {
      "linked": true,
-     "name": "Bevel Width"
+     "name": "Bevel"
     },
     "Socket_9": {
      "linked": true,
-     "name": "Segments"
+     "name": "Bevel Width"
     }
    },
    "label": "ET Levels",
    "location": [
-    1400,
+    1780,
     380
    ],
    "mute": false,
    "name": "ET Levels",
    "outputs": [
-    "Socket_64",
-    "Socket_65"
+    "Socket_65",
+    "Socket_66"
    ],
    "parent": "[Levels]",
    "props": {
@@ -7446,7 +7625,7 @@
    },
    "label": "ET Outline Clean",
    "location": [
-    -2040,
+    -2180,
     380
    ],
    "mute": false,
@@ -7534,8 +7713,8 @@
    },
    "label": "ET Plate",
    "location": [
-    2080,
-    -780
+    2440,
+    -700
    ],
    "mute": false,
    "name": "ET Plate",
@@ -7581,18 +7760,20 @@
     },
     "Socket_6": {
      "linked": true,
-     "name": "Cap Margin"
+     "name": "Bevel Width"
     }
    },
    "label": "ET Solid",
    "location": [
-    -1100,
-    240
+    -1400,
+    260
    ],
    "mute": false,
    "name": "ET Solid",
    "outputs": [
-    "Socket_7"
+    "Socket_7",
+    "Socket_8",
+    "Socket_9"
    ],
    "parent": "[Solid]",
    "props": {
@@ -7650,8 +7831,8 @@
    },
    "label": "ET Text UV",
    "location": [
-    180,
-    200
+    540,
+    140
    ],
    "mute": false,
    "name": "ET Text UV",
@@ -7673,8 +7854,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -700,
-    160
+    -980,
+    120
    ],
    "mute": false,
    "name": "Group Input (Bevel)",
@@ -7903,7 +8084,237 @@
    "inputs": {},
    "label": "",
    "location": [
-    580,
+    -280,
+    -80
+   ],
+   "mute": false,
+   "name": "Group Input (Dense Caps)",
+   "outputs": [
+    "Socket_0",
+    "Socket_2",
+    "Socket_10",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "Socket_7",
+    "Socket_8",
+    "Socket_9",
+    "Socket_12",
+    "Socket_13",
+    "Socket_14",
+    "Socket_16",
+    "Socket_17",
+    "Socket_18",
+    "Socket_20",
+    "Socket_21",
+    "Socket_22",
+    "Socket_23",
+    "Socket_24",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "Socket_28",
+    "Socket_29",
+    "Socket_35",
+    "Socket_31",
+    "Socket_32",
+    "Socket_33",
+    "Socket_34",
+    "Socket_38",
+    "Socket_39",
+    "Socket_40",
+    "Socket_41",
+    "Socket_42",
+    "Socket_43",
+    "Socket_44",
+    "Socket_45",
+    "Socket_46",
+    "Socket_47",
+    "Socket_48",
+    "Socket_49",
+    "Socket_50",
+    "Socket_51",
+    "Socket_52",
+    "Socket_53",
+    "Socket_54",
+    "Socket_56",
+    "Socket_57",
+    "Socket_58",
+    "Socket_59",
+    "Socket_60",
+    "Socket_61",
+    "Socket_62",
+    "Socket_63",
+    "Socket_64",
+    "Socket_65",
+    "Socket_66",
+    "Socket_67",
+    "Socket_68",
+    "Socket_69",
+    "Socket_70",
+    "Socket_71",
+    "Socket_72",
+    "Socket_74",
+    "Socket_75",
+    "Socket_76",
+    "Socket_77",
+    "Socket_78",
+    "Socket_79",
+    "Socket_80",
+    "Socket_81",
+    "Socket_82",
+    "Socket_83",
+    "Socket_84",
+    "Socket_85",
+    "Socket_86",
+    "Socket_87",
+    "Socket_88",
+    "Socket_89",
+    "Socket_90",
+    "Socket_92",
+    "Socket_93",
+    "Socket_94",
+    "Socket_95",
+    "Socket_96",
+    "Socket_97",
+    "Socket_98",
+    "Socket_99",
+    "Socket_100",
+    "Socket_101",
+    "Socket_102",
+    "Socket_103",
+    "Socket_104",
+    "Socket_105",
+    "Socket_106",
+    "Socket_107",
+    "Socket_108",
+    "Socket_110",
+    "Socket_111",
+    "Socket_112",
+    "Socket_113",
+    "Socket_114",
+    "Socket_115",
+    "Socket_116",
+    "Socket_117",
+    "Socket_118",
+    "Socket_119",
+    "Socket_120",
+    "Socket_121",
+    "Socket_122",
+    "Socket_123",
+    "Socket_124",
+    "Socket_125",
+    "Socket_126",
+    "Socket_128",
+    "Socket_129",
+    "Socket_130",
+    "Socket_131",
+    "Socket_132",
+    "Socket_133",
+    "Socket_134",
+    "Socket_135",
+    "Socket_136",
+    "Socket_137",
+    "Socket_138",
+    "Socket_139",
+    "Socket_140",
+    "Socket_141",
+    "Socket_142",
+    "Socket_143",
+    "Socket_144",
+    "Socket_146",
+    "Socket_147",
+    "Socket_148",
+    "Socket_149",
+    "Socket_150",
+    "Socket_151",
+    "Socket_152",
+    "Socket_153",
+    "Socket_154",
+    "Socket_155",
+    "Socket_156",
+    "Socket_157",
+    "Socket_158",
+    "Socket_159",
+    "Socket_160",
+    "Socket_161",
+    "Socket_162",
+    "Socket_164",
+    "Socket_165",
+    "Socket_166",
+    "Socket_167",
+    "Socket_168",
+    "Socket_169",
+    "Socket_170",
+    "Socket_171",
+    "Socket_172",
+    "Socket_173",
+    "Socket_174",
+    "Socket_175",
+    "Socket_176",
+    "Socket_177",
+    "Socket_178",
+    "Socket_179",
+    "Socket_180",
+    "Socket_182",
+    "Socket_183",
+    "Socket_184",
+    "Socket_185",
+    "Socket_186",
+    "Socket_188",
+    "Socket_189",
+    "Socket_191",
+    "Socket_192",
+    "Socket_193",
+    "Socket_194",
+    "Socket_195",
+    "Socket_196",
+    "Socket_197",
+    "Socket_198",
+    "Socket_200",
+    "Socket_201",
+    "Socket_202",
+    "Socket_203",
+    "Socket_204",
+    "Socket_205",
+    "Socket_206",
+    "Socket_207",
+    "Socket_209",
+    "Socket_210",
+    "Socket_211",
+    "Socket_212",
+    "Socket_213",
+    "Socket_214",
+    "Socket_215",
+    "Socket_216",
+    "Socket_218",
+    "Socket_219",
+    "Socket_220",
+    "Socket_221",
+    "Socket_222",
+    "Socket_223",
+    "Socket_224",
+    "Socket_225",
+    "Socket_227",
+    "Socket_228",
+    "Socket_229",
+    "Socket_230",
+    "Socket_231",
+    "Socket_232",
+    "Socket_233",
+    "Socket_234",
+    "__extend__"
+   ],
+   "parent": "[Dense Caps]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    940,
     160
    ],
    "mute": false,
@@ -8133,7 +8544,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    2480,
+    2860,
     280
    ],
    "mute": false,
@@ -8363,7 +8774,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    1140,
+    1520,
     240
    ],
    "mute": false,
@@ -8593,7 +9004,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2220,
+    -2360,
     380
    ],
    "mute": false,
@@ -8823,8 +9234,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1820,
-    -900
+    2180,
+    -820
    ],
    "mute": false,
    "name": "Group Input (Plate)",
@@ -9053,8 +9464,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1640,
-    180
+    -1780,
+    160
    ],
    "mute": false,
    "name": "Group Input (Solid)",
@@ -9283,7 +9694,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    -40,
+    300,
     300
    ],
    "mute": false,
@@ -9521,7 +9932,7 @@
    },
    "label": "",
    "location": [
-    3480,
+    3860,
     400
    ],
    "mute": false,
@@ -9544,7 +9955,7 @@
    },
    "label": "Mesh + Probe",
    "location": [
-    3280,
+    3640,
     400
    ],
    "mute": false,
@@ -9566,8 +9977,8 @@
    },
    "label": "",
    "location": [
-    -1460,
-    220
+    -1600,
+    200
    ],
    "mute": false,
    "name": "Reroute",
@@ -9591,8 +10002,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    220
+    -1460,
+    200
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -9616,8 +10027,8 @@
    },
    "label": "",
    "location": [
-    -1460,
-    1
+    -1600,
+    -20
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -9641,8 +10052,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    1
+    -1460,
+    -20
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -9666,8 +10077,8 @@
    },
    "label": "",
    "location": [
-    -1460,
-    -18
+    -1600,
+    -38
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -9691,8 +10102,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    -18
+    -1460,
+    -38
    ],
    "mute": false,
    "name": "Reroute.005",
@@ -9716,8 +10127,8 @@
    },
    "label": "",
    "location": [
-    -1460,
-    -36
+    -1600,
+    -57
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -9741,8 +10152,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    -36
+    -1460,
+    -57
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -9766,8 +10177,8 @@
    },
    "label": "",
    "location": [
-    -1460,
-    -55
+    -1600,
+    -76
    ],
    "mute": false,
    "name": "Reroute.008",
@@ -9791,8 +10202,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    -55
+    -1460,
+    -76
    ],
    "mute": false,
    "name": "Reroute.009",
@@ -9816,8 +10227,8 @@
    },
    "label": "",
    "location": [
-    -40,
-    131
+    296,
+    -72
    ],
    "mute": false,
    "name": "Reroute.010",
@@ -9826,7 +10237,7 @@
    ],
    "parent": "[UV]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -9841,15 +10252,15 @@
    },
    "label": "",
    "location": [
-    100,
-    131
+    -1910,
+    351
    ],
    "mute": false,
    "name": "Reroute.011",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -9866,8 +10277,8 @@
    },
    "label": "",
    "location": [
-    -118,
-    211
+    -1460,
+    351
    ],
    "mute": false,
    "name": "Reroute.012",
@@ -9891,8 +10302,8 @@
    },
    "label": "",
    "location": [
-    -830,
-    211
+    -440,
+    69
    ],
    "mute": false,
    "name": "Reroute.013",
@@ -9901,7 +10312,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -9916,8 +10327,8 @@
    },
    "label": "",
    "location": [
-    -560,
-    211
+    -388,
+    69
    ],
    "mute": false,
    "name": "Reroute.014",
@@ -9926,7 +10337,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -9941,8 +10352,8 @@
    },
    "label": "",
    "location": [
-    -1770,
-    351
+    -440,
+    51
    ],
    "mute": false,
    "name": "Reroute.015",
@@ -9966,8 +10377,8 @@
    },
    "label": "",
    "location": [
-    -1160,
-    351
+    -388,
+    51
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -9991,8 +10402,8 @@
    },
    "label": "",
    "location": [
-    2354,
-    319
+    -388,
+    -2
    ],
    "mute": false,
    "name": "Reroute.017",
@@ -10001,7 +10412,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -10016,17 +10427,17 @@
    },
    "label": "",
    "location": [
-    1694,
-    -2752
+    -280,
+    -29
    ],
    "mute": false,
    "name": "Reroute.018",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Dense Caps]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -10041,14 +10452,89 @@
    },
    "label": "",
    "location": [
-    3178,
-    -2752
+    -140,
+    -29
    ],
    "mute": false,
    "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
+   "parent": "[Dense Caps]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -280,
+    -48
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Dense Caps]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -140,
+    -48
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Dense Caps]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1110,
+    234
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
    "parent": null,
    "props": {
     "socket_idname": "NodeSocketGeometry"
@@ -10066,17 +10552,700 @@
    },
    "label": "",
    "location": [
-    1280,
+    -840,
+    234
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    300,
+    112
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    440,
+    112
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    300,
+    94
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    440,
+    94
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    300,
+    75
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    440,
+    75
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    300,
+    131
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    440,
+    131
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[UV]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1106,
+    -301
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -388,
+    -301
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1106,
+    -319
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -388,
+    -319
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -280,
+    167
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    222,
+    167
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -280,
+    149
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    222,
+    149
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -280,
+    130
+   ],
+   "mute": false,
+   "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    222,
+    130
+   ],
+   "mute": false,
+   "name": "Reroute.041",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    814,
+    219
+   ],
+   "mute": false,
+   "name": "Reroute.042",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2734,
+    319
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -440,
+    -188
+   ],
+   "mute": false,
+   "name": "Reroute.044",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    218,
+    -188
+   ],
+   "mute": false,
+   "name": "Reroute.045",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    222,
+    234
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2068,
+    -2752
+   ],
+   "mute": false,
+   "name": "Reroute.047",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3558,
+    -2752
+   ],
+   "mute": false,
+   "name": "Reroute.048",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1660,
     351
    ],
    "mute": false,
-   "name": "Reroute.020",
+   "name": "Reroute.049",
    "outputs": [
     "Output"
    ],
    "parent": "[Levels]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Width if Bevel",
+   "location": [
+    -1600,
+    160
+   ],
+   "mute": false,
+   "name": "Width if Bevel",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solid]",
+   "props": {
+    "input_type": "FLOAT"
    },
    "width": 140.0
   },
@@ -10091,6 +11260,25 @@
    ],
    "mute": false,
    "name": "[Bevel]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Dense Caps",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Dense Caps]",
    "outputs": [],
    "parent": null,
    "props": {

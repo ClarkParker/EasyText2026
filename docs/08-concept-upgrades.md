@@ -752,9 +752,10 @@ change in Easy Text (8). C = Easy Text has it (12). H = helper without an effect
 
 ## 3i. One selection, one effect stage (order 25, 2027-01-01)
 
-**Built as a prototype** on `claude/cloud-effect-stage` (from 2eb057e; not wired into the panel, nothing merged
-before the owner has seen it). Three hidden groups and one new Fill Mode; the checks are `verify` (four grid
-cases) and `proto_check` (a CI step). Numbers below are from bpy 5.3.1 in the container.
+**Built** on `claude/cloud-effect-stage` (order 25 as a prototype, order 26 as the product shape; nothing merged
+before the owner has seen it). The checks are `verify` (four grid cases), `proto_check` (a CI step: selection,
+the grid acceptance of order 26, the effects) and `addon_check` (the Effects panel's operators). Numbers below
+are from bpy 5.3.1 in the container.
 
 **(a) Selection: `.ET Select`** (139 nodes, 16 inputs, outputs `Weight` 0..1 and `Selected`). It answers "which
 letters" once, as a field any caller evaluates on its own geometry: Basis (Letters, Words, Lines), Rule (Every
@@ -764,42 +765,73 @@ Box, Noise; Radius, Feather), Face Side (All, Caps, Front, Back, Sides, Bevel) a
 weight. It reads only the letter data the mesh carries (c), so layers, levels, the animation and the effects
 can share it; today the layers ask with 7 inputs each and the animation with 10 (§3h point 3).
 
-**(b) Effect stage: `.ET Effects`** (83 nodes, 26 inputs): operator × selection × strength on the finished
-mesh. Effect menu (None, Deform, Displace, Scatter, Custom), Strength, the operator's own parameters (Deform
-Mode, Axis, Letter Frame, Amount, Scale, Seed, Source) and the 15 selection inputs under one heading. Every
-operator is a closure (Blender 5.3, docs/03 "Open-ended stack") of one signature, the **operator contract**:
+**(b) Effect: `ET Effect`** (102 nodes, 27 inputs), since order 26 **a modifier of its own** after the text
+(way B) instead of slots inside `ET Text Mesh` (way A): any number of effects, in any order, on the object's
+modifier stack; mute, reorder and remove are Blender's own; not one input more in the text's panel. The
+sidebar's panel **Effects** adds one after the last, moves it (never before the text), removes it and draws its
+inputs from the group interface (`extension/easy_text/effects.py`). Why B: the owner's criticism was the fixed
+slots (171 of 268 inputs), and what B needs the text gives anyway (c): the letter data on its output and a
+pivot that moved with its letter. Cost: a modifier after the text; the levels' probe rides through untouched,
+because only the mesh meets the operator and instances, curves and points pass by. Inputs: Effect menu (None,
+Deform, Displace, Scatter, Custom), Strength, **Follow Animation** (× how far the letter has arrived, 1 −
+`et_weight`, so the effect appears with its letter, same stagger and easing; a text without animation counts
+as arrived: §4 item 18), the operator's own parameters (Deform Mode, Axis, Letter Frame, Amount, Scale, Seed,
+Source) and the 15 selection inputs. Every operator is a closure (Blender 5.3, docs/03 "Open-ended stack") of
+one signature, the **operator contract**:
 
     Geometry, Weight (0..1 per element), Strength, Amount, Scale, Seed, Source  ->  Geometry
 
 One Menu Switch of type Closure picks the operator, one Evaluate Closure runs it. The per-element strength is
-Strength × Weight; later the engine hands in its per-letter progress (0..1, with stagger and easing) as
-Strength, so any effect reveals like the animation does. **The operators are the owner's modules** (`assets/
-modules/`, CC0), appended from their files unchanged (`src/easytext_build/modules.py`) and each wrapped in a
-closure zone of 8 to 12 nodes: FN Deform (per letter in the letter's frame, see c), FN Displace (noise along
+Strength × Weight (× how far the letter has arrived, with Follow Animation). **The operators are the owner's modules**
+(`assets/modules/`, CC0), appended from their files unchanged and **without their asset mark** (order 26 b:
+`modules.ensure` clears it on the copy, Easy Text's asset browser stays as it is, the files in `assets/modules/`
+stay untouched) and each wrapped in a closure zone of 8 to 12 nodes: FN Deform (per letter in the letter's frame, see c), FN Displace (noise along
 the normal) and FN Scatter (Source or a small sphere on the selected faces, Amount per area). Custom takes a
-closure linked from outside (node users; the modifier panel cannot set one, docs/03). **What a module needs to
-be an operator**: a geometry input and output, a boolean Selection field (gets Weight > 0) and one float that
+closure linked from outside (node users; the modifier panel cannot set one and hides the socket, docs/03).
+**What a module needs to be an operator**: a geometry input and output, a boolean Selection field (gets Weight > 0) and one float that
 scales its effect (FN Deform's Mask, FN Displace's Mask and Strength, FN Scatter's Density Factor: gets
 Strength × Weight). Its other inputs are its own parameters, set in the wrapper or read from the stage's
 inputs. Of §3h, FN Smooth, FN Wave, FN Curl Noise, FN Random Transform, FN Project and FN Array have that
 shape as they come; FN Curve Deform needs the axis turn of (c).
 
 **(c) What Easy Text hands out.**
-- *Letter data, the fixed contract*: per point `et_char_index`, `et_letter_index`, `et_word_index`,
-  `et_line_index` (int), `et_pivot` (vector, the letter's own origin), `et_u`, `et_loop_len`, `et_bevel_limit`
-  (float); per face `et_face_group` (0 side, 1 front, 2 back, 3 bevel, 4 plate, 5 level), `et_layer`,
-  `et_color`, `et_weight`. The stage runs before `.ET Animation` removes them, so it needs no "Keep Helper
-  Attributes".
-- *Fill Mode Grid* (`.ET Dense Fill`, 205 nodes; input `Grid Cells`, default 48): the cap as even small quads
-  with a ring of triangles to the outline. Cell = line height / Grid Cells, floored at the text's longest
-  extent / 300; the outline is subdivided to the cell (or to the bevel's reach when that is longer); cells
-  keep 0.75 cell plus twice the Bevel Width from the outline so the bevel has room; the ring is Fill Curve per
-  letter, sorted so its output follows the input order and the attributes come back by index; cells and ring
-  weld only at the ring's vertices, so two letters that touch keep their own points. "Easy" at 48 cells: 1654
-  front faces, 419 quads, longest edge 3.3 cells; `verify` passes grid, grid with bevel, holes and touching
-  letters (manifold, no doubles, no cutting bevel, no empty slot). Limits: strokes narrower than 2.5 cells get
-  no quads, only the ring (the built-in font at 24 cells); the ring stays triangles (quads there would need a
-  quad remesh, which Geometry Nodes lacks). Displace on "Easy": 1446 vertices move on the grid, 290 on n-gons.
+- *Letter data, the fixed contract, on the text's output by default* (order 26): per point `et_char_index`,
+  `et_letter_index`, `et_word_index`, `et_line_index` (int), `et_pivot` (vector: the letter's own origin, where
+  the letter is now; `.ET Animation` moves it with the letter), `et_weight` (0..1, how far the letter still is
+  from its rest pose: 1 before an In starts, 0 at rest, 1 after an Out; absent without Animate); per face `et_face_group` (0 side, 1 front, 2 back, 3 bevel, 4 plate, 5 level),
+  `et_layer`, `et_color`. Only the helpers of the mesh build (`et_u`, `et_loop_len`, `et_bevel_limit`) leave
+  with the output unless Keep Helper Attributes holds them; the export copy (sidebar, Export) strips every
+  `et_*` but `et_color`, which ET Tint reads.
+- *Fill Mode Grid* (order 26 a; `.ET Solid` cuts, `.ET Dense Caps` with `.ET Dense Fill` fills, 242 nodes;
+  input `Grid Cells`, default 48): the flat cap behind the bevel as even small quads with a ring of short
+  triangles to its edge, whatever the Bevel Width. Cell = line height / Grid Cells alone, capped by 200,000
+  cells for the whole text (`MAX_CELLS`, said in the input's description; at 200 cells a 30-letter line hits
+  it). How: `.ET Solid` subdivides the outline to the cell for Grid only and keeps its cut points out of each
+  convex corner's reach (Bevel Width × |tan(turn / 2)| × 1.05, limited by `et_bevel_limit`), because Mesh
+  Bevel does not clamp and folds the cap's edge back over a point inside that reach (the E's counters were
+  covered at Bevel Width 0.03); the dense fill runs after the bevel on the front and the back cap it leaves
+  (per level too); a cell stays when nine samples (corners, edge midpoints, centre) lie on the cap and half a
+  cell from its edge; lone grid points inside strips too narrow for a cell go into Fill Curve as one-point
+  curves, so those strips get short triangles with points inside instead of long diagonals; the ring is
+  lifted to the cap's plane (Fill Curve writes z = 0) and the cap's extent comes from the positions (Bound Box
+  on curves adds the point radius). Numbers (bpy 5.3.1; front faces / quads / longest edge in cells / share of
+  the cap's area in faces with an edge over 2.5 cells; the order's measurement on the PC in brackets):
+
+  | Case | fd7f170 (PC) | order 26 |
+  | --- | --- | --- |
+  | "Easy Text", Grid 48, no bevel | 3164 / 847 / 3.3 / 2 % | 3542 / 985 / 2.6 / 0.7 % |
+  | same, Bevel Width 0.01 (default) | 1318 / 30 / 4.2 / 85 % | 2996 / 521 / 2.3 / 0.0 % |
+  | same, Bevel Width 0.03 | 678 / 0 / 5.3 / 76 % | 1980 / 30 / 3.3 / 1.2 % |
+  | 30 letters, Grid 48, Bevel Width 0.01 | 2653 / 0 / 2.7 / 1 % (cell 18 per height) | 11697 / 1914 / 2.6 / 0.0 % (cell 48) |
+  | "Easy Text", Grid 96, Bevel Width 0.01 | 2668 / 524 / 5.8 / 42 % (cell 71 per height) | 9221 / 4114 / 3.3 / 0.1 % (cell 96) |
+  | 30 letters, Grid 200, Bevel Width 0.01 | — | cap of 200,000 cells binds: 42219 / 20027 / 8.5 / 25 %, 4.8 s |
+
+  Evaluation 0.2 to 1.2 s at 48 cells. `proto_check` prints the three acceptance cases of the order (at most
+  10 % long-face area; FN Displace moves vertices inside every letter) and `verify` passes grid, grid with
+  bevel, holes and touching letters (manifold, no doubles, no cutting bevel, no empty slot). Limits: at Bevel
+  Width 0.03 the built-in font's strokes hold few whole cells (30 quads), so the cap is mostly short triangles
+  with interior points; the ring stays triangles (quads there would need a quad remesh, which Geometry Nodes
+  lacks); a cell test of nine samples costs three Proximity reads per cell.
 - *Axes*: text space is X along the line, Y up, Z the depth, as Blender's text object has it. A module's Z-up is
   a choice of its Axis menu: the stage exposes FN Deform's Axis with default Y, so Twist turns about the
   letter's upright. Displacement along the normal and a scatter on faces have no axis. A module with a fixed Z
@@ -809,16 +841,15 @@ shape as they come; FN Curve Deform needs the axis turn of (c).
   to 4 decimals), Strength 0.5 gives half the move, an unselected letter does not move. Letter Frame off
   deforms the whole text about its centre, as the module does on its own.
 
-**Old files keep their look.** Fill Mode stays N-gons by default and Grid Cells matters for Grid only; the
-stage is not in the panel (`.ET Effects` is hidden, kept by a fake user until something uses it); the update
-check passes for all eight old versions. **Input count**: `ET Text Mesh` 273 → 274 (Grid Cells). A stage slot
-in the panel costs 26 inputs (10 effect + 15 selection + the heading), 11 when a layer's selection is shared.
-**Shipping**: the build appends FN Deform, FN Displace and FN Scatter from `FN-Operatoren.blend` and
-`FN-Mesh-Kurve.blend` into `easytext_v3.blend` (782 → 901 KB); the zip carries that one file as today and none
-of the ten module files, which stay the source of truth in `assets/modules/`. The three groups keep their
-asset data (CC0, the collection's catalog id), so they show in the asset browser beside the Easy Text groups.
+**Old files keep their look.** Fill Mode stays N-gons by default and Grid Cells matters for Grid only; an
+effect is a separate asset a text gets only when the panel or the user adds one; the update check passes for
+the old versions. **Input count**: `ET Text Mesh` 274 (Grid Cells; order 26 adds none). **Shipping**: the
+build appends FN Deform, FN Displace and FN Scatter from `FN-Operatoren.blend` and `FN-Mesh-Kurve.blend` into
+`easytext_v3.blend`, unmarked; the zip carries that one file as today and none of the ten module files, which
+stay the source of truth in `assets/modules/`.
 
-**Open, as questions with a recommendation: §4 items 12 to 18.**
+**Of §4 items 12 to 18**: 12, 13, 15, 16 and 18 are settled by order 26 (see there); 14 is superseded by the
+grid of order 26 a; 17 waits until the owner has tried the effects.
 
 ## 4. Decisions for the owner
 
@@ -843,25 +874,22 @@ asset data (CC0, the collection's catalog id), so they show in the asset browser
     Non-Zero and cut only between glyphs (two fills and a per-glyph area test).
 11. (from order 4) Update check when Blender starts: the five questions at the end of §3e. The first one
     decides the rest: Blender's own remote repository (way A, recommended) or an own check in the add-on.
-12. (from order 25) Which modules ship inside Easy Text: only the operators the stage uses (three today,
-    appended at build) or the whole collection of 61? Recommendation: only the used ones; the collection is its
-    own product and a second copy of 61 groups would go stale.
-13. (from order 25) The appended FN groups keep the collection's catalog id and appear beside the Easy Text
-    groups in the asset browser. Move them under "Easy Text / Operators" at build, or hide them (a leading dot
-    is a rename, which the contract of the modules forbids)? Recommendation: an own catalog "Easy Text /
-    Operators", set on the copy at build; the file in `assets/modules/` stays untouched.
-14. (from order 25) Grid fill: default 48 cells over the line height, floor of 300 cells across the text, the
-    ring of triangles at the outline. OK? Recommendation: keep all three; 48 gives quads in the strokes of the
-    built-in font, 300 holds a long text at interactive speed, and a quad ring would need a remesh.
-15. (from order 25) Effect slots in the panel: two fixed slots in a panel "Effects" after Layers (26 inputs
-    each), or an open list (5.3 Combine List plus Repeat zone) that the add-on fills? Recommendation: two fixed
-    slots for the node-only file in v3.x, the list when the Easy Mode dialog builds the stack.
-16. (from order 25) Custom operator: keep the closure input so node users plug in any group of the contract's
-    shape (the panel cannot set it)? Recommendation: keep; one socket, no cost for panel users.
+12. (from order 25) Which modules ship inside Easy Text: settled 2027-01-01 (local session, order 26 d): only
+    the operators the stage uses (three today, appended at build); the collection is its own product.
+13. (from order 25) The appended FN groups and the asset browser: settled 2027-01-01 (local session, order 26
+    b): the copies in the build file lose their asset mark, Easy Text's asset browser stays as it is, the files
+    in `assets/modules/` stay untouched, `CREDITS.md` keeps the origin. Done in order 26.
+14. (from order 25) Grid fill defaults: superseded by order 26 a. The floor of 300 cells across the text is
+    gone; the cell follows Grid Cells (default 48) and the line height alone, with a cap of 200,000 cells for
+    the whole text; the ring of triangles stays (§3i c).
+15. (from order 25) Effect slots in the panel: settled 2027-01-01 (order 26 c): no slots. Every effect is its
+    own modifier `ET Effect` after the text; the sidebar's Effects panel lists them.
+16. (from order 25) Custom operator: settled 2027-01-01 (local session, order 26 d): the closure input stays,
+    hidden from the modifier panel, wired in the node editor.
 17. (from order 25) Replace the layers' and the animation's own "which letters" inputs by `.ET Select` in one
-    rebuild (8 × 7 + 10 inputs out, 8 × 15 in; the double answer gone)? Recommendation: yes, as the next
-    order, together with 18; the count grows by about 70 and the panel loses a contradiction.
-18. (from order 25) Strength from the engine's timing: an "Animate" toggle per slot that takes the per-letter
-    progress of `.ET Animation` as Strength, so an effect reveals with the same stagger and easing; needs the
-    progress stored as `et_progress` and the stage between Mesh and Animation. Recommendation: yes, in the
-    rebuild of 17.
+    rebuild (8 × 7 + 10 inputs out, 8 × 15 in; the double answer gone)? Recommendation: yes, as an order after
+    the owner has tried the effects (order 26 d); the count grows by about 70 and the panel loses a
+    contradiction.
+18. (from order 25) Strength from the engine's timing: done in order 26 as **Follow Animation** on `ET Effect`
+    (× 1 − `et_weight`, which stays on the text's output; no `et_progress` needed, the effect runs after the
+    text).
