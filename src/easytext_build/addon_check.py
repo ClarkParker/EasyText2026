@@ -511,10 +511,20 @@ def _values(mod) -> dict:
     return found
 
 
+# What a Motion preset of the user stores, written out: the add-on derives it from the node group .ET Animation.
+MOTION_INPUTS = {
+    *("Animate", "Start", "Duration", "Stagger", "Stagger Mode", "Order", "Basis", "Seed", "Easing", "Ease Direction"),
+    *("Spring Bounce", "Steps", "Direction", "Loop", "Out Start", "Out Length", "Offset", "Rotation", "Center"),
+    *("Scale", "Selector", "Range Start", "Range End", "Range Offset", "Shape", "Amount", "Falloff", "Radius"),
+    *("Feather", "Combine", "Hide Before Start", "Bounce", "Bounce Strength", "Bounce Speed", "Bounce Phase"),
+}
+
+
 def check_user_presets(errors: list[str]) -> None:
     """The user's presets on both kinds of text, in a folder of their own: a preset of everything brings every
     stored value and the mesh back, a level included; the words, the font and an object input stay; Look and
-    Motion leave each other alone; what does not fit is skipped and counted; replace, two names with one file
+    Motion leave each other alone; a library material the file lacks is fetched; what does not fit is skipped and
+    counted; replace, two names with one file
     name, a broken file, remove. The add-on is registered and every operator runs once."""
     import json
     import tempfile
@@ -525,6 +535,9 @@ def check_user_presets(errors: list[str]) -> None:
     addon = sys.modules["easy_text"]
     levels = importlib.import_module("easy_text.levels")
     presets = importlib.import_module("easy_text.user_presets")
+    library = importlib.import_module("easy_text.materials")
+    library.LIBRARY_FILE = paths.ASSET_DIR / "easytext_materials.blend"
+    library.INDEX_FILE = paths.ASSET_DIR / "materials" / "library.json"
     run = bpy.ops.easytext
     before, opener, opened = os.environ.get(presets.FOLDER_VARIABLE), presets.open_folder, []
     presets.open_folder = opened.append  # no file browser on the computer that runs the check
@@ -601,17 +614,40 @@ def check_user_presets(errors: list[str]) -> None:
                         errors.append(f"{where}: {name} is stored ({name in stored}) or changed to {get(name)}")
 
                 # Look and Motion leave each other alone
-                for scope, own, foreign in (("LOOK", "Size", "Duration"), ("MOTION", "Duration", "Size")):
+                motion = set(presets.read_values(mod, "MOTION"))
+                if motion != MOTION_INPUTS or presets.motion_names() != MOTION_INPUTS:
+                    errors.append(f"{where}: Motion stores other inputs: {sorted(motion ^ MOTION_INPUTS)}")
+                if set(presets.read_values(mod, "LOOK")) != set(stored) - MOTION_INPUTS:
+                    errors.append(f"{where}: Look does not store everything that is not motion")
+                look, moves = ("Size", "Plate"), ("Duration", "Out Start", "Bounce Strength")
+                for scope, own, foreign in (("LOOK", look, moves), ("MOTION", moves, look)):
                     presets.save(mod, scope.title(), scope)
-                    want = get(own), get(foreign) + 3
-                    put({own: get(own) + 3, foreign: want[1]})
+                    start = {name: get(name) for name in (*own, *foreign)}
+                    for name, value in start.items():
+                        if isinstance(value, list):
+                            put({name: [part + 0.25 for part in value]})
+                        else:
+                            put({name: not value if isinstance(value, bool) else value + 3})
+                    want = {name: start[name] if name in own else get(name) for name in start}
                     _done, skipped = presets.apply(mod, scope.title())
-                    if (get(own), get(foreign)) != want or skipped:
-                        errors.append(
-                            f"{where}: {scope}: {own} {get(own)}, {foreign} {get(foreign)}, expected {want}, "
-                            f"{skipped} skipped"
-                        )
-                    put({foreign: want[1] - 3})
+                    result = {name: get(name) for name in start}
+                    if result != want or skipped:
+                        errors.append(f"{where}: {scope} gives {result}, expected {want}, {skipped} skipped")
+                    put({name: start[name] for name in foreign})
+
+                # a library material comes back in a file that does not have it
+                entry = library.index()[0]["name"]
+                fetched = library.ensure(entry)
+                put({"Front Material": fetched})
+                presets.save(mod, "Library", "LOOK")
+                bpy.data.materials.remove(fetched)
+                put({"Front Material": mine})
+                _done, skipped = presets.apply(mod, "Library")
+                fetched = rigs.get_modifier_input(mod, "Front Material")
+                if skipped or fetched is None or fetched.get(library.LIBRARY_KEY) != entry or bpy.data.libraries:
+                    errors.append(f"{where}: {entry} from the library: {fetched} in the input, {skipped} skipped")
+                presets.remove("Library")
+                put({"Front Material": mine})
 
                 # what does not fit is skipped and counted
                 foreign = {"Size": 0.7, "No Such Input": 1, "Front Material": {"material": "Gone"}}
@@ -651,7 +687,8 @@ def check_user_presets(errors: list[str]) -> None:
                     errors.append(f"{where}: Open Presets Folder opens {opened[-1:]}")
                 print(
                     f"[addon] {where}: {len(stored)} values saved, changed and applied, the mesh as saved, text and "
-                    "font kept, look and motion apart, skip, replace, broken file, remove, 4 operators"
+                    f"font kept, look and motion ({len(motion)} inputs) apart, {entry} from the library, skip, "
+                    "replace, broken file, remove, 4 operators"
                 )
     finally:
         addon.unregister()

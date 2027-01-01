@@ -11,16 +11,21 @@ import math
 import ntpath
 import os
 import pathlib
+import re
 from typing import NamedTuple
 
 import bpy
 from bpy.props import EnumProperty, StringProperty
 
-from . import assets, levels, ops, rigs
+from . import assets, levels, materials, ops, rigs
 
 FORMAT = 1
 FOLDER_VARIABLE = "EASYTEXT_PRESETS_DIR"
 TEXT_INPUTS = frozenset(("Text", "Line 1", "Line 2", "Line 3", "Line 4"))  # the words, on both kinds of text
+MOTION_GROUP = ".ET Animation"  # its inputs are the motion of a text
+PLAIN_SOCKETS = frozenset(f"NodeSocket{kind}" for kind in ("Bool", "Int", "Float", "Vector", "Color", "Menu", "String"))
+NOT_MOTION = "Keep Helper Attributes"  # sits on the motion group, says nothing about the motion
+FRAME = re.compile(r"^[-=| ]+|[-=| ]+$")  # the frame of a panel toggle's name, as in `ui` (which imports this file)
 SCOPES = (
     ("ALL", "Look and Motion", "Everything except the text, its font and the objects it uses"),
     ("LOOK", "Look", "Everything except the motion"),
@@ -64,11 +69,25 @@ def _kind(mod, name: str) -> str | None:
     return "VECTOR" if prop.type == "FLOAT" and prop.is_array else prop.type
 
 
+def motion_names() -> set[str]:
+    """The inputs a Motion preset stores: what the motion group of this file takes, except geometry and
+    datablocks. Everything else is the look."""
+    tree = bpy.data.node_groups.get(MOTION_GROUP)
+    if tree is None:
+        return set(ops._MOTION_BASE) - {"Plate"}
+    found = {
+        FRAME.sub("", item.name)
+        for item in tree.interface.items_tree
+        if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.socket_type in PLAIN_SOCKETS
+    }
+    return found - {NOT_MOTION}
+
+
 def read_values(mod, scope: str) -> dict[str, object]:
     """The values a preset of this scope stores, ready for JSON."""
-    found = {}
+    found, motion = {}, motion_names()
     for name in _input_names(mod):
-        if scope != "ALL" and (name in ops._MOTION_BASE) != (scope == "MOTION"):
+        if scope != "ALL" and (name in motion) != (scope == "MOTION"):
             continue
         kind = _kind(mod, name)
         if kind is None:
@@ -88,16 +107,27 @@ def _number(value) -> float:
     return float(value)
 
 
+def _material(name: str) -> bpy.types.Material:
+    """The file's material of this name; a bundled library material is fetched when the file lacks it."""
+    found = bpy.data.materials.get(name)
+    if found is not None:
+        return found
+    known = name.removeprefix(materials.PREFIX)
+    if known != name and any(entry["name"] == known for entry in materials.index()):
+        return materials.ensure(known)
+    raise KeyError(name)
+
+
 def _fitting(mod, name: str, value):
     """The stored value as the input takes it. Raises for an input the text does not have, a value of another
-    type and a material the file does not have."""
+    type and a material that neither the file nor the bundled library has."""
     kind = _kind(mod, name)
     if kind == "MATERIAL" and isinstance(value, dict):
         wanted = value["material"]
         if wanted is None:  # the input was empty
             return None
         if isinstance(wanted, str):
-            return bpy.data.materials[wanted]
+            return _material(wanted)
     elif kind == "VECTOR" and isinstance(value, list):
         if len(value) == len(rigs.get_modifier_input(mod, name)):
             return [_number(part) for part in value]
@@ -219,7 +249,7 @@ def apply(mod, name: str) -> tuple[int, int]:
         try:
             rigs.set_modifier_input(mod, key, _fitting(mod, key, value))
             done += 1
-        except (KeyError, TypeError, ValueError, OverflowError, AttributeError):
+        except (KeyError, TypeError, ValueError, OverflowError, AttributeError, OSError):
             skipped += 1
     return done, skipped
 
