@@ -891,7 +891,11 @@ level; the text itself is the sixth copy. 585 nodes (23 %) repeat maths that exi
 twice in `.ET Outline Clean`, the easing four times (61 nodes each) in `.ET Animation`, the letter rule (27)
 and the colour mix (10) eight times each in `.ET Layers`, the falloffs once in `.ET Animation` and once in
 `.ET Select`, bounds maths in `.ET Plate` and `ET Light Rig`. "Which letters" is answered in four places:
-layers, animation, `.ET Select`, the FN modules.
+layers, animation, `.ET Select`, the FN modules. (Checked in order 28: the "easing four times" is one 61-node
+argument read by four Float Curve nodes, which the inventory counts once per reader; the true repeats were the
+falloff, the selector shape, the letter rule and the colour mix, about 300 nodes. After the library the
+inventory reports 454 loose repeats, 286 × 2 of them the Outline Clean part; the rest is same-typed maths on
+different inputs, not copies. Answer to order 28 in docs/10.)
 
 Corrected 2027-01-01, after the first piece of the library was built: the easing is no repeat. What the
 inventory saw as four equal graphs are four Float Curve nodes fed by one argument; it does not read curve
@@ -1095,3 +1099,15 @@ can replace own maths, ProRes output from Blender 5.3.
 22. (order 27 b; item 19 in the cloud's answer in docs/10) Which of FN Scatter's hidden inputs the Scatter
     effect shows: the cloud session recommends Align to Normal, Size Variation and Spin (§3i b); the owner
     decides after the look at 3.0.27.
+23. (from order 28 d, the prototype `tools/stack_form.py`, bpy 5.3.1) Recommendation for item 21: an entry as a
+    modifier of its own (way B, as the effect stage of order 26 already is), and the product split into three
+    stage modifiers (Text Source, Build, Finish) so that the outline hook is open too; until that split, outline
+    entries stay slots inside `ET Text Mesh` as the levels and the plate are today. Reason: the time is the same
+    (three modifiers 6.8 ms against one tree 7.1 ms for 20 letters, 200 against 206 ms for 300), nothing named
+    is lost between modifiers (instances, their attributes and the curves cross; only unnamed captured fields
+    die at a modifier's output), any group becomes an entry without a rebuild of the product, and a foreign
+    modifier in the stack passes the instances through. Costs: no cache per modifier (a change at the end runs
+    the whole stack again, as in one tree), the order of the modifiers must be guarded by the add-on, Apply in
+    the middle breaks the chain, the control-panel form (values shared through the panel tree) needs its own
+    answer, and `update_groups` carries several modifiers per object. Owner decides; the plan in docs/10
+    order 28 (d).

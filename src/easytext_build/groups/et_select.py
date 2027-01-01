@@ -9,7 +9,7 @@ count is read from the geometry with Attribute Statistic; everything else is a p
 """
 
 from ..core import GroupBuilder, heading, subheading
-from . import et_functions
+from . import et_falloff, et_range_shape
 from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT, FACE_SIDE
 
 NAME = ".ET Select"
@@ -122,8 +122,9 @@ def build():
         remainder = g.int_math("FLOORED_MODULO", shifted, gi["N"], name="mod N")[0]
         nth = g.compare("EQUAL", remainder, 0, data_type="INT", name="Nth")[0]
         shape = g.group(
-            et_functions.RANGE_SHAPE,
-            inputs={"Shape": gi["Shape"], "Position": u, "Start": gi["Range Start"], "End": gi["Range End"]},
+            et_range_shape.NAME,
+            "Range Shape",
+            inputs={"Position": u, "Start": gi["Range Start"], "End": gi["Range End"], "Shape": gi["Shape"]},
         )["Weight"]
         random = g.node(
             "FunctionNodeRandomValue",
@@ -142,15 +143,15 @@ def build():
         gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Select Seed", label="Falloff")
         pivot = g.named("et_pivot", "FLOAT_VECTOR", name="Pivot")["Attribute"]
         fw = g.group(
-            et_functions.FALLOFF,
+            et_falloff.NAME,
+            "Falloff",
             inputs={
                 "Falloff": gi["Falloff"],
-                "Pivot": pivot,
+                "Position": pivot,
                 "Origin": gi["Origin"],
                 "Radius": gi["Radius"],
                 "Feather": gi["Feather"],
                 "Seed": gi["Select Seed"],
-                "None Weight": 1.0,
             },
         )["Weight"]
 

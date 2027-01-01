@@ -9,6 +9,7 @@ import math
 
 from .. import catalog
 from ..core import GroupBuilder, heading
+from . import et_bounds
 
 NAME = "ET Light Rig"
 LIGHTS = (  # name, angle, elevation, distance
@@ -71,10 +72,7 @@ def build():
             props={"transform_space": "RELATIVE"},
             inputs={"Object": gi["Target"]},
         )
-        bbox = g.node("GeometryNodeBoundBox", "Target Bounds", inputs={"Geometry": info["Geometry"]})
-        center = g.vmath(
-            "SCALE", g.vmath("ADD", bbox["Min"], bbox["Max"], name="Min + Max")[0], scale=0.5, name="Target Centre"
-        )[0]
+        center = g.group(et_bounds.NAME, "Target Bounds", inputs={"Geometry": info["Geometry"]})["Center"]
 
     # ------------------------------------------------------------------ one instance per light
     rigs = []

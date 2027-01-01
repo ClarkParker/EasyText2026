@@ -7,6 +7,7 @@ index -1, so the animation leaves it alone; it has its own planar UVMap and mate
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
+from . import et_bounds
 
 NAME = ".ET Plate"
 FACE_PLATE = 4
@@ -82,37 +83,19 @@ def build():
     # ------------------------------------------------------------------ size and centre
     with g.frame("Size"):
         gi = g.inputs("Mesh", "Fit to Text", "Margin X", "Margin Y", "Plate Width", "Plate Height", label="Size")
-        bbox = g.node("GeometryNodeBoundBox", "Text Bounds", inputs={"Geometry": gi["Mesh"]})
-        bmin = g.separate_xyz(bbox["Min"], name="Bounds Min")
-        bmax = g.separate_xyz(bbox["Max"], name="Bounds Max")
+        bounds = g.group(et_bounds.NAME, "Text Bounds", inputs={"Geometry": gi["Mesh"]})
+        size = g.separate_xyz(bounds["Size"], name="Text Size")
+        centre = g.separate_xyz(bounds["Center"], name="Text Centre")
         fit_w = g.math(
-            "ADD",
-            g.math("SUBTRACT", bmax["X"], bmin["X"], name="Text Width")[0],
-            g.math("MULTIPLY", gi["Margin X"], 2.0, name="2 × Margin X")[0],
-            name="Fitted Width",
+            "ADD", size["X"], g.math("MULTIPLY", gi["Margin X"], 2.0, name="2 × Margin X")[0], name="Fitted Width"
         )[0]
         fit_h = g.math(
-            "ADD",
-            g.math("SUBTRACT", bmax["Y"], bmin["Y"], name="Text Height")[0],
-            g.math("MULTIPLY", gi["Margin Y"], 2.0, name="2 × Margin Y")[0],
-            name="Fitted Height",
+            "ADD", size["Y"], g.math("MULTIPLY", gi["Margin Y"], 2.0, name="2 × Margin Y")[0], name="Fitted Height"
         )[0]
         width = g.switch("FLOAT", gi["Fit to Text"], gi["Plate Width"], fit_w, name="Width")[0]
         height = g.switch("FLOAT", gi["Fit to Text"], gi["Plate Height"], fit_h, name="Height")[0]
-        cx = g.switch(
-            "FLOAT",
-            gi["Fit to Text"],
-            0.0,
-            g.math("MULTIPLY", g.math("ADD", bmin["X"], bmax["X"], name="Min + Max X")[0], 0.5, name="Centre X fit")[0],
-            name="Centre X",
-        )[0]
-        cy = g.switch(
-            "FLOAT",
-            gi["Fit to Text"],
-            0.0,
-            g.math("MULTIPLY", g.math("ADD", bmin["Y"], bmax["Y"], name="Min + Max Y")[0], 0.5, name="Centre Y fit")[0],
-            name="Centre Y",
-        )[0]
+        cx = g.switch("FLOAT", gi["Fit to Text"], 0.0, centre["X"], name="Centre X")[0]
+        cy = g.switch("FLOAT", gi["Fit to Text"], 0.0, centre["Y"], name="Centre Y")[0]
 
     # ------------------------------------------------------------------ rounded outline -> top face
     with g.frame("Outline"):

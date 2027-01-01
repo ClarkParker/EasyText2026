@@ -3,13 +3,17 @@
 from . import (
     et_animation,
     et_bevel,
+    et_bounds,
     et_dense_caps,
     et_dense_fill,
+    et_ease,
     et_easy_text,
     et_effects,
+    et_falloff,
     et_finish,
-    et_functions,
+    et_layer_color,
     et_layers,
+    et_letter_rule,
     et_levels,
     et_light_rig,
     et_lines_join,
@@ -17,6 +21,7 @@ from . import (
     et_outline,
     et_plate,
     et_profile,
+    et_range_shape,
     et_select,
     et_solid,
     et_text_mesh,
@@ -25,6 +30,13 @@ from . import (
 )
 
 MODULES = [
+    # the function library (C4, order 28): no dependencies, used by the groups below
+    et_bounds,
+    et_ease,
+    et_falloff,
+    et_letter_rule,
+    et_layer_color,
+    et_range_shape,
     et_lines_join,
     et_text_source,
     et_outline,
@@ -39,7 +51,6 @@ MODULES = [
     et_levels,
     et_layers,
     et_mesh_generation,
-    *et_functions.FUNCTIONS,
     et_select,
     et_effects,
     et_animation,
