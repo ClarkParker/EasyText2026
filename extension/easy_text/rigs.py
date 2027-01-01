@@ -10,6 +10,7 @@ a Track To constraint, so it works everywhere without the node assets."""
 from __future__ import annotations
 
 import math
+import re
 
 import bpy
 from mathutils import Vector
@@ -22,6 +23,7 @@ __all__ = (
     "set_modifier_input",
     "get_modifier_input",
     "input_slot",
+    "is_panel",
     "value_holder",
     "panel_socket",
     "socket_identifier",
@@ -40,6 +42,12 @@ LIGHTS = {  # name: (type, energy, size)
 LIGHT_RIG_GROUP = "ET Light Rig"
 PANEL_GROUP = "Easy Text"  # the control panel: its values sit on its group nodes, not on the modifier
 SOURCES_COLLECTION = "Easy Text Light Sources"
+_PANEL_NAME = re.compile(rf"{re.escape(PANEL_GROUP)}(\.\d{{3,}})?")  # with the number Blender gives a copy
+
+
+def is_panel(tree: bpy.types.NodeTree) -> bool:
+    """True for the control panel and for a copy of it ("Easy Text.001"), which holds the values of its own text."""
+    return _PANEL_NAME.fullmatch(tree.name) is not None
 
 
 def socket_identifier(tree: bpy.types.NodeTree, name: str) -> str:
@@ -81,7 +89,7 @@ def _value_holder(mod: bpy.types.Modifier, name: str):
     try:
         return input_slot(mod, name), "value"
     except KeyError:
-        if mod.node_group.name != PANEL_GROUP:
+        if not is_panel(mod.node_group):
             raise
         return panel_socket(mod.node_group, name), "default_value"
 

@@ -1,0 +1,334 @@
+"""Variants of a text: an independent second text beside the original, and a grid of varied copies from a seed.
+
+A variant shares the node groups and the materials with its original and nothing else. On the modifier its values
+are its own with the object's copy; on the control panel they sit in the panel's tree, so a variant gets a copy
+of that tree. Actions are copied, and a text with levels gets a helper object of its own.
+
+Variants live in the collection Easy Text Variants and remember the original's name. Places are measured along
+the original's own axes, so a turned text has its variants beside it too. A variant of a variant counts as one
+more variant of the same original."""
+
+from __future__ import annotations
+
+import random
+
+import bpy
+from bpy.props import BoolProperty, IntProperty
+from bpy_extras.anim_utils import action_get_channelbag_for_slot
+from mathutils import Vector
+
+from . import assets, levels, ops, rigs
+
+COLLECTION = "Easy Text Variants"
+ORIGINAL_KEY = "et_variant_of"  # on a variant: the name of the original
+SEED_KEY = "et_variant_seed"  # on a variant of the generator: [seed, index]
+COLUMN_STEP, ROW_STEP = 1.15, 1.3  # from text to text, as a share of the original's width and height
+DEPTH_RANGE = (0.6, 1.5)
+BEVEL_RANGE = (0.5, 1.5)
+LOOKS = dict(ops.PRESET_GROUPS)["Look"]
+# What a look preset may set but a variant keeps from its original: the size and the whole motion.
+KEPT = ("Size", *(name for name in ops._MOTION_BASE if name != "Plate"))
+
+
+# ---------------------------------------------------------------------------------------------- the copy
+def _collection(context) -> bpy.types.Collection:
+    """The collection of the variants, in the scene and visible: a variant nobody sees looks like a failure."""
+    coll = bpy.data.collections.get(COLLECTION) or bpy.data.collections.new(COLLECTION)
+    root = context.scene.collection
+    if coll not in root.children_recursive:
+        root.children.link(coll)
+    coll.hide_viewport = False
+    stack = [context.view_layer.layer_collection]
+    while stack:
+        layer = stack.pop()
+        stack.extend(layer.children)
+        if layer.collection == coll:
+            layer.exclude = layer.hide_viewport = False
+    return coll
+
+
+def _animated(item: bpy.types.ID) -> list:
+    """What holds an action on a data-block: its animation data and the strips of its NLA tracks."""
+    data = item.animation_data
+    if data is None:
+        return []
+    strips = [strip for track in data.nla_tracks for strip in track.strips]
+    return [holder for holder in (data, *strips) if holder.action is not None]
+
+
+def _own_actions(*items: bpy.types.ID) -> None:
+    """Give copied data-blocks copies of their actions: Blender's copy shares them with the original."""
+    copies: dict[bpy.types.Action, bpy.types.Action] = {}  # an object and its data can share one action
+    for item in items:
+        if item.animation_data is not None:
+            item.animation_data.use_tweak_mode = False  # in NLA tweak mode the action is read-only
+        for holder in _animated(item):
+            action, slot = holder.action, holder.action_slot
+            identifier = slot.identifier if slot is not None else None
+            if action not in copies:
+                copies[action] = action.copy()
+            holder.action = copies[action]
+            holder.action_slot = copies[action].slots[identifier] if identifier is not None else None
+
+
+def _animated_paths(item: bpy.types.ID) -> set[str]:
+    """The data paths that keyframes (also in NLA strips) or drivers write on a data-block."""
+    curves = list(item.animation_data.drivers) if item.animation_data is not None else []
+    for holder in _animated(item):
+        bag = action_get_channelbag_for_slot(holder.action, holder.action_slot)
+        curves += bag.fcurves if bag is not None else ()
+    return {curve.data_path for curve in curves}
+
+
+def _original(context, ob: bpy.types.Object) -> bpy.types.Object:
+    """The text that `ob` is a variant of, or `ob` itself (also when that text is gone or was renamed)."""
+    found = context.scene.objects.get(ob.get(ORIGINAL_KEY, ""))
+    return found if assets.text_modifier(found) is not None else ob
+
+
+def _own_helper(variant: bpy.types.Object, mod: bpy.types.NodesModifier) -> None:
+    """Give a copied text its own copy of the baked level outlines; `_bake` renews them where they differ."""
+    found = rigs.get_modifier_input(mod, levels.SOURCE) if levels.available(mod) else None
+    if not levels._ours(found):
+        return
+    own = found.copy()
+    own.data = found.data.copy()
+    own.name = own.data.name = f"{variant.name} Levels"
+    own[levels.OWNER_KEY] = variant.name
+    rigs.set_modifier_input(mod, levels.SOURCE, own)
+
+
+def _copy(context, source: bpy.types.Object, original: bpy.types.Object) -> bpy.types.Object:
+    """An independent copy of `source` in the variants' collection, at the place of `source`."""
+    variant = source.copy()
+    variant.name = f"{original.name} Variant"
+    variant.data = source.data.copy()
+    variant[ORIGINAL_KEY] = original.name
+    if SEED_KEY in variant:
+        del variant[SEED_KEY]
+    mod = assets.text_modifier(variant)
+    parts = [variant, variant.data]
+    if rigs.is_panel(mod.node_group):
+        mod.node_group = mod.node_group.copy()
+        parts.append(mod.node_group)
+    _own_actions(*parts)
+    _own_helper(variant, mod)
+    _collection(context).objects.link(variant)
+    return variant
+
+
+# ---------------------------------------------------------------------------------------------- the place
+def _axes(original: bpy.types.Object) -> tuple[Vector, Vector]:
+    """The original's local X and Y as directions in the world: where its columns go, and its rows, downwards."""
+    return tuple(original.matrix_world.col[axis].xyz.normalized() for axis in (0, 1))
+
+
+def _extents(original: bpy.types.Object, objects: list[bpy.types.Object]) -> list[list[tuple[float, float]]]:
+    """Of every object its (lowest, highest) place along the original's local X and along its local Y.
+
+    Measured with the animation off: letters that have not appeared yet count, whatever the frame is."""
+    paused = []
+    for mod in filter(None, map(assets.text_modifier, objects)):
+        try:
+            if rigs.get_modifier_input(mod, "Animate"):
+                rigs.set_modifier_input(mod, "Animate", False)
+                paused.append(mod)
+        except KeyError:
+            continue
+    try:
+        corners = [rigs.world_corners(ob) for ob in objects]
+    finally:
+        for mod in paused:
+            rigs.set_modifier_input(mod, "Animate", True)
+    found = []
+    for ob, points in zip(objects, corners, strict=True):
+        mod = assets.text_modifier(ob)
+        sides = []
+        for axis in _axes(original):
+            along = [point.dot(axis) for point in points]
+            low, high = min(along), max(along)
+            if high == low and mod is not None:  # without letters: its Size keeps the others away
+                high += levels.size(mod)
+            sides.append((low, high))
+        found.append(sides)
+    return found
+
+
+def _place(variant: bpy.types.Object, source: bpy.types.Object, spot: Vector) -> None:
+    """Move a fresh copy of `source` to `spot`, a point in the world. Rotation, scale and parent stay."""
+    parent = (source.matrix_world @ source.matrix_basis.inverted_safe()).to_3x3()
+    shift = parent.inverted_safe() @ (spot - source.matrix_world.translation)
+    if "location" in _animated_paths(variant):  # the animation writes the location; the delta adds to it
+        variant.delta_location += shift
+    else:
+        variant.location += shift
+
+
+def _bake(context, variants: list[bpy.types.Object]) -> None:
+    depsgraph = context.evaluated_depsgraph_get()
+    depsgraph.update()
+    for variant in variants:
+        levels.refresh(variant, depsgraph)
+
+
+# ---------------------------------------------------------------------------------------------- variants
+def make_variant(context, ob: bpy.types.Object) -> bpy.types.Object:
+    """An independent copy of the text `ob` beside its original; it becomes the active and only selected object.
+
+    The n-th variant stands n steps from the original, or further when that spot is taken (one was deleted)."""
+    original = _original(context, ob)
+    ((low, high), _rows) = _extents(original, [original])[0]
+    column = _axes(original)[0] * (high - low) * COLUMN_STEP
+    start = original.matrix_world.translation.copy()
+    others = [other for other in context.scene.objects if ORIGINAL_KEY in other]
+    number = 1 + sum(other[ORIGINAL_KEY] == original.name for other in others)
+    places = [other.matrix_world.translation.copy() for other in others]
+    while any((place - start - column * number).length < column.length * 0.1 for place in places):
+        number += 1
+    variant = _copy(context, ob, original)
+    _place(variant, ob, start + column * number)
+    _bake(context, [variant])
+    for other in context.selected_objects:
+        other.select_set(False)
+    variant.select_set(True)
+    context.view_layer.objects.active = variant
+    return variant
+
+
+def _vary(mod, draws: tuple, presets: bool, depth: bool, bevel: bool, fonts: list) -> None:
+    """Change the values of one variant. `draws` are four numbers from 0 to 1: preset, depth, bevel, font.
+    An input with keyframes or a driver is left alone."""
+    look, deep, wide, face = draws
+
+    def fixed(name: str) -> bool:
+        holder, attribute = rigs.value_holder(mod, name)
+        return holder.path_from_id(attribute) in _animated_paths(holder.id_data)
+
+    original_depth = rigs.get_modifier_input(mod, "Depth")
+    if presets:
+        key = LOOKS[int(look * len(LOOKS))]
+        before = {}
+        for name in {**dict.fromkeys(KEPT), **ops.PRESETS[key][2]}:
+            try:
+                if name in KEPT or fixed(name):
+                    before[name] = ops._own(rigs.get_modifier_input(mod, name))
+            except KeyError:  # an older text lacks this input
+                continue
+        ops.apply_preset(mod, key)
+        for name, value in before.items():
+            rigs.set_modifier_input(mod, name, value)
+    if depth and not fixed("Depth"):
+        low, high = DEPTH_RANGE
+        rigs.set_modifier_input(mod, "Depth", original_depth * (low + (high - low) * deep))
+    if bevel and rigs.get_modifier_input(mod, "Bevel") and not fixed("Bevel Width"):
+        low, high = BEVEL_RANGE
+        width = rigs.get_modifier_input(mod, "Bevel Width")
+        rigs.set_modifier_input(mod, "Bevel Width", width * (low + (high - low) * wide))
+    if fonts and not fixed("Font"):
+        rigs.set_modifier_input(mod, "Font", fonts[int(face * len(fonts))])
+
+
+def variations(
+    context,
+    ob: bpy.types.Object,
+    count: int = 6,
+    columns: int = 3,
+    seed: int = 1,
+    *,
+    vary_preset: bool = True,
+    vary_depth: bool = True,
+    vary_bevel: bool = True,
+    vary_font: bool = False,
+) -> list[bpy.types.Object]:
+    """A grid of `count` varied copies of the text `ob` beside its original; the same seed gives the same grid.
+
+    The steps are measured on the finished copies, so the largest of them has room. When the original has
+    variants already, the grid starts below the lowest of them.
+    The copies are selected, so the grid can be moved; `ob` stays active, so the next grid starts from it."""
+    original = _original(context, ob)
+    earlier = [other for other in context.scene.objects if other.get(ORIGINAL_KEY) == original.name]
+    fonts = list(bpy.data.fonts) if vary_font else []
+    generator = random.Random(seed)
+    made = []
+    for index in range(count):
+        # all four are drawn whatever is switched on: a switch does not change what the others give
+        draws = tuple(generator.random() for _ in range(4))
+        variant = _copy(context, ob, original)
+        variant[SEED_KEY] = [seed, index]
+        _vary(assets.text_modifier(variant), draws, vary_preset, vary_depth, vary_bevel, fonts)
+        made.append(variant)
+    _bake(context, made)
+    own, *rest = _extents(original, [original, *made, *earlier])
+    run, before = rest[:count], rest[count:]
+    column = max(high - low for (low, high), _rows in run) * COLUMN_STEP
+    row = max(high - low for _columns, (low, high) in run) * ROW_STEP
+    left = max(column, (own[0][1] - own[0][0]) * COLUMN_STEP)  # an original wider than its variants has room too
+    start = original.matrix_world.translation.copy()
+    right, up = _axes(original)
+    top = start.dot(up) - min(low for _columns, (low, _high) in before) + row if before else 0.0
+    for index, variant in enumerate(made):
+        _place(variant, ob, start + right * (left + index % columns * column) - up * (top + index // columns * row))
+    for other in context.selected_objects:
+        other.select_set(False)
+    for variant in made:
+        variant.select_set(True)
+    context.view_layer.objects.active = ob
+    return made
+
+
+# ---------------------------------------------------------------------------------------------- operators
+class _VariantOperator:
+    @classmethod
+    def poll(cls, context):
+        return assets.text_modifier(context.active_object) is not None
+
+
+class EASYTEXT_OT_make_variant(_VariantOperator, bpy.types.Operator):
+    """Make an independent copy of the active text beside it, with the same materials"""
+
+    bl_idname = "easytext.make_variant"
+    bl_label = "Make Variant"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        make_variant(context, context.active_object)
+        return {"FINISHED"}
+
+
+class EASYTEXT_OT_variations(_VariantOperator, bpy.types.Operator):
+    """Make a grid of varied copies of the active text; the same seed gives the same grid"""
+
+    bl_idname = "easytext.variations"
+    bl_label = "Variations"
+    bl_options = {"REGISTER", "UNDO"}
+
+    count: IntProperty(name="Count", description="Number of variants", min=2, max=24, default=6)
+    columns: IntProperty(name="Columns", description="Variants side by side in a row", min=1, max=8, default=3)
+    seed: IntProperty(name="Seed", description="Another seed gives another grid", default=1)
+    vary_preset: BoolProperty(name="Vary preset", description="Give each variant one of the look presets", default=True)
+    vary_depth: BoolProperty(
+        name="Vary depth", description="From 0.6 to 1.5 times the depth of the original", default=True
+    )
+    vary_bevel: BoolProperty(
+        name="Vary bevel", description="From 0.5 to 1.5 times the bevel width, where the bevel is on", default=True
+    )
+    vary_font: BoolProperty(
+        name="Vary font", description="Give each variant one of the fonts loaded in this file", default=False
+    )
+
+    def execute(self, context):
+        variations(
+            context,
+            context.active_object,
+            self.count,
+            self.columns,
+            self.seed,
+            vary_preset=self.vary_preset,
+            vary_depth=self.vary_depth,
+            vary_bevel=self.vary_bevel,
+            vary_font=self.vary_font,
+        )
+        return {"FINISHED"}
+
+
+CLASSES = (EASYTEXT_OT_make_variant, EASYTEXT_OT_variations)
