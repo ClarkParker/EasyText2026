@@ -13,14 +13,15 @@ Works on the mesh with the attributes from .ET Text Source: et_char_index, et_wo
 et_pivot (the typographic pivot of each glyph), carried through .ET Solid.
 
 Sources (Blender v5.2.0, see docs/03): Menu Switch (one per group menu socket), Float Curve `ShaderNodeFloatCurve`
-with `mapping.curves[0].points`. Easing constants after Penner (easings.net source, maths only). The falloff is
-.ET Falloff, the shapes are .ET Range Shape (et_functions).
+with `mapping.curves[0].points`, Object Info `transform_space`, Transform Direction, Noise Texture 4D, Map Range
+with `interpolation_type` SMOOTHSTEP and `clamp`. The easing and the falloff are the library groups `.ET Ease`
+and `.ET Falloff` (order 28).
 """
 
 import math
 
-from ..core import GroupBuilder, NodeRef, heading, subheading
-from . import et_functions
+from ..core import GroupBuilder, heading, subheading
+from . import et_ease, et_falloff, et_range_shape
 
 NAME = ".ET Animation"
 # Attributes of the mesh build that leave with the text's output unless Keep Helper Attributes holds them; the
@@ -78,35 +79,7 @@ MENU_DEFAULTS = (
     ("Falloff", "None"),
     ("Combine", "Multiply"),
 )
-EASINGS = (
-    "Linear",
-    "Sine",
-    "Smooth",
-    "Quad",
-    "Cubic",
-    "Quart",
-    "Expo",
-    "Back",
-    "Elastic",
-    "Bounce",
-    "Spring",
-    "Steps",
-    "Material Standard",
-    "Material Decelerate",
-    "Material Accelerate",
-    "Custom Curve",
-)
-# Material 3 motion tokens as CSS cubic-bezier control points (x1, y1, x2, y2); drawn as Float Curves.
-MATERIAL_CURVES = {
-    "Material Standard": (0.2, 0.0, 0.0, 1.0),
-    "Material Decelerate": (0.05, 0.7, 0.1, 1.0),
-    "Material Accelerate": (0.3, 0.0, 0.8, 0.15),
-}
-BACK_C1 = 1.70158  # Penner overshoot
-BACK_C3 = BACK_C1 + 1.0
-ELASTIC_C4 = 2.0 * math.pi / 3.0
-BOUNCE_N1, BOUNCE_D1 = 7.5625, 2.75
-SPRING_DECAY = 6.0  # e^-6 ≈ 0.25 % left at the end of the spring
+EASINGS = et_ease.EASINGS  # the sixteen families, checked one by one by smoke
 
 
 def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
@@ -221,28 +194,6 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
         g.menu_default(name, value)
 
 
-def bezier_points(x1: float, y1: float, x2: float, y2: float, samples: int = 5) -> list[tuple[float, float]]:
-    """Points on a CSS cubic-bezier easing (P0 = 0,0; P3 = 1,1), inner samples only."""
-    points = []
-    for i in range(1, samples):
-        t = i / samples
-        u = 1.0 - t
-        x = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3
-        y = 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3
-        points.append((x, y))
-    return points
-
-
-def _float_curve(g: GroupBuilder, name: str, value, inner_points: list[tuple[float, float]] = ()) -> NodeRef:
-    """Float Curve from (0,0) to (1,1) through the given inner points; the input is clamped to 0..1."""
-    ref = g.node("ShaderNodeFloatCurve", name, inputs={"Factor": 1.0, "Value": value})
-    curve = ref.node.mapping.curves[0]
-    for x, y in inner_points:
-        curve.points.new(x, y)
-    ref.node.mapping.update()
-    return ref
-
-
 def build():
     g = GroupBuilder(
         NAME,
@@ -286,23 +237,17 @@ def build():
         span = g.math("MAXIMUM", last, 1.0, name="Index Span")[0]
         glyph_pivot = g.named("et_pivot", "FLOAT_VECTOR", name="Glyph Pivot")["Attribute"]
 
-    # ------------------------------------------------------------------ origin object: distance and falloff weight
+    # ------------------------------------------------------------------ origin object: location and axis
     with g.frame("Origin"):
-        gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Seed", label="Origin")
-        origin = g.group(
-            et_functions.FALLOFF,
-            inputs={
-                "Falloff": gi["Falloff"],
-                "Pivot": glyph_pivot,
-                "Origin": gi["Origin"],
-                "Radius": gi["Radius"],
-                "Feather": gi["Feather"],
-                "Seed": gi["Seed"],
-                "None Weight": -1.0,  # below every weight: Combine is skipped then
-            },
+        gi = g.inputs("Origin", label="Origin")
+        info = g.node(
+            "GeometryNodeObjectInfo",
+            "Origin Info",
+            props={"transform_space": "RELATIVE"},
+            inputs={"Object": gi["Origin"]},
         )
-        fw = origin["Weight"]
-        d_sphere = origin["Distance"]
+        rel = g.vmath("SUBTRACT", glyph_pivot, info["Location"], name="Pivot - Origin")[0]
+        d_sphere = g.vmath("LENGTH", rel, name="Distance")["Value"]
         d_max = g.node(
             "GeometryNodeAttributeStatistic",
             "Farthest Element",
@@ -399,137 +344,17 @@ def build():
     # ------------------------------------------------------------------ easing: one family, one direction
     with g.frame("Easing"):
         gi = g.inputs("Easing", "Ease Direction", "Spring Bounce", "Steps", label="Easing")
-        ease_code = g.menu(
-            "Ease Direction", {"In": 0.0, "Out": 1.0, "In-Out": 2.0}, type="FLOAT", select=gi["Ease Direction"]
-        )[0]
-        ease_out = g.compare("EQUAL", ease_code, 1.0, name="Ease Out?")[0]
-        ease_in_out = g.compare("EQUAL", ease_code, 2.0, name="Ease In-Out?")[0]
-        p = g.math("MINIMUM", g.math("MAXIMUM", progress, 0.0, name="p ≥ 0")[0], 1.0, name="p 0..1")[0]
-        first_half = g.compare("LESS_THAN", p, 0.5, name="First Half")[0]
-        inv = g.math("SUBTRACT", 1.0, p, name="1 - p")[0]
-        doubled = g.math("MULTIPLY", p, 2.0, name="2p")[0]
-        mirrored = g.math("SUBTRACT", 2.0, doubled, name="2 - 2p")[0]
-        q = g.switch("FLOAT", first_half, mirrored, doubled, name="In-Out Argument")[0]
-        a = g.switch(
-            "FLOAT", ease_in_out, g.switch("FLOAT", ease_out, p, inv, name="In or Out Argument")[0], q, name="Argument"
-        )[0]
-
-        # the families, all as "ease in" of the argument a (0..1)
-        sine = g.math(
-            "SUBTRACT",
-            1.0,
-            g.math("COSINE", g.math("MULTIPLY", a, math.pi / 2.0, name="a·π/2")[0], name="cos")[0],
-            name="Sine",
-        )[0]
-        quad = g.math("MULTIPLY", a, a, name="Quad")[0]
-        cubic = g.math("MULTIPLY", quad, a, name="Cubic")[0]
-        # Smooth: 1.5a² - 0.5a³, so that In-Out is the smoothstep 3p² - 2p³ (the "Ease In-Out" of 3.0.x)
-        smooth = g.math("MULTIPLY_ADD", quad, 1.5, g.math("MULTIPLY", cubic, -0.5, name="-0.5a³")[0], name="Smooth")[0]
-        quart = g.math("MULTIPLY", quad, quad, name="Quart")[0]
-        ten_a = g.math("MULTIPLY_ADD", a, 10.0, -10.0, name="10a - 10")[0]
-        expo_raw = g.math("POWER", 2.0, ten_a, name="2^(10a-10)")[0]
-        started = g.compare("GREATER_THAN", a, 0.0, name="a > 0")[0]
-        expo = g.switch("FLOAT", started, 0.0, expo_raw, name="Expo")[0]
-        back = g.math(
-            "SUBTRACT",
-            g.math("MULTIPLY", cubic, BACK_C3, name="c3·a³")[0],
-            g.math("MULTIPLY", quad, BACK_C1, name="c1·a²")[0],
-            name="Back",
-        )[0]
-        elastic_angle = g.math(
-            "MULTIPLY", g.math("SUBTRACT", ten_a, 0.75, name="10a - 10.75")[0], ELASTIC_C4, name="elastic angle"
-        )[0]
-        elastic_raw = g.math(
-            "MULTIPLY",
-            g.math("MULTIPLY", expo_raw, -1.0, name="-2^(10a-10)")[0],
-            g.math("SINE", elastic_angle, name="sin")[0],
-            name="elastic raw",
-        )[0]
-        finished = g.compare("GREATER_EQUAL", a, 1.0, name="a ≥ 1")[0]
-        elastic = g.switch(
-            "FLOAT",
-            finished,
-            g.switch("FLOAT", started, 0.0, elastic_raw, name="Elastic (started)")[0],
-            1.0,
-            name="Elastic",
-        )[0]
-
-        def bounce_out(x, label):
-            n1, d1 = BOUNCE_N1, BOUNCE_D1
-
-            def seg(shift, lift):
-                s = g.math("SUBTRACT", x, shift / d1, name=f"{label} x - {shift}/d1")[0]
-                return g.math(
-                    "MULTIPLY_ADD", g.math("MULTIPLY", s, s, name=f"{label} s²")[0], n1, lift, name=f"{label} segment"
-                )[0]
-
-            seg1 = g.math("MULTIPLY", g.math("MULTIPLY", x, x, name=f"{label} x²")[0], n1, name=f"{label} n1·x²")[0]
-            seg2, seg3, seg4 = seg(1.5, 0.75), seg(2.25, 0.9375), seg(2.625, 0.984375)
-            lt1 = g.compare("LESS_THAN", x, 1.0 / d1, name=f"{label} x < 1/d1")[0]
-            lt2 = g.compare("LESS_THAN", x, 2.0 / d1, name=f"{label} x < 2/d1")[0]
-            lt3 = g.compare("LESS_THAN", x, 2.5 / d1, name=f"{label} x < 2.5/d1")[0]
-            tail = g.switch("FLOAT", lt3, seg4, seg3, name=f"{label} tail")[0]
-            mid = g.switch("FLOAT", lt2, tail, seg2, name=f"{label} mid")[0]
-            return g.switch("FLOAT", lt1, mid, seg1, name=f"{label} out")[0]
-
-        inv_a = g.math("SUBTRACT", 1.0, a, name="1 - a")[0]
-        bounce = g.math("SUBTRACT", 1.0, bounce_out(inv_a, "Bounce"), name="Bounce")[0]
-        # spring as "in": e^(-6(1-a)) · cos(2π · cycles · (1-a)); cycles grow with Spring Bounce (0.25 .. 2)
-        cycles = g.math("MULTIPLY_ADD", gi["Spring Bounce"], 1.75, 0.25, name="Spring Cycles")[0]
-        spring_angle = g.math(
-            "MULTIPLY", g.math("MULTIPLY", inv_a, cycles, name="(1-a)·cycles")[0], 2.0 * math.pi, name="spring angle"
-        )[0]
-        spring_decay = g.math(
-            "EXPONENT", g.math("MULTIPLY", inv_a, -SPRING_DECAY, name="-6(1-a)")[0], name="e^-6(1-a)"
-        )[0]
-        spring = g.math("MULTIPLY", spring_decay, g.math("COSINE", spring_angle, name="cos spring")[0], name="Spring")[
-            0
-        ]
-        steps_n = g.math("MAXIMUM", gi["Steps"], 1.0, name="Steps (min 1)")[0]
-        steps = g.math(
-            "DIVIDE",
-            g.math("FLOOR", g.math("MULTIPLY", a, steps_n, name="a·n")[0], name="floor")[0],
-            steps_n,
-            name="Steps",
-        )[0]
-        material = {
-            name: _float_curve(g, name, a, bezier_points(*points))["Value"] for name, points in MATERIAL_CURVES.items()
-        }
-        custom = _float_curve(g, "Custom Curve", a)["Value"]
-        eased = g.menu(
-            "Easing",
-            {
-                "Linear": a,
-                "Sine": sine,
-                "Smooth": smooth,
-                "Quad": quad,
-                "Cubic": cubic,
-                "Quart": quart,
-                "Expo": expo,
-                "Back": back,
-                "Elastic": elastic,
-                "Bounce": bounce,
-                "Spring": spring,
-                "Steps": steps,
-                **material,
-                "Custom Curve": custom,
+        ease_value = g.group(
+            et_ease.NAME,
+            "Ease",
+            inputs={
+                "Factor": progress,
+                "Easing": gi["Easing"],
+                "Ease Direction": gi["Ease Direction"],
+                "Spring Bounce": gi["Spring Bounce"],
+                "Steps": gi["Steps"],
             },
-            type="FLOAT",
-            select=gi["Easing"],
-        )[0]
-        # direction: In = f(p); Out = 1 - f(1 - p); In-Out = f(2p)/2 or 1 - f(2 - 2p)/2
-        out_value = g.math("SUBTRACT", 1.0, eased, name="1 - f")[0]
-        half_value = g.math("MULTIPLY", eased, 0.5, name="f/2")[0]
-        in_out_value = g.switch(
-            "FLOAT", first_half, g.math("SUBTRACT", 1.0, half_value, name="1 - f/2")[0], half_value, name="In-Out Value"
-        )[0]
-        ease_value = g.switch(
-            "FLOAT",
-            ease_in_out,
-            g.switch("FLOAT", ease_out, eased, out_value, name="In or Out Value")[0],
-            in_out_value,
-            name="Eased",
-        )[0]
+        )["Eased"]
         weight_in = g.math("SUBTRACT", 1.0, ease_value, name="Weight In")[0]
         time_weight = g.switch("FLOAT", is_out, weight_in, ease_value, name="Time Weight")[0]
 
@@ -539,8 +364,9 @@ def build():
         s = g.math("ADD", gi["Range Start"], gi["Range Offset"], name="Range Start + Offset")[0]
         e = g.math("ADD", gi["Range End"], gi["Range Offset"], name="Range End + Offset")[0]
         shape = g.group(
-            et_functions.RANGE_SHAPE,
-            inputs={"Shape": gi["Shape"], "Position": position_in_order, "Start": s, "End": e},
+            et_range_shape.NAME,
+            "Range Shape",
+            inputs={"Position": position_in_order, "Start": s, "End": e, "Shape": gi["Shape"]},
         )["Weight"]
         selector = g.switch(
             "FLOAT",
@@ -550,9 +376,22 @@ def build():
             name="Selector Weight",
         )[0]
 
-    # ------------------------------------------------------------------ falloff and selector: the element's weight
+    # ------------------------------------------------------------------ falloff: weight by distance from Origin
     with g.frame("Falloff"):
-        gi = g.inputs("Combine", label="Falloff")
+        gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Combine", "Seed", label="Falloff")
+        falloff = g.group(
+            et_falloff.NAME,
+            "Falloff",
+            inputs={
+                "Falloff": gi["Falloff"],
+                "Position": glyph_pivot,
+                "Origin": gi["Origin"],
+                "Radius": gi["Radius"],
+                "Feather": gi["Feather"],
+                "Seed": gi["Seed"],
+            },
+        )
+        fw = falloff["Weight"]
         combined = g.menu(
             "Combine",
             {
@@ -563,8 +402,7 @@ def build():
             type="FLOAT",
             select=gi["Combine"],
         )[0]
-        no_falloff = g.compare("LESS_THAN", fw, 0.0, name="No Falloff")[0]
-        element_weight = g.switch("FLOAT", no_falloff, combined, selector, name="Element Weight")[0]
+        element_weight = g.switch("FLOAT", falloff["Active"], selector, combined, name="Element Weight")[0]
         weight = g.math("MULTIPLY", time_weight, element_weight, name="Weight")[0]
 
     # ------------------------------------------------------------------ pivot per element

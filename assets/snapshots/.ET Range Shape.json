@@ -1,9 +1,9 @@
 {
  "asset_catalog_id": null,
- "description": "Weight 0..1 across a range: Square, Ramp Up, Ramp Down, Triangle, Round or Smooth.",
+ "description": "Weight of a position 0..1 inside a range: Square, Ramp Up, Ramp Down, Triangle, Round or Smooth (function library).",
  "flags": {
   "color_tag": "NONE",
-  "default_group_node_width": 200,
+  "default_group_node_width": 240,
   "is_modifier": false,
   "is_tool": false
  },
@@ -13,7 +13,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 0.0,
-   "description": "0..1; 0 outside the range, but Ramp Up stays 1 after it, Ramp Down before.",
+   "description": "0..1 by the shape; 0 outside the range.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_4",
@@ -35,8 +35,8 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
-   "default_value": "Square",
-   "description": "Square, Ramp Up, Ramp Down, Triangle, Round or Smooth.",
+   "default_value": 0.0,
+   "description": "Position of the element, 0 first to 1 last.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_0",
@@ -44,29 +44,9 @@
    "is_panel_toggle": false,
    "item_type": "SOCKET",
    "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
    "menu_expanded": false,
-   "name": "Shape",
-   "optional_label": false,
-   "parent": null,
-   "socket_type": "NodeSocketMenu",
-   "structure_type": "AUTO"
-  },
-  {
-   "attribute_domain": "POINT",
-   "default_attribute_name": "",
-   "default_input": "VALUE",
-   "default_value": 0.0,
-   "description": "Place of the element: first 0, last 1.",
-   "hide_in_modifier": false,
-   "hide_value": false,
-   "identifier": "Socket_1",
-   "in_out": "INPUT",
-   "is_panel_toggle": false,
-   "item_type": "SOCKET",
-   "layer_selection_field": false,
-   "max_value": 10.0,
-   "menu_expanded": false,
-   "min_value": -10.0,
+   "min_value": -3.4028234663852886e+38,
    "name": "Position",
    "optional_label": false,
    "parent": null,
@@ -82,14 +62,14 @@
    "description": "Start of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_2",
+   "identifier": "Socket_1",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
    "layer_selection_field": false,
-   "max_value": 10.0,
+   "max_value": 3.4028234663852886e+38,
    "menu_expanded": false,
-   "min_value": -10.0,
+   "min_value": -3.4028234663852886e+38,
    "name": "Start",
    "optional_label": false,
    "parent": null,
@@ -105,20 +85,40 @@
    "description": "End of the range.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_3",
+   "identifier": "Socket_2",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
    "layer_selection_field": false,
-   "max_value": 10.0,
+   "max_value": 3.4028234663852886e+38,
    "menu_expanded": false,
-   "min_value": -10.0,
+   "min_value": -3.4028234663852886e+38,
    "name": "End",
    "optional_label": false,
    "parent": null,
    "socket_type": "NodeSocketFloat",
    "structure_type": "AUTO",
    "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Square",
+   "description": "Weight across the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Shape",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
   }
  ],
  "links": [
@@ -167,80 +167,68 @@
   [
    "From Middle ≤ 1",
    "Value",
-   "π·from middle",
+   "π·x",
    "Value"
   ],
   [
    "Group Input (Range)",
    "Socket_0",
-   "Reroute.002",
-   "Input"
-  ],
-  [
-   "Group Input (Range)",
-   "Socket_1",
    "u - Middle",
    "Value"
   ],
   [
    "Group Input (Range)",
-   "Socket_1",
+   "Socket_0",
    "u - Start",
    "Value"
   ],
   [
    "Group Input (Range)",
-   "Socket_1",
+   "Socket_0",
    "u ≤ End",
    "A"
   ],
   [
    "Group Input (Range)",
-   "Socket_1",
+   "Socket_0",
    "u ≥ Start",
    "A"
   ],
   [
    "Group Input (Range)",
-   "Socket_2",
-   "End - Start",
-   "Value_001"
+   "Socket_1",
+   "Reroute",
+   "Input"
   ],
   [
    "Group Input (Range)",
-   "Socket_2",
+   "Socket_1",
    "Start + End",
    "Value"
   ],
   [
    "Group Input (Range)",
    "Socket_2",
-   "u - Start",
-   "Value_001"
-  ],
-  [
-   "Group Input (Range)",
-   "Socket_2",
-   "u ≥ Start",
-   "B"
-  ],
-  [
-   "Group Input (Range)",
-   "Socket_3",
    "End - Start",
    "Value"
   ],
   [
    "Group Input (Range)",
-   "Socket_3",
+   "Socket_2",
    "Start + End",
    "Value_001"
   ],
   [
    "Group Input (Range)",
-   "Socket_3",
+   "Socket_2",
    "u ≤ End",
    "B"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_3",
+   "Reroute.004",
+   "Input"
   ],
   [
    "Half Width",
@@ -291,10 +279,22 @@
    "Input"
   ],
   [
+   "Reroute",
+   "Output",
+   "u ≥ Start",
+   "B"
+  ],
+  [
    "Reroute.001",
    "Output",
-   "Shape",
-   "Item_7"
+   "End - Start",
+   "Value_001"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "u - Start",
+   "Value_001"
   ],
   [
    "Reroute.002",
@@ -304,6 +304,18 @@
   ],
   [
    "Reroute.003",
+   "Output",
+   "Shape",
+   "Item_7"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
    "Output",
    "Shape",
    "Menu"
@@ -323,7 +335,7 @@
   [
    "Smooth",
    "Value",
-   "Reroute",
+   "Reroute.002",
    "Input"
   ],
   [
@@ -345,7 +357,7 @@
    "Item_5"
   ],
   [
-   "cos from middle",
+   "cos",
    "Value",
    "Smooth",
    "Value"
@@ -381,9 +393,9 @@
    "Value"
   ],
   [
-   "π·from middle",
+   "π·x",
    "Value",
-   "cos from middle",
+   "cos",
    "Value"
   ],
   [
@@ -410,15 +422,15 @@
    },
    "label": "(from middle)²",
    "location": [
-    120,
-    -160
+    140,
+    -100
    ],
    "mute": false,
    "name": "(from middle)²",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
@@ -440,15 +452,15 @@
    },
    "label": "1 - x²",
    "location": [
-    140,
-    -200
+    160,
+    -140
    ],
    "mute": false,
    "name": "1 - x²",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": false
@@ -470,15 +482,15 @@
    },
    "label": "End - Start",
    "location": [
-    -80,
-    20
+    -60,
+    80
    ],
    "mute": false,
    "name": "End - Start",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": false
@@ -501,14 +513,14 @@
    "label": "From Middle 0..1",
    "location": [
     -80,
-    -100
+    -40
    ],
    "mute": false,
    "name": "From Middle 0..1",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "DIVIDE",
     "use_clamp": false
@@ -531,14 +543,14 @@
    "label": "From Middle ≤ 1",
    "location": [
     -80,
-    -160
+    -80
    ],
    "mute": false,
    "name": "From Middle ≤ 1",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MINIMUM",
     "use_clamp": false
@@ -552,7 +564,7 @@
    "label": "",
    "location": [
     -520,
-    380
+    280
    ],
    "mute": false,
    "name": "Group Input (Range)",
@@ -563,7 +575,7 @@
     "Socket_3",
     "__extend__"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "width": 140.0
   },
   {
@@ -580,8 +592,8 @@
    },
    "label": "",
    "location": [
-    560,
-    300
+    540,
+    120
    ],
    "mute": false,
    "name": "Group Output",
@@ -607,15 +619,15 @@
    },
    "label": "Half Width",
    "location": [
-    -80,
-    -60
+    -60,
+    0
    ],
    "mute": false,
    "name": "Half Width",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
@@ -638,14 +650,14 @@
    "label": "Ramp Down",
    "location": [
     140,
-    260
+    320
    ],
    "mute": false,
    "name": "Ramp Down",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": false
@@ -667,15 +679,15 @@
    },
    "label": "Ramp Up",
    "location": [
-    140,
-    300
+    160,
+    360
    ],
    "mute": false,
    "name": "Ramp Up",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "DIVIDE",
     "use_clamp": true
@@ -697,15 +709,15 @@
    },
    "label": "Range Middle",
    "location": [
-    -300,
-    -20
+    -280,
+    40
    ],
    "mute": false,
    "name": "Range Middle",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
@@ -727,15 +739,15 @@
    },
    "label": "Range Width",
    "location": [
-    -80,
-    -20
+    -60,
+    40
    ],
    "mute": false,
    "name": "Range Width",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MAXIMUM",
     "use_clamp": false
@@ -753,15 +765,15 @@
    },
    "label": "",
    "location": [
-    128,
-    -387
+    -286,
+    211
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -778,15 +790,15 @@
    },
    "label": "",
    "location": [
-    252,
-    -387
+    -168,
+    211
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -803,15 +815,65 @@
    },
    "label": "",
    "location": [
-    -290,
-    380
+    148,
+    -307
    ],
    "mute": false,
    "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
-   "parent": "[Range]",
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    272,
+    -307
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -284,
+    -334
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketMenu"
    },
@@ -828,15 +890,15 @@
    },
    "label": "",
    "location": [
-    252,
-    384
+    272,
+    -326
    ],
    "mute": false,
-   "name": "Reroute.003",
+   "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketMenu"
    },
@@ -853,15 +915,15 @@
    },
    "label": "Round",
    "location": [
-    140,
-    -300
+    160,
+    -220
    ],
    "mute": false,
    "name": "Round",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SQRT",
     "use_clamp": false
@@ -906,8 +968,8 @@
    },
    "label": "Shape",
    "location": [
-    340,
-    300
+    360,
+    120
    ],
    "mute": false,
    "name": "Shape",
@@ -920,7 +982,7 @@
     "Item_6",
     "Item_7"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "active_index": 5,
     "active_item": {
@@ -950,15 +1012,15 @@
    },
    "label": "Smooth",
    "location": [
-    -80,
-    -300
+    -60,
+    -240
    ],
    "mute": false,
    "name": "Smooth",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY_ADD",
     "use_clamp": false
@@ -980,15 +1042,15 @@
    },
    "label": "Square",
    "location": [
-    140,
-    -40
+    160,
+    20
    ],
    "mute": false,
    "name": "Square",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
@@ -1011,14 +1073,14 @@
    "label": "Start + End",
    "location": [
     -280,
-    20
+    80
    ],
    "mute": false,
    "name": "Start + End",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "ADD",
     "use_clamp": false
@@ -1040,39 +1102,20 @@
    },
    "label": "Triangle",
    "location": [
-    140,
-    -100
+    160,
+    -40
    ],
    "mute": false,
    "name": "Triangle",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": true
    },
    "width": 100.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeFrame",
-   "inputs": {},
-   "label": "Range",
-   "location": [
-    0,
-    0
-   ],
-   "mute": false,
-   "name": "[Range]",
-   "outputs": [],
-   "parent": null,
-   "props": {
-    "label_size": 20,
-    "shrink": true
-   },
-   "width": 160.0
   },
   {
    "hide": true,
@@ -1083,22 +1126,22 @@
      "name": "Value"
     }
    },
-   "label": "cos from middle",
+   "label": "cos",
    "location": [
-    -80,
-    -240
+    -60,
+    -180
    ],
    "mute": false,
-   "name": "cos from middle",
+   "name": "cos",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "COSINE",
     "use_clamp": false
    },
-   "width": 132.0
+   "width": 100.0
   },
   {
    "hide": true,
@@ -1116,14 +1159,14 @@
    "label": "u - Middle",
    "location": [
     -280,
-    -60
+    0
    ],
    "mute": false,
    "name": "u - Middle",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": false
@@ -1145,15 +1188,15 @@
    },
    "label": "u - Start",
    "location": [
-    140,
-    340
+    160,
+    400
    ],
    "mute": false,
    "name": "u - Start",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "SUBTRACT",
     "use_clamp": false
@@ -1175,15 +1218,15 @@
    },
    "label": "u ≤ End",
    "location": [
-    -80,
-    120
+    -60,
+    180
    ],
    "mute": false,
    "name": "u ≤ End",
    "outputs": [
     "Result"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "data_type": "FLOAT",
     "mode": "ELEMENT",
@@ -1206,15 +1249,15 @@
    },
    "label": "u ≥ Start",
    "location": [
-    -80,
-    180
+    -60,
+    240
    ],
    "mute": false,
    "name": "u ≥ Start",
    "outputs": [
     "Result"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "data_type": "FLOAT",
     "mode": "ELEMENT",
@@ -1233,15 +1276,15 @@
    },
    "label": "|u - Middle|",
    "location": [
-    -300,
-    -100
+    -280,
+    -40
    ],
    "mute": false,
    "name": "|u - Middle|",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "ABSOLUTE",
     "use_clamp": false
@@ -1261,22 +1304,22 @@
      "value": 3.14159
     }
    },
-   "label": "π·from middle",
+   "label": "π·x",
    "location": [
-    -80,
-    -200
+    -60,
+    -140
    ],
    "mute": false,
-   "name": "π·from middle",
+   "name": "π·x",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MULTIPLY",
     "use_clamp": false
    },
-   "width": 120.0
+   "width": 100.0
   },
   {
    "hide": true,
@@ -1293,15 +1336,15 @@
    },
    "label": "≥ 0",
    "location": [
-    140,
-    -240
+    160,
+    -180
    ],
    "mute": false,
    "name": "≥ 0",
    "outputs": [
     "Value"
    ],
-   "parent": "[Range]",
+   "parent": null,
    "props": {
     "operation": "MAXIMUM",
     "use_clamp": false

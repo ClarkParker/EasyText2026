@@ -1099,6 +1099,109 @@ of those files.
 
 Nothing of this order goes into the main branch without the local build.
 
+Answer (cloud, 2027-01-01, branch `claude/cloud-core-library`, cut from 1205d9f = `claude/local-core-concept`;
+no version change):
+
+- Taken by: the cloud session, all four parts; the mesh-chain files named above were not touched.
+- (a) Review of §3j. The measurement is sound where it counts nodes and milliseconds, thin where it reads
+  the inventory's "repeats": the "easing four times (61 nodes each)" is one 61-node argument read by four
+  Float Curve nodes (three material curves and the custom curve); the inventory reports the upstream cone once
+  per reader. The true repeats were the falloff (2×), the selector shape (2×, missed by the inventory because
+  of the animation's Range Offset), the letter rule and the colour mix (8× each), about 300 nodes, and the
+  bounds were two nodes of maths each. After the library the inventory reports 454 loose repeats, 286 × 2 of
+  them the Outline Clean part (C1/C2, not mine); the rest is same-typed maths on different inputs (In and Out
+  timing in the animation, the enable/target logic per layer slot, one block per level), not copies. The flat
+  count stays at 9,087 → 9,088: a group costs what its nodes cost, so C4 buys one behaviour and a shorter
+  build, no time, as §3j says. What the time table misses: it measures one evaluation of one text at one
+  font and size; Fill Curve and the bevel scale with the outline resolution, not with the letter count alone;
+  nothing is measured per frame of playback (the whole tree runs each frame, which is C3's case), nor the
+  add-on's own depsgraph tags on every slider move, nor the effect stage. C3 says "a frame costs the move
+  only", but the layers, the material per letter and the mesh-hook effects run per frame as well unless they
+  sit behind the bake too; and the Bake node bakes on the user's click, not by itself, so "Freeze" needs a
+  button and a re-bake after every change of the still part (check `node_geo_bake.cc` at `v5.3.1` before
+  building). What breaks in old files: a replaced group loses its bake data (per modifier in the file), so
+  every C3 file re-bakes once; C2 changes which attributes exist on which domain, so `smoke`'s and
+  `update_check`'s "helper attributes kept" lists change and every reader in the chain moves; any keyframe on
+  an input that goes stops the update of that copy (`_Carry.missing`), so C1 to C3 must keep the input names or
+  come with the "moved inputs" table of (c); vertex order changes per letter, which breaks nothing of ours but
+  every user attribute stored on the evaluated mesh by index. C2 risks beyond the four of §3j (c), read in
+  the builders: (1) every per-letter attribute must live on the INSTANCE domain before the realize, and today
+  `et_letter_index` is the rank among the realized curves (POINT), so the rank must be counted on the
+  instances; (2) Realize puts an instance attribute on the CURVE domain and Fill Curve and Extrude drop it
+  (measured, bpy 5.3.1; docs/03), so `.ET Solid`'s store-back list of six attributes becomes per glyph;
+  (3) the readers of `et_char_index` in `et_outline.py` (Group ID of the area and contour sums), `et_solid.py`
+  (Fill Curve Group ID, the LETTER_LIFT weld trick), `et_dense_fill.py` and `et_dense_caps.py` group per letter
+  and become trivial per glyph, but the weld trick must then not merge two glyphs that share one mesh;
+  (4) equal characters share one curve in String to Curves, so a per-glyph cache can hold no per-letter value:
+  Set Material, Store per letter, UV to the text and the layers must all run after the realize, and a reader
+  before it sees one glyph, not one letter; (5) per-text statistics inside the chain (`.ET Solid` "Last Line"
+  from `et_line_index`, the text box overflow, the UV normalisation) must move in front of the glyph loop;
+  (6) Fill Rule Even-Odd across overlapping letters and Join Letters need the whole text (listed) and also the
+  bevel of touching letters, which intersects per glyph exactly as today only if the glyph mesh is cut after
+  the realize; (7) the five level copies each need their own glyph cache when their bevel differs, so the flat
+  count stays 5× and only the per-letter factor goes; (8) the effect stage reads `et_pivot` on instances and
+  is fine; `.ET Levels` stores `et_pivot` and `et_char_index` itself and must not.
+- (b) Done, the function library, six hidden groups in `src/easytext_build/groups/` and first in the
+  registry: `.ET Ease` (the sixteen families, direction, Spring Bounce, Steps, the Custom Curve's Float Curve;
+  76 own nodes, used once), `.ET Falloff` (None/Linear/Sphere/Box/Noise, Weight and Active; 31, used twice),
+  `.ET Range Shape` (the six shapes; 24, used twice), `.ET Letter Rule` (the seven rules as Picked; 10, used
+  eight times), `.ET Layer Color` (Material/Color/Gradient/Random Hue; 7, used eight times), `.ET Bounds`
+  (Min, Max, Center, Size; 4, used twice). Callers: `.ET Animation` (Easing, Selector and Falloff frames),
+  `.ET Select` (Range and Falloff), `.ET Layers` (rule and colour per slot), `.ET Plate` (fit), `ET Light Rig`
+  (target). No input renamed or moved, no default changed, menu defaults through the nested group checked by
+  `smoke`. Inventory (`docs/reference/research-round7/scripts/inventory.py`, own nodes): before 2,495 in 23
+  groups, 585 loose repeats; after 2,344 in 29 groups, 454; flat `ET Text Mesh` 9,087 → 9,088. Per group:
+  `.ET Layers` 273 → 153, `.ET Animation` 240 → 116, `.ET Select` 83 → 32, `.ET Plate` 172 → 166,
+  `ET Light Rig` 56 → 54. The owner's helper modules were read first (`assets/modules/`, interfaces dumped):
+  FN Ease (13 curves, directions In/Out/In-Out/Out-In, From/To/Clamp/Overshoot), FN Falloff (Sphere,
+  Direction, Box, Cylinder, Geometry; no Linear, no Noise), FN Remap, FN Bounds (29 nodes, Anchor, Move to
+  Origin), FN Stagger; none gives the engine's maths with the same results (other families, other
+  directions, other falloff shapes, German tooltips), so they are noted in the library docstrings and not
+  called; the GPL pack of round 7 bucket 5 was not verified and not used.
+- (c) Plan for §4 item 17, in `docs/reference/plans/one-selection-item17.md` (no build). The short of it:
+  `.ET Select`'s inputs are Basis, Rule, N, Shift, Range Start, Range End, Shape, Share, Select Seed, Face
+  Side, Invert, Falloff, Origin, Radius, Feather (15); the concept's "8 × 7 + 10 out" is right, "8 × 15 in"
+  forgets the animation's set. Recommended: ten Select inputs per layer slot (not fifteen), a fifth rule
+  "Counted Range" with integer Start/End so the old values carry exactly without the updater knowing the letter
+  count, an internal ID socket fed with `et_char_index` so Random picks the same letters as today, the
+  layer's Seed stays (it also seeds Random Hue). The animation's Selector should not be swapped: it ranges over
+  the position in animation order, Select over the text index (equal only for Left to Right), and Amount,
+  Range Offset and Combine Add/Subtract have no home in Select. The updater needs a "moved inputs" table
+  (old name → new name + converter, fan-out allowed) in `_apply_modifier` and `_apply_panel`, path rewrites in
+  `_Carry` and a stop with the input's name where a value cannot be converted exactly (a driver on Offset,
+  keyframes under the float alternative); user presets (JSON by name) need the same table. Mapping: Step →
+  N, Offset → −Shift, Probability → Share, Every Nth Letter/Word/Line → Every Nth with Basis, Letter/Word
+  Range → Counted Range. Presets, panels, docs/06 steps 5, 6a, 6d and the smoke/verify/addon/proto checks
+  that set these inputs are listed in the plan.
+- (d) C5, the form of the stack, with `tools/stack_form.py` (bpy 5.3.1, least of 7 runs): three Nodes
+  modifiers A (glyph instances with a per-letter INT) → B (move by letter) → C (realize, fill, extrude) against
+  the same stages in one tree and against one tree with three entry slots behind booleans. 20 letters:
+  6.8 / 7.1 / 7.0 ms; 300 letters: 200.4 / 206.0 / 211.2 ms. What crosses between modifiers: the instances,
+  their attributes (B read "letter" and moved every letter), the curves; a Capture Attribute field crosses only
+  as a named output attribute (anonymous attributes are removed at the modifier's output,
+  `geometry_nodes_execute.cc` 671); a Subdivision modifier between B and C sees the mesh only and passes the
+  instances through. No cache per modifier: a change of C's Depth runs A again (0.56 → 0.72 ms). What the
+  panel shows: one panel per modifier with its inputs, against one panel with every slot. Recommendation,
+  now §4 item 23: an entry as a modifier of its own (way B, as the effect stage already is), and the product
+  split into three stage modifiers to open the outline hook; until that split, outline entries stay slots in
+  `ET Text Mesh` like the levels and the plate. Reason: same time, nothing named lost, any group becomes an
+  entry without a rebuild, foreign modifiers pass instances through. Costs named in item 23 (guarded order,
+  Apply in the middle, the control-panel form, `update_groups` over several modifiers). Source facts in
+  docs/03 "Function library and the form of the stack".
+- Checks (bpy 5.3.1): `ruff check` and `ruff format --check` clean; `build` 26 groups; `smoke` OK (16 easing
+  families, selector shapes, falloffs, loops, layers, colour layer unchanged); `verify` OK; `pytest` 12
+  passed; `proto_check` OK; `addon_check` OK; `update_check` OK over 7 old versions (3.0.4 to 3.0.24,
+  target 3.0.27), the five old easing options carried with a largest difference of 0.00000.
+- Changelog: six new builders, `registry.py`, `et_animation.py`, `et_select.py`, `et_layers.py`,
+  `et_plate.py`, `et_light_rig.py`; `tools/stack_form.py`; docs/03 new section, docs/04 table rows and counts,
+  docs/08 §3j note and §4 item 23, docs/09 ledger, `docs/reference/plans/one-selection-item17.md`; rebuilt
+  assets and snapshots.
+- Open: the Custom Curve's Float Curve now sits one group deeper (`.ET Animation` → `.ET Ease`; the test guide
+  and older announcements that tell the owner where to find it need the new path); the six library groups
+  are hidden (dot prefix) and travel with the assets as dependencies, which `update_check` confirmed; §4 item
+  23 was numbered 22 on this branch, renumbered at the merge (22 is order 27's); the owner's word is wanted on §4
+  items 19 and 23 before anything of (c) or (d) is built.
+
 Local session, 2027-01-01 (late), on the answers to orders 27 and 28 (`claude/cloud-effect-stage` at bf60d56,
 `claude/cloud-core-library` at 27c710a; both read, neither built yet):
 

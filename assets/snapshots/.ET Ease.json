@@ -1,0 +1,5450 @@
+{
+ "asset_catalog_id": null,
+ "description": "Easing: a progress 0..1 eased by one of sixteen families in the direction In, Out or In-Out (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 240,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "The eased progress; Back, Elastic and Spring leave 0..1 on the way.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Eased",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "The progress; clamped to 0..1 inside.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Factor",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Quad",
+   "description": "The curve family.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Easing",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Out",
+   "description": "In: slow start. Out: slow end. In-Out: both.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Ease Direction",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.3,
+   "description": "Spring only: 0 = no overshoot.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Spring Bounce",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 4,
+   "description": "Steps only: number of steps.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 100,
+   "menu_expanded": false,
+   "min_value": 1,
+   "name": "Steps",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "(1-a)·cycles",
+   "Value",
+   "spring angle",
+   "Value"
+  ],
+  [
+   "-0.5a³",
+   "Value",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "-2^(10a-10)",
+   "Value",
+   "elastic raw",
+   "Value"
+  ],
+  [
+   "-6(1-a)",
+   "Value",
+   "e^-6(1-a)",
+   "Value"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "-6(1-a)",
+   "Value"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Bounce x - 2.25/d1",
+   "Value"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Bounce x - 2.625/d1",
+   "Value"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Bounce x < 2.5/d1",
+   "A"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Bounce x²",
+   "Value"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Bounce x²",
+   "Value_001"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Reroute.044",
+   "Input"
+  ],
+  [
+   "1 - a",
+   "Value",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "1 - f",
+   "Value",
+   "In or Out Value",
+   "True"
+  ],
+  [
+   "1 - f/2",
+   "Value",
+   "In-Out Value",
+   "False"
+  ],
+  [
+   "1 - p",
+   "Value",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "10a - 10",
+   "Value",
+   "10a - 10.75",
+   "Value"
+  ],
+  [
+   "10a - 10",
+   "Value",
+   "2^(10a-10)",
+   "Value_001"
+  ],
+  [
+   "10a - 10.75",
+   "Value",
+   "elastic angle",
+   "Value"
+  ],
+  [
+   "2 - 2p",
+   "Value",
+   "In-Out Argument",
+   "False"
+  ],
+  [
+   "2^(10a-10)",
+   "Value",
+   "-2^(10a-10)",
+   "Value"
+  ],
+  [
+   "2^(10a-10)",
+   "Value",
+   "Expo",
+   "True"
+  ],
+  [
+   "2p",
+   "Value",
+   "2 - 2p",
+   "Value_001"
+  ],
+  [
+   "2p",
+   "Value",
+   "In-Out Argument",
+   "True"
+  ],
+  [
+   "Argument",
+   "Output",
+   "1 - a",
+   "Value_001"
+  ],
+  [
+   "Argument",
+   "Output",
+   "10a - 10",
+   "Value"
+  ],
+  [
+   "Argument",
+   "Output",
+   "Reroute.040",
+   "Input"
+  ],
+  [
+   "Argument",
+   "Output",
+   "a > 0",
+   "A"
+  ],
+  [
+   "Back",
+   "Value",
+   "Easing",
+   "Item_9"
+  ],
+  [
+   "Bounce",
+   "Value",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Bounce mid",
+   "Output",
+   "Bounce out",
+   "False"
+  ],
+  [
+   "Bounce n1·x²",
+   "Value",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Bounce out",
+   "Output",
+   "Bounce",
+   "Value_001"
+  ],
+  [
+   "Bounce segment",
+   "Value",
+   "Bounce mid",
+   "True"
+  ],
+  [
+   "Bounce segment.001",
+   "Value",
+   "Bounce tail",
+   "True"
+  ],
+  [
+   "Bounce segment.002",
+   "Value",
+   "Bounce tail",
+   "False"
+  ],
+  [
+   "Bounce s²",
+   "Value",
+   "Bounce segment",
+   "Value"
+  ],
+  [
+   "Bounce s².001",
+   "Value",
+   "Bounce segment.001",
+   "Value"
+  ],
+  [
+   "Bounce s².002",
+   "Value",
+   "Bounce segment.002",
+   "Value"
+  ],
+  [
+   "Bounce tail",
+   "Output",
+   "Bounce mid",
+   "False"
+  ],
+  [
+   "Bounce x - 1.5/d1",
+   "Value",
+   "Bounce s²",
+   "Value"
+  ],
+  [
+   "Bounce x - 1.5/d1",
+   "Value",
+   "Bounce s²",
+   "Value_001"
+  ],
+  [
+   "Bounce x - 2.25/d1",
+   "Value",
+   "Bounce s².001",
+   "Value"
+  ],
+  [
+   "Bounce x - 2.25/d1",
+   "Value",
+   "Bounce s².001",
+   "Value_001"
+  ],
+  [
+   "Bounce x - 2.625/d1",
+   "Value",
+   "Bounce s².002",
+   "Value"
+  ],
+  [
+   "Bounce x - 2.625/d1",
+   "Value",
+   "Bounce s².002",
+   "Value_001"
+  ],
+  [
+   "Bounce x < 1/d1",
+   "Result",
+   "Bounce out",
+   "Switch"
+  ],
+  [
+   "Bounce x < 2.5/d1",
+   "Result",
+   "Bounce tail",
+   "Switch"
+  ],
+  [
+   "Bounce x < 2/d1",
+   "Result",
+   "Bounce mid",
+   "Switch"
+  ],
+  [
+   "Bounce x²",
+   "Value",
+   "Bounce n1·x²",
+   "Value"
+  ],
+  [
+   "Cubic",
+   "Value",
+   "-0.5a³",
+   "Value"
+  ],
+  [
+   "Cubic",
+   "Value",
+   "Reroute.051",
+   "Input"
+  ],
+  [
+   "Cubic",
+   "Value",
+   "c3·a³",
+   "Value"
+  ],
+  [
+   "Custom Curve",
+   "Value",
+   "Easing",
+   "Item_17"
+  ],
+  [
+   "Ease Direction",
+   "Output",
+   "Ease In-Out?",
+   "A"
+  ],
+  [
+   "Ease Direction",
+   "Output",
+   "Ease Out?",
+   "A"
+  ],
+  [
+   "Ease In-Out?",
+   "Result",
+   "Argument",
+   "Switch"
+  ],
+  [
+   "Ease In-Out?",
+   "Result",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Ease Out?",
+   "Result",
+   "In or Out Argument",
+   "Switch"
+  ],
+  [
+   "Ease Out?",
+   "Result",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Eased",
+   "Output",
+   "Group Output",
+   "Socket_5"
+  ],
+  [
+   "Easing",
+   "Output",
+   "1 - f",
+   "Value_001"
+  ],
+  [
+   "Easing",
+   "Output",
+   "Reroute.047",
+   "Input"
+  ],
+  [
+   "Easing",
+   "Output",
+   "f/2",
+   "Value"
+  ],
+  [
+   "Elastic",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Elastic (started)",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Expo",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "First Half",
+   "Result",
+   "In-Out Argument",
+   "Switch"
+  ],
+  [
+   "First Half",
+   "Result",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Group Input (Argument)",
+   "Socket_0",
+   "p ≥ 0",
+   "Value"
+  ],
+  [
+   "Group Input (Argument)",
+   "Socket_2",
+   "Ease Direction",
+   "Menu"
+  ],
+  [
+   "Group Input (Families)",
+   "Socket_1",
+   "Easing",
+   "Menu"
+  ],
+  [
+   "Group Input (Families)",
+   "Socket_3",
+   "Spring Cycles",
+   "Value"
+  ],
+  [
+   "Group Input (Families)",
+   "Socket_4",
+   "Steps (min 1)",
+   "Value"
+  ],
+  [
+   "In or Out Argument",
+   "Output",
+   "Argument",
+   "False"
+  ],
+  [
+   "In or Out Value",
+   "Output",
+   "Eased",
+   "False"
+  ],
+  [
+   "In-Out Argument",
+   "Output",
+   "Argument",
+   "True"
+  ],
+  [
+   "In-Out Value",
+   "Output",
+   "Eased",
+   "True"
+  ],
+  [
+   "Material Accelerate",
+   "Value",
+   "Easing",
+   "Item_16"
+  ],
+  [
+   "Material Decelerate",
+   "Value",
+   "Easing",
+   "Item_15"
+  ],
+  [
+   "Material Standard",
+   "Value",
+   "Easing",
+   "Item_14"
+  ],
+  [
+   "Quad",
+   "Value",
+   "Cubic",
+   "Value"
+  ],
+  [
+   "Quad",
+   "Value",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Quad",
+   "Value",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "Quad",
+   "Value",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Quad",
+   "Value",
+   "Reroute.049",
+   "Input"
+  ],
+  [
+   "Quad",
+   "Value",
+   "c1·a²",
+   "Value"
+  ],
+  [
+   "Quart",
+   "Value",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "In or Out Argument",
+   "True"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Smooth",
+   "Value_002"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "In or Out Argument",
+   "False"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Bounce x - 1.5/d1",
+   "Value"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.058",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Reroute.060",
+   "Input"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Elastic",
+   "False"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Elastic",
+   "Switch"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Smooth",
+   "Value"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.062",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Quart",
+   "Value"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Quart",
+   "Value_001"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Bounce x < 2/d1",
+   "A"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Easing",
+   "Item_11"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Easing",
+   "Item_12"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Easing",
+   "Item_8"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Easing",
+   "Item_10"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Easing",
+   "Item_4"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Spring",
+   "Value"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Easing",
+   "Item_7"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Bounce out",
+   "True"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Elastic (started)",
+   "Switch"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.036",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Reroute.038",
+   "Input"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "a ≥ 1",
+   "A"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "a·n",
+   "Value"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Expo",
+   "Switch"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Custom Curve",
+   "Value"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Material Accelerate",
+   "Value"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Material Decelerate",
+   "Value"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Material Standard",
+   "Value"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Reroute.042",
+   "Input"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "a·π/2",
+   "Value"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Reroute.041",
+   "Input"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Cubic",
+   "Value_001"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Quad",
+   "Value"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Quad",
+   "Value_001"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "Reroute.043",
+   "Input"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "Easing",
+   "Item_2"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Reroute.045",
+   "Input"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Bounce x < 1/d1",
+   "A"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "In-Out Value",
+   "Switch"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Reroute.048",
+   "Input"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "In or Out Value",
+   "False"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Reroute.050",
+   "Input"
+  ],
+  [
+   "Reroute.050",
+   "Output",
+   "Easing",
+   "Item_5"
+  ],
+  [
+   "Reroute.051",
+   "Output",
+   "Reroute.052",
+   "Input"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Easing",
+   "Item_6"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Reroute.054",
+   "Input"
+  ],
+  [
+   "Reroute.054",
+   "Output",
+   "(1-a)·cycles",
+   "Value"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Eased",
+   "Switch"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Reroute.057",
+   "Input"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "In or Out Value",
+   "Switch"
+  ],
+  [
+   "Reroute.058",
+   "Output",
+   "Reroute.059",
+   "Input"
+  ],
+  [
+   "Reroute.059",
+   "Output",
+   "Reroute.055",
+   "Input"
+  ],
+  [
+   "Reroute.060",
+   "Output",
+   "Reroute.061",
+   "Input"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Reroute.062",
+   "Output",
+   "Reroute.063",
+   "Input"
+  ],
+  [
+   "Reroute.063",
+   "Output",
+   "Reroute.056",
+   "Input"
+  ],
+  [
+   "Sine",
+   "Value",
+   "Easing",
+   "Item_3"
+  ],
+  [
+   "Smooth",
+   "Value",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Spring",
+   "Value",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Spring Cycles",
+   "Value",
+   "(1-a)·cycles",
+   "Value_001"
+  ],
+  [
+   "Steps",
+   "Value",
+   "Easing",
+   "Item_13"
+  ],
+  [
+   "Steps (min 1)",
+   "Value",
+   "Steps",
+   "Value_001"
+  ],
+  [
+   "Steps (min 1)",
+   "Value",
+   "a·n",
+   "Value_001"
+  ],
+  [
+   "a > 0",
+   "Result",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "a ≥ 1",
+   "Result",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "a·n",
+   "Value",
+   "floor",
+   "Value"
+  ],
+  [
+   "a·π/2",
+   "Value",
+   "cos",
+   "Value"
+  ],
+  [
+   "c1·a²",
+   "Value",
+   "Back",
+   "Value_001"
+  ],
+  [
+   "c3·a³",
+   "Value",
+   "Back",
+   "Value"
+  ],
+  [
+   "cos",
+   "Value",
+   "Sine",
+   "Value_001"
+  ],
+  [
+   "cos spring",
+   "Value",
+   "Spring",
+   "Value_001"
+  ],
+  [
+   "e^-6(1-a)",
+   "Value",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "elastic angle",
+   "Value",
+   "sin",
+   "Value"
+  ],
+  [
+   "elastic raw",
+   "Value",
+   "Elastic (started)",
+   "True"
+  ],
+  [
+   "f/2",
+   "Value",
+   "1 - f/2",
+   "Value_001"
+  ],
+  [
+   "f/2",
+   "Value",
+   "In-Out Value",
+   "True"
+  ],
+  [
+   "floor",
+   "Value",
+   "Steps",
+   "Value"
+  ],
+  [
+   "p 0..1",
+   "Value",
+   "1 - p",
+   "Value_001"
+  ],
+  [
+   "p 0..1",
+   "Value",
+   "2p",
+   "Value"
+  ],
+  [
+   "p 0..1",
+   "Value",
+   "First Half",
+   "A"
+  ],
+  [
+   "p 0..1",
+   "Value",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "p ≥ 0",
+   "Value",
+   "p 0..1",
+   "Value"
+  ],
+  [
+   "sin",
+   "Value",
+   "elastic raw",
+   "Value_001"
+  ],
+  [
+   "spring angle",
+   "Value",
+   "cos spring",
+   "Value"
+  ]
+ ],
+ "name": ".ET Ease",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "(1-a)·cycles",
+   "location": [
+    300,
+    -1060
+   ],
+   "mute": false,
+   "name": "(1-a)·cycles",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -0.5
+    }
+   },
+   "label": "-0.5a³",
+   "location": [
+    60,
+    900
+   ],
+   "mute": false,
+   "name": "-0.5a³",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -1.0
+    }
+   },
+   "label": "-2^(10a-10)",
+   "location": [
+    -600,
+    1000
+   ],
+   "mute": false,
+   "name": "-2^(10a-10)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 114.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": -6.0
+    }
+   },
+   "label": "-6(1-a)",
+   "location": [
+    -860,
+    -500
+   ],
+   "mute": false,
+   "name": "-6(1-a)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 - a",
+   "location": [
+    -860,
+    -460
+   ],
+   "mute": false,
+   "name": "1 - a",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 - f",
+   "location": [
+    1280,
+    -100
+   ],
+   "mute": false,
+   "name": "1 - f",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 - f/2",
+   "location": [
+    1280,
+    20
+   ],
+   "mute": false,
+   "name": "1 - f/2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 - p",
+   "location": [
+    -1780,
+    80
+   ],
+   "mute": false,
+   "name": "1 - p",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 10.0
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": -10.0
+    }
+   },
+   "label": "10a - 10",
+   "location": [
+    -860,
+    1060
+   ],
+   "mute": false,
+   "name": "10a - 10",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "10a - 10.75",
+   "location": [
+    -860,
+    1000
+   ],
+   "mute": false,
+   "name": "10a - 10.75",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 2.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "2 - 2p",
+   "location": [
+    -1600,
+    0
+   ],
+   "mute": false,
+   "name": "2 - 2p",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 2.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "2^(10a-10)",
+   "location": [
+    -600,
+    1040
+   ],
+   "mute": false,
+   "name": "2^(10a-10)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "POWER",
+    "use_clamp": false
+   },
+   "width": 107.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 2.0
+    }
+   },
+   "label": "2p",
+   "location": [
+    -1600,
+    40
+   ],
+   "mute": false,
+   "name": "2p",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Argument",
+   "location": [
+    -1260,
+    -20
+   ],
+   "mute": false,
+   "name": "Argument",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Back",
+   "location": [
+    620,
+    880
+   ],
+   "mute": false,
+   "name": "Back",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Bounce",
+   "location": [
+    620,
+    -820
+   ],
+   "mute": false,
+   "name": "Bounce",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Bounce mid",
+   "location": [
+    40,
+    -660
+   ],
+   "mute": false,
+   "name": "Bounce mid",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 7.5625
+    }
+   },
+   "label": "Bounce n1·x²",
+   "location": [
+    -620,
+    0
+   ],
+   "mute": false,
+   "name": "Bounce n1·x²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Bounce out",
+   "location": [
+    280,
+    -800
+   ],
+   "mute": false,
+   "name": "Bounce out",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 7.5625
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "Bounce segment",
+   "location": [
+    -200,
+    -120
+   ],
+   "mute": false,
+   "name": "Bounce segment",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 135.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 7.5625
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": 0.9375
+    }
+   },
+   "label": "Bounce segment",
+   "location": [
+    -420,
+    -180
+   ],
+   "mute": false,
+   "name": "Bounce segment.001",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 135.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 7.5625
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": 0.98438
+    }
+   },
+   "label": "Bounce segment",
+   "location": [
+    -420,
+    -740
+   ],
+   "mute": false,
+   "name": "Bounce segment.002",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 135.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Bounce s²",
+   "location": [
+    -200,
+    -60
+   ],
+   "mute": false,
+   "name": "Bounce s²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Bounce s²",
+   "location": [
+    -400,
+    -120
+   ],
+   "mute": false,
+   "name": "Bounce s².001",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Bounce s²",
+   "location": [
+    -400,
+    -680
+   ],
+   "mute": false,
+   "name": "Bounce s².002",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Bounce tail",
+   "location": [
+    -220,
+    -540
+   ],
+   "mute": false,
+   "name": "Bounce tail",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.54545
+    }
+   },
+   "label": "Bounce x - 1.5/d1",
+   "location": [
+    -420,
+    -60
+   ],
+   "mute": false,
+   "name": "Bounce x - 1.5/d1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 143.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.81818
+    }
+   },
+   "label": "Bounce x - 2.25/d1",
+   "location": [
+    -620,
+    -120
+   ],
+   "mute": false,
+   "name": "Bounce x - 2.25/d1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 150.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.95455
+    }
+   },
+   "label": "Bounce x - 2.625/d1",
+   "location": [
+    -640,
+    -660
+   ],
+   "mute": false,
+   "name": "Bounce x - 2.625/d1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 157.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.36364
+    }
+   },
+   "label": "Bounce x < 1/d1",
+   "location": [
+    60,
+    -900
+   ],
+   "mute": false,
+   "name": "Bounce x < 1/d1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 133.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.90909
+    }
+   },
+   "label": "Bounce x < 2.5/d1",
+   "location": [
+    -420,
+    -260
+   ],
+   "mute": false,
+   "name": "Bounce x < 2.5/d1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 143.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.72727
+    }
+   },
+   "label": "Bounce x < 2/d1",
+   "location": [
+    -200,
+    -840
+   ],
+   "mute": false,
+   "name": "Bounce x < 2/d1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 133.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Bounce x²",
+   "location": [
+    -600,
+    40
+   ],
+   "mute": false,
+   "name": "Bounce x²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cubic",
+   "location": [
+    60,
+    960
+   ],
+   "mute": false,
+   "name": "Cubic",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeFloatCurve",
+   "inputs": {
+    "Factor": {
+     "name": "Factor",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Custom Curve",
+   "location": [
+    540,
+    160
+   ],
+   "mute": false,
+   "name": "Custom Curve",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "width": 240.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "name": "In",
+     "value": 0.0
+    },
+    "Item_3": {
+     "name": "Out",
+     "value": 1.0
+    },
+    "Item_4": {
+     "name": "In-Out",
+     "value": 2.0
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Ease Direction",
+   "location": [
+    -1800,
+    -180
+   ],
+   "mute": false,
+   "name": "Ease Direction",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "active_index": 2,
+    "active_item": {
+     "id": "In-Out",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2.0
+    },
+    "Epsilon": {
+     "name": "Epsilon",
+     "value": 0.001
+    }
+   },
+   "label": "Ease In-Out?",
+   "location": [
+    -1440,
+    -260
+   ],
+   "mute": false,
+   "name": "Ease In-Out?",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 118.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1.0
+    },
+    "Epsilon": {
+     "name": "Epsilon",
+     "value": 0.001
+    }
+   },
+   "label": "Ease Out?",
+   "location": [
+    -1600,
+    -180
+   ],
+   "mute": false,
+   "name": "Ease Out?",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Eased",
+   "location": [
+    1620,
+    -160
+   ],
+   "mute": false,
+   "name": "Eased",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_10": {
+     "linked": true,
+     "name": "Elastic"
+    },
+    "Item_11": {
+     "linked": true,
+     "name": "Bounce"
+    },
+    "Item_12": {
+     "linked": true,
+     "name": "Spring"
+    },
+    "Item_13": {
+     "linked": true,
+     "name": "Steps"
+    },
+    "Item_14": {
+     "linked": true,
+     "name": "Material Standard"
+    },
+    "Item_15": {
+     "linked": true,
+     "name": "Material Decelerate"
+    },
+    "Item_16": {
+     "linked": true,
+     "name": "Material Accelerate"
+    },
+    "Item_17": {
+     "linked": true,
+     "name": "Custom Curve"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "Linear"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Sine"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Smooth"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Quad"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Cubic"
+    },
+    "Item_7": {
+     "linked": true,
+     "name": "Quart"
+    },
+    "Item_8": {
+     "linked": true,
+     "name": "Expo"
+    },
+    "Item_9": {
+     "linked": true,
+     "name": "Back"
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Easing",
+   "location": [
+    900,
+    600
+   ],
+   "mute": false,
+   "name": "Easing",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "Item_7",
+    "Item_8",
+    "Item_9",
+    "Item_10",
+    "Item_11",
+    "Item_12",
+    "Item_13",
+    "Item_14",
+    "Item_15",
+    "Item_16",
+    "Item_17"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "active_index": 15,
+    "active_item": {
+     "id": "Custom Curve",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "Elastic",
+   "location": [
+    600,
+    -320
+   ],
+   "mute": false,
+   "name": "Elastic",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Elastic (started)",
+   "location": [
+    280,
+    760
+   ],
+   "mute": false,
+   "name": "Elastic (started)",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Expo",
+   "location": [
+    600,
+    -500
+   ],
+   "mute": false,
+   "name": "Expo",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.5
+    }
+   },
+   "label": "First Half",
+   "location": [
+    -1600,
+    160
+   ],
+   "mute": false,
+   "name": "First Half",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -2000,
+    0
+   ],
+   "mute": false,
+   "name": "Group Input (Argument)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "__extend__"
+   ],
+   "parent": "[Argument]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    40,
+    580
+   ],
+   "mute": false,
+   "name": "Group Input (Families)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "__extend__"
+   ],
+   "parent": "[Families]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_5": {
+     "linked": true,
+     "name": "Eased"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    1840,
+    -160
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "In or Out Argument",
+   "location": [
+    -1460,
+    -20
+   ],
+   "mute": false,
+   "name": "In or Out Argument",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "In or Out Value",
+   "location": [
+    1420,
+    -60
+   ],
+   "mute": false,
+   "name": "In or Out Value",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "In-Out Argument",
+   "location": [
+    -1460,
+    160
+   ],
+   "mute": false,
+   "name": "In-Out Argument",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "In-Out Value",
+   "location": [
+    1420,
+    200
+   ],
+   "mute": false,
+   "name": "In-Out Value",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeFloatCurve",
+   "inputs": {
+    "Factor": {
+     "name": "Factor",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Material Accelerate",
+   "location": [
+    540,
+    40
+   ],
+   "mute": false,
+   "name": "Material Accelerate",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "width": 240.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeFloatCurve",
+   "inputs": {
+    "Factor": {
+     "name": "Factor",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Material Decelerate",
+   "location": [
+    540,
+    -80
+   ],
+   "mute": false,
+   "name": "Material Decelerate",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "width": 240.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeFloatCurve",
+   "inputs": {
+    "Factor": {
+     "name": "Factor",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Material Standard",
+   "location": [
+    540,
+    -200
+   ],
+   "mute": false,
+   "name": "Material Standard",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "width": 240.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Quad",
+   "location": [
+    60,
+    1000
+   ],
+   "mute": false,
+   "name": "Quad",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Quart",
+   "location": [
+    620,
+    -680
+   ],
+   "mute": false,
+   "name": "Quart",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1600,
+    -140
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -760
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1600,
+    -73
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1500,
+    -73
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    802
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    802
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -74
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1120,
+    -270
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1460,
+    200
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1120,
+    200
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -423
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -401
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -740
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1120,
+    -190
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -685
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    -695
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -845
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -830
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -1180
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -535
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -355
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -750
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -1174
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -690
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    180,
+    -2
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    40,
+    679
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    180,
+    679
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    40,
+    411
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    180,
+    411
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -80,
+    410
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    1054
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    1054
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    1036
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    1036
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    1017
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    1017
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    582
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    582
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    68
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    81
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -628,
+    621
+   ],
+   "mute": false,
+   "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -80,
+    621
+   ],
+   "mute": false,
+   "name": "Reroute.041",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    550,
+    360
+   ],
+   "mute": false,
+   "name": "Reroute.042",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    360
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -802
+   ],
+   "mute": false,
+   "name": "Reroute.044",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -64,
+    -802
+   ],
+   "mute": false,
+   "name": "Reroute.045",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1232,
+    110
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1280,
+    -47
+   ],
+   "mute": false,
+   "name": "Reroute.047",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1380,
+    -47
+   ],
+   "mute": false,
+   "name": "Reroute.048",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    980
+   ],
+   "mute": false,
+   "name": "Reroute.049",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    984
+   ],
+   "mute": false,
+   "name": "Reroute.050",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    820
+   ],
+   "mute": false,
+   "name": "Reroute.051",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    807
+   ],
+   "mute": false,
+   "name": "Reroute.052",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -640,
+    -1101
+   ],
+   "mute": false,
+   "name": "Reroute.053",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    186,
+    -1117
+   ],
+   "mute": false,
+   "name": "Reroute.054",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1232,
+    -241
+   ],
+   "mute": false,
+   "name": "Reroute.055",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1232,
+    -152
+   ],
+   "mute": false,
+   "name": "Reroute.056",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1380,
+    -152
+   ],
+   "mute": false,
+   "name": "Reroute.057",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1012,
+    -1284
+   ],
+   "mute": false,
+   "name": "Reroute.058",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1130,
+    -1282
+   ],
+   "mute": false,
+   "name": "Reroute.059",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1012,
+    1178
+   ],
+   "mute": false,
+   "name": "Reroute.060",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1130,
+    1193
+   ],
+   "mute": false,
+   "name": "Reroute.061",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1012,
+    -1265
+   ],
+   "mute": false,
+   "name": "Reroute.062",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1130,
+    -1264
+   ],
+   "mute": false,
+   "name": "Reroute.063",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Sine",
+   "location": [
+    620,
+    220
+   ],
+   "mute": false,
+   "name": "Sine",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.5
+    },
+    "Value_002": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Smooth",
+   "location": [
+    620,
+    -740
+   ],
+   "mute": false,
+   "name": "Smooth",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Spring",
+   "location": [
+    300,
+    -1180
+   ],
+   "mute": false,
+   "name": "Spring",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.75
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": 0.25
+    }
+   },
+   "label": "Spring Cycles",
+   "location": [
+    300,
+    -1000
+   ],
+   "mute": false,
+   "name": "Spring Cycles",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 119.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Steps",
+   "location": [
+    620,
+    420
+   ],
+   "mute": false,
+   "name": "Steps",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Steps (min 1)",
+   "location": [
+    300,
+    460
+   ],
+   "mute": false,
+   "name": "Steps (min 1)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Argument",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Argument]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Direction",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Direction]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Families",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Families]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "a > 0",
+   "location": [
+    -600,
+    420
+   ],
+   "mute": false,
+   "name": "a > 0",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1.0
+    }
+   },
+   "label": "a ≥ 1",
+   "location": [
+    300,
+    520
+   ],
+   "mute": false,
+   "name": "a ≥ 1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "a·n",
+   "location": [
+    300,
+    420
+   ],
+   "mute": false,
+   "name": "a·n",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.5708
+    }
+   },
+   "label": "a·π/2",
+   "location": [
+    620,
+    320
+   ],
+   "mute": false,
+   "name": "a·π/2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.70158
+    }
+   },
+   "label": "c1·a²",
+   "location": [
+    620,
+    940
+   ],
+   "mute": false,
+   "name": "c1·a²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 2.70158
+    }
+   },
+   "label": "c3·a³",
+   "location": [
+    300,
+    900
+   ],
+   "mute": false,
+   "name": "c3·a³",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "cos",
+   "location": [
+    620,
+    260
+   ],
+   "mute": false,
+   "name": "cos",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "COSINE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "cos spring",
+   "location": [
+    300,
+    -1140
+   ],
+   "mute": false,
+   "name": "cos spring",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "COSINE",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "e^-6(1-a)",
+   "location": [
+    -860,
+    -540
+   ],
+   "mute": false,
+   "name": "e^-6(1-a)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "EXPONENT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 2.0944
+    }
+   },
+   "label": "elastic angle",
+   "location": [
+    -860,
+    960
+   ],
+   "mute": false,
+   "name": "elastic angle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 112.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "elastic raw",
+   "location": [
+    -600,
+    960
+   ],
+   "mute": false,
+   "name": "elastic raw",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "f/2",
+   "location": [
+    1280,
+    60
+   ],
+   "mute": false,
+   "name": "f/2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Direction]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "floor",
+   "location": [
+    300,
+    360
+   ],
+   "mute": false,
+   "name": "floor",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "FLOOR",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "p 0..1",
+   "location": [
+    -1780,
+    120
+   ],
+   "mute": false,
+   "name": "p 0..1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "p ≥ 0",
+   "location": [
+    -1780,
+    160
+   ],
+   "mute": false,
+   "name": "p ≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Argument]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "sin",
+   "location": [
+    -860,
+    920
+   ],
+   "mute": false,
+   "name": "sin",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "SINE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 6.28319
+    }
+   },
+   "label": "spring angle",
+   "location": [
+    300,
+    -1100
+   ],
+   "mute": false,
+   "name": "spring angle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Families]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 112.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}
