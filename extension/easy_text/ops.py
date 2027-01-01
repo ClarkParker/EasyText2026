@@ -624,6 +624,10 @@ class EASYTEXT_OT_update_groups(bpy.types.Operator):
         panels = len(report["panel_copies"])
         if panels:
             text += f", {panels} control panel {'copy' if panels == 1 else 'copies'}"
+        edited = len(report["edited_copies"])
+        if edited:
+            text += f", {edited} edited {'copy left as it is' if edited == 1 else 'copies left as they are'}"
+            print("[Easy Text] edited copies left as they are:", *report["edited_copies"], sep="\n  ")
         text += f", {report['carried']} values kept"
         if report["notes"]:  # nothing is lost: the old wording is in the Text Editor
             text += f", {len(report['notes'])} old notes kept as texts"

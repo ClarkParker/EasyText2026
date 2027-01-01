@@ -590,12 +590,224 @@ def check_panel_copies(label: str, old: pathlib.Path, *, strip: bool, errors: li
     _original, (_ob, mod) = build()
     mod.node_group.animation_data.action_slot = None
     unchanged("an action without a slot on the copy", "action_slot")
-    _original, (_ob, mod) = build()
-    value = mod.node_group.nodes.new("ShaderNodeValue")
-    mod.node_group.links.new(value.outputs[0], rigs.panel_socket(mod.node_group, "Depth"))
-    unchanged("a node of the user in the copy", value.name)
     print(
         f"[update] {where}: only the copy left, left behind by an earlier update, a shared action; stops and failures"
+    )
+
+
+def check_copies_left(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """Copies of the control panel that the update leaves alone, and shared actions that must not stop it: a copy
+    no object uses and panels of several versions on one action slot; a copy whose structure the user edited; a
+    copy of this version and one of a newer version. What stays is the same tree with the same values, paths and
+    mesh. Last a step back that cannot write one value: it says so and puts the rest back."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    where = f"{label}, copies left"
+    copy_name = f"{registry.PANEL}.001"
+    frames = ((1, 0.1), (20, 0.6))
+
+    def keyed_text():
+        _start(old, [registry.PANEL], strip=strip)
+        panel = bpy.data.node_groups[registry.PANEL]
+        text = _text_object("text", panel)
+        _keys(rigs.panel_socket(panel, "Margin X"), "default_value", frames)
+        return panel, text
+
+    def append_panel():
+        with bpy.data.libraries.load(str(paths.BLEND_FILE), link=False) as (_source, target):
+            target.node_groups = [registry.PANEL]
+        for library in list(bpy.data.libraries):
+            bpy.data.libraries.remove(library)
+        return target.node_groups[0]
+
+    def readings(tree) -> list[dict]:
+        found = []
+        for frame, _value in frames:
+            bpy.context.scene.frame_set(frame)
+            found.append(_panel_values(tree))
+        bpy.context.scene.frame_set(1)
+        return found
+
+    def curves(tree) -> list[str]:
+        """The F-curve paths of every action the tree uses."""
+        data = tree.animation_data
+        if data is None:
+            return []
+        actions = [data.action, *(s.action for track in data.nla_tracks for s in track.strips)]
+        return [
+            curve.data_path
+            for action in actions
+            if action is not None
+            for bag in action.layers[0].strips[0].channelbags
+            for curve in bag.fcurves
+        ]
+
+    def run(what: str, *, moving: tuple = (), staying: tuple = ()) -> dict | None:
+        """Update: the texts `moving` read as before on a tree of this version, the trees `staying` are untouched
+        (with the mesh of their text when they have one)."""
+        here = f"{where}, {what}"
+        before = [(readings(mod.node_group), _mesh(ob, mod)) for ob, mod in moving]
+        was = [(tree.session_uid, _panel_values(tree), curves(tree)) for tree, _text in staying]
+        meshes = [_mesh(*text) if text else None for _tree, text in staying]
+        try:
+            report = update.update_file(paths.BLEND_FILE)
+        except Exception as exc:
+            errors.append(f"{here}: {type(exc).__name__}: {exc}")
+            return None
+        for (ob, mod), (values, mesh) in zip(moving, before, strict=True):
+            if update.is_outdated(mod.node_group) or mod.node_group.name.endswith(".old"):
+                errors.append(f"{here}: {ob.name!r} uses {mod.node_group.name}")
+            for row, new_row in zip(values, readings(mod.node_group), strict=True):
+                errors.extend(f"{here}: {ob.name!r}: {line}" for line in _differences(row, new_row))
+            mesh_after = _mesh(ob, mod)
+            if mesh_after[0] == 0 or mesh_after[2] or mesh_after[3] != mesh[3] or (strip and mesh_after != mesh):
+                errors.append(f"{here}: the mesh of {ob.name!r} was {mesh}, is {mesh_after}")
+        trees = {tree.session_uid: tree for tree in bpy.data.node_groups}
+        for (_tree, text), (uid, values, paths_before), mesh in zip(staying, was, meshes, strict=True):
+            tree = trees.get(uid)
+            if tree is None or (_panel_values(tree), curves(tree)) != (values, paths_before):
+                errors.append(
+                    f"{here}: a tree that stays changed: {tree and (tree.name, curves(tree))}, {paths_before}"
+                )
+            if text and (text[1].node_group.session_uid != uid or _mesh(*text) != mesh):
+                errors.append(f"{here}: the text of a tree that stays changed: {_mesh(*text)}, was {mesh}")
+        return report
+
+    def expect(what: str, report: dict | None, **wanted) -> None:
+        for key, value in wanted.items():
+            if report is not None and report.get(key) != value:
+                errors.append(f"{where}, {what}: {key} is {report.get(key)}, not {value}")
+
+    # a copy no object uses shares the action of the original
+    panel, text = keyed_text()
+    unused = panel.copy()
+    what = "an unused copy on the shared action"
+    expect(what, run(what, moving=(text,), staying=((unused, None),)), copies=[copy_name], panel_copies=[])
+
+    # an earlier update moved the original and the shared action, and left the copies behind on .old groups
+    for what, stamp in (("the original moved twice", "3.0.5"), ("the original is of this version", None)):
+        panel, text = keyed_text()
+        copy = panel.copy()
+        on_copy = _text_object("on copy", copy)
+        on_strip = _text_object("on strip", panel.copy())
+        data = on_strip[1].node_group.animation_data
+        data.nla_tracks.new().strips.new("clip", 1, data.action)
+        data.action = None
+        unused = panel.copy()
+        action, slot = panel.animation_data.action, panel.animation_data.action_slot
+        text[1].node_group = None
+        bpy.data.node_groups.remove(panel)
+        for tree in bpy.data.node_groups:
+            if not tree.name.startswith(registry.PANEL):
+                tree.name += ".old"
+        known = _assets.known_ids()
+        panel = text[1].node_group = append_panel()
+        _assets.keep_own_data(known)
+        data = panel.animation_data_create()
+        data.action, data.action_slot = action, slot
+        margin = rigs.panel_socket(panel, "Margin X").path_from_id("default_value")
+        action.layers[0].strips[0].channelbags[0].fcurves[0].data_path = margin
+        staying = [(unused, None)]
+        if stamp is None:
+            staying.append((panel, text))
+        else:
+            for tree in _assets.arrivals("node_groups", known):
+                tree[VERSION_KEY] = stamp
+        moving = (on_copy, on_strip) if stamp is None else (text, on_copy, on_strip)
+        report = run(what, moving=moving, staying=tuple(staying))
+        expect(what, report, panel_copies=[copy_name, f"{registry.PANEL}.002"], copies=[f"{registry.PANEL}.003"])
+        read = [round(row["Mesh Generation: Margin X"], 4) for row in readings(text[1].node_group)]
+        if read != [0.1, 0.6]:
+            errors.append(f"{where}, {what}: Margin X of the original reads {read}")
+
+    # a copy with changes of the user inside keeps its tree and its mesh
+    def other_group(tree) -> None:
+        own = tree.nodes["Mesh Generation"].node_tree.copy()  # the name only gets a number
+        out = next(node for node in own.nodes if node.type == "GROUP_OUTPUT")
+        sock = next(s for s in out.inputs if s.type == "GEOMETRY")
+        merge, source = own.nodes.new("GeometryNodeMergeByDistance"), sock.links[0].from_socket
+        merge.inputs["Distance"].default_value = 0.2
+        own.links.new(source, merge.inputs[0])
+        own.links.new(merge.outputs[0], sock)
+        tree.nodes["Mesh Generation"].node_tree = own
+
+    def own_node(tree) -> None:
+        value = tree.nodes.new("ShaderNodeValue")
+        value.outputs[0].default_value = 0.37
+        tree.links.new(value.outputs[0], rigs.panel_socket(tree, "Depth"))
+
+    edits = {
+        "'Mesh Generation' uses": other_group,
+        "'Text Lines' is muted": lambda tree: setattr(tree.nodes["Text Lines"], "mute", True),
+        "link into 'Animation' removed": lambda tree: tree.links.remove(
+            tree.nodes["Animation"].inputs["Mesh"].links[0]
+        ),
+        "node 'Value' added": own_node,
+        "node 'final' removed": lambda tree: tree.nodes.remove(tree.nodes["final"]),
+    }
+    for what, edit in edits.items():
+        panel, text = keyed_text()
+        copy = panel.copy()
+        on_copy = _text_object("on copy", copy)
+        edit(copy)
+        report = run(what, moving=(text,), staying=((copy, on_copy),))
+        expect(what, report, panel_copies=[], lost=[])
+        named = report.get("edited_copies", []) if report is not None else []
+        if report is not None and (len(named) != 1 or what not in named[0] or copy_name not in report["copies"]):
+            errors.append(f"{where}, {what}: edited_copies {named}, copies {report['copies']}")
+
+    # a copy of this version, whatever is in it, and a copy of a newer version
+    def auto_blend(tree) -> None:
+        _keys(rigs.panel_socket(tree, "Margin X"), "default_value", frames)
+        data = tree.animation_data
+        data.nla_tracks.new().strips.new("clip", 1, data.action).use_auto_blend = True
+        data.action = None
+
+    for what, edit in (("plain", lambda _tree: None), ("own node", own_node), ("auto blend", auto_blend)):
+        what = f"a copy of this version, {what}"
+        _panel, text = keyed_text()
+        current = append_panel()
+        edit(current)
+        report = run(what, moving=(text,), staying=((current, _text_object("current", current)),))
+        expect(what, report, panel_copies=[], copies=[], edited_copies=[])
+        if any(tree.users == 0 for tree in bpy.data.node_groups):
+            errors.append(f"{where}, {what}: node groups without a user")
+    panel, text = keyed_text()
+    newer = panel.copy()
+    newer[VERSION_KEY] = "99.0.0"
+    report = run("a copy of a newer version", moving=(text,), staying=((newer, _text_object("newer", newer)),))
+    expect("a copy of a newer version", report, panel_copies=[], copies=[copy_name])
+
+    # a step back that cannot write one value (a driver gave the menu a number without an option)
+    _start(old, [registry.PANEL, registry.MAIN], strip=strip)
+    _text_object("text", bpy.data.node_groups[registry.PANEL])
+    _ob, mod = _text_object("mesh text", bpy.data.node_groups[registry.MAIN])
+    rigs.input_slot(mod, "Size").value = 1.7
+    rigs.input_slot(mod, "Easing").driver_add("value").driver.expression = "99"
+    bpy.context.scene.frame_set(3)
+    bpy.context.view_layer.update()
+    before, real = _everything(), update._move_animation
+
+    def staged(*_args) -> None:
+        raise ValueError("staged")
+
+    update._move_animation = staged
+    message = ""
+    try:
+        update.update_file(paths.BLEND_FILE)
+    except Exception as exc:
+        message = f"{type(exc).__name__}: {exc}"
+    finally:
+        update._move_animation = real
+    changed = [key for key, value in _everything().items() if before.get(key) != value]
+    if "not fully restored: Easing of 'mesh text'" not in message or changed not in ([], ["modifier of mesh text"]):
+        errors.append(f"{where}, a value that cannot be written back: {message}, changed {changed}")
+    if round(rigs.input_slot(mod, "Size").value, 4) != 1.7:
+        errors.append(f"{where}, a value that cannot be written back: Size is {rigs.input_slot(mod, 'Size').value}")
+    print(
+        f"[update] {where}: shared actions with an unused copy and with panels of two versions, {len(edits)} kinds of "
+        f"edits, copies of this and of a newer version; {message}"
     )
 
 
@@ -1164,6 +1376,7 @@ def main() -> int:
             check_modifier,
             check_panel,
             check_panel_copies,
+            check_copies_left,
             check_own_tree,
             check_animation,
             check_stops,
