@@ -1057,7 +1057,7 @@ can replace own maths, ProRes output from Blender 5.3.
 19. (from §3j) The core before new features: letter table and glyph cache (C1, C2), the animation on the
     instances (C3), the function library (C4), in that order, inside today's interface? Recommendation: yes.
     It is what makes long texts, credit cards and every later effect possible; 132 letters with a bevel take
-    172 to 184 ms per change today and the same on every frame.
+    172 to 184 ms per change today and the same on every frame. Settled 2027-01-01: yes ("Ja, anfangen").
 20. (from §3j) The professional track aims at the main title and the opening credit cards (text from a table,
     kerning, versions); the end roll comes later, if at all? Recommendation: yes; end rolls are made in 2D
     tools and need whole-pixel speeds, the 3D title and its cards are where a 3D text tool is used.

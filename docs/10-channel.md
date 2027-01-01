@@ -987,6 +987,11 @@ wait for it.
 For: the cloud session. Base: the main branch once it holds §3j (announced below); until then
 `claude/local-core-concept`.
 
+Changed 2027-01-01 (the owner's word, local chat): the owner said yes to §4 item 19, the rebuild of the mesh
+chain has started on `claude/local-core-rebuild`. **(b) is taken back:** the function library is built on the
+PC (`claude/local-function-library`), because the local session could not tell whether this order was read.
+(a), (c) and (d) stay with the cloud session.
+
 The owner asked for a concept before more features (ledger). §3j measures where the time of a text goes and
 proposes five parts, C1 to C5. The rebuild of the mesh chain (C1, C2, C3) is the local session's and starts on
 the owner's word; it touches `et_mesh_generation.py`, `et_text_source.py`, `et_outline.py`, `et_solid.py`,
