@@ -207,6 +207,22 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   is off is switched out.
 - A helper object in no collection is evaluated through Object Info and saved with the file (the modifier input
   or the panel's socket is its user). `bpy.app.timers` do not run in background mode: checks call the bake.
+- Order 22 (cloud, 2027-01-01): a level runs the text's stages on its baked loops (Outline Clean, Solid, Bevel,
+  Text UV, Finish), one chain per slot, with the level's Depth on Solid, Bevel and Text UV; Outline Clean on a
+  closed poly loop from Mesh to Curve gives the bevel limit and u the bevel and the UVs need, and the loops
+  keep their points (the probe's outline is already cleaned). A level off is a Switch to empty geometry in
+  front of its chain, so its five group nodes evaluate nothing. `.ET Levels` has 355 nodes this way (3.0.20:
+  235). The Transform node scales about the origin, so the placement is Translation = centre · (1 − s) +
+  (0, 0, shift) with Scale (s, s, 1), and et_pivot is moved the same way, so the animation turns a scaled copy
+  about its own letter.
+- Drivers copied between node trees: `AnimData.drivers.from_existing(src_driver=...)` copies an F-curve; to
+  rewrite its path afterwards, key the new path by the old `(data_path, array_index)`, not by `id()` of the
+  Python object (bpy returns a new wrapper object on each access). The update check makes the case: it adds
+  an input in front of the old `.ET Mesh Generation` interface (`interface.new_socket` + `interface.move(item,
+  0)` moves every socket of the panel's node at once, no tree update needed) and drives Depth; without the
+  keyed rewrite the driver keeps its index and drives Smooth Angle after the update.
+- `NodeSocket.hide = True` on an unlinked input of a group node hides it on the node; the sidebar still reaches
+  it by identifier (`Level Count` and `Level Outlines` on the panel's Mesh Generation node).
 
 ### Rigs (found while building ET Light Rig and the camera orbit)
 

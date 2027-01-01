@@ -1,7 +1,8 @@
 """Mesh generation ("Mesh Generation" on the control panel): glyph curves -> clean, export-ready mesh.
 
 Eight stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
-Levels, Plate, Layers. The outline probe of the levels is joined last, so the plate and the layers never see it.
+Levels, Plate, Layers. The outline probe of the levels is joined last, so the plate and the layers never see it. A level
+runs the same stages with the text's bevel and UV settings and its own depth (order 22).
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
@@ -177,17 +178,10 @@ def build():
         )["Mesh"]
 
     with g.frame("Levels"):
-        gi = g.inputs("Fill Mode", "Front Material", "Smooth Angle", *et_levels.LEVEL_INPUTS, label="Levels")
+        names = (*et_levels.SHARED_INPUTS, *et_levels.LEVEL_INPUTS)
+        gi = g.inputs(*names, label="Levels")
         levels = g.group(
-            et_levels.NAME,
-            inputs={
-                "Mesh": final,
-                "Outline": outline,
-                "Fill Mode": gi["Fill Mode"],
-                "Front Material": gi["Front Material"],
-                "Smooth Angle": gi["Smooth Angle"],
-                **{name: gi[name] for name in et_levels.LEVEL_INPUTS},
-            },
+            et_levels.NAME, inputs={"Mesh": final, "Outline": outline, **{name: gi[name] for name in names}}
         )
         final = levels["Mesh"]
 
