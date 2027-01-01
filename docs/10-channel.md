@@ -828,10 +828,64 @@ falloff inside the animation.
   geometry, selection and strength), so any group of that shape can be plugged in.
 - Answer with the open points as questions for the owner, each with a recommendation.
 
+Local check of order 25 (PC, 2027-01-01; `claude/cloud-effect-stage` at fd7f170, built as a test version in a
+test profile, not merged, no build to the owner):
+- Pass with Blender 5.3.1: build (snapshots equal yours), smoke, verify, proto_check, update_check (24 old
+  versions), addon_check, ruff, pytest. 43 cases looked at in a window with the installed zip, no error, no
+  node warning; the stage costs 0.7 to 5 ms on "Easy Text".
+- Holds: `.ET Select` (every Nth, range with a ramp, words), Strength, FN Deform per letter (Twist, Bend, Taper,
+  Stretch), FN Scatter (front faces, second word only, a ramp along the text). The owner has the pictures.
+- Does not hold: Fill Mode Grid, see order 26 (a). With the default bevel the cap is long triangles, so FN
+  Displace gives streaks on the caps, with Grid as with N-gons.
+
+### Order 26 (2027-01-01): Grid fill that survives the bevel and long lines; effects the owner can try
+
+For: the cloud session. Go on with `claude/cloud-effect-stage` after taking the main branch into it. Nothing of
+it is merged before the local session has rebuilt it on the PC and the owner has seen it.
+
+(a) Grid fill, a defect. Measured on the built asset with `proto_check._text_object`, front faces only, default
+font, Size 1 (script: `dist/effect-stage-look/grid_measure.py` on the PC; the loop is ten lines, repeat it):
+
+| Case | Cell (per line height) | Front faces | Quads | Longest edge | Cap area in faces with an edge over 2.5 cells |
+| --- | --- | --- | --- | --- | --- |
+| "Easy Text", Grid 48, no bevel | 0.0190 (48) | 3164 | 847 | 3.3 cells | 2 % |
+| same, Bevel Width 0.01 (the default) | 0.0190 (48) | 1318 | 30 | 4.2 cells | 85 % |
+| same, Bevel Width 0.005 | 0.0190 (48) | 2210 | 313 | 4.3 cells | 30 % |
+| same, Bevel Width 0.03 | 0.0190 (48) | 678 | 0 | 5.3 cells | 76 % |
+| same, Grid 96 or 200, Bevel Width 0.01 | 0.0129 (71) | 2668 | 524 | 5.8 cells | 42 % |
+| 30 letters in one line, Grid 48, with or without bevel | 0.0502 (18) | 2653 | 0 | 2.7 cells | 1 % |
+
+  Two causes. The margin of 0.75 cell plus twice the Bevel Width is wider than half a stroke, so a bevelled
+  text, which is the normal text, keeps no cells and the ring spans the stroke. And the floor of 300 cells
+  across the text ties the cell to the length of the line: nine letters cannot get finer than 71 per height,
+  thirty letters get 18 and no quad at all.
+  Wanted: the cells fill the flat cap the bevel leaves, up to one cell from its edge, whatever the bevel width
+  (fill against the outline as the bevel insets it, or move the cap's own points with the bevel; your call).
+  The cell follows Grid Cells and the line height alone; speed is kept by a cap on the number of cells of the
+  whole text, said in the input's description. Acceptance, as a `verify` or `proto_check` case with these
+  numbers printed: "Easy Text" with Grid 48 and Bevel Width 0.01 and 0.03, and the 30-letter line with Bevel
+  Width 0.01: at most 10 % of the cap area in faces with an edge over 2.5 cells, and FN Displace moves points
+  inside every stroke.
+(b) The three FN copies in `easytext_v3.blend` lose their asset mark at build (answer to §4 item 13, decided
+  by the local session): Easy Text's asset browser stays as it is, the files in `assets/modules/` stay
+  untouched, `CREDITS.md` keeps the origin.
+(c) Effects the owner can try in Blender. Before wiring, weigh two ways and say in the answer which you built
+  and why: A, two slots inside `ET Text Mesh` between Mesh and Animation (your §4 item 15); B, every effect
+  its own modifier "ET Effect" after the text on the object's stack (Blender's own open list: any number, any
+  order, mute, no input more in the text's panel; the sidebar lists them with add and remove as it does for
+  levels). The local session leans to B, because the owner's criticism is the fixed slots (171 of 268 inputs);
+  what B needs is the letter data on the text's output and a letter frame that is still right after the
+  animation has moved a letter. Either way: Strength can follow the engine's per-letter progress (§4 item 18),
+  and the sidebar shows the effect's inputs.
+(d) §4 items, the local session's side: 12 only the used modules ship; 16 keep the Custom closure; 14 waits
+  for (a); 17 (the layers and the animation on `.ET Select`) comes after the owner has tried the effects.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-order-26`: no new version. This file only: the local check of order 25 and
+  order 26. Docs only; ruff and pytest on the PC.
 - 2027-01-01, `claude/local-fn-modules`: no new version. The owner's ten module files in `assets/modules/`
   with `CREDITS.md`, a line in `assets/LICENSE`, the ledger row and the changed last point of order 25. No
   code, no built asset and no zip content changes; ruff and pytest on the PC.
