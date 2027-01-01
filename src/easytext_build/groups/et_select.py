@@ -8,9 +8,8 @@ multiplied into one number. The Range counts elements from the first (0) to the 
 count is read from the geometry with Attribute Statistic; everything else is a pure field.
 """
 
-import math
-
 from ..core import GroupBuilder, heading, subheading
+from . import et_falloff, et_range_shape
 from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT, FACE_SIDE
 
 NAME = ".ET Select"
@@ -122,61 +121,11 @@ def build():
         shifted = g.int_math("SUBTRACT", idx, gi["Shift"], name="Index - Shift")[0]
         remainder = g.int_math("FLOORED_MODULO", shifted, gi["N"], name="mod N")[0]
         nth = g.compare("EQUAL", remainder, 0, data_type="INT", name="Nth")[0]
-        s, e = gi["Range Start"], gi["Range End"]
-        width = g.math("MAXIMUM", g.math("SUBTRACT", e, s, name="End - Start")[0], 1e-4, name="Range Width")[0]
-        mid = g.math("MULTIPLY", g.math("ADD", s, e, name="Start + End")[0], 0.5, name="Range Middle")[0]
-        half_w = g.math("MULTIPLY", width, 0.5, name="Half Width")[0]
-        ramp = g.math("DIVIDE", g.math("SUBTRACT", u, s, name="u - Start")[0], width, name="Ramp Up", clamp=True)[0]
-        ramp_down = g.math("SUBTRACT", 1.0, ramp, name="Ramp Down")[0]
-        square = g.math(
-            "MULTIPLY",
-            g.compare("GREATER_EQUAL", u, s, name="u ≥ Start")[0],
-            g.compare("LESS_EQUAL", u, e, name="u ≤ End")[0],
-            name="Square",
-        )[0]
-        off_mid = g.math(
-            "DIVIDE",
-            g.math("ABSOLUTE", g.math("SUBTRACT", u, mid, name="u - Middle")[0], name="|u - Middle|")[0],
-            half_w,
-            name="From Middle 0..1",
-        )[0]
-        triangle = g.math("SUBTRACT", 1.0, off_mid, name="Triangle", clamp=True)[0]
-        round_shape = g.math(
-            "SQRT",
-            g.math(
-                "MAXIMUM",
-                g.math("SUBTRACT", 1.0, g.math("MULTIPLY", off_mid, off_mid, name="(from middle)²")[0], name="1 - x²")[
-                    0
-                ],
-                0.0,
-                name="≥ 0",
-            )[0],
-            name="Round",
-        )[0]
-        smooth = g.math(
-            "MULTIPLY_ADD",
-            g.math(
-                "COSINE",
-                g.math("MULTIPLY", g.math("MINIMUM", off_mid, 1.0, name="From Middle ≤ 1")[0], math.pi, name="π·x")[0],
-                name="cos",
-            )[0],
-            0.5,
-            0.5,
-            name="Smooth",
-        )[0]
-        shape = g.menu(
-            "Shape",
-            {
-                "Square": square,
-                "Ramp Up": ramp,
-                "Ramp Down": ramp_down,
-                "Triangle": triangle,
-                "Round": round_shape,
-                "Smooth": smooth,
-            },
-            type="FLOAT",
-            select=gi["Shape"],
-        )[0]
+        shape = g.group(
+            et_range_shape.NAME,
+            "Range Shape",
+            inputs={"Position": u, "Start": gi["Range Start"], "End": gi["Range End"], "Shape": gi["Shape"]},
+        )["Weight"]
         random = g.node(
             "FunctionNodeRandomValue",
             "Random",
@@ -193,65 +142,18 @@ def build():
     with g.frame("Falloff"):
         gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Select Seed", label="Falloff")
         pivot = g.named("et_pivot", "FLOAT_VECTOR", name="Pivot")["Attribute"]
-        info = g.node(
-            "GeometryNodeObjectInfo",
-            "Origin Info",
-            props={"transform_space": "RELATIVE"},
-            inputs={"Object": gi["Origin"]},
-        )
-        rel = g.vmath("SUBTRACT", pivot, info["Location"], name="Pivot - Origin")[0]
-        axis = g.node(
-            "FunctionNodeTransformDirection",
-            "Origin X Axis",
-            inputs={"Direction": (1.0, 0.0, 0.0), "Transform": info["Transform"]},
-        )["Direction"]
-        d_sphere = g.vmath("LENGTH", rel, name="Distance")["Value"]
-        d_linear = g.vmath("DOT_PRODUCT", rel, g.vmath("NORMALIZE", axis, name="Axis")[0], name="Along Axis")["Value"]
-        xyz = g.separate_xyz(g.vmath("ABSOLUTE", rel, name="|Pivot - Origin|")[0], name="Box Axes")
-        d_box = g.math("MAXIMUM", g.math("MAXIMUM", xyz["X"], xyz["Y"], name="Max XY")[0], xyz["Z"], name="Box")[0]
-        inner = g.math("SUBTRACT", gi["Radius"], gi["Feather"], name="Radius - Feather")[0]
-        feathered = g.compare("GREATER_THAN", gi["Feather"], 0.0, name="Feathered?")[0]
-
-        def falloff(distance, label):
-            soft = g.node(
-                "ShaderNodeMapRange",
-                f"{label} Falloff",
-                props={"interpolation_type": "SMOOTHSTEP", "clamp": True},
-                inputs={"Value": distance, "From Min": inner, "From Max": gi["Radius"], "To Min": 1.0, "To Max": 0.0},
-            )["Result"]
-            hard = g.switch(
-                "FLOAT", g.compare("LESS_EQUAL", distance, gi["Radius"], name=f"{label} ≤ Radius")[0], 0.0, 1.0
-            )[0]
-            return g.switch("FLOAT", feathered, hard, soft, name=f"{label} Weight")[0]
-
-        noise = g.node(
-            "ShaderNodeTexNoise",
-            "Noise Falloff",
-            props={"noise_dimensions": "4D"},
-            inputs={
-                "Vector": g.vmath(
-                    "SCALE",
-                    rel,
-                    scale=g.math("DIVIDE", 1.0, g.math("MAXIMUM", gi["Radius"], 1e-4, name="Radius (min)")[0])[0],
-                    name="Pivot / Radius",
-                )[0],
-                "W": gi["Select Seed"],
-                "Scale": 1.0,
-                "Detail": 2.0,
-            },
-        )["Fac"]
-        fw = g.menu(
+        fw = g.group(
+            et_falloff.NAME,
             "Falloff",
-            {
-                "None": 1.0,
-                "Linear": falloff(d_linear, "Linear"),
-                "Sphere": falloff(d_sphere, "Sphere"),
-                "Box": falloff(d_box, "Box"),
-                "Noise": noise,
+            inputs={
+                "Falloff": gi["Falloff"],
+                "Position": pivot,
+                "Origin": gi["Origin"],
+                "Radius": gi["Radius"],
+                "Feather": gi["Feather"],
+                "Seed": gi["Select Seed"],
             },
-            type="FLOAT",
-            select=gi["Falloff"],
-        )[0]
+        )["Weight"]
 
     with g.frame("Face Side"):
         gi = g.inputs("Face Side", "Invert", label="Face Side")

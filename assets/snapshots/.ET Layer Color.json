@@ -1,0 +1,692 @@
+{
+ "asset_catalog_id": null,
+ "description": "Colour of a layer's faces: Color, a Gradient along the letters or a Random Hue per letter (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 240,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "description": "The colour of the face in the colour modes.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Face Color",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketColor",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "True in mode Material: paint with the material instead.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_7",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Material Mode",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Material",
+   "description": "Material: its own material (no colour). Color, Gradient, Random Hue: a colour per face.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mode",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "description": "Colour of the layer; start of the gradient.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Color",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketColor",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "description": "End of the gradient, on the last letter.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Color 2",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketColor",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "0 on the first visible letter, 1 on the last.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Letter Position",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Visible letter index (et_letter_index); the ID of Random Hue.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Letter",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Seed of Random Hue.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Seed",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "Color HSV",
+   "Blue",
+   "Hue Color",
+   "Blue"
+  ],
+  [
+   "Color HSV",
+   "Green",
+   "Hue Color",
+   "Green"
+  ],
+  [
+   "Face Color",
+   "Output",
+   "Group Output",
+   "Socket_6"
+  ],
+  [
+   "Gradient",
+   "Result_Color",
+   "Face Color",
+   "Item_2"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_0",
+   "Mode",
+   "Menu"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_1",
+   "Color HSV",
+   "Color"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_1",
+   "Gradient",
+   "A_Color"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_1",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_2",
+   "Gradient",
+   "B_Color"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_3",
+   "Gradient",
+   "Factor_Float"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_4",
+   "Random Hue",
+   "ID"
+  ],
+  [
+   "Group Input (Colour)",
+   "Socket_5",
+   "Random Hue",
+   "Seed"
+  ],
+  [
+   "Hue Color",
+   "Color",
+   "Face Color",
+   "Item_3"
+  ],
+  [
+   "Material Mode",
+   "Result",
+   "Group Output",
+   "Socket_7"
+  ],
+  [
+   "Mode",
+   "Output",
+   "Face Color",
+   "Index"
+  ],
+  [
+   "Mode",
+   "Output",
+   "Material Mode",
+   "A"
+  ],
+  [
+   "Random Hue",
+   "Value",
+   "Hue Color",
+   "Red"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Face Color",
+   "Item_0"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Face Color",
+   "Item_1"
+  ]
+ ],
+ "name": ".ET Layer Color",
+ "nodes": [
+  {
+   "hide": false,
+   "idname": "FunctionNodeSeparateColor",
+   "inputs": {
+    "Color": {
+     "linked": true,
+     "name": "Color"
+    }
+   },
+   "label": "Color HSV",
+   "location": [
+    -220,
+    -180
+   ],
+   "mute": false,
+   "name": "Color HSV",
+   "outputs": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha"
+   ],
+   "parent": null,
+   "props": {
+    "mode": "HSV"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "linked": true,
+     "name": "0"
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Face Color",
+   "location": [
+    200,
+    140
+   ],
+   "mute": false,
+   "name": "Face Color",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "RGBA"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeMix",
+   "inputs": {
+    "A_Color": {
+     "linked": true,
+     "name": "A"
+    },
+    "B_Color": {
+     "linked": true,
+     "name": "B"
+    },
+    "Factor_Float": {
+     "linked": true,
+     "name": "Factor"
+    }
+   },
+   "label": "Gradient",
+   "location": [
+    -20,
+    140
+   ],
+   "mute": false,
+   "name": "Gradient",
+   "outputs": [
+    "Result_Color"
+   ],
+   "parent": null,
+   "props": {
+    "blend_type": "MIX",
+    "clamp_factor": true,
+    "clamp_result": false,
+    "data_type": "RGBA",
+    "factor_mode": "UNIFORM"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -460,
+    120
+   ],
+   "mute": false,
+   "name": "Group Input (Colour)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "__extend__"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_6": {
+     "linked": true,
+     "name": "Face Color"
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Material Mode"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    400,
+    140
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeCombineColor",
+   "inputs": {
+    "Alpha": {
+     "name": "Alpha",
+     "value": 1.0
+    },
+    "Blue": {
+     "linked": true,
+     "name": "Blue"
+    },
+    "Green": {
+     "linked": true,
+     "name": "Green"
+    },
+    "Red": {
+     "linked": true,
+     "name": "Red"
+    }
+   },
+   "label": "Hue Color",
+   "location": [
+    -20,
+    -380
+   ],
+   "mute": false,
+   "name": "Hue Color",
+   "outputs": [
+    "Color"
+   ],
+   "parent": null,
+   "props": {
+    "mode": "HSV"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0
+    }
+   },
+   "label": "Material Mode",
+   "location": [
+    220,
+    340
+   ],
+   "mute": false,
+   "name": "Material Mode",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 121.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "name": "Material",
+     "value": 0
+    },
+    "Item_3": {
+     "name": "Color",
+     "value": 1
+    },
+    "Item_4": {
+     "name": "Gradient",
+     "value": 2
+    },
+    "Item_5": {
+     "name": "Random Hue",
+     "value": 3
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Mode",
+   "location": [
+    -20,
+    380
+   ],
+   "mute": false,
+   "name": "Mode",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5"
+   ],
+   "parent": null,
+   "props": {
+    "active_index": 3,
+    "active_item": {
+     "id": "Random Hue",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeRandomValue",
+   "inputs": {
+    "ID": {
+     "linked": true,
+     "name": "ID"
+    },
+    "Max": {
+     "name": "Max",
+     "value": 1.0
+    },
+    "Min": {
+     "name": "Min",
+     "value": 0.0
+    },
+    "Seed": {
+     "linked": true,
+     "name": "Seed"
+    }
+   },
+   "label": "Random Hue",
+   "location": [
+    -220,
+    -380
+   ],
+   "mute": false,
+   "name": "Random Hue",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -20,
+    -146
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketColor"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    120,
+    -146
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketColor"
+   },
+   "width": 140.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

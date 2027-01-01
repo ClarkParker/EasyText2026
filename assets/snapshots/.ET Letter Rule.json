@@ -1,0 +1,1541 @@
+{
+ "asset_catalog_id": null,
+ "description": "Which letters a layer paints: Every Letter, Every Nth Letter, Word or Line, Letter or Word Range, Random (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 240,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "True for the elements the rule picks.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_11",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Picked",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Every Letter",
+   "description": "Which letters the layer paints.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Rule",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Visible letter index of the element (et_letter_index).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Letter",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Word index of the element (et_word_index).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Word",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Line index of the element (et_line_index).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Line",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Character index including spaces (et_char_index); the ID of Random.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2147483647,
+   "menu_expanded": false,
+   "min_value": -2147483648,
+   "name": "Character",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 2,
+   "description": "N of the Every Nth rules.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000,
+   "menu_expanded": false,
+   "min_value": 1,
+   "name": "Step",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Shift of the Every Nth rules; 0 starts with the first.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Offset",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "First letter or word of the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_7",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Start",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Last letter or word of the range, inclusive.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_8",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "End",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.5,
+   "description": "Share of Random.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Probability",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "FACTOR"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Seed of Random.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_10",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Seed",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "Element",
+   "Output",
+   "Index + Offset",
+   "Value"
+  ],
+  [
+   "Element",
+   "Output",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_0",
+   "Rule",
+   "Menu"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_1",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_10",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_2",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_3",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_4",
+   "Element",
+   "Item_6"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_5",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_6",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_7",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_8",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Group Input (Rule)",
+   "Socket_9",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "In Range",
+   "Boolean",
+   "Picked",
+   "Item_4"
+  ],
+  [
+   "In Range",
+   "Boolean",
+   "Picked",
+   "Item_5"
+  ],
+  [
+   "Index + Offset",
+   "Value",
+   "mod N",
+   "Value"
+  ],
+  [
+   "Nth",
+   "Result",
+   "Picked",
+   "Item_1"
+  ],
+  [
+   "Nth",
+   "Result",
+   "Picked",
+   "Item_2"
+  ],
+  [
+   "Nth",
+   "Result",
+   "Picked",
+   "Item_3"
+  ],
+  [
+   "Picked",
+   "Output",
+   "Group Output",
+   "Socket_11"
+  ],
+  [
+   "Random",
+   "Value",
+   "Picked",
+   "Item_6"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Element",
+   "Item_5"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Element",
+   "Item_2"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Element",
+   "Item_0"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Element",
+   "Item_1"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Element",
+   "Item_4"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Element",
+   "Item_3"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Index + Offset",
+   "Value_001"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Random",
+   "ID"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "≤ End",
+   "A"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "≥ Start",
+   "A"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "mod N",
+   "Value_001"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "≥ Start",
+   "B"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "≤ End",
+   "B"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Random",
+   "Probability"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Random",
+   "Seed"
+  ],
+  [
+   "Rule",
+   "Output",
+   "Element",
+   "Index"
+  ],
+  [
+   "Rule",
+   "Output",
+   "Picked",
+   "Index"
+  ],
+  [
+   "mod N",
+   "Value",
+   "Nth",
+   "A"
+  ],
+  [
+   "≤ End",
+   "Result",
+   "In Range",
+   "Boolean_001"
+  ],
+  [
+   "≥ Start",
+   "Result",
+   "In Range",
+   "Boolean"
+  ]
+ ],
+ "name": ".ET Letter Rule",
+ "nodes": [
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "linked": true,
+     "name": "0"
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "6"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Element",
+   "location": [
+    -160,
+    180
+   ],
+   "mute": false,
+   "name": "Element",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -600,
+    200
+   ],
+   "mute": false,
+   "name": "Group Input (Rule)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "Socket_7",
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "__extend__"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_11": {
+     "linked": true,
+     "name": "Picked"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    780,
+    380
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "In Range",
+   "location": [
+    420,
+    -80
+   ],
+   "mute": false,
+   "name": "In Range",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "AND"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Index + Offset",
+   "location": [
+    40,
+    120
+   ],
+   "mute": false,
+   "name": "Index + Offset",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 122.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0
+    }
+   },
+   "label": "Nth",
+   "location": [
+    420,
+    220
+   ],
+   "mute": false,
+   "name": "Nth",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": true
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "1"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "2"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "3"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "4"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "5"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "6"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Picked",
+   "location": [
+    600,
+    380
+   ],
+   "mute": false,
+   "name": "Picked",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "BOOLEAN"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeRandomValue",
+   "inputs": {
+    "ID": {
+     "linked": true,
+     "name": "ID"
+    },
+    "Probability": {
+     "linked": true,
+     "name": "Probability"
+    },
+    "Seed": {
+     "linked": true,
+     "name": "Seed"
+    }
+   },
+   "label": "Random",
+   "location": [
+    400,
+    160
+   ],
+   "mute": false,
+   "name": "Random",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "BOOLEAN"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -39
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -210,
+    -39
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -10
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -210,
+    -10
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -90
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -210,
+    -90
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -146
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -20,
+    -146
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    40,
+    268
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    170,
+    268
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -128
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    170,
+    -128
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -164
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    170,
+    -164
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -204
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    170,
+    -204
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -234
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloatFactor"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    340,
+    -234
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloatFactor"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -252
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    340,
+    -252
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "name": "Every Letter",
+     "value": 0
+    },
+    "Item_3": {
+     "name": "Every Nth Letter",
+     "value": 1
+    },
+    "Item_4": {
+     "name": "Every Nth Word",
+     "value": 2
+    },
+    "Item_5": {
+     "name": "Every Nth Line",
+     "value": 3
+    },
+    "Item_6": {
+     "name": "Letter Range",
+     "value": 4
+    },
+    "Item_7": {
+     "name": "Word Range",
+     "value": 5
+    },
+    "Item_8": {
+     "name": "Random",
+     "value": 6
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Rule",
+   "location": [
+    -340,
+    320
+   ],
+   "mute": false,
+   "name": "Rule",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "Item_7",
+    "Item_8"
+   ],
+   "parent": null,
+   "props": {
+    "active_index": 6,
+    "active_item": {
+     "id": "Random",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "mod N",
+   "location": [
+    240,
+    220
+   ],
+   "mute": false,
+   "name": "mod N",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "FLOORED_MODULO"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "≤ End",
+   "location": [
+    240,
+    -180
+   ],
+   "mute": false,
+   "name": "≤ End",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "≥ Start",
+   "location": [
+    240,
+    -80
+   ],
+   "mute": false,
+   "name": "≥ Start",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 100.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

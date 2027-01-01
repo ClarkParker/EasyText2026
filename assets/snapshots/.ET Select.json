@@ -418,40 +418,10 @@
  ],
  "links": [
   [
-   "(from middle)²",
-   "Value",
-   "1 - x²",
-   "Value_001"
-  ],
-  [
    "1 - Weight",
    "Value",
    "Invert?",
    "True"
-  ],
-  [
-   "1 - x²",
-   "Value",
-   "≥ 0",
-   "Value"
-  ],
-  [
-   "Along Axis",
-   "Value",
-   "Linear ≤ Radius",
-   "A"
-  ],
-  [
-   "Along Axis",
-   "Value",
-   "Reroute.028",
-   "Input"
-  ],
-  [
-   "Axis",
-   "Vector",
-   "Along Axis",
-   "Vector_001"
   ],
   [
    "Basis",
@@ -462,62 +432,8 @@
   [
    "Basis",
    "Output",
-   "Position 0..1",
-   "Value"
-  ],
-  [
-   "Basis",
-   "Output",
-   "Reroute.021",
+   "Reroute.003",
    "Input"
-  ],
-  [
-   "Box",
-   "Value",
-   "Box ≤ Radius",
-   "A"
-  ],
-  [
-   "Box",
-   "Value",
-   "Reroute.013",
-   "Input"
-  ],
-  [
-   "Box Axes",
-   "X",
-   "Max XY",
-   "Value"
-  ],
-  [
-   "Box Axes",
-   "Y",
-   "Max XY",
-   "Value_001"
-  ],
-  [
-   "Box Axes",
-   "Z",
-   "Box",
-   "Value_001"
-  ],
-  [
-   "Box Falloff",
-   "Result",
-   "Box Weight",
-   "True"
-  ],
-  [
-   "Box Weight",
-   "Output",
-   "Falloff",
-   "Item_5"
-  ],
-  [
-   "Box ≤ Radius",
-   "Result",
-   "Switch.002",
-   "Switch"
   ],
   [
    "Character Index",
@@ -526,28 +442,10 @@
    "A"
   ],
   [
-   "Distance",
-   "Value",
-   "Sphere Falloff",
-   "Value"
-  ],
-  [
-   "Distance",
-   "Value",
-   "Sphere ≤ Radius",
-   "A"
-  ],
-  [
    "Either Cap",
    "Boolean",
    "Face Side",
    "Item_3"
-  ],
-  [
-   "End - Start",
-   "Value",
-   "Range Width",
-   "Value"
   ],
   [
    "Face Group",
@@ -564,7 +462,7 @@
   [
    "Face Group",
    "Attribute",
-   "Reroute.005",
+   "Reroute.001",
    "Input"
   ],
   [
@@ -575,45 +473,9 @@
   ],
   [
    "Falloff",
-   "Output",
-   "Reroute.043",
-   "Input"
-  ],
-  [
-   "Feathered?",
-   "Result",
-   "Reroute.031",
-   "Input"
-  ],
-  [
-   "From Middle 0..1",
-   "Value",
-   "(from middle)²",
-   "Value"
-  ],
-  [
-   "From Middle 0..1",
-   "Value",
-   "(from middle)²",
+   "Socket_6",
+   "Rule × Falloff",
    "Value_001"
-  ],
-  [
-   "From Middle 0..1",
-   "Value",
-   "From Middle ≤ 1",
-   "Value"
-  ],
-  [
-   "From Middle 0..1",
-   "Value",
-   "Triangle",
-   "Value_001"
-  ],
-  [
-   "From Middle ≤ 1",
-   "Value",
-   "π·x",
-   "Value"
   ],
   [
    "Group 0",
@@ -672,62 +534,50 @@
   [
    "Group Input (Face Side)",
    "Socket_18",
-   "Reroute.004",
-   "Input"
+   "Invert?",
+   "Switch"
   ],
   [
    "Group Input (Falloff)",
    "Socket_11",
-   "Reroute.037",
-   "Input"
+   "Falloff",
+   "Socket_5"
   ],
   [
    "Group Input (Falloff)",
    "Socket_13",
-   "Reroute.039",
-   "Input"
+   "Falloff",
+   "Socket_0"
   ],
   [
    "Group Input (Falloff)",
    "Socket_14",
-   "Origin Info",
-   "Object"
+   "Falloff",
+   "Socket_2"
   ],
   [
    "Group Input (Falloff)",
    "Socket_15",
-   "Radius - Feather",
-   "Value"
-  ],
-  [
-   "Group Input (Falloff)",
-   "Socket_15",
-   "Reroute.016",
-   "Input"
+   "Falloff",
+   "Socket_3"
   ],
   [
    "Group Input (Falloff)",
    "Socket_16",
-   "Radius - Feather",
-   "Value_001"
-  ],
-  [
-   "Group Input (Falloff)",
-   "Socket_16",
-   "Reroute.018",
-   "Input"
+   "Falloff",
+   "Socket_4"
   ],
   [
    "Group Input (Rule)",
    "Socket_10",
-   "Random",
-   "Probability"
+   "Reroute.005",
+   "Input"
   ],
   [
    "Group Input (Rule)",
    "Socket_11",
-   "Random",
-   "Seed"
+   "Reroute.007",
+   "Input"
   ],
   [
    "Group Input (Rule)",
@@ -738,7 +588,7 @@
   [
    "Group Input (Rule)",
    "Socket_4",
-   "Reroute.010",
+   "Reroute",
    "Input"
   ],
   [
@@ -750,38 +600,20 @@
   [
    "Group Input (Rule)",
    "Socket_7",
-   "Reroute",
-   "Input"
-  ],
-  [
-   "Group Input (Rule)",
-   "Socket_7",
-   "Start + End",
-   "Value"
-  ],
-  [
-   "Group Input (Rule)",
-   "Socket_8",
-   "Reroute.002",
+   "Reroute.009",
    "Input"
   ],
   [
    "Group Input (Rule)",
    "Socket_8",
-   "Start + End",
-   "Value_001"
+   "Reroute.011",
+   "Input"
   ],
   [
    "Group Input (Rule)",
    "Socket_9",
-   "Reroute.014",
-   "Input"
-  ],
-  [
-   "Half Width",
-   "Value",
-   "From Middle 0..1",
-   "Value_001"
+   "Range Shape",
+   "Socket_3"
   ],
   [
    "Index - Shift",
@@ -810,7 +642,7 @@
   [
    "Is Letter",
    "Result",
-   "Reroute.012",
+   "Reroute.018",
    "Input"
   ],
   [
@@ -844,238 +676,88 @@
    "Item_4"
   ],
   [
-   "Linear Falloff",
-   "Result",
-   "Linear Weight",
-   "True"
-  ],
-  [
-   "Linear Weight",
-   "Output",
-   "Falloff",
-   "Item_3"
-  ],
-  [
-   "Linear ≤ Radius",
-   "Result",
-   "Switch",
-   "Switch"
-  ],
-  [
-   "Math",
-   "Value",
-   "Pivot / Radius",
-   "Scale"
-  ],
-  [
-   "Max XY",
-   "Value",
-   "Box",
-   "Value"
-  ],
-  [
-   "Noise Falloff",
-   "Fac",
-   "Falloff",
-   "Item_6"
-  ],
-  [
    "Nth",
    "Result",
    "Rule",
    "Item_3"
   ],
   [
-   "Origin Info",
-   "Location",
-   "Pivot - Origin",
-   "Vector_001"
-  ],
-  [
-   "Origin Info",
-   "Transform",
-   "Origin X Axis",
-   "Transform"
-  ],
-  [
-   "Origin X Axis",
-   "Direction",
-   "Axis",
-   "Vector"
-  ],
-  [
    "Pivot",
    "Attribute",
-   "Pivot - Origin",
-   "Vector"
-  ],
-  [
-   "Pivot - Origin",
-   "Vector",
-   "Along Axis",
-   "Vector"
-  ],
-  [
-   "Pivot - Origin",
-   "Vector",
-   "Distance",
-   "Vector"
-  ],
-  [
-   "Pivot - Origin",
-   "Vector",
-   "Pivot / Radius",
-   "Vector"
-  ],
-  [
-   "Pivot - Origin",
-   "Vector",
-   "|Pivot - Origin|",
-   "Vector"
-  ],
-  [
-   "Pivot / Radius",
-   "Vector",
-   "Reroute.032",
-   "Input"
+   "Falloff",
+   "Socket_1"
   ],
   [
    "Position 0..1",
    "Value",
-   "Reroute.033",
-   "Input"
-  ],
-  [
-   "Position 0..1",
-   "Value",
-   "u - Middle",
-   "Value"
-  ],
-  [
-   "Position 0..1",
-   "Value",
-   "u ≤ End",
-   "A"
-  ],
-  [
-   "Position 0..1",
-   "Value",
-   "u ≥ Start",
-   "A"
-  ],
-  [
-   "Radius (min)",
-   "Value",
-   "Math",
-   "Value_001"
-  ],
-  [
-   "Radius - Feather",
-   "Value",
-   "Linear Falloff",
-   "From Min"
-  ],
-  [
-   "Radius - Feather",
-   "Value",
-   "Reroute.009",
-   "Input"
-  ],
-  [
-   "Radius - Feather",
-   "Value",
-   "Sphere Falloff",
-   "From Min"
-  ],
-  [
-   "Ramp Down",
-   "Value",
-   "Shape",
-   "Item_4"
-  ],
-  [
-   "Ramp Up",
-   "Value",
-   "Ramp Down",
-   "Value_001"
-  ],
-  [
-   "Ramp Up",
-   "Value",
-   "Shape",
-   "Item_3"
+   "Range Shape",
+   "Socket_0"
   ],
   [
    "Random",
    "Value",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Range Shape",
+   "Socket_4",
    "Rule",
-   "Item_5"
-  ],
-  [
-   "Range Middle",
-   "Value",
-   "u - Middle",
-   "Value_001"
-  ],
-  [
-   "Range Width",
-   "Value",
-   "Half Width",
-   "Value"
-  ],
-  [
-   "Range Width",
-   "Value",
-   "Ramp Up",
-   "Value_001"
+   "Item_4"
   ],
   [
    "Reroute",
    "Output",
+   "mod N",
+   "Value_001"
+  ],
+  [
    "Reroute.001",
+   "Output",
+   "Reroute.002",
    "Input"
-  ],
-  [
-   "Reroute.001",
-   "Output",
-   "End - Start",
-   "Value_001"
-  ],
-  [
-   "Reroute.001",
-   "Output",
-   "u - Start",
-   "Value_001"
-  ],
-  [
-   "Reroute.001",
-   "Output",
-   "u ≥ Start",
-   "B"
   ],
   [
    "Reroute.002",
    "Output",
-   "Reroute.003",
-   "Input"
+   "Group 0",
+   "A"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Group 1.001",
+   "A"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Group 2.001",
+   "A"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Group 3",
+   "A"
   ],
   [
    "Reroute.003",
    "Output",
-   "End - Start",
+   "Position 0..1",
    "Value"
   ],
   [
    "Reroute.003",
    "Output",
-   "u ≤ End",
-   "B"
+   "Reroute.015",
+   "Input"
   ],
   [
    "Reroute.004",
    "Output",
-   "Invert?",
-   "Switch"
+   "Rule",
+   "Item_5"
   ],
   [
    "Reroute.005",
@@ -1086,26 +768,8 @@
   [
    "Reroute.006",
    "Output",
-   "Group 0",
-   "A"
-  ],
-  [
-   "Reroute.006",
-   "Output",
-   "Group 1.001",
-   "A"
-  ],
-  [
-   "Reroute.006",
-   "Output",
-   "Group 2.001",
-   "A"
-  ],
-  [
-   "Reroute.006",
-   "Output",
-   "Group 3",
-   "A"
+   "Random",
+   "Probability"
   ],
   [
    "Reroute.007",
@@ -1116,50 +780,56 @@
   [
    "Reroute.008",
    "Output",
-   "Shape",
-   "Item_7"
+   "Random",
+   "Seed"
   ],
   [
    "Reroute.009",
    "Output",
-   "Box Falloff",
-   "From Min"
+   "Reroute.010",
+   "Input"
   ],
   [
    "Reroute.010",
    "Output",
-   "Reroute.011",
-   "Input"
+   "Range Shape",
+   "Socket_1"
   ],
   [
    "Reroute.011",
    "Output",
-   "mod N",
-   "Value_001"
+   "Reroute.012",
+   "Input"
   ],
   [
    "Reroute.012",
    "Output",
-   "Reroute.045",
-   "Input"
+   "Range Shape",
+   "Socket_2"
   ],
   [
    "Reroute.013",
    "Output",
-   "Box Falloff",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Index - Shift",
    "Value"
   ],
   [
    "Reroute.014",
    "Output",
-   "Reroute.015",
-   "Input"
+   "Random",
+   "ID"
   ],
   [
    "Reroute.015",
    "Output",
-   "Shape",
-   "Menu"
+   "Reroute.013",
+   "Input"
   ],
   [
    "Reroute.016",
@@ -1170,247 +840,25 @@
   [
    "Reroute.017",
    "Output",
-   "Radius (min)",
-   "Value"
-  ],
-  [
-   "Reroute.017",
-   "Output",
-   "Reroute.025",
-   "Input"
-  ],
-  [
-   "Reroute.018",
-   "Output",
-   "Feathered?",
-   "A"
-  ],
-  [
-   "Reroute.019",
-   "Output",
-   "Reroute.020",
-   "Input"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Box ≤ Radius",
-   "B"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Linear Falloff",
-   "From Max"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Linear ≤ Radius",
-   "B"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Reroute.022",
-   "Input"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Sphere Falloff",
-   "From Max"
-  ],
-  [
-   "Reroute.020",
-   "Output",
-   "Sphere ≤ Radius",
-   "B"
-  ],
-  [
-   "Reroute.021",
-   "Output",
-   "Reroute.026",
-   "Input"
-  ],
-  [
-   "Reroute.022",
-   "Output",
-   "Box Falloff",
-   "From Max"
-  ],
-  [
-   "Reroute.023",
-   "Output",
-   "Sphere Weight",
-   "True"
-  ],
-  [
-   "Reroute.024",
-   "Output",
-   "Reroute.035",
-   "Input"
-  ],
-  [
-   "Reroute.025",
-   "Output",
-   "Reroute.019",
-   "Input"
-  ],
-  [
-   "Reroute.026",
-   "Output",
-   "Reroute.027",
-   "Input"
-  ],
-  [
-   "Reroute.027",
-   "Output",
-   "Index - Shift",
-   "Value"
-  ],
-  [
-   "Reroute.027",
-   "Output",
-   "Reroute.030",
-   "Input"
-  ],
-  [
-   "Reroute.028",
-   "Output",
-   "Reroute.029",
-   "Input"
-  ],
-  [
-   "Reroute.029",
-   "Output",
-   "Linear Falloff",
-   "Value"
-  ],
-  [
-   "Reroute.030",
-   "Output",
-   "Random",
-   "ID"
-  ],
-  [
-   "Reroute.031",
-   "Output",
-   "Box Weight",
-   "Switch"
-  ],
-  [
-   "Reroute.031",
-   "Output",
-   "Linear Weight",
-   "Switch"
-  ],
-  [
-   "Reroute.031",
-   "Output",
-   "Sphere Weight",
-   "Switch"
-  ],
-  [
-   "Reroute.032",
-   "Output",
-   "Noise Falloff",
-   "Vector"
-  ],
-  [
-   "Reroute.033",
-   "Output",
-   "Reroute.034",
-   "Input"
-  ],
-  [
-   "Reroute.034",
-   "Output",
-   "u - Start",
-   "Value"
-  ],
-  [
-   "Reroute.035",
-   "Output",
-   "Reroute.036",
-   "Input"
-  ],
-  [
-   "Reroute.036",
-   "Output",
    "Rule × Falloff",
    "Value"
   ],
   [
-   "Reroute.037",
+   "Reroute.018",
    "Output",
-   "Reroute.038",
+   "Reroute.019",
    "Input"
   ],
   [
-   "Reroute.038",
-   "Output",
-   "Noise Falloff",
-   "W"
-  ],
-  [
-   "Reroute.039",
-   "Output",
-   "Reroute.040",
-   "Input"
-  ],
-  [
-   "Reroute.040",
-   "Output",
-   "Falloff",
-   "Menu"
-  ],
-  [
-   "Reroute.041",
-   "Output",
-   "Reroute.042",
-   "Input"
-  ],
-  [
-   "Reroute.042",
+   "Reroute.019",
    "Output",
    "Letters Only",
    "Value_001"
   ],
   [
-   "Reroute.043",
-   "Output",
-   "Reroute.044",
-   "Input"
-  ],
-  [
-   "Reroute.044",
-   "Output",
-   "Rule × Falloff",
-   "Value_001"
-  ],
-  [
-   "Reroute.045",
-   "Output",
-   "Reroute.046",
-   "Input"
-  ],
-  [
-   "Reroute.046",
-   "Output",
-   "Reroute.041",
-   "Input"
-  ],
-  [
-   "Round",
-   "Value",
-   "Shape",
-   "Item_6"
-  ],
-  [
    "Rule",
    "Output",
-   "Reroute.024",
+   "Reroute.016",
    "Input"
   ],
   [
@@ -1426,124 +874,16 @@
    "Socket_20"
   ],
   [
-   "Shape",
-   "Output",
-   "Rule",
-   "Item_4"
-  ],
-  [
-   "Smooth",
-   "Value",
-   "Reroute.007",
-   "Input"
-  ],
-  [
-   "Sphere Falloff",
-   "Result",
-   "Reroute.023",
-   "Input"
-  ],
-  [
-   "Sphere Weight",
-   "Output",
-   "Falloff",
-   "Item_4"
-  ],
-  [
-   "Sphere ≤ Radius",
-   "Result",
-   "Switch.001",
-   "Switch"
-  ],
-  [
-   "Square",
-   "Value",
-   "Shape",
-   "Item_2"
-  ],
-  [
-   "Start + End",
-   "Value",
-   "Range Middle",
-   "Value"
-  ],
-  [
-   "Switch",
-   "Output",
-   "Linear Weight",
-   "False"
-  ],
-  [
-   "Switch.001",
-   "Output",
-   "Sphere Weight",
-   "False"
-  ],
-  [
-   "Switch.002",
-   "Output",
-   "Box Weight",
-   "False"
-  ],
-  [
-   "Triangle",
-   "Value",
-   "Shape",
-   "Item_5"
-  ],
-  [
    "Word Index",
    "Attribute",
    "Basis",
    "Item_3"
   ],
   [
-   "cos",
-   "Value",
-   "Smooth",
-   "Value"
-  ],
-  [
    "mod N",
    "Value",
    "Nth",
    "A"
-  ],
-  [
-   "u - Middle",
-   "Value",
-   "|u - Middle|",
-   "Value"
-  ],
-  [
-   "u - Start",
-   "Value",
-   "Ramp Up",
-   "Value"
-  ],
-  [
-   "u ≤ End",
-   "Result",
-   "Square",
-   "Value_001"
-  ],
-  [
-   "u ≥ Start",
-   "Result",
-   "Square",
-   "Value"
-  ],
-  [
-   "|Pivot - Origin|",
-   "Vector",
-   "Box Axes",
-   "Vector"
-  ],
-  [
-   "|u - Middle|",
-   "Value",
-   "From Middle 0..1",
-   "Value"
   ],
   [
    "× Side",
@@ -1556,52 +896,10 @@
    "Value",
    "Invert?",
    "False"
-  ],
-  [
-   "π·x",
-   "Value",
-   "cos",
-   "Value"
-  ],
-  [
-   "≥ 0",
-   "Value",
-   "Round",
-   "Value"
   ]
  ],
  "name": ".ET Select",
  "nodes": [
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "(from middle)²",
-   "location": [
-    160,
-    500
-   ],
-   "mute": false,
-   "name": "(from middle)²",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 123.0
-  },
   {
    "hide": true,
    "idname": "ShaderNodeMath",
@@ -1617,8 +915,8 @@
    },
    "label": "1 - Weight",
    "location": [
-    1820,
-    120
+    1320,
+    -240
    ],
    "mute": false,
    "name": "1 - Weight",
@@ -1631,90 +929,6 @@
     "use_clamp": false
    },
    "width": 104.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "name": "Value",
-     "value": 1.0
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "1 - x²",
-   "location": [
-    180,
-    460
-   ],
-   "mute": false,
-   "name": "1 - x²",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    },
-    "Vector_001": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Along Axis",
-   "location": [
-    -960,
-    -140
-   ],
-   "mute": false,
-   "name": "Along Axis",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "DOT_PRODUCT"
-   },
-   "width": 104.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Axis",
-   "location": [
-    -940,
-    -80
-   ],
-   "mute": false,
-   "name": "Axis",
-   "outputs": [
-    "Vector"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "NORMALIZE"
-   },
-   "width": 100.0
   },
   {
    "hide": false,
@@ -1742,8 +956,8 @@
    },
    "label": "Basis",
    "location": [
-    -1640,
-    680
+    -1480,
+    -180
    ],
    "mute": false,
    "name": "Basis",
@@ -1765,167 +979,6 @@
    "width": 140.0
   },
   {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Box",
-   "location": [
-    -340,
-    -320
-   ],
-   "mute": false,
-   "name": "Box",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "MAXIMUM",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeSeparateXYZ",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Box Axes",
-   "location": [
-    -560,
-    -300
-   ],
-   "mute": false,
-   "name": "Box Axes",
-   "outputs": [
-    "X",
-    "Y",
-    "Z"
-   ],
-   "parent": "[Falloff]",
-   "width": 100.0
-  },
-  {
-   "hide": false,
-   "idname": "ShaderNodeMapRange",
-   "inputs": {
-    "From Max": {
-     "linked": true,
-     "name": "From Max"
-    },
-    "From Min": {
-     "linked": true,
-     "name": "From Min"
-    },
-    "To Max": {
-     "name": "To Max",
-     "value": 0.0
-    },
-    "To Min": {
-     "name": "To Min",
-     "value": 1.0
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Box Falloff",
-   "location": [
-    160,
-    -800
-   ],
-   "mute": false,
-   "name": "Box Falloff",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "clamp": true,
-    "data_type": "FLOAT",
-    "interpolation_type": "SMOOTHSTEP"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "linked": true,
-     "name": "False"
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "linked": true,
-     "name": "True"
-    }
-   },
-   "label": "Box Weight",
-   "location": [
-    420,
-    -1620
-   ],
-   "mute": false,
-   "name": "Box Weight",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "linked": true,
-     "name": "B"
-    }
-   },
-   "label": "Box ≤ Radius",
-   "location": [
-    -80,
-    -700
-   ],
-   "mute": false,
-   "name": "Box ≤ Radius",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "LESS_EQUAL"
-   },
-   "width": 115.0
-  },
-  {
    "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
@@ -1936,8 +989,8 @@
    },
    "label": "Character Index",
    "location": [
-    -1880,
-    220
+    -1680,
+    -520
    ],
    "mute": false,
    "name": "Character Index",
@@ -1950,31 +1003,6 @@
     "data_type": "INT"
    },
    "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Distance",
-   "location": [
-    -1420,
-    -520
-   ],
-   "mute": false,
-   "name": "Distance",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "LENGTH"
-   },
-   "width": 100.0
   },
   {
    "hide": true,
@@ -1991,8 +1019,8 @@
    },
    "label": "Either Cap",
    "location": [
-    1420,
-    140
+    940,
+    -260
    ],
    "mute": false,
    "name": "Either Cap",
@@ -2006,36 +1034,6 @@
    "width": 101.0
   },
   {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "End - Start",
-   "location": [
-    -80,
-    740
-   ],
-   "mute": false,
-   "name": "End - Start",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 105.0
-  },
-  {
    "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
@@ -2046,8 +1044,8 @@
    },
    "label": "Face Group",
    "location": [
-    1040,
-    280
+    580,
+    -320
    ],
    "mute": false,
    "name": "Face Group",
@@ -2099,8 +1097,8 @@
    },
    "label": "Face Side",
    "location": [
-    1600,
-    380
+    1120,
+    -200
    ],
    "mute": false,
    "name": "Face Side",
@@ -2126,152 +1124,52 @@
   },
   {
    "hide": false,
-   "idname": "GeometryNodeMenuSwitch",
+   "idname": "GeometryNodeGroup",
    "inputs": {
-    "Item_2": {
-     "name": "None",
-     "value": 1.0
-    },
-    "Item_3": {
+    "Socket_0": {
      "linked": true,
-     "name": "Linear"
+     "name": "Falloff"
     },
-    "Item_4": {
+    "Socket_1": {
      "linked": true,
-     "name": "Sphere"
+     "name": "Position"
     },
-    "Item_5": {
+    "Socket_2": {
      "linked": true,
-     "name": "Box"
+     "name": "Origin"
     },
-    "Item_6": {
+    "Socket_3": {
      "linked": true,
-     "name": "Noise"
+     "name": "Radius"
     },
-    "Menu": {
+    "Socket_4": {
      "linked": true,
-     "name": "Menu"
+     "name": "Feather"
     },
-    "__extend__": {
-     "name": ""
+    "Socket_5": {
+     "linked": true,
+     "name": "Seed"
     }
    },
    "label": "Falloff",
    "location": [
-    660,
-    -1000
+    120,
+    -20
    ],
    "mute": false,
    "name": "Falloff",
    "outputs": [
-    "Output",
-    "Item_2",
-    "Item_3",
-    "Item_4",
-    "Item_5",
-    "Item_6"
+    "Socket_6",
+    "Socket_7"
    ],
    "parent": "[Falloff]",
    "props": {
-    "active_index": 4,
-    "active_item": {
-     "id": "Noise",
-     "type": "NodeEnumItem"
-    },
-    "data_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "name": "B",
-     "value": 0.0
+    "node_tree": {
+     "id": ".ET Falloff",
+     "type": "GeometryNodeTree"
     }
    },
-   "label": "Feathered?",
-   "location": [
-    -560,
-    -1740
-   ],
-   "mute": false,
-   "name": "Feathered?",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "GREATER_THAN"
-   },
-   "width": 105.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "From Middle 0..1",
-   "location": [
-    -100,
-    620
-   ],
-   "mute": false,
-   "name": "From Middle 0..1",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "DIVIDE",
-    "use_clamp": false
-   },
-   "width": 136.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 1.0
-    }
-   },
-   "label": "From Middle ≤ 1",
-   "location": [
-    -100,
-    580
-   ],
-   "mute": false,
-   "name": "From Middle ≤ 1",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MINIMUM",
-    "use_clamp": false
-   },
-   "width": 133.0
+   "width": 240.0
   },
   {
    "hide": true,
@@ -2288,8 +1186,8 @@
    },
    "label": "Group 0",
    "location": [
-    1420,
-    60
+    940,
+    -380
    ],
    "mute": false,
    "name": "Group 0",
@@ -2319,8 +1217,8 @@
    },
    "label": "Group 1",
    "location": [
-    1220,
-    300
+    760,
+    -260
    ],
    "mute": false,
    "name": "Group 1",
@@ -2350,8 +1248,8 @@
    },
    "label": "Group 1",
    "location": [
-    1420,
-    300
+    940,
+    -40
    ],
    "mute": false,
    "name": "Group 1.001",
@@ -2381,8 +1279,8 @@
    },
    "label": "Group 2",
    "location": [
-    1220,
-    240
+    760,
+    -320
    ],
    "mute": false,
    "name": "Group 2",
@@ -2412,8 +1310,8 @@
    },
    "label": "Group 2",
    "location": [
-    1420,
-    240
+    940,
+    -100
    ],
    "mute": false,
    "name": "Group 2.001",
@@ -2443,8 +1341,8 @@
    },
    "label": "Group 3",
    "location": [
-    1420,
-    0
+    940,
+    -440
    ],
    "mute": false,
    "name": "Group 3",
@@ -2465,8 +1363,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1880,
-    800
+    -1680,
+    60
    ],
    "mute": false,
    "name": "Group Input (Elements)",
@@ -2498,8 +1396,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1400,
-    400
+    920,
+    60
    ],
    "mute": false,
    "name": "Group Input (Face Side)",
@@ -2531,8 +1429,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1880,
-    -120
+    -120,
+    -180
    ],
    "mute": false,
    "name": "Group Input (Falloff)",
@@ -2564,8 +1462,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -580,
-    1060
+    -760,
+    680
    ],
    "mute": false,
    "name": "Group Input (Rule)",
@@ -2609,8 +1507,8 @@
    },
    "label": "",
    "location": [
-    2560,
-    360
+    2060,
+    -200
    ],
    "mute": false,
    "name": "Group Output",
@@ -2620,36 +1518,6 @@
     "is_active_output": true
    },
    "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.5
-    }
-   },
-   "label": "Half Width",
-   "location": [
-    -80,
-    660
-   ],
-   "mute": false,
-   "name": "Half Width",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 102.0
   },
   {
    "hide": true,
@@ -2666,8 +1534,8 @@
    },
    "label": "Index - Shift",
    "location": [
-    -80,
-    980
+    -520,
+    520
    ],
    "mute": false,
    "name": "Index - Shift",
@@ -2695,8 +1563,8 @@
    },
    "label": "Index Span",
    "location": [
-    -1200,
-    620
+    -1080,
+    160
    ],
    "mute": false,
    "name": "Index Span",
@@ -2729,8 +1597,8 @@
    },
    "label": "Invert?",
    "location": [
-    1980,
-    520
+    1480,
+    100
    ],
    "mute": false,
    "name": "Invert?",
@@ -2758,8 +1626,8 @@
    },
    "label": "Is Letter",
    "location": [
-    -1620,
-    200
+    -1460,
+    -540
    ],
    "mute": false,
    "name": "Is Letter",
@@ -2793,8 +1661,8 @@
    },
    "label": "Last Index",
    "location": [
-    -1440,
-    1020
+    -1280,
+    280
    ],
    "mute": false,
    "name": "Last Index",
@@ -2826,8 +1694,8 @@
    },
    "label": "Letter Index",
    "location": [
-    -1880,
-    700
+    -1680,
+    -40
    ],
    "mute": false,
    "name": "Letter Index",
@@ -2856,8 +1724,8 @@
    },
    "label": "Letters Only",
    "location": [
-    2180,
-    480
+    1680,
+    60
    ],
    "mute": false,
    "name": "Letters Only",
@@ -2882,8 +1750,8 @@
    },
    "label": "Line Index",
    "location": [
-    -1880,
-    380
+    -1680,
+    -360
    ],
    "mute": false,
    "name": "Line Index",
@@ -2896,225 +1764,6 @@
     "data_type": "INT"
    },
    "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "ShaderNodeMapRange",
-   "inputs": {
-    "From Max": {
-     "linked": true,
-     "name": "From Max"
-    },
-    "From Min": {
-     "linked": true,
-     "name": "From Min"
-    },
-    "To Max": {
-     "name": "To Max",
-     "value": 0.0
-    },
-    "To Min": {
-     "name": "To Min",
-     "value": 1.0
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Linear Falloff",
-   "location": [
-    -100,
-    -1020
-   ],
-   "mute": false,
-   "name": "Linear Falloff",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "clamp": true,
-    "data_type": "FLOAT",
-    "interpolation_type": "SMOOTHSTEP"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "linked": true,
-     "name": "False"
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "linked": true,
-     "name": "True"
-    }
-   },
-   "label": "Linear Weight",
-   "location": [
-    420,
-    -1100
-   ],
-   "mute": false,
-   "name": "Linear Weight",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "linked": true,
-     "name": "B"
-    }
-   },
-   "label": "Linear ≤ Radius",
-   "location": [
-    -100,
-    -160
-   ],
-   "mute": false,
-   "name": "Linear ≤ Radius",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "LESS_EQUAL"
-   },
-   "width": 127.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "name": "Value",
-     "value": 1.0
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "",
-   "location": [
-    -780,
-    -520
-   ],
-   "mute": false,
-   "name": "Math",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "DIVIDE",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Max XY",
-   "location": [
-    -340,
-    -280
-   ],
-   "mute": false,
-   "name": "Max XY",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "MAXIMUM",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": false,
-   "idname": "ShaderNodeTexNoise",
-   "inputs": {
-    "Detail": {
-     "name": "Detail",
-     "value": 2.0
-    },
-    "Distortion": {
-     "name": "Distortion",
-     "value": 0.0
-    },
-    "Lacunarity": {
-     "name": "Lacunarity",
-     "value": 2.0
-    },
-    "Roughness": {
-     "name": "Roughness",
-     "value": 0.5
-    },
-    "Scale": {
-     "name": "Scale",
-     "value": 1.0
-    },
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    },
-    "W": {
-     "linked": true,
-     "name": "W"
-    }
-   },
-   "label": "Noise Falloff",
-   "location": [
-    420,
-    -1280
-   ],
-   "mute": false,
-   "name": "Noise Falloff",
-   "outputs": [
-    "Fac",
-    "Color"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "noise_dimensions": "4D",
-    "noise_type": "FBM",
-    "normalize": true
-   },
-   "width": 160.0
   },
   {
    "hide": true,
@@ -3131,8 +1780,8 @@
    },
    "label": "Nth",
    "location": [
-    440,
-    980
+    -100,
+    520
    ],
    "mute": false,
    "name": "Nth",
@@ -3149,69 +1798,6 @@
   },
   {
    "hide": false,
-   "idname": "GeometryNodeObjectInfo",
-   "inputs": {
-    "As Instance": {
-     "name": "As Instance",
-     "value": false
-    },
-    "Object": {
-     "linked": true,
-     "name": "Object"
-    }
-   },
-   "label": "Origin Info",
-   "location": [
-    -1640,
-    -160
-   ],
-   "mute": false,
-   "name": "Origin Info",
-   "outputs": [
-    "Transform",
-    "Location",
-    "Rotation",
-    "Scale",
-    "Geometry"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "transform_space": "RELATIVE"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "FunctionNodeTransformDirection",
-   "inputs": {
-    "Direction": {
-     "name": "Direction",
-     "value": [
-      1.0,
-      0.0,
-      0.0
-     ]
-    },
-    "Transform": {
-     "linked": true,
-     "name": "Transform"
-    }
-   },
-   "label": "Origin X Axis",
-   "location": [
-    -1220,
-    -80
-   ],
-   "mute": false,
-   "name": "Origin X Axis",
-   "outputs": [
-    "Direction"
-   ],
-   "parent": "[Falloff]",
-   "width": 140.0
-  },
-  {
-   "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
     "Name": {
@@ -3221,8 +1807,8 @@
    },
    "label": "Pivot",
    "location": [
-    -1640,
-    -440
+    -120,
+    -20
    ],
    "mute": false,
    "name": "Pivot",
@@ -3235,64 +1821,6 @@
     "data_type": "FLOAT_VECTOR"
    },
    "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    },
-    "Vector_001": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Pivot - Origin",
-   "location": [
-    -1420,
-    -480
-   ],
-   "mute": false,
-   "name": "Pivot - Origin",
-   "outputs": [
-    "Vector"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "SUBTRACT"
-   },
-   "width": 118.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Scale": {
-     "linked": true,
-     "name": "Scale"
-    },
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "Pivot / Radius",
-   "location": [
-    -780,
-    -560
-   ],
-   "mute": false,
-   "name": "Pivot / Radius",
-   "outputs": [
-    "Vector"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "SCALE"
-   },
-   "width": 119.0
   },
   {
    "hide": true,
@@ -3309,8 +1837,8 @@
    },
    "label": "Position 0..1",
    "location": [
-    -1200,
-    560
+    -1080,
+    120
    ],
    "mute": false,
    "name": "Position 0..1",
@@ -3323,126 +1851,6 @@
     "use_clamp": false
    },
    "width": 113.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.0001
-    }
-   },
-   "label": "Radius (min)",
-   "location": [
-    -780,
-    -480
-   ],
-   "mute": false,
-   "name": "Radius (min)",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "MAXIMUM",
-    "use_clamp": false
-   },
-   "width": 113.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Radius - Feather",
-   "location": [
-    -1420,
-    -1680
-   ],
-   "mute": false,
-   "name": "Radius - Feather",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 135.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "name": "Value",
-     "value": 1.0
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Ramp Down",
-   "location": [
-    180,
-    700
-   ],
-   "mute": false,
-   "name": "Ramp Down",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 110.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Ramp Up",
-   "location": [
-    180,
-    740
-   ],
-   "mute": false,
-   "name": "Ramp Up",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "DIVIDE",
-    "use_clamp": true
-   },
-   "width": 100.0
   },
   {
    "hide": false,
@@ -3463,8 +1871,8 @@
    },
    "label": "Random",
    "location": [
-    420,
-    920
+    -120,
+    260
    ],
    "mute": false,
    "name": "Random",
@@ -3478,64 +1886,44 @@
    "width": 140.0
   },
   {
-   "hide": true,
-   "idname": "ShaderNodeMath",
+   "hide": false,
+   "idname": "GeometryNodeGroup",
    "inputs": {
-    "Value": {
+    "Socket_0": {
      "linked": true,
-     "name": "Value"
+     "name": "Position"
     },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.5
+    "Socket_1": {
+     "linked": true,
+     "name": "Start"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "End"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Shape"
     }
    },
-   "label": "Range Middle",
+   "label": "Range Shape",
    "location": [
-    -340,
-    620
+    -160,
+    460
    ],
    "mute": false,
-   "name": "Range Middle",
+   "name": "Range Shape",
    "outputs": [
-    "Value"
+    "Socket_4"
    ],
    "parent": "[Rule]",
    "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 118.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.0001
+    "node_tree": {
+     "id": ".ET Range Shape",
+     "type": "GeometryNodeTree"
     }
    },
-   "label": "Range Width",
-   "location": [
-    -80,
-    700
-   ],
-   "mute": false,
-   "name": "Range Width",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MAXIMUM",
-    "use_clamp": false
-   },
-   "width": 114.0
+   "width": 240.0
   },
   {
    "hide": false,
@@ -3548,8 +1936,8 @@
    },
    "label": "",
    "location": [
-    -346,
-    796
+    -405,
+    623
    ],
    "mute": false,
    "name": "Reroute",
@@ -3558,7 +1946,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3573,17 +1961,17 @@
    },
    "label": "",
    "location": [
-    -228,
-    796
+    760,
+    -385
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rule]",
+   "parent": "[Face Side]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3598,17 +1986,17 @@
    },
    "label": "",
    "location": [
-    -346,
-    738
+    860,
+    -385
    ],
    "mute": false,
    "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rule]",
+   "parent": "[Face Side]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3623,17 +2011,17 @@
    },
    "label": "",
    "location": [
-    -228,
-    738
+    -1140,
+    -215
    ],
    "mute": false,
    "name": "Reroute.003",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rule]",
+   "parent": "[Elements]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3648,15 +2036,15 @@
    },
    "label": "",
    "location": [
-    1610,
-    439
+    70,
+    225
    ],
    "mute": false,
    "name": "Reroute.004",
    "outputs": [
     "Output"
    ],
-   "parent": "[Face Side]",
+   "parent": "[Rule]",
    "props": {
     "socket_idname": "NodeSocketBool"
    },
@@ -3673,17 +2061,17 @@
    },
    "label": "",
    "location": [
-    1220,
-    55
+    -520,
+    329
    ],
    "mute": false,
    "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
-   "parent": "[Face Side]",
+   "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3698,17 +2086,17 @@
    },
    "label": "",
    "location": [
-    1330,
-    55
+    -260,
+    329
    ],
    "mute": false,
    "name": "Reroute.006",
    "outputs": [
     "Output"
    ],
-   "parent": "[Face Side]",
+   "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3723,8 +2111,8 @@
    },
    "label": "",
    "location": [
-    160,
-    293
+    -520,
+    310
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -3733,7 +2121,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3748,8 +2136,8 @@
    },
    "label": "",
    "location": [
-    300,
-    293
+    -260,
+    310
    ],
    "mute": false,
    "name": "Reroute.008",
@@ -3758,7 +2146,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3773,15 +2161,15 @@
    },
    "label": "",
    "location": [
-    36,
-    -1690
+    -520,
+    259
    ],
    "mute": false,
    "name": "Reroute.009",
    "outputs": [
     "Output"
    ],
-   "parent": "[Falloff]",
+   "parent": "[Rule]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -3798,8 +2186,8 @@
    },
    "label": "",
    "location": [
-    -340,
-    918
+    -270,
+    259
    ],
    "mute": false,
    "name": "Reroute.010",
@@ -3808,7 +2196,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3823,8 +2211,8 @@
    },
    "label": "",
    "location": [
-    48,
-    918
+    -520,
+    240
    ],
    "mute": false,
    "name": "Reroute.011",
@@ -3833,7 +2221,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3848,40 +2236,15 @@
    },
    "label": "",
    "location": [
-    -1062,
-    207
+    -270,
+    240
    ],
    "mute": false,
    "name": "Reroute.012",
    "outputs": [
     "Output"
    ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    34,
-    -336
-   ],
-   "mute": false,
-   "name": "Reroute.013",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
+   "parent": "[Rule]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -3898,8 +2261,33 @@
    },
    "label": "",
    "location": [
-    -344,
-    274
+    -754,
+    146
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Rule]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -620,
+    157
    ],
    "mute": false,
    "name": "Reroute.014",
@@ -3908,7 +2296,7 @@
    ],
    "parent": "[Rule]",
    "props": {
-    "socket_idname": "NodeSocketMenu"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3923,17 +2311,17 @@
    },
    "label": "",
    "location": [
-    300,
-    274
+    -839,
+    -223
    ],
    "mute": false,
    "name": "Reroute.015",
    "outputs": [
     "Output"
    ],
-   "parent": "[Rule]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketMenu"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3948,15 +2336,15 @@
    },
    "label": "",
    "location": [
-    -1422,
-    -1639
+    440,
+    100
    ],
    "mute": false,
    "name": "Reroute.016",
    "outputs": [
     "Output"
    ],
-   "parent": "[Falloff]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -3973,15 +2361,15 @@
    },
    "label": "",
    "location": [
-    -844,
-    -1639
+    1270,
+    94
    ],
    "mute": false,
    "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
-   "parent": "[Falloff]",
+   "parent": "[Face Side]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -3998,17 +2386,17 @@
    },
    "label": "",
    "location": [
-    -1422,
-    -1745
+    -1280,
+    -504
    ],
    "mute": false,
    "name": "Reroute.018",
    "outputs": [
     "Output"
    ],
-   "parent": "[Falloff]",
+   "parent": "[Elements]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -4023,720 +2411,19 @@
    },
    "label": "",
    "location": [
-    -338,
-    -1550
+    1630,
+    -504
    ],
    "mute": false,
    "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -224,
-    -1550
-   ],
-   "mute": false,
-   "name": "Reroute.020",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -660,
-    645
-   ],
-   "mute": false,
-   "name": "Reroute.021",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    36,
-    -1550
-   ],
-   "mute": false,
-   "name": "Reroute.022",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    300,
-    -1315
-   ],
-   "mute": false,
-   "name": "Reroute.023",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    928,
-    1065
-   ],
-   "mute": false,
-   "name": "Reroute.024",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -438,
-    -1639
-   ],
-   "mute": false,
-   "name": "Reroute.025",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -580,
-    1097
-   ],
-   "mute": false,
-   "name": "Reroute.026",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -212,
-    1097
-   ],
-   "mute": false,
-   "name": "Reroute.027",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -796,
-    -141
-   ],
-   "mute": false,
-   "name": "Reroute.028",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -231,
-    -138
-   ],
-   "mute": false,
-   "name": "Reroute.029",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    300,
-    1097
-   ],
-   "mute": false,
-   "name": "Reroute.030",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    300,
-    -1747
-   ],
-   "mute": false,
-   "name": "Reroute.031",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    300,
-    -585
-   ],
-   "mute": false,
-   "name": "Reroute.032",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -942,
-    262
-   ],
-   "mute": false,
-   "name": "Reroute.033",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    40,
-    245
-   ],
-   "mute": false,
-   "name": "Reroute.034",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1040,
-    -64
-   ],
-   "mute": false,
-   "name": "Reroute.035",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Face Side]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1744,
-    -56
-   ],
-   "mute": false,
-   "name": "Reroute.036",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Face Side]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1640,
-    -13
-   ],
-   "mute": false,
-   "name": "Reroute.037",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    300,
-    -13
-   ],
-   "mute": false,
-   "name": "Reroute.038",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1640,
-    -40
-   ],
-   "mute": false,
-   "name": "Reroute.039",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketMenu"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    580,
-    -28
-   ],
-   "mute": false,
-   "name": "Reroute.040",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "socket_idname": "NodeSocketMenu"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1040,
-    -149
-   ],
-   "mute": false,
-   "name": "Reroute.041",
-   "outputs": [
-    "Output"
-   ],
    "parent": "[Face Side]",
    "props": {
     "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2130,
-    -141
-   ],
-   "mute": false,
-   "name": "Reroute.042",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Face Side]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    894,
-    -167
-   ],
-   "mute": false,
-   "name": "Reroute.043",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1744,
-    -159
-   ],
-   "mute": false,
-   "name": "Reroute.044",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Face Side]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -942,
-    82
-   ],
-   "mute": false,
-   "name": "Reroute.045",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    942,
-    65
-   ],
-   "mute": false,
-   "name": "Reroute.046",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Round",
-   "location": [
-    180,
-    380
-   ],
-   "mute": false,
-   "name": "Round",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SQRT",
-    "use_clamp": false
-   },
-   "width": 100.0
   },
   {
    "hide": false,
@@ -4768,8 +2455,8 @@
    },
    "label": "Rule",
    "location": [
-    660,
-    1100
+    180,
+    640
    ],
    "mute": false,
    "name": "Rule",
@@ -4806,8 +2493,8 @@
    },
    "label": "Rule × Falloff",
    "location": [
-    1820,
-    200
+    1320,
+    -160
    ],
    "mute": false,
    "name": "Rule × Falloff",
@@ -4836,8 +2523,8 @@
    },
    "label": "Selected",
    "location": [
-    2420,
-    300
+    1920,
+    -280
    ],
    "mute": false,
    "name": "Selected",
@@ -4854,399 +2541,6 @@
   },
   {
    "hide": false,
-   "idname": "GeometryNodeMenuSwitch",
-   "inputs": {
-    "Item_2": {
-     "linked": true,
-     "name": "Square"
-    },
-    "Item_3": {
-     "linked": true,
-     "name": "Ramp Up"
-    },
-    "Item_4": {
-     "linked": true,
-     "name": "Ramp Down"
-    },
-    "Item_5": {
-     "linked": true,
-     "name": "Triangle"
-    },
-    "Item_6": {
-     "linked": true,
-     "name": "Round"
-    },
-    "Item_7": {
-     "linked": true,
-     "name": "Smooth"
-    },
-    "Menu": {
-     "linked": true,
-     "name": "Menu"
-    },
-    "__extend__": {
-     "name": ""
-    }
-   },
-   "label": "Shape",
-   "location": [
-    420,
-    700
-   ],
-   "mute": false,
-   "name": "Shape",
-   "outputs": [
-    "Output",
-    "Item_2",
-    "Item_3",
-    "Item_4",
-    "Item_5",
-    "Item_6",
-    "Item_7"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "active_index": 5,
-    "active_item": {
-     "id": "Smooth",
-     "type": "NodeEnumItem"
-    },
-    "data_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.5
-    },
-    "Value_002": {
-     "name": "Value",
-     "value": 0.5
-    }
-   },
-   "label": "Smooth",
-   "location": [
-    -80,
-    440
-   ],
-   "mute": false,
-   "name": "Smooth",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MULTIPLY_ADD",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": false,
-   "idname": "ShaderNodeMapRange",
-   "inputs": {
-    "From Max": {
-     "linked": true,
-     "name": "From Max"
-    },
-    "From Min": {
-     "linked": true,
-     "name": "From Min"
-    },
-    "To Max": {
-     "name": "To Max",
-     "value": 0.0
-    },
-    "To Min": {
-     "name": "To Min",
-     "value": 1.0
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Sphere Falloff",
-   "location": [
-    -100,
-    -1280
-   ],
-   "mute": false,
-   "name": "Sphere Falloff",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "clamp": true,
-    "data_type": "FLOAT",
-    "interpolation_type": "SMOOTHSTEP"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "linked": true,
-     "name": "False"
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "linked": true,
-     "name": "True"
-    }
-   },
-   "label": "Sphere Weight",
-   "location": [
-    420,
-    -1800
-   ],
-   "mute": false,
-   "name": "Sphere Weight",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "linked": true,
-     "name": "B"
-    }
-   },
-   "label": "Sphere ≤ Radius",
-   "location": [
-    -100,
-    -1600
-   ],
-   "mute": false,
-   "name": "Sphere ≤ Radius",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "LESS_EQUAL"
-   },
-   "width": 132.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Square",
-   "location": [
-    180,
-    560
-   ],
-   "mute": false,
-   "name": "Square",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Start + End",
-   "location": [
-    -340,
-    660
-   ],
-   "mute": false,
-   "name": "Start + End",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "ADD",
-    "use_clamp": false
-   },
-   "width": 105.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "name": "False",
-     "value": 0.0
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "name": "True",
-     "value": 1.0
-    }
-   },
-   "label": "",
-   "location": [
-    160,
-    -1560
-   ],
-   "mute": false,
-   "name": "Switch",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "name": "False",
-     "value": 0.0
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "name": "True",
-     "value": 1.0
-    }
-   },
-   "label": "",
-   "location": [
-    160,
-    -1780
-   ],
-   "mute": false,
-   "name": "Switch.001",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSwitch",
-   "inputs": {
-    "False": {
-     "name": "False",
-     "value": 0.0
-    },
-    "Switch": {
-     "linked": true,
-     "name": "Switch"
-    },
-    "True": {
-     "name": "True",
-     "value": 1.0
-    }
-   },
-   "label": "",
-   "location": [
-    160,
-    -620
-   ],
-   "mute": false,
-   "name": "Switch.002",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "input_type": "FLOAT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "name": "Value",
-     "value": 1.0
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Triangle",
-   "location": [
-    180,
-    620
-   ],
-   "mute": false,
-   "name": "Triangle",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": true
-   },
-   "width": 100.0
-  },
-  {
-   "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
     "Name": {
@@ -5256,8 +2550,8 @@
    },
    "label": "Word Index",
    "location": [
-    -1880,
-    540
+    -1680,
+    -200
    ],
    "mute": false,
    "name": "Word Index",
@@ -5349,32 +2643,6 @@
   },
   {
    "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "cos",
-   "location": [
-    -80,
-    500
-   ],
-   "mute": false,
-   "name": "cos",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "COSINE",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
    "idname": "FunctionNodeIntegerMath",
    "inputs": {
     "Value": {
@@ -5388,8 +2656,8 @@
    },
    "label": "mod N",
    "location": [
-    180,
-    980
+    -360,
+    520
    ],
    "mute": false,
    "name": "mod N",
@@ -5415,183 +2683,10 @@
      "name": "Value"
     }
    },
-   "label": "u - Middle",
-   "location": [
-    -340,
-    580
-   ],
-   "mute": false,
-   "name": "u - Middle",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 102.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "u - Start",
-   "location": [
-    180,
-    780
-   ],
-   "mute": false,
-   "name": "u - Start",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "SUBTRACT",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "linked": true,
-     "name": "B"
-    }
-   },
-   "label": "u ≤ End",
-   "location": [
-    -80,
-    140
-   ],
-   "mute": false,
-   "name": "u ≤ End",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "LESS_EQUAL"
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "linked": true,
-     "name": "B"
-    }
-   },
-   "label": "u ≥ Start",
-   "location": [
-    -80,
-    200
-   ],
-   "mute": false,
-   "name": "u ≥ Start",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "GREATER_EQUAL"
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeVectorMath",
-   "inputs": {
-    "Vector": {
-     "linked": true,
-     "name": "Vector"
-    }
-   },
-   "label": "|Pivot - Origin|",
-   "location": [
-    -780,
-    -300
-   ],
-   "mute": false,
-   "name": "|Pivot - Origin|",
-   "outputs": [
-    "Vector"
-   ],
-   "parent": "[Falloff]",
-   "props": {
-    "operation": "ABSOLUTE"
-   },
-   "width": 126.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "|u - Middle|",
-   "location": [
-    -340,
-    540
-   ],
-   "mute": false,
-   "name": "|u - Middle|",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "ABSOLUTE",
-    "use_clamp": false
-   },
-   "width": 110.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
    "label": "× Side",
    "location": [
-    1820,
-    160
+    1320,
+    -200
    ],
    "mute": false,
    "name": "× Side",
@@ -5601,66 +2696,6 @@
    "parent": "[Face Side]",
    "props": {
     "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 3.14159
-    }
-   },
-   "label": "π·x",
-   "location": [
-    -80,
-    540
-   ],
-   "mute": false,
-   "name": "π·x",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MULTIPLY",
-    "use_clamp": false
-   },
-   "width": 100.0
-  },
-  {
-   "hide": true,
-   "idname": "ShaderNodeMath",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    },
-    "Value_001": {
-     "name": "Value",
-     "value": 0.0
-    }
-   },
-   "label": "≥ 0",
-   "location": [
-    180,
-    420
-   ],
-   "mute": false,
-   "name": "≥ 0",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Rule]",
-   "props": {
-    "operation": "MAXIMUM",
     "use_clamp": false
    },
    "width": 100.0

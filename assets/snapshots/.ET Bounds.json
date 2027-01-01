@@ -1,0 +1,500 @@
+{
+ "asset_catalog_id": null,
+ "description": "Bounds of a geometry: Min, Max, Center and Size (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 200,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "description": "Smallest corner.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Min",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketVector",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "description": "Largest corner.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Max",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketVector",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "description": "(Min + Max) / 2.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Center",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketVector",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "description": "Max - Min per axis.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Size",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketVector",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The geometry whose bounds are measured.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Geometry",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  }
+ ],
+ "links": [
+  [
+   "Bounding Box",
+   "Max",
+   "Min + Max",
+   "Vector_001"
+  ],
+  [
+   "Bounding Box",
+   "Max",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Bounding Box",
+   "Max",
+   "Size",
+   "Vector"
+  ],
+  [
+   "Bounding Box",
+   "Min",
+   "Min + Max",
+   "Vector"
+  ],
+  [
+   "Bounding Box",
+   "Min",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Bounding Box",
+   "Min",
+   "Size",
+   "Vector_001"
+  ],
+  [
+   "Center",
+   "Vector",
+   "Group Output",
+   "Socket_3"
+  ],
+  [
+   "Group Input (Bounds)",
+   "Socket_0",
+   "Bounding Box",
+   "Geometry"
+  ],
+  [
+   "Min + Max",
+   "Vector",
+   "Center",
+   "Vector"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Group Output",
+   "Socket_1"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Group Output",
+   "Socket_2"
+  ],
+  [
+   "Size",
+   "Vector",
+   "Group Output",
+   "Socket_4"
+  ]
+ ],
+ "name": ".ET Bounds",
+ "nodes": [
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "",
+   "location": [
+    -180,
+    100
+   ],
+   "mute": false,
+   "name": "Bounding Box",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": 0.5
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Center",
+   "location": [
+    20,
+    -20
+   ],
+   "mute": false,
+   "name": "Center",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -360,
+    100
+   ],
+   "mute": false,
+   "name": "Group Input (Bounds)",
+   "outputs": [
+    "Socket_0",
+    "__extend__"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_1": {
+     "linked": true,
+     "name": "Min"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Max"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Center"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "Size"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    180,
+    40
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Min + Max",
+   "location": [
+    20,
+    20
+   ],
+   "mute": false,
+   "name": "Min + Max",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    20,
+    64
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    121,
+    64
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    20,
+    -152
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    120,
+    -152
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Size",
+   "location": [
+    20,
+    -100
+   ],
+   "mute": false,
+   "name": "Size",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

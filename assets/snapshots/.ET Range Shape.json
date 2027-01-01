@@ -1,0 +1,1356 @@
+{
+ "asset_catalog_id": null,
+ "description": "Weight of a position 0..1 inside a range: Square, Ramp Up, Ramp Down, Triangle, Round or Smooth (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 240,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "0..1 by the shape; 0 outside the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Weight",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Position of the element, 0 first to 1 last.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Position",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Start of the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Start",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "End of the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "End",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Square",
+   "description": "Weight across the range.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Shape",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  }
+ ],
+ "links": [
+  [
+   "(from middle)²",
+   "Value",
+   "1 - x²",
+   "Value_001"
+  ],
+  [
+   "1 - x²",
+   "Value",
+   "≥ 0",
+   "Value"
+  ],
+  [
+   "End - Start",
+   "Value",
+   "Range Width",
+   "Value"
+  ],
+  [
+   "From Middle 0..1",
+   "Value",
+   "(from middle)²",
+   "Value"
+  ],
+  [
+   "From Middle 0..1",
+   "Value",
+   "(from middle)²",
+   "Value_001"
+  ],
+  [
+   "From Middle 0..1",
+   "Value",
+   "From Middle ≤ 1",
+   "Value"
+  ],
+  [
+   "From Middle 0..1",
+   "Value",
+   "Triangle",
+   "Value_001"
+  ],
+  [
+   "From Middle ≤ 1",
+   "Value",
+   "π·x",
+   "Value"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_0",
+   "u - Middle",
+   "Value"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_0",
+   "u - Start",
+   "Value"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_0",
+   "u ≤ End",
+   "A"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_0",
+   "u ≥ Start",
+   "A"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_1",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_1",
+   "Start + End",
+   "Value"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_2",
+   "End - Start",
+   "Value"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_2",
+   "Start + End",
+   "Value_001"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_2",
+   "u ≤ End",
+   "B"
+  ],
+  [
+   "Group Input (Range)",
+   "Socket_3",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Half Width",
+   "Value",
+   "From Middle 0..1",
+   "Value_001"
+  ],
+  [
+   "Ramp Down",
+   "Value",
+   "Shape",
+   "Item_4"
+  ],
+  [
+   "Ramp Up",
+   "Value",
+   "Ramp Down",
+   "Value_001"
+  ],
+  [
+   "Ramp Up",
+   "Value",
+   "Shape",
+   "Item_3"
+  ],
+  [
+   "Range Middle",
+   "Value",
+   "u - Middle",
+   "Value_001"
+  ],
+  [
+   "Range Width",
+   "Value",
+   "Half Width",
+   "Value"
+  ],
+  [
+   "Range Width",
+   "Value",
+   "Ramp Up",
+   "Value_001"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "u ≥ Start",
+   "B"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "End - Start",
+   "Value_001"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "u - Start",
+   "Value_001"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Shape",
+   "Item_7"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Shape",
+   "Menu"
+  ],
+  [
+   "Round",
+   "Value",
+   "Shape",
+   "Item_6"
+  ],
+  [
+   "Shape",
+   "Output",
+   "Group Output",
+   "Socket_4"
+  ],
+  [
+   "Smooth",
+   "Value",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Square",
+   "Value",
+   "Shape",
+   "Item_2"
+  ],
+  [
+   "Start + End",
+   "Value",
+   "Range Middle",
+   "Value"
+  ],
+  [
+   "Triangle",
+   "Value",
+   "Shape",
+   "Item_5"
+  ],
+  [
+   "cos",
+   "Value",
+   "Smooth",
+   "Value"
+  ],
+  [
+   "u - Middle",
+   "Value",
+   "|u - Middle|",
+   "Value"
+  ],
+  [
+   "u - Start",
+   "Value",
+   "Ramp Up",
+   "Value"
+  ],
+  [
+   "u ≤ End",
+   "Result",
+   "Square",
+   "Value_001"
+  ],
+  [
+   "u ≥ Start",
+   "Result",
+   "Square",
+   "Value"
+  ],
+  [
+   "|u - Middle|",
+   "Value",
+   "From Middle 0..1",
+   "Value"
+  ],
+  [
+   "π·x",
+   "Value",
+   "cos",
+   "Value"
+  ],
+  [
+   "≥ 0",
+   "Value",
+   "Round",
+   "Value"
+  ]
+ ],
+ "name": ".ET Range Shape",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "(from middle)²",
+   "location": [
+    140,
+    -100
+   ],
+   "mute": false,
+   "name": "(from middle)²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 123.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1 - x²",
+   "location": [
+    160,
+    -140
+   ],
+   "mute": false,
+   "name": "1 - x²",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "End - Start",
+   "location": [
+    -60,
+    80
+   ],
+   "mute": false,
+   "name": "End - Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "From Middle 0..1",
+   "location": [
+    -80,
+    -40
+   ],
+   "mute": false,
+   "name": "From Middle 0..1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "From Middle ≤ 1",
+   "location": [
+    -80,
+    -80
+   ],
+   "mute": false,
+   "name": "From Middle ≤ 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MINIMUM",
+    "use_clamp": false
+   },
+   "width": 133.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -520,
+    280
+   ],
+   "mute": false,
+   "name": "Group Input (Range)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "__extend__"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_4": {
+     "linked": true,
+     "name": "Weight"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    540,
+    120
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Half Width",
+   "location": [
+    -60,
+    0
+   ],
+   "mute": false,
+   "name": "Half Width",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ramp Down",
+   "location": [
+    140,
+    320
+   ],
+   "mute": false,
+   "name": "Ramp Down",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ramp Up",
+   "location": [
+    160,
+    360
+   ],
+   "mute": false,
+   "name": "Ramp Up",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": true
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Range Middle",
+   "location": [
+    -280,
+    40
+   ],
+   "mute": false,
+   "name": "Range Middle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 118.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0001
+    }
+   },
+   "label": "Range Width",
+   "location": [
+    -60,
+    40
+   ],
+   "mute": false,
+   "name": "Range Width",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 114.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -286,
+    211
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -168,
+    211
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    148,
+    -307
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    272,
+    -307
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -284,
+    -334
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    272,
+    -326
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Round",
+   "location": [
+    160,
+    -220
+   ],
+   "mute": false,
+   "name": "Round",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SQRT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "linked": true,
+     "name": "Square"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Ramp Up"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Ramp Down"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Triangle"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Round"
+    },
+    "Item_7": {
+     "linked": true,
+     "name": "Smooth"
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Shape",
+   "location": [
+    360,
+    120
+   ],
+   "mute": false,
+   "name": "Shape",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "Item_7"
+   ],
+   "parent": null,
+   "props": {
+    "active_index": 5,
+    "active_item": {
+     "id": "Smooth",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.5
+    },
+    "Value_002": {
+     "name": "Value",
+     "value": 0.5
+    }
+   },
+   "label": "Smooth",
+   "location": [
+    -60,
+    -240
+   ],
+   "mute": false,
+   "name": "Smooth",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY_ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Square",
+   "location": [
+    160,
+    20
+   ],
+   "mute": false,
+   "name": "Square",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Start + End",
+   "location": [
+    -280,
+    80
+   ],
+   "mute": false,
+   "name": "Start + End",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Triangle",
+   "location": [
+    160,
+    -40
+   ],
+   "mute": false,
+   "name": "Triangle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": true
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "cos",
+   "location": [
+    -60,
+    -180
+   ],
+   "mute": false,
+   "name": "cos",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "COSINE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "u - Middle",
+   "location": [
+    -280,
+    0
+   ],
+   "mute": false,
+   "name": "u - Middle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 102.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "u - Start",
+   "location": [
+    160,
+    400
+   ],
+   "mute": false,
+   "name": "u - Start",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "u ≤ End",
+   "location": [
+    -60,
+    180
+   ],
+   "mute": false,
+   "name": "u ≤ End",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "u ≥ Start",
+   "location": [
+    -60,
+    240
+   ],
+   "mute": false,
+   "name": "u ≥ Start",
+   "outputs": [
+    "Result"
+   ],
+   "parent": null,
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "|u - Middle|",
+   "location": [
+    -280,
+    -40
+   ],
+   "mute": false,
+   "name": "|u - Middle|",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "ABSOLUTE",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 3.14159
+    }
+   },
+   "label": "π·x",
+   "location": [
+    -60,
+    -140
+   ],
+   "mute": false,
+   "name": "π·x",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "≥ 0",
+   "location": [
+    160,
+    -180
+   ],
+   "mute": false,
+   "name": "≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": null,
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

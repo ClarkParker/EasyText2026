@@ -798,3 +798,41 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
    link only. `ob.modifiers.move(from, to)` reorders the stack; the sidebar keeps every effect after the text.
 10. **The bpy wheel** (measured): `import mathutils` fails before `import bpy` in a script run with the wheel
     (`ModuleNotFoundError`); import `bpy` first, or stay with the vectors the mesh hands out.
+
+## Function library and the form of the stack (order 28, tag `v5.3.1`)
+
+- The modifier stack hands one geometry set along: `source/blender/blenkernel/intern/mesh_data_update.cc`,
+  `modifier_modify_mesh_and_geometry_set` (line 206) carries one `GeometrySet geometry_set_final` through the
+  whole stack (lines 291, 546). For a Nodes modifier the mesh is put into the set, `modify_geometry_set` runs,
+  and the mesh is taken out again; instances, curves and point clouds stay in the set and reach the next Nodes
+  modifier. A modifier without `modify_geometry_set` (Subdivision, for example) sees only the mesh;
+  `source/blender/modifiers/intern/MOD_nodes.cc` `modify_mesh` (line 1879) wraps the geometry-set path for
+  mesh-only callers.
+- Anonymous attributes end at the modifier: `source/blender/nodes/intern/geometry_nodes_execute.cc`,
+  `store_output_attributes` (line 513, by domain, Instance included) runs at line 653, then
+  `remove_anonymous_attributes` (lines 456, 671: "their lifetimes can't be tracked reliably outside of
+  Geometry Nodes"). A captured field leaves a modifier only as a named output attribute.
+- Realize and instance attributes: `source/blender/geometry/intern/realize_instances.cc`,
+  `prepare_attribute_fallbacks` (line 602) carries instance attributes onto the realized geometry; lines
+  1062-1076 put an Instance-domain attribute on the Curve domain for curves (unless `realize_to_point_domain`),
+  on the Layer domain for Grease Pencil and on the Point domain otherwise. Measured with bpy 5.3.1
+  (`tools/stack_form.py` and a small test): an INT stored on the INSTANCE domain before Realize Instances is on
+  the CURVE domain after it, and is gone after Fill Curve and after Extrude Mesh; `.ET Solid` stores the letter
+  attributes back onto the filled cap for that reason.
+- Modifier slots in Python (5.3): an input value is `mod.properties.inputs.<socket identifier>.value`
+  (`source/blender/makesrna/intern/rna_modifier.cc`, property "value" at line 8938); a field output gets its
+  attribute name through `mod.properties.outputs.<socket identifier>.attribute_name`. Writing
+  `mod["<identifier>"]` raises "id properties not supported for this type" in 5.3.1. The slots exist once the
+  tree was evaluated after `mod.node_group` was set (`bpy.context.view_layer.update()`).
+- Menu defaults through nested groups: the builder's `menu_default` (applied in `finish()` once the items are
+  known through the links) works when the Menu Switch sits one group deeper (`.ET Ease` inside
+  `.ET Animation`, checked by `smoke`).
+- Stack form, measured with `tools/stack_form.py` (bpy 5.3.1, least of 7 runs): three Nodes modifiers A
+  (String to Curves with a per-letter INT on the instances), B (Translate Instances by letter), C (Realize,
+  Fill Curve, Extrude) against the same three stages in one tree and against one tree with three entry slots
+  behind booleans. Short text of 20 letters: 6.8 ms / 7.1 ms / 7.0 ms; credits block of 300 letters:
+  200.4 ms / 206.0 ms / 211.2 ms. Instances and their attributes cross from A to B unchanged (B read "letter"
+  and moved every letter by letter × Lift); a Capture Attribute field output of A reaches B only when it is
+  given an attribute name on A's modifier. A change of C's Depth runs A again (0.56 ms → 0.72 ms for A; there
+  is no cache per modifier in the depsgraph: the object's modifier stack is one evaluation). A Subdivision
+  modifier between B and C sees only the mesh and passes the instances through untouched.

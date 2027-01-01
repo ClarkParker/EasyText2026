@@ -20,22 +20,13 @@ made with Index Switch nodes."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
+from . import et_layer_color, et_letter_rule
 from .et_levels import FACE_LEVEL
 from .et_plate import FACE_PLATE
 from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT, FACE_SIDE
 
 NAME = ".ET Layers"
 SLOTS = 8
-MODES = ("Material", "Color", "Gradient", "Random Hue")
-RULES = (
-    "Every Letter",
-    "Every Nth Letter",
-    "Every Nth Word",
-    "Every Nth Line",
-    "Letter Range",
-    "Word Range",
-    "Random",
-)
 COLOR_1 = (0.80, 0.12, 0.10, 1.0)  # default Color of a slot: the red of the first material layer
 COLOR_2 = (0.10, 0.35, 0.85, 1.0)  # default Color 2: the blue of the second
 # Per-slot fields; "" is the panel toggle. Names are prefixed with "Layer N " because the ET Text Mesh interface
@@ -153,9 +144,20 @@ def _slot(g: GroupBuilder, slot: int, mesh, face_group, char, letter, letter_t, 
 
     with g.frame(f"Layer {slot}"):
         gi = g.inputs(*(n(field) for field in SLOT_FIELDS), label=f"Layer {slot}")
-        # mode: Material needs a material; the colour modes paint with ET Tint and store et_color
-        mode = g.menu(f"{tag} Mode", {name: i for i, name in enumerate(MODES)}, type="INT", select=gi[n("Mode")])[0]
-        is_material = g.compare("EQUAL", mode, 0, data_type="INT", name=f"{tag} Material Mode")[0]
+        # mode: Material needs a material; the colour modes paint with ET Tint and store et_color (.ET Layer Color)
+        colour = g.group(
+            et_layer_color.NAME,
+            f"{tag} Color",
+            inputs={
+                "Mode": gi[n("Mode")],
+                "Color": gi[n("Color")],
+                "Color 2": gi[n("Color 2")],
+                "Letter Position": letter_t,
+                "Letter": letter,
+                "Seed": gi[n("Seed")],
+            },
+        )
+        is_material, color = colour["Material Mode"], colour["Face Color"]
         no_material = g.node(
             "FunctionNodeCompare",
             f"{tag} No Material",
@@ -184,59 +186,29 @@ def _slot(g: GroupBuilder, slot: int, mesh, face_group, char, letter, letter_t, 
         ):
             targets[group] = gi[n(field)]
         on_target = g.index_switch("BOOLEAN", face_group, targets, name=f"{tag} Target")[0]
-        # rule: the menu as an index, the element index the rule counts, then the three rule families
-        rule = g.menu(f"{tag} Rule", {name: i for i, name in enumerate(RULES)}, type="INT", select=gi[n("Rule")])[0]
-        element = g.index_switch("INT", rule, [letter, letter, word, line, letter, word, char], name=f"{tag} Element")[
-            0
-        ]
-        shifted = g.int_math("ADD", element, gi[n("Offset")], name=f"{tag} Index + Offset")[0]
-        remainder = g.int_math("FLOORED_MODULO", shifted, gi[n("Step")], name=f"{tag} mod N")[0]
-        nth = g.compare("EQUAL", remainder, 0, data_type="INT", name=f"{tag} Nth")[0]
-        in_range = g.boolean(
-            "AND",
-            g.compare("GREATER_EQUAL", element, gi[n("Start")], data_type="INT", name=f"{tag} ≥ Start")[0],
-            g.compare("LESS_EQUAL", element, gi[n("End")], data_type="INT", name=f"{tag} ≤ End")[0],
-            name=f"{tag} In Range",
-        )[0]
-        random = g.node(
-            "FunctionNodeRandomValue",
-            f"{tag} Random",
-            props={"data_type": "BOOLEAN"},
-            inputs={"Probability": gi[n("Probability")], "ID": element, "Seed": gi[n("Seed")]},
-        )["Value"]
-        picked = g.index_switch(
-            "BOOLEAN", rule, [True, nth, nth, nth, in_range, in_range, random], name=f"{tag} Picked"
-        )[0]
+        # rule: which letters (.ET Letter Rule)
+        picked = g.group(
+            et_letter_rule.NAME,
+            f"{tag} Rule",
+            inputs={
+                "Rule": gi[n("Rule")],
+                "Letter": letter,
+                "Word": word,
+                "Line": line,
+                "Character": char,
+                "Step": gi[n("Step")],
+                "Offset": gi[n("Offset")],
+                "Start": gi[n("Start")],
+                "End": gi[n("End")],
+                "Probability": gi[n("Probability")],
+                "Seed": gi[n("Seed")],
+            },
+        )["Picked"]
         # the plate is one element without word or line index: the Plate checkbox alone decides for its faces
         is_plate = g.compare("EQUAL", face_group, FACE_PLATE, data_type="INT", name=f"{tag} Is Plate")[0]
         picked = g.boolean("OR", picked, is_plate, name=f"{tag} Picked or Plate")[0]
         selection = g.boolean(
             "AND", g.boolean("AND", enabled, on_target, name=f"{tag} On Target")[0], picked, name=f"{tag} Select"
-        )[0]
-        # colour of the face: Color, the gradient along the letters, or a random hue with Color's saturation and value
-        gradient = g.node(
-            "ShaderNodeMix",
-            f"{tag} Gradient",
-            props={"data_type": "RGBA"},
-            inputs={"Factor_Float": letter_t, "A_Color": gi[n("Color")], "B_Color": gi[n("Color 2")]},
-        )["Result_Color"]
-        hsv = g.node(
-            "FunctionNodeSeparateColor", f"{tag} Color HSV", props={"mode": "HSV"}, inputs={"Color": gi[n("Color")]}
-        )
-        hue = g.node(
-            "FunctionNodeRandomValue",
-            f"{tag} Random Hue",
-            props={"data_type": "FLOAT"},
-            inputs={"Min": 0.0, "Max": 1.0, "ID": letter, "Seed": gi[n("Seed")]},
-        )["Value"]
-        random_color = g.node(
-            "FunctionNodeCombineColor",
-            f"{tag} Hue Color",
-            props={"mode": "HSV"},
-            inputs={"Red": hue, "Green": hsv["Green"], "Blue": hsv["Blue"], "Alpha": 1.0},
-        )["Color"]
-        color = g.index_switch(
-            "RGBA", mode, [gi[n("Color")], gi[n("Color")], gradient, random_color], name=f"{tag} Color"
         )[0]
         # Set Material appends its material as a slot even when the selection is empty; with an empty material
         # that is an empty slot. So a layer that is off is skipped as a whole (Switch on the single-value `enabled`).

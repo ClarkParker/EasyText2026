@@ -1,0 +1,2377 @@
+{
+ "asset_catalog_id": null,
+ "description": "Falloff weight 1..0 by the distance from an Origin object: Linear, Sphere, Box, Noise (function library).",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 240,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "1 inside, 0 outside; 1 everywhere for None.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Weight",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "False for None.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_7",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Active",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "None",
+   "description": "None, Linear (along the object's X), Sphere, Box or Noise.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Falloff",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "description": "The point that is weighed, in the text's space: the letter pivot.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 3.4028234663852886e+38,
+   "menu_expanded": false,
+   "min_value": -3.4028234663852886e+38,
+   "name": "Position",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketVector",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Object whose location (and X axis) the distance is measured from.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Origin",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Full weight inside, none outside.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Radius",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.5,
+   "description": "Soft edge inward from the Radius; 0 is hard.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Feather",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Noise: its offset (W).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Seed",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "1/Radius",
+   "Value",
+   "Position / Radius",
+   "Scale"
+  ],
+  [
+   "Active",
+   "Result",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Active",
+   "Result",
+   "Weight",
+   "Switch"
+  ],
+  [
+   "Along Axis",
+   "Value",
+   "Linear Falloff",
+   "Value"
+  ],
+  [
+   "Along Axis",
+   "Value",
+   "Linear ≤ Radius",
+   "A"
+  ],
+  [
+   "Axis",
+   "Vector",
+   "Along Axis",
+   "Vector_001"
+  ],
+  [
+   "Box",
+   "Value",
+   "Box Falloff",
+   "Value"
+  ],
+  [
+   "Box",
+   "Value",
+   "Box ≤ Radius",
+   "A"
+  ],
+  [
+   "Box Axes",
+   "X",
+   "Max XY",
+   "Value"
+  ],
+  [
+   "Box Axes",
+   "Y",
+   "Max XY",
+   "Value_001"
+  ],
+  [
+   "Box Axes",
+   "Z",
+   "Box",
+   "Value_001"
+  ],
+  [
+   "Box Falloff",
+   "Result",
+   "Box Weight",
+   "True"
+  ],
+  [
+   "Box Hard Edge",
+   "Output",
+   "Box Weight",
+   "False"
+  ],
+  [
+   "Box Weight",
+   "Output",
+   "Falloff",
+   "Item_5"
+  ],
+  [
+   "Box ≤ Radius",
+   "Result",
+   "Box Hard Edge",
+   "Switch"
+  ],
+  [
+   "Distance",
+   "Value",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Distance",
+   "Value",
+   "Sphere ≤ Radius",
+   "A"
+  ],
+  [
+   "Falloff",
+   "Output",
+   "Active",
+   "A"
+  ],
+  [
+   "Falloff",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Feathered?",
+   "Result",
+   "Box Weight",
+   "Switch"
+  ],
+  [
+   "Feathered?",
+   "Result",
+   "Linear Weight",
+   "Switch"
+  ],
+  [
+   "Feathered?",
+   "Result",
+   "Sphere Weight",
+   "Switch"
+  ],
+  [
+   "Group Input (Distance)",
+   "Socket_1",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Distance)",
+   "Socket_2",
+   "Origin Info",
+   "Object"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_0",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Box ≤ Radius",
+   "B"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Linear ≤ Radius",
+   "B"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Radius (min)",
+   "Value"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Radius - Feather",
+   "Value"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_3",
+   "Sphere ≤ Radius",
+   "B"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_4",
+   "Radius - Feather",
+   "Value_001"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_4",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Group Input (Weight)",
+   "Socket_5",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Linear Falloff",
+   "Result",
+   "Linear Weight",
+   "True"
+  ],
+  [
+   "Linear Hard Edge",
+   "Output",
+   "Linear Weight",
+   "False"
+  ],
+  [
+   "Linear Weight",
+   "Output",
+   "Falloff",
+   "Item_3"
+  ],
+  [
+   "Linear ≤ Radius",
+   "Result",
+   "Linear Hard Edge",
+   "Switch"
+  ],
+  [
+   "Max XY",
+   "Value",
+   "Box",
+   "Value"
+  ],
+  [
+   "Noise Falloff",
+   "Fac",
+   "Falloff",
+   "Item_6"
+  ],
+  [
+   "Origin Info",
+   "Location",
+   "Position - Origin",
+   "Vector_001"
+  ],
+  [
+   "Origin Info",
+   "Transform",
+   "Origin X Axis",
+   "Transform"
+  ],
+  [
+   "Origin X Axis",
+   "Direction",
+   "Axis",
+   "Vector"
+  ],
+  [
+   "Position - Origin",
+   "Vector",
+   "Along Axis",
+   "Vector"
+  ],
+  [
+   "Position - Origin",
+   "Vector",
+   "Distance",
+   "Vector"
+  ],
+  [
+   "Position - Origin",
+   "Vector",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Position - Origin",
+   "Vector",
+   "|Position - Origin|",
+   "Vector"
+  ],
+  [
+   "Position / Radius",
+   "Vector",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Radius (min)",
+   "Value",
+   "1/Radius",
+   "Value_001"
+  ],
+  [
+   "Radius - Feather",
+   "Value",
+   "Box Falloff",
+   "From Min"
+  ],
+  [
+   "Radius - Feather",
+   "Value",
+   "Linear Falloff",
+   "From Min"
+  ],
+  [
+   "Radius - Feather",
+   "Value",
+   "Sphere Falloff",
+   "From Min"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Position - Origin",
+   "Vector"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Box Falloff",
+   "From Max"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Linear Falloff",
+   "From Max"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Sphere Falloff",
+   "From Max"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Feathered?",
+   "A"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Position / Radius",
+   "Vector"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Noise Falloff",
+   "W"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Group Output",
+   "Socket_7"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Falloff",
+   "Menu"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Sphere Falloff",
+   "Value"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Noise Falloff",
+   "Vector"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Weight",
+   "True"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Sphere Falloff",
+   "Result",
+   "Sphere Weight",
+   "True"
+  ],
+  [
+   "Sphere Hard Edge",
+   "Output",
+   "Sphere Weight",
+   "False"
+  ],
+  [
+   "Sphere Weight",
+   "Output",
+   "Falloff",
+   "Item_4"
+  ],
+  [
+   "Sphere ≤ Radius",
+   "Result",
+   "Sphere Hard Edge",
+   "Switch"
+  ],
+  [
+   "Weight",
+   "Output",
+   "Group Output",
+   "Socket_6"
+  ],
+  [
+   "|Position - Origin|",
+   "Vector",
+   "Box Axes",
+   "Vector"
+  ]
+ ],
+ "name": ".ET Falloff",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "1/Radius",
+   "location": [
+    120,
+    -720
+   ],
+   "mute": false,
+   "name": "1/Radius",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Active",
+   "location": [
+    1000,
+    600
+   ],
+   "mute": false,
+   "name": "Active",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Along Axis",
+   "location": [
+    -820,
+    80
+   ],
+   "mute": false,
+   "name": "Along Axis",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "DOT_PRODUCT"
+   },
+   "width": 104.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Axis",
+   "location": [
+    -820,
+    120
+   ],
+   "mute": false,
+   "name": "Axis",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "NORMALIZE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Box",
+   "location": [
+    -520,
+    -180
+   ],
+   "mute": false,
+   "name": "Box",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Box Axes",
+   "location": [
+    -660,
+    -140
+   ],
+   "mute": false,
+   "name": "Box Axes",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Distance]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeMapRange",
+   "inputs": {
+    "From Max": {
+     "linked": true,
+     "name": "From Max"
+    },
+    "From Min": {
+     "linked": true,
+     "name": "From Min"
+    },
+    "To Max": {
+     "name": "To Max",
+     "value": 0.0
+    },
+    "To Min": {
+     "name": "To Min",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Box Falloff",
+   "location": [
+    340,
+    -500
+   ],
+   "mute": false,
+   "name": "Box Falloff",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "clamp": true,
+    "data_type": "FLOAT",
+    "interpolation_type": "SMOOTHSTEP"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "Box Hard Edge",
+   "location": [
+    340,
+    -320
+   ],
+   "mute": false,
+   "name": "Box Hard Edge",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Box Weight",
+   "location": [
+    580,
+    -460
+   ],
+   "mute": false,
+   "name": "Box Weight",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "Box ≤ Radius",
+   "location": [
+    120,
+    -400
+   ],
+   "mute": false,
+   "name": "Box ≤ Radius",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 115.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Distance",
+   "location": [
+    -1020,
+    -80
+   ],
+   "mute": false,
+   "name": "Distance",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "LENGTH"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "name": "None",
+     "value": -1.0
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Linear"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Sphere"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Box"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Noise"
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Falloff",
+   "location": [
+    820,
+    620
+   ],
+   "mute": false,
+   "name": "Falloff",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "active_index": 4,
+    "active_item": {
+     "id": "Noise",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Feathered?",
+   "location": [
+    360,
+    180
+   ],
+   "mute": false,
+   "name": "Feathered?",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 105.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -1420,
+    140
+   ],
+   "mute": false,
+   "name": "Group Input (Distance)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "__extend__"
+   ],
+   "parent": "[Distance]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -140,
+    -40
+   ],
+   "mute": false,
+   "name": "Group Input (Weight)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "__extend__"
+   ],
+   "parent": "[Weight]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_6": {
+     "linked": true,
+     "name": "Weight"
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Active"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    1380,
+    20
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeMapRange",
+   "inputs": {
+    "From Max": {
+     "linked": true,
+     "name": "From Max"
+    },
+    "From Min": {
+     "linked": true,
+     "name": "From Min"
+    },
+    "To Max": {
+     "name": "To Max",
+     "value": 0.0
+    },
+    "To Min": {
+     "name": "To Min",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Linear Falloff",
+   "location": [
+    340,
+    620
+   ],
+   "mute": false,
+   "name": "Linear Falloff",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "clamp": true,
+    "data_type": "FLOAT",
+    "interpolation_type": "SMOOTHSTEP"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "Linear Hard Edge",
+   "location": [
+    340,
+    800
+   ],
+   "mute": false,
+   "name": "Linear Hard Edge",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Linear Weight",
+   "location": [
+    580,
+    660
+   ],
+   "mute": false,
+   "name": "Linear Weight",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "Linear ≤ Radius",
+   "location": [
+    100,
+    740
+   ],
+   "mute": false,
+   "name": "Linear ≤ Radius",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 127.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Max XY",
+   "location": [
+    -520,
+    -140
+   ],
+   "mute": false,
+   "name": "Max XY",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeTexNoise",
+   "inputs": {
+    "Detail": {
+     "name": "Detail",
+     "value": 2.0
+    },
+    "Distortion": {
+     "name": "Distortion",
+     "value": 0.0
+    },
+    "Lacunarity": {
+     "name": "Lacunarity",
+     "value": 2.0
+    },
+    "Roughness": {
+     "name": "Roughness",
+     "value": 0.5
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": 1.0
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "W": {
+     "linked": true,
+     "name": "W"
+    }
+   },
+   "label": "Noise Falloff",
+   "location": [
+    580,
+    480
+   ],
+   "mute": false,
+   "name": "Noise Falloff",
+   "outputs": [
+    "Fac",
+    "Color"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "noise_dimensions": "4D",
+    "noise_type": "FBM",
+    "normalize": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeObjectInfo",
+   "inputs": {
+    "As Instance": {
+     "name": "As Instance",
+     "value": false
+    },
+    "Object": {
+     "linked": true,
+     "name": "Object"
+    }
+   },
+   "label": "Origin Info",
+   "location": [
+    -1240,
+    160
+   ],
+   "mute": false,
+   "name": "Origin Info",
+   "outputs": [
+    "Transform",
+    "Location",
+    "Rotation",
+    "Scale",
+    "Geometry"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "transform_space": "RELATIVE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeTransformDirection",
+   "inputs": {
+    "Direction": {
+     "name": "Direction",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Transform": {
+     "linked": true,
+     "name": "Transform"
+    }
+   },
+   "label": "Origin X Axis",
+   "location": [
+    -1040,
+    160
+   ],
+   "mute": false,
+   "name": "Origin X Axis",
+   "outputs": [
+    "Direction"
+   ],
+   "parent": "[Distance]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Position - Origin",
+   "location": [
+    -1040,
+    -20
+   ],
+   "mute": false,
+   "name": "Position - Origin",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 135.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Position / Radius",
+   "location": [
+    100,
+    -780
+   ],
+   "mute": false,
+   "name": "Position / Radius",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0001
+    }
+   },
+   "label": "Radius (min)",
+   "location": [
+    120,
+    -680
+   ],
+   "mute": false,
+   "name": "Radius (min)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 113.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Radius - Feather",
+   "location": [
+    100,
+    -100
+   ],
+   "mute": false,
+   "name": "Radius - Feather",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 135.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1240,
+    200
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1100,
+    200
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    110,
+    -353
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    246,
+    -353
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    100,
+    -49
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    236,
+    -49
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -150,
+    -785
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    100,
+    -850
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    480,
+    -830
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1160,
+    -37
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -340,
+    -1
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -292,
+    -1
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    96,
+    840
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    730,
+    840
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -840,
+    -82
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -420,
+    -96
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -140,
+    -189
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    480,
+    -770
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1000,
+    838
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1100,
+    838
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -840,
+    -242
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -292,
+    -253
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "ShaderNodeMapRange",
+   "inputs": {
+    "From Max": {
+     "linked": true,
+     "name": "From Max"
+    },
+    "From Min": {
+     "linked": true,
+     "name": "From Min"
+    },
+    "To Max": {
+     "name": "To Max",
+     "value": 0.0
+    },
+    "To Min": {
+     "name": "To Min",
+     "value": 1.0
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Sphere Falloff",
+   "location": [
+    340,
+    -60
+   ],
+   "mute": false,
+   "name": "Sphere Falloff",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "clamp": true,
+    "data_type": "FLOAT",
+    "interpolation_type": "SMOOTHSTEP"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "Sphere Hard Edge",
+   "location": [
+    340,
+    120
+   ],
+   "mute": false,
+   "name": "Sphere Hard Edge",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Sphere Weight",
+   "location": [
+    580,
+    140
+   ],
+   "mute": false,
+   "name": "Sphere Weight",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "Sphere ≤ Radius",
+   "location": [
+    100,
+    40
+   ],
+   "mute": false,
+   "name": "Sphere ≤ Radius",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_EQUAL"
+   },
+   "width": 132.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 1.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Weight",
+   "location": [
+    1160,
+    660
+   ],
+   "mute": false,
+   "name": "Weight",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Weight]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Distance",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Distance]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Weight",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Weight]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "|Position - Origin|",
+   "location": [
+    -840,
+    -140
+   ],
+   "mute": false,
+   "name": "|Position - Origin|",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Distance]",
+   "props": {
+    "operation": "ABSOLUTE"
+   },
+   "width": 143.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}
