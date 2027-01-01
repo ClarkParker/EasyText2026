@@ -819,14 +819,22 @@ falloff inside the animation.
   for deformers. Say how old files keep their look and what the input count becomes.
 - A prototype on the branch, not wired into the panel: the selection group and the stage with three operators
   of your own that stand for the three kinds the test found: a deformer per letter in the letter's own frame,
-  a noise displacement on the dense fill, a scatter on the faces. With checks. The owner's modules are in a
-  private repository: do not copy them; whether they may be bundled is asked of the owner.
+  a noise displacement on the dense fill, a scatter on the faces. With checks.
+- Changed on 2027-01-01, after the owner's "Ja, übernehmen": the owner's ten module files are now in
+  `assets/modules/` (61 groups "FN ...", CC0, unchanged; `CREDITS.md` there). Use them as the operators
+  where they fit (FN Deform, FN Displace, FN Scatter and the others with an A or B in §3h) instead of
+  building stand-ins, appended from those files, never edited there. Say in the design how the add-on
+  ships them (which files go into the zip) and what the stage expects of an operator group (its inputs for
+  geometry, selection and strength), so any group of that shape can be plugged in.
 - Answer with the open points as questions for the owner, each with a recommendation.
 
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-fn-modules`: no new version. The owner's ten module files in `assets/modules/`
+  with `CREDITS.md`, a line in `assets/LICENSE`, the ledger row and the changed last point of order 25. No
+  code, no built asset and no zip content changes; ruff and pytest on the PC.
 - 2027-01-01, `claude/local-level-join-3.0.26`: 3.0.26. Merge of `claude/cloud-level-join` (order 24: the
   switch Join Letters per level, BAKE_VERSION 2) plus docs/08 §3h (the owner's 61 modules tested on a real
   text) and order 25. Build, smoke, verify, update check and add-on check with Blender 5.3.1 on the PC;
