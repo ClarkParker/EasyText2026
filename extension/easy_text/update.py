@@ -29,6 +29,9 @@ means the file is as it was. Limits, each a stop or a line in the report, never 
 - Panels that share an action part when their paths part: a tree that stays keeps the action as it is, the
   moving one gets its own copy of it (`_Carry._rewrite_actions`).
 - Other copies of Easy Text groups (a numbered name) are left as they are.
+- The modules inside the Easy Text groups ("FN Deform") carry no socket map. They are known by what the update
+  brings in (`_old_modules`): an old one that nothing uses any more goes and the new one takes its name; one that
+  the user's own trees use, or that has a fake user, stays as it is, next to the new one under a number.
 - Changes made inside the Easy Text groups themselves are replaced with the groups.
 - A menu option that a version renamed is carried over through `RENAMED_OPTIONS` (the old option becomes the new
   one, with the companion inputs it needs); an option that is not in that table is lost and reported."""
@@ -933,7 +936,8 @@ def _used_by(item: bpy.types.ID) -> list[bpy.types.ID]:
 
 
 def _still_needed(old: list[bpy.types.NodeTree]) -> tuple[set[int], list[str]]:
-    """The old groups that something outside of them still uses (with what they depend on), and those users."""
+    """The old groups that something outside of them still uses (with what they depend on), and those users. A fake
+    user keeps a module; an Easy Text group has one from the append, so there it says nothing."""
     old_uids = {tree.session_uid for tree in old}
     users = bpy.data.user_map(subset=old)
     outside = {
@@ -941,7 +945,7 @@ def _still_needed(old: list[bpy.types.NodeTree]) -> tuple[set[int], list[str]]:
         for tree in old
     }
     needed: set[int] = set()
-    todo = [tree for tree in old if outside[tree.session_uid]]
+    todo = [tree for tree in old if outside[tree.session_uid] or (tree.use_fake_user and not built(tree))]
     while todo:
         tree = todo.pop()
         if tree.session_uid in needed:
@@ -965,6 +969,31 @@ def _leftovers(copies: list[bpy.types.NodeTree]) -> list[bpy.types.NodeTree]:
         for node in todo.pop().nodes:
             tree = node.node_tree if node.type == "GROUP" else None
             if tree is not None and tree not in found and built(tree) and assets.base_name(tree).endswith(OLD_SUFFIX):
+                found.append(tree)
+                todo.append(tree)
+    return found
+
+
+def _old_modules(going: list[bpy.types.NodeTree], fresh: dict[str, bpy.types.NodeTree]) -> list[bpy.types.NodeTree]:
+    """The file's own counterparts of the modules that came in (`fresh`, by plain name): the group of that name, and
+    a numbered one if the groups in `going` stand on it."""
+    fresh_uids = {tree.session_uid for tree in fresh.values()}
+    found = [
+        tree
+        for tree in bpy.data.node_groups
+        if tree.name in fresh
+        and tree.session_uid not in fresh_uids
+        and tree.library is None
+        and tree.override_library is None
+        and not built(tree)
+    ]
+    todo = going + found
+    while todo:
+        for node in todo.pop().nodes:
+            tree = node.node_tree if node.type == "GROUP" else None
+            if tree is None or tree in found or tree.library is not None or tree.override_library is not None:
+                continue
+            if not built(tree) and assets.base_name(tree) in fresh:
                 found.append(tree)
                 todo.append(tree)
     return found
@@ -1240,6 +1269,14 @@ def _update(asset: pathlib.Path) -> dict:
                     if name in new:  # a pinned editor would keep showing the old group
                         back.set(space, "node_tree", new[name])
         going = old + [tree for tree in _leftovers(variants) if tree not in old]
+        modules = {assets.base_name(tree): tree for tree in assets.arrivals("node_groups", known) if not built(tree)}
+        going += _old_modules(going, modules)
+        needed, kept = _still_needed(going)
+        for tree in going:
+            name = tree.name
+            if name in modules and tree.session_uid not in needed:  # the old module goes, the new one is the module
+                back.set(tree, "name", name + OLD_SUFFIX)
+                back.set(modules[name], "name", name)
     except Exception as exc:  # the new groups step out again: the file is as it was
         failed = back.run()
         if failed:
@@ -1251,7 +1288,6 @@ def _update(asset: pathlib.Path) -> dict:
             raise
         raise UpdateError(f"The update stopped, the file is as it was: {str(exc).strip()}") from exc
 
-    needed, kept = _still_needed(going)
     bpy.data.batch_remove([tree for tree in going if tree.session_uid not in needed])
     if spare:  # bundled materials that only the new panel itself used, before the copies took their own
         bpy.data.batch_remove([item for item in assets.arrivals("materials", known) if item.users == 0])
