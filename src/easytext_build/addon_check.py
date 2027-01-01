@@ -278,6 +278,85 @@ def _z_range(ob, material) -> tuple[float, float]:
     return (min(z), max(z)) if z else (0.0, 0.0)
 
 
+def _face_letters(mesh) -> list[int]:
+    """et_char_index per face (Keep Helper Attributes has to be on), whatever domain the attribute is on."""
+    layer = mesh.attributes.get("et_char_index")
+    if layer is None:
+        return [-1] * len(mesh.polygons)
+    values = [item.value for item in layer.data]
+    if layer.domain == "FACE":
+        return values
+    if layer.domain == "POINT":
+        return [values[polygon.vertices[0]] for polygon in mesh.polygons]
+    if layer.domain == "CORNER":
+        return [values[polygon.loop_start] for polygon in mesh.polygons]
+    return [-1] * len(mesh.polygons)
+
+
+def _level_letters(ob, material) -> set[int]:
+    """The letter indices on the faces with `material`."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return set()
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    letters = _face_letters(mesh)
+    return {letters[polygon.index] for polygon in mesh.polygons if polygon.material_index in slots}
+
+
+def _islands(ob, material) -> int:
+    """Number of connected pieces (faces that share a vertex) among the faces with `material`."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    parent: dict[int, int] = {}
+
+    def root(v: int) -> int:
+        while parent.setdefault(v, v) != v:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+
+    for polygon in mesh.polygons:
+        if polygon.material_index in slots:
+            first = root(polygon.vertices[0])
+            for v in polygon.vertices[1:]:
+                parent[root(v)] = first
+    return len({root(v) for v in parent})
+
+
+def _mean_y(ob, material, *, letter: int | None = None, level: bool = True) -> float:
+    """Mean y of the vertices of the faces with `material` (level=True) or of the text's own faces (level=False),
+    those of `letter` alone when given."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0.0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    letters = _face_letters(mesh)
+    ys = [
+        mesh.vertices[v].co.y
+        for polygon in mesh.polygons
+        if (polygon.material_index in slots) == level and (letter is None or letters[polygon.index] == letter)
+        for v in polygon.vertices
+    ]
+    return sum(ys) / len(ys) if ys else 0.0
+
+
 def _highest_letter(ob) -> int:
     """The highest et_char_index on the evaluated mesh (Keep Helper Attributes has to be on)."""
     import bpy
@@ -397,6 +476,69 @@ def check_levels(errors: list[str]) -> None:
         bake(ob)
         if not sharp or len(target.data.vertices) <= sharp or _open_edges(ob, mat):
             errors.append(f"{where}: round corners: {len(target.data.vertices)} points, sharp {sharp}")
+        # join letters (order 24): one body per word that carries the first letter's index and moves as that
+        # letter. The text is one word of four letters and the offset wide enough for the letters to touch.
+        # Joined: one island, closed, fewer faces than apart, every level face on letter 0; apart: four islands
+        # with the four letters. With a staggered entrance (Linear, Duration 20, Stagger 10, Offset -0.6 in y)
+        # at frame 11 the first letter is half way and the others at their start: the joined body moves with
+        # the first letter; apart, the body of the last letter moves with the last letter.
+        first_line = next(name for name in ("Text", "Line 1") if name in words)
+        for name in words:
+            rigs.set_modifier_input(mod, name, "Easy" if name == first_line else "")
+        levels.write(mod, 1, {"Offset": 0.12, "Round": False, "Join Letters": True})
+        bake(ob)
+        joined = (_faces_with(ob, mat), _islands(ob, mat), _open_edges(ob, mat), _level_letters(ob, mat))
+        motion = {
+            "Animate": False,
+            "Direction": "In",
+            "Order": "Left to Right",
+            "Basis": "Letters",
+            "Easing": "Linear",
+            "Ease Direction": "Out",
+            "Loop": "Once",
+            "Start": 1,
+            "Duration": 20,
+            "Stagger": 10.0,
+            "Stagger Mode": "Frames per Element",
+            "Offset": (0.0, -0.6, 0.0),
+            "Rotation": (0.0, 0.0, 0.0),
+            "Scale": (1.0, 1.0, 1.0),
+            "Center": "Letter",
+            "Selector": False,
+            "Hide Before Start": False,
+        }
+
+        def own(value):
+            return value if isinstance(value, str | bool | int | float) or value is None else tuple(value)
+
+        before = {name: own(rigs.get_modifier_input(mod, name)) for name in motion}
+        for name, value in motion.items():
+            rigs.set_modifier_input(mod, name, value)
+        bpy.context.scene.frame_set(11)
+        rest = (_mean_y(ob, mat), _mean_y(ob, mat, letter=0, level=False), _mean_y(ob, mat, letter=3, level=False))
+        rigs.set_modifier_input(mod, "Animate", True)
+        moved = (_mean_y(ob, mat), _mean_y(ob, mat, letter=0, level=False), _mean_y(ob, mat, letter=3, level=False))
+        body, first, last = (m - r for m, r in zip(moved, rest, strict=True))
+        if abs(body - first) > 1e-3 or abs(first - last) < 0.1:
+            errors.append(f"{where}: the joined level moves {body:.3f}, letter 0 {first:.3f}, letter 3 {last:.3f}")
+        rigs.set_modifier_input(mod, "Animate", False)
+        levels.write(mod, 1, {"Join Letters": False})
+        bake(ob)
+        apart = (_faces_with(ob, mat), _islands(ob, mat), _open_edges(ob, mat), _level_letters(ob, mat))
+        rest_last = _mean_y(ob, mat, letter=3)
+        rigs.set_modifier_input(mod, "Animate", True)
+        last_body = _mean_y(ob, mat, letter=3) - rest_last
+        if abs(last_body - last) > 1e-3:
+            errors.append(f"{where}: apart, the level of letter 3 moves {last_body:.3f}, letter 3 {last:.3f}")
+        if joined[1:] != (1, 0, {0}) or apart[1:] != (4, 0, {0, 1, 2, 3}) or not joined[0] < apart[0]:
+            errors.append(f"{where}: Join Letters gives (faces, islands, open edges, letters) {joined}, apart {apart}")
+        for name, value in before.items():
+            rigs.set_modifier_input(mod, name, value)
+        bpy.context.scene.frame_set(1)
+        for name, value in words.items():
+            rigs.set_modifier_input(mod, name, value)
+        levels.write(mod, 1, {"Offset": 0.05, "Round": True})
+        bake(ob)
         # off and on again without a bake
         levels.write(mod, 1, {"": False})
         if bake(ob) or _faces_with(ob, mat) or not probe(ob):
@@ -530,8 +672,9 @@ def check_levels(errors: list[str]) -> None:
         if _shape(ob) != plain:
             errors.append(f"{where}: after the operators the text is {_shape(ob)}, before {plain}")
         print(
-            f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, toggle, layer, bevel and "
-            f"UV, depth, move, save, copy, remove, clear, {len(levels.PRESETS)} presets, {len(clicks)} clicks"
+            f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, join letters (islands and "
+            f"the first letter's motion), toggle, layer, bevel and UV, depth, move, save, copy, remove, clear, "
+            f"{len(levels.PRESETS)} presets, {len(clicks)} clicks"
         )
 
 

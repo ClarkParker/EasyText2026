@@ -15,7 +15,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_306",
+   "identifier": "Socket_311",
    "in_out": "OUTPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5182,11 +5182,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": false,
+   "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_259",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 1 Join Letters",
+   "optional_label": false,
+   "parent": "Level 1",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "default_value": 0.0,
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_259",
+   "identifier": "Socket_260",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5209,7 +5229,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_260",
+   "identifier": "Socket_261",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5232,7 +5252,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_261",
+   "identifier": "Socket_262",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5255,7 +5275,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_262",
+   "identifier": "Socket_263",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5282,7 +5302,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_264",
+   "identifier": "Socket_265",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -5302,7 +5322,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_265",
+   "identifier": "Socket_266",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5325,7 +5345,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_266",
+   "identifier": "Socket_267",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5341,11 +5361,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": false,
+   "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_268",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 2 Join Letters",
+   "optional_label": false,
+   "parent": "Level 2",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "default_value": 0.0,
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_267",
+   "identifier": "Socket_269",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5368,7 +5408,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_268",
+   "identifier": "Socket_270",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5391,7 +5431,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_269",
+   "identifier": "Socket_271",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5414,7 +5454,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_270",
+   "identifier": "Socket_272",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5441,7 +5481,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_272",
+   "identifier": "Socket_274",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -5461,7 +5501,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_273",
+   "identifier": "Socket_275",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5484,7 +5524,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_274",
+   "identifier": "Socket_276",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5500,11 +5540,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": false,
+   "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_277",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 3 Join Letters",
+   "optional_label": false,
+   "parent": "Level 3",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "default_value": 0.0,
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_275",
+   "identifier": "Socket_278",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5527,7 +5587,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_276",
+   "identifier": "Socket_279",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5550,7 +5610,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_277",
+   "identifier": "Socket_280",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5573,7 +5633,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_278",
+   "identifier": "Socket_281",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5600,7 +5660,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_280",
+   "identifier": "Socket_283",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -5620,7 +5680,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_281",
+   "identifier": "Socket_284",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5643,7 +5703,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_282",
+   "identifier": "Socket_285",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5659,11 +5719,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": false,
+   "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_286",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 4 Join Letters",
+   "optional_label": false,
+   "parent": "Level 4",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "default_value": 0.0,
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_283",
+   "identifier": "Socket_287",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5686,7 +5766,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_284",
+   "identifier": "Socket_288",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5709,7 +5789,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_285",
+   "identifier": "Socket_289",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5732,7 +5812,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_286",
+   "identifier": "Socket_290",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5759,7 +5839,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_288",
+   "identifier": "Socket_292",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -5779,7 +5859,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_289",
+   "identifier": "Socket_293",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5802,7 +5882,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_290",
+   "identifier": "Socket_294",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5818,11 +5898,31 @@
    "attribute_domain": "POINT",
    "default_attribute_name": "",
    "default_input": "VALUE",
+   "default_value": false,
+   "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
+   "hide_in_modifier": true,
+   "hide_value": false,
+   "identifier": "Socket_295",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Level 5 Join Letters",
+   "optional_label": false,
+   "parent": "Level 5",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
    "default_value": 0.0,
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_291",
+   "identifier": "Socket_296",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5845,7 +5945,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_292",
+   "identifier": "Socket_297",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5868,7 +5968,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_293",
+   "identifier": "Socket_298",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5891,7 +5991,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_294",
+   "identifier": "Socket_299",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5918,7 +6018,7 @@
    "description": "Text: the typed lines. Number: a value that runs from From to To over Duration frames.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_296",
+   "identifier": "Socket_301",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5938,7 +6038,7 @@
    "description": "Value at Start Frame.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_297",
+   "identifier": "Socket_302",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5961,7 +6061,7 @@
    "description": "Value at Start Frame + Duration.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_298",
+   "identifier": "Socket_303",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -5984,7 +6084,7 @@
    "description": "Frame where the number starts to run.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_299",
+   "identifier": "Socket_304",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6007,7 +6107,7 @@
    "description": "Frames from From to To.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_300",
+   "identifier": "Socket_305",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6030,7 +6130,7 @@
    "description": "Decimal places of Number and Percent.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_301",
+   "identifier": "Socket_306",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6053,7 +6153,7 @@
    "description": "How Number and Percent are cut to Decimals. Nearest: the closest step. Down: a step shows once it is reached. Up: a countdown shows each number for its whole step and 0 only at the end.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_302",
+   "identifier": "Socket_307",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6073,7 +6173,7 @@
    "description": "Number or Percent with Decimals; Timecode mm:ss or hh:mm:ss:ff takes the value as seconds (ff = frames at the scene's frame rate).",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_303",
+   "identifier": "Socket_308",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6093,7 +6193,7 @@
    "description": "Text before the number.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_304",
+   "identifier": "Socket_309",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6114,7 +6214,7 @@
    "description": "Text after the number.",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_305",
+   "identifier": "Socket_310",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -6133,7 +6233,7 @@
    "Animation",
    "Socket_50",
    "Group Output",
-   "Socket_306"
+   "Socket_311"
   ],
   [
    "Group Input (Animation)",
@@ -7061,9 +7161,9 @@
   ],
   [
    "Group Input (Mesh)",
-   "Socket_264",
+   "Socket_263",
    "Mesh Generation",
-   "Socket_198"
+   "Socket_197"
   ],
   [
    "Group Input (Mesh)",
@@ -7109,15 +7209,15 @@
   ],
   [
    "Group Input (Mesh)",
-   "Socket_272",
+   "Socket_271",
    "Mesh Generation",
-   "Socket_206"
+   "Socket_205"
   ],
   [
    "Group Input (Mesh)",
-   "Socket_273",
+   "Socket_272",
    "Mesh Generation",
-   "Socket_207"
+   "Socket_206"
   ],
   [
    "Group Input (Mesh)",
@@ -7151,6 +7251,12 @@
   ],
   [
    "Group Input (Mesh)",
+   "Socket_279",
+   "Mesh Generation",
+   "Socket_213"
+  ],
+  [
+   "Group Input (Mesh)",
    "Socket_280",
    "Mesh Generation",
    "Socket_214"
@@ -7160,12 +7266,6 @@
    "Socket_281",
    "Mesh Generation",
    "Socket_215"
-  ],
-  [
-   "Group Input (Mesh)",
-   "Socket_282",
-   "Mesh Generation",
-   "Socket_216"
   ],
   [
    "Group Input (Mesh)",
@@ -7193,6 +7293,12 @@
   ],
   [
    "Group Input (Mesh)",
+   "Socket_287",
+   "Mesh Generation",
+   "Socket_221"
+  ],
+  [
+   "Group Input (Mesh)",
    "Socket_288",
    "Mesh Generation",
    "Socket_222"
@@ -7217,12 +7323,6 @@
   ],
   [
    "Group Input (Mesh)",
-   "Socket_291",
-   "Mesh Generation",
-   "Socket_225"
-  ],
-  [
-   "Group Input (Mesh)",
    "Socket_292",
    "Mesh Generation",
    "Socket_226"
@@ -7238,6 +7338,36 @@
    "Socket_294",
    "Mesh Generation",
    "Socket_228"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_295",
+   "Mesh Generation",
+   "Socket_229"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_296",
+   "Mesh Generation",
+   "Socket_230"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_297",
+   "Mesh Generation",
+   "Socket_231"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_298",
+   "Mesh Generation",
+   "Socket_232"
+  ],
+  [
+   "Group Input (Mesh)",
+   "Socket_299",
+   "Mesh Generation",
+   "Socket_233"
   ],
   [
    "Group Input (Mesh)",
@@ -7625,55 +7755,55 @@
   ],
   [
    "Group Input (Number)",
-   "Socket_296",
+   "Socket_301",
    "Text Source",
    "Socket_17"
   ],
   [
    "Group Input (Number)",
-   "Socket_297",
+   "Socket_302",
    "Text Source",
    "Socket_18"
   ],
   [
    "Group Input (Number)",
-   "Socket_298",
+   "Socket_303",
    "Text Source",
    "Socket_19"
   ],
   [
    "Group Input (Number)",
-   "Socket_299",
+   "Socket_304",
    "Text Source",
    "Socket_20"
   ],
   [
    "Group Input (Number)",
-   "Socket_301",
+   "Socket_306",
    "Text Source",
    "Socket_22"
   ],
   [
    "Group Input (Number)",
-   "Socket_302",
+   "Socket_307",
    "Text Source",
    "Socket_23"
   ],
   [
    "Group Input (Number)",
-   "Socket_303",
+   "Socket_308",
    "Text Source",
    "Socket_24"
   ],
   [
    "Group Input (Number)",
-   "Socket_304",
+   "Socket_309",
    "Text Source",
    "Socket_25"
   ],
   [
    "Group Input (Number)",
-   "Socket_305",
+   "Socket_310",
    "Text Source",
    "Socket_26"
   ],
@@ -7751,7 +7881,7 @@
   ],
   [
    "Mesh Generation",
-   "Socket_229",
+   "Socket_234",
    "Animation",
    "Socket_0"
   ],
@@ -8188,44 +8318,49 @@
     "Socket_260",
     "Socket_261",
     "Socket_262",
-    "Socket_264",
+    "Socket_263",
     "Socket_265",
     "Socket_266",
     "Socket_267",
     "Socket_268",
     "Socket_269",
     "Socket_270",
+    "Socket_271",
     "Socket_272",
-    "Socket_273",
     "Socket_274",
     "Socket_275",
     "Socket_276",
     "Socket_277",
     "Socket_278",
+    "Socket_279",
     "Socket_280",
     "Socket_281",
-    "Socket_282",
     "Socket_283",
     "Socket_284",
     "Socket_285",
     "Socket_286",
+    "Socket_287",
     "Socket_288",
     "Socket_289",
     "Socket_290",
-    "Socket_291",
     "Socket_292",
     "Socket_293",
     "Socket_294",
+    "Socket_295",
     "Socket_296",
     "Socket_297",
     "Socket_298",
     "Socket_299",
-    "Socket_300",
     "Socket_301",
     "Socket_302",
     "Socket_303",
     "Socket_304",
     "Socket_305",
+    "Socket_306",
+    "Socket_307",
+    "Socket_308",
+    "Socket_309",
+    "Socket_310",
     "__extend__"
    ],
    "parent": "[Animation]",
@@ -8473,44 +8608,49 @@
     "Socket_260",
     "Socket_261",
     "Socket_262",
-    "Socket_264",
+    "Socket_263",
     "Socket_265",
     "Socket_266",
     "Socket_267",
     "Socket_268",
     "Socket_269",
     "Socket_270",
+    "Socket_271",
     "Socket_272",
-    "Socket_273",
     "Socket_274",
     "Socket_275",
     "Socket_276",
     "Socket_277",
     "Socket_278",
+    "Socket_279",
     "Socket_280",
     "Socket_281",
-    "Socket_282",
     "Socket_283",
     "Socket_284",
     "Socket_285",
     "Socket_286",
+    "Socket_287",
     "Socket_288",
     "Socket_289",
     "Socket_290",
-    "Socket_291",
     "Socket_292",
     "Socket_293",
     "Socket_294",
+    "Socket_295",
     "Socket_296",
     "Socket_297",
     "Socket_298",
     "Socket_299",
-    "Socket_300",
     "Socket_301",
     "Socket_302",
     "Socket_303",
     "Socket_304",
     "Socket_305",
+    "Socket_306",
+    "Socket_307",
+    "Socket_308",
+    "Socket_309",
+    "Socket_310",
     "__extend__"
    ],
    "parent": "[Text]",
@@ -8758,44 +8898,49 @@
     "Socket_260",
     "Socket_261",
     "Socket_262",
-    "Socket_264",
+    "Socket_263",
     "Socket_265",
     "Socket_266",
     "Socket_267",
     "Socket_268",
     "Socket_269",
     "Socket_270",
+    "Socket_271",
     "Socket_272",
-    "Socket_273",
     "Socket_274",
     "Socket_275",
     "Socket_276",
     "Socket_277",
     "Socket_278",
+    "Socket_279",
     "Socket_280",
     "Socket_281",
-    "Socket_282",
     "Socket_283",
     "Socket_284",
     "Socket_285",
     "Socket_286",
+    "Socket_287",
     "Socket_288",
     "Socket_289",
     "Socket_290",
-    "Socket_291",
     "Socket_292",
     "Socket_293",
     "Socket_294",
+    "Socket_295",
     "Socket_296",
     "Socket_297",
     "Socket_298",
     "Socket_299",
-    "Socket_300",
     "Socket_301",
     "Socket_302",
     "Socket_303",
     "Socket_304",
     "Socket_305",
+    "Socket_306",
+    "Socket_307",
+    "Socket_308",
+    "Socket_309",
+    "Socket_310",
     "__extend__"
    ],
    "parent": "[Mesh]",
@@ -9043,44 +9188,49 @@
     "Socket_260",
     "Socket_261",
     "Socket_262",
-    "Socket_264",
+    "Socket_263",
     "Socket_265",
     "Socket_266",
     "Socket_267",
     "Socket_268",
     "Socket_269",
     "Socket_270",
+    "Socket_271",
     "Socket_272",
-    "Socket_273",
     "Socket_274",
     "Socket_275",
     "Socket_276",
     "Socket_277",
     "Socket_278",
+    "Socket_279",
     "Socket_280",
     "Socket_281",
-    "Socket_282",
     "Socket_283",
     "Socket_284",
     "Socket_285",
     "Socket_286",
+    "Socket_287",
     "Socket_288",
     "Socket_289",
     "Socket_290",
-    "Socket_291",
     "Socket_292",
     "Socket_293",
     "Socket_294",
+    "Socket_295",
     "Socket_296",
     "Socket_297",
     "Socket_298",
     "Socket_299",
-    "Socket_300",
     "Socket_301",
     "Socket_302",
     "Socket_303",
     "Socket_304",
     "Socket_305",
+    "Socket_306",
+    "Socket_307",
+    "Socket_308",
+    "Socket_309",
+    "Socket_310",
     "__extend__"
    ],
    "parent": "[Text]",
@@ -9328,44 +9478,49 @@
     "Socket_260",
     "Socket_261",
     "Socket_262",
-    "Socket_264",
+    "Socket_263",
     "Socket_265",
     "Socket_266",
     "Socket_267",
     "Socket_268",
     "Socket_269",
     "Socket_270",
+    "Socket_271",
     "Socket_272",
-    "Socket_273",
     "Socket_274",
     "Socket_275",
     "Socket_276",
     "Socket_277",
     "Socket_278",
+    "Socket_279",
     "Socket_280",
     "Socket_281",
-    "Socket_282",
     "Socket_283",
     "Socket_284",
     "Socket_285",
     "Socket_286",
+    "Socket_287",
     "Socket_288",
     "Socket_289",
     "Socket_290",
-    "Socket_291",
     "Socket_292",
     "Socket_293",
     "Socket_294",
+    "Socket_295",
     "Socket_296",
     "Socket_297",
     "Socket_298",
     "Socket_299",
-    "Socket_300",
     "Socket_301",
     "Socket_302",
     "Socket_303",
     "Socket_304",
     "Socket_305",
+    "Socket_306",
+    "Socket_307",
+    "Socket_308",
+    "Socket_309",
+    "Socket_310",
     "__extend__"
    ],
    "parent": "[Text]",
@@ -9375,7 +9530,7 @@
    "hide": false,
    "idname": "NodeGroupOutput",
    "inputs": {
-    "Socket_306": {
+    "Socket_311": {
      "linked": true,
      "name": "Geometry"
     },
@@ -9819,27 +9974,27 @@
     },
     "Socket_193": {
      "linked": true,
-     "name": "Level 1 Shift"
+     "name": "Level 1 Join Letters"
     },
     "Socket_194": {
      "linked": true,
-     "name": "Level 1 Depth"
+     "name": "Level 1 Shift"
     },
     "Socket_195": {
      "linked": true,
-     "name": "Level 1 Scale"
+     "name": "Level 1 Depth"
     },
     "Socket_196": {
      "linked": true,
-     "name": "Level 1 Material"
+     "name": "Level 1 Scale"
     },
-    "Socket_198": {
+    "Socket_197": {
      "linked": true,
-     "name": "-- Level 2 --"
+     "name": "Level 1 Material"
     },
     "Socket_199": {
      "linked": true,
-     "name": "Level 2 Offset"
+     "name": "-- Level 2 --"
     },
     "Socket_2": {
      "linked": true,
@@ -9851,39 +10006,39 @@
     },
     "Socket_200": {
      "linked": true,
-     "name": "Level 2 Round"
+     "name": "Level 2 Offset"
     },
     "Socket_201": {
      "linked": true,
-     "name": "Level 2 Shift"
+     "name": "Level 2 Round"
     },
     "Socket_202": {
      "linked": true,
-     "name": "Level 2 Depth"
+     "name": "Level 2 Join Letters"
     },
     "Socket_203": {
      "linked": true,
-     "name": "Level 2 Scale"
+     "name": "Level 2 Shift"
     },
     "Socket_204": {
      "linked": true,
-     "name": "Level 2 Material"
+     "name": "Level 2 Depth"
+    },
+    "Socket_205": {
+     "linked": true,
+     "name": "Level 2 Scale"
     },
     "Socket_206": {
      "linked": true,
-     "name": "-- Level 3 --"
-    },
-    "Socket_207": {
-     "linked": true,
-     "name": "Level 3 Offset"
+     "name": "Level 2 Material"
     },
     "Socket_208": {
      "linked": true,
-     "name": "Level 3 Round"
+     "name": "-- Level 3 --"
     },
     "Socket_209": {
      "linked": true,
-     "name": "Level 3 Shift"
+     "name": "Level 3 Offset"
     },
     "Socket_21": {
      "linked": true,
@@ -9891,39 +10046,39 @@
     },
     "Socket_210": {
      "linked": true,
-     "name": "Level 3 Depth"
+     "name": "Level 3 Round"
     },
     "Socket_211": {
      "linked": true,
-     "name": "Level 3 Scale"
+     "name": "Level 3 Join Letters"
     },
     "Socket_212": {
      "linked": true,
-     "name": "Level 3 Material"
+     "name": "Level 3 Shift"
+    },
+    "Socket_213": {
+     "linked": true,
+     "name": "Level 3 Depth"
     },
     "Socket_214": {
      "linked": true,
-     "name": "-- Level 4 --"
+     "name": "Level 3 Scale"
     },
     "Socket_215": {
      "linked": true,
-     "name": "Level 4 Offset"
-    },
-    "Socket_216": {
-     "linked": true,
-     "name": "Level 4 Round"
+     "name": "Level 3 Material"
     },
     "Socket_217": {
      "linked": true,
-     "name": "Level 4 Shift"
+     "name": "-- Level 4 --"
     },
     "Socket_218": {
      "linked": true,
-     "name": "Level 4 Depth"
+     "name": "Level 4 Offset"
     },
     "Socket_219": {
      "linked": true,
-     "name": "Level 4 Scale"
+     "name": "Level 4 Round"
     },
     "Socket_22": {
      "linked": true,
@@ -9931,39 +10086,59 @@
     },
     "Socket_220": {
      "linked": true,
-     "name": "Level 4 Material"
+     "name": "Level 4 Join Letters"
+    },
+    "Socket_221": {
+     "linked": true,
+     "name": "Level 4 Shift"
     },
     "Socket_222": {
      "linked": true,
-     "name": "-- Level 5 --"
+     "name": "Level 4 Depth"
     },
     "Socket_223": {
      "linked": true,
-     "name": "Level 5 Offset"
+     "name": "Level 4 Scale"
     },
     "Socket_224": {
      "linked": true,
-     "name": "Level 5 Round"
-    },
-    "Socket_225": {
-     "linked": true,
-     "name": "Level 5 Shift"
+     "name": "Level 4 Material"
     },
     "Socket_226": {
      "linked": true,
-     "name": "Level 5 Depth"
+     "name": "-- Level 5 --"
     },
     "Socket_227": {
      "linked": true,
-     "name": "Level 5 Scale"
+     "name": "Level 5 Offset"
     },
     "Socket_228": {
      "linked": true,
-     "name": "Level 5 Material"
+     "name": "Level 5 Round"
+    },
+    "Socket_229": {
+     "linked": true,
+     "name": "Level 5 Join Letters"
     },
     "Socket_23": {
      "linked": true,
      "name": "Margin Y"
+    },
+    "Socket_230": {
+     "linked": true,
+     "name": "Level 5 Shift"
+    },
+    "Socket_231": {
+     "linked": true,
+     "name": "Level 5 Depth"
+    },
+    "Socket_232": {
+     "linked": true,
+     "name": "Level 5 Scale"
+    },
+    "Socket_233": {
+     "linked": true,
+     "name": "Level 5 Material"
     },
     "Socket_24": {
      "linked": true,
@@ -10278,7 +10453,7 @@
    "mute": false,
    "name": "Mesh Generation",
    "outputs": [
-    "Socket_229"
+    "Socket_234"
    ],
    "parent": "[Mesh]",
    "props": {
