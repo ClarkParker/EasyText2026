@@ -39,7 +39,7 @@ MODULES = [
     et_levels,
     et_layers,
     et_mesh_generation,
-    et_functions,
+    *et_functions.FUNCTIONS,
     et_select,
     et_effects,
     et_animation,
