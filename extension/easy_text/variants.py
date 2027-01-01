@@ -6,7 +6,8 @@ of that tree. Actions are copied, and a text with levels gets a helper object of
 
 Variants live in the collection Easy Text Variants and remember the original's name. Places are measured along
 the original's own axes, so a turned text has its variants beside it too. A variant of a variant counts as one
-more variant of the same original."""
+more variant of the same original. Removing the variants of a text takes with them what belongs to them only:
+helper objects, copies of the control panel, meshes and actions."""
 
 from __future__ import annotations
 
@@ -204,6 +205,58 @@ def make_variant(context, ob: bpy.types.Object) -> bpy.types.Object:
     return variant
 
 
+def _variants_of(original: bpy.types.Object) -> list[bpy.types.Object]:
+    return [ob for ob in bpy.data.objects if ob.get(ORIGINAL_KEY) == original.name and ob != original]
+
+
+def _shown_only(item: bpy.types.ID) -> bool:
+    """True when no data uses `item`: at most an editor still shows it."""
+    editors = (bpy.types.Screen, bpy.types.WorkSpace, bpy.types.WindowManager)
+    return all(isinstance(user, editors) for user in bpy.data.user_map(subset=[item])[item])
+
+
+def remove_variants(context, ob: bpy.types.Object) -> int:
+    """Remove the variants of the text `ob` (or of its original) and what only they used; returns their number.
+
+    The original becomes the active and only selected object."""
+    if ob.mode != "OBJECT":  # removing an object that is being edited leaks its edit data
+        bpy.ops.object.mode_set(mode="OBJECT")
+    original = _original(context, ob)
+    found = _variants_of(original)
+    names = {variant.name for variant in found}
+    # by the owner's name, and by the input: a renamed variant's helper still has the old name
+    helpers = {item for item in bpy.data.objects if item.get(levels.OWNER_KEY) in names and levels._ours(item)}
+    trees, data, actions = set(), set(), set()
+    for variant in found:
+        parts = [variant, variant.data]
+        mod = assets.text_modifier(variant)
+        if mod is not None:
+            held = rigs.get_modifier_input(mod, levels.SOURCE) if levels.available(mod) else None
+            if levels._ours(held) and held.get(levels.OWNER_KEY) != original.name:
+                helpers.add(held)
+            if rigs.is_panel(mod.node_group) and mod.node_group.name != assets.PANEL_GROUP:
+                trees.add(mod.node_group)
+                parts.append(mod.node_group)
+        data.add(variant.data)
+        actions.update(holder.action for part in parts for holder in _animated(part))
+    bpy.data.batch_remove(found)
+    # the copies of the panel go before the helpers: on the control panel the tree holds the helper
+    bpy.data.batch_remove([tree for tree in trees if _shown_only(tree)])
+    unused = [item for item in helpers if _shown_only(item)]
+    data.update(item.data for item in unused)
+    bpy.data.batch_remove(unused)
+    bpy.data.batch_remove([item for item in (*data, *actions) if item.users == 0])
+    coll = bpy.data.collections.get(COLLECTION)
+    if coll is not None and not coll.objects and not coll.children:
+        bpy.data.collections.remove(coll)
+    for other in context.selected_objects:
+        other.select_set(False)
+    if original.name in context.view_layer.objects:
+        original.select_set(True)
+        context.view_layer.objects.active = original
+    return len(found)
+
+
 def _vary(mod, draws: tuple, presets: bool, depth: bool, bevel: bool, fonts: list) -> None:
     """Change the values of one variant. `draws` are four numbers from 0 to 1: preset, depth, bevel, font.
     An input with keyframes or a driver is left alone."""
@@ -360,4 +413,32 @@ class EASYTEXT_OT_variations(_VariantOperator, bpy.types.Operator):
         return {"FINISHED"}
 
 
-CLASSES = (EASYTEXT_OT_make_variant, EASYTEXT_OT_variations)
+class EASYTEXT_OT_remove_variants(_VariantOperator, bpy.types.Operator):
+    """Remove all variants of this text, together with what only they used"""
+
+    bl_idname = "easytext.remove_variants"
+    bl_label = "Remove Variants"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return super().poll(context) and bool(_variants_of(_original(context, context.active_object)))
+
+    def invoke(self, context, event):
+        original = _original(context, context.active_object)
+        count = len(_variants_of(original))
+        return context.window_manager.invoke_confirm(
+            self,
+            event,
+            title=self.bl_label,
+            message=f"Remove {count} {'variant' if count == 1 else 'variants'} of {original.name}?",
+            confirm_text="Remove",
+        )
+
+    def execute(self, context):
+        count = remove_variants(context, context.active_object)
+        self.report({"INFO"}, f"Removed {count} {'variant' if count == 1 else 'variants'}")
+        return {"FINISHED"}
+
+
+CLASSES = (EASYTEXT_OT_make_variant, EASYTEXT_OT_variations, EASYTEXT_OT_remove_variants)

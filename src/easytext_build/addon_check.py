@@ -12,6 +12,7 @@ input; after the update every preset applies.
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import os
 import pathlib
@@ -990,6 +991,124 @@ def check_user_presets(errors: list[str]) -> None:
             os.environ[presets.FOLDER_VARIABLE] = before
 
 
+def _mesh_print(ob) -> tuple[int, str]:
+    """(vertex count, hash of the positions) of the evaluated mesh."""
+    import bpy
+    import numpy as np
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+    mesh = geometry.mesh
+    co = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", co)
+    return len(mesh.vertices), hashlib.sha256(co.round(4).tobytes()).hexdigest()
+
+
+def _check_remove_variants(errors: list[str], kind: str, group: str, *, leveled: bool) -> None:
+    """Remove Variants takes the variants of one text with all that was theirs only, and nothing else."""
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    levels = importlib.import_module("easy_text.levels")
+    variants = importlib.import_module("easy_text.variants")
+    where = f"remove variants, {kind}, {'with' if leveled else 'without'} levels"
+    _start(paths.BLEND_FILE, [group], strip=False)
+    view = bpy.context.view_layer
+    texts = []
+    for name in ("text", "second"):
+        tree = bpy.data.node_groups[group]
+        if group == registry.PANEL and texts:
+            tree = tree.copy()  # a panel of its own for the second text
+        ob, mod = _text_object(name, tree)
+        if leveled:
+            levels.add(mod)
+            levels.refresh(ob, bpy.context.evaluated_depsgraph_get())
+        texts.append(ob)
+    ob, second = texts
+    holder, attribute = rigs.value_holder(_assets.text_modifier(ob), "Depth")
+    holder.keyframe_insert(attribute, frame=1)  # the variants get actions of their own
+
+    def names() -> dict[str, set[str]]:
+        kinds = ("objects", "meshes", "node_groups", "actions", "materials", "fonts", "collections")
+        return {kind: {item.name for item in getattr(bpy.data, kind)} for kind in kinds}
+
+    view.objects.active = second
+    bpy.ops.easytext.make_variant()
+    other = view.objects.active.name
+    view.objects.active = ob
+    if bpy.ops.easytext.remove_variants.poll():
+        errors.append(f"{where}: offered for a text without variants")
+    mesh = _mesh_print(ob)
+    before = names()
+
+    bpy.ops.easytext.variations(count=4, columns=2, seed=1)
+    bpy.ops.easytext.make_variant()
+    twin = view.objects.active
+    made = names()
+    helpers = {name for name in made["objects"] - before["objects"] if name.endswith("Levels")}
+    copies = made["node_groups"] - before["node_groups"]
+    if (
+        len(made["objects"] - before["objects"]) != 5 + len(helpers)
+        or len(helpers) != (5 if leveled else 0)
+        or len(copies) != (5 if group == registry.PANEL else 0)
+        or len(made["actions"] - before["actions"]) < 5
+    ):
+        errors.append(f"{where}: before the removal: {len(helpers)} helpers, copies {copies}")
+    twin.name = "renamed"  # its helper keeps the old owner name on the control panel
+    done = bpy.ops.easytext.remove_variants("EXEC_DEFAULT")
+    after = names()
+    left = [item.name for item in bpy.data.objects if item.get(variants.ORIGINAL_KEY) == ob.name]
+    if done != {"FINISHED"} or left:
+        errors.append(f"{where}: {done}, variants left: {left}")
+    for found, names_before in before.items():
+        if after[found] != names_before:
+            errors.append(
+                f"{where}: {found}: left over {sorted(after[found] - names_before)}, "
+                f"missing {sorted(names_before - after[found])}"
+            )
+    if _mesh_print(ob) != mesh or not mesh[0]:
+        errors.append(f"{where}: the original's mesh changed: {mesh} -> {_mesh_print(ob)}")
+    if other not in bpy.data.objects or variants.COLLECTION not in bpy.data.collections:
+        errors.append(f"{where}: the second text's variant or the collection is gone")
+    if view.objects.active != ob or list(bpy.context.selected_objects) != [ob]:
+        errors.append(f"{where}: the original is not the active and only selected object")
+    view.objects.active = bpy.data.objects.get(other)
+    bpy.ops.easytext.remove_variants("EXEC_DEFAULT")
+    if variants.COLLECTION in bpy.data.collections or other in bpy.data.objects:
+        errors.append(f"{where}: after the last variant the collection or the variant is still there")
+    print(f"[addon] {where}: {len(helpers)} helpers, {len(copies)} panel copies, all removed with the variants")
+
+
+def check_builtin_font(errors: list[str]) -> None:
+    """Appending and updating the node groups leaves one built-in font in the file, not a second one."""
+    import bpy
+
+    _addon()
+    addon = sys.modules["easy_text"]
+    assets = importlib.import_module("easy_text.assets")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon.register()
+    try:
+
+        def builtin() -> list[str]:
+            return [font.name for font in bpy.data.fonts if font.filepath == "<builtin>"]
+
+        bpy.ops.easytext.create_text()
+        first = builtin()
+        for tree in bpy.data.node_groups:  # unstamped groups are old ones: the update appends the bundled ones
+            if assets.VERSION_KEY in tree:
+                del tree[assets.VERSION_KEY]
+        done = bpy.ops.easytext.update_groups()
+        bpy.ops.easytext.create_text()
+        found = builtin()
+        if done != {"FINISHED"} or len(first) != 1 or len(found) != 1:
+            errors.append(f"built-in font: update {done}; after the first text {first}, at the end {found}")
+        print(f"[addon] built-in font: text, update, text: {found}")
+    finally:
+        addon.unregister()
+
+
 def check_variants(errors: list[str]) -> None:
     """Variants on both kinds of text, through the registered operators: a variant has the original's values and
     mesh, lives in its own collection, stands beside the original, and nothing done to one reaches the other
@@ -1244,6 +1363,8 @@ def check_variants(errors: list[str]) -> None:
             f"[addon] {where}: copy, collection, place, both directions, layer, second, deleted, levels, grid, "
             f"seeds, switches, overlaps, motion, keyed input, keys"
         )
+        for leveled in (False, True):
+            _check_remove_variants(errors, kind, group, leveled=leveled)
     for cls in variants.CLASSES:
         bpy.utils.unregister_class(cls)
 
@@ -1396,6 +1517,7 @@ def main() -> int:
     check_material_library(errors)
     check_user_presets(errors)
     check_variants(errors)
+    check_builtin_font(errors)
     check_effects(errors)
     check_old_texts(errors)
     if errors:
