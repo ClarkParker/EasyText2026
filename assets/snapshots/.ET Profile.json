@@ -97,7 +97,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": "Round",
-   "description": "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object.",
+   "description": "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, the steps, the named mouldings (Bullnose, Bead, Cavetto, Scotia, Roman Ogee, ...) or a Custom curve object.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_0",
@@ -178,8 +178,116 @@
   [
    "Adjusted Segments",
    "Value",
-   "Reroute.021",
+   "Reroute.033",
    "Input"
+  ],
+  [
+   "Bead",
+   "Curves",
+   "Tag Bead",
+   "Geometry"
+  ],
+  [
+   "Bead Facts",
+   "Vector",
+   "Tag Bead",
+   "Value"
+  ],
+  [
+   "Bead Index",
+   "Index",
+   "Bead Position",
+   "Index"
+  ],
+  [
+   "Bead Order",
+   "Index",
+   "Bead",
+   "Weight"
+  ],
+  [
+   "Bead Points",
+   "Geometry",
+   "Bead",
+   "Points"
+  ],
+  [
+   "Bead Position",
+   "Output",
+   "Bead Points",
+   "Position"
+  ],
+  [
+   "Bullnose",
+   "Curves",
+   "Tag Bullnose",
+   "Geometry"
+  ],
+  [
+   "Bullnose Facts",
+   "Vector",
+   "Tag Bullnose",
+   "Value"
+  ],
+  [
+   "Bullnose Index",
+   "Index",
+   "Bullnose Position",
+   "Index"
+  ],
+  [
+   "Bullnose Order",
+   "Index",
+   "Bullnose",
+   "Weight"
+  ],
+  [
+   "Bullnose Points",
+   "Geometry",
+   "Bullnose",
+   "Points"
+  ],
+  [
+   "Bullnose Position",
+   "Output",
+   "Bullnose Points",
+   "Position"
+  ],
+  [
+   "Cavetto",
+   "Curves",
+   "Tag Cavetto",
+   "Geometry"
+  ],
+  [
+   "Cavetto Facts",
+   "Vector",
+   "Tag Cavetto",
+   "Value"
+  ],
+  [
+   "Cavetto Index",
+   "Index",
+   "Cavetto Position",
+   "Index"
+  ],
+  [
+   "Cavetto Order",
+   "Index",
+   "Cavetto",
+   "Weight"
+  ],
+  [
+   "Cavetto Points",
+   "Geometry",
+   "Cavetto",
+   "Points"
+  ],
+  [
+   "Cavetto Position",
+   "Output",
+   "Cavetto Points",
+   "Position"
   ],
   [
    "Ceil",
@@ -202,7 +310,7 @@
   [
    "Components",
    "Curve",
-   "Reroute.004",
+   "Reroute.001",
    "Input"
   ],
   [
@@ -238,7 +346,7 @@
   [
    "Custom Bounds",
    "Min",
-   "Reroute",
+   "Reroute.013",
    "Input"
   ],
   [
@@ -304,8 +412,80 @@
   [
    "Custom or Missing",
    "Output",
-   "Reroute.012",
-   "Input"
+   "Profile Type",
+   "Item_22"
+  ],
+  [
+   "Double Bead",
+   "Curves",
+   "Tag Double Bead",
+   "Geometry"
+  ],
+  [
+   "Double Bead Facts",
+   "Vector",
+   "Tag Double Bead",
+   "Value"
+  ],
+  [
+   "Double Bead Index",
+   "Index",
+   "Double Bead Position",
+   "Index"
+  ],
+  [
+   "Double Bead Order",
+   "Index",
+   "Double Bead",
+   "Weight"
+  ],
+  [
+   "Double Bead Points",
+   "Geometry",
+   "Double Bead",
+   "Points"
+  ],
+  [
+   "Double Bead Position",
+   "Output",
+   "Double Bead Points",
+   "Position"
+  ],
+  [
+   "Double Cove",
+   "Curves",
+   "Tag Double Cove",
+   "Geometry"
+  ],
+  [
+   "Double Cove Facts",
+   "Vector",
+   "Tag Double Cove",
+   "Value"
+  ],
+  [
+   "Double Cove Index",
+   "Index",
+   "Double Cove Position",
+   "Index"
+  ],
+  [
+   "Double Cove Order",
+   "Index",
+   "Double Cove",
+   "Weight"
+  ],
+  [
+   "Double Cove Points",
+   "Geometry",
+   "Double Cove",
+   "Points"
+  ],
+  [
+   "Double Cove Position",
+   "Output",
+   "Double Cove Points",
+   "Position"
   ],
   [
    "Double Step",
@@ -394,7 +574,7 @@
   [
    "Drop Radius",
    "Curve",
-   "Reroute.010",
+   "Reroute.019",
    "Input"
   ],
   [
@@ -412,7 +592,7 @@
   [
    "Empty",
    "Geometry",
-   "Reroute.016",
+   "Reroute",
    "Input"
   ],
   [
@@ -428,6 +608,42 @@
    "Value_001"
   ],
   [
+   "Faceted",
+   "Curves",
+   "Tag Faceted",
+   "Geometry"
+  ],
+  [
+   "Faceted Facts",
+   "Vector",
+   "Tag Faceted",
+   "Value"
+  ],
+  [
+   "Faceted Index",
+   "Index",
+   "Faceted Position",
+   "Index"
+  ],
+  [
+   "Faceted Order",
+   "Index",
+   "Faceted",
+   "Weight"
+  ],
+  [
+   "Faceted Points",
+   "Geometry",
+   "Faceted",
+   "Points"
+  ],
+  [
+   "Faceted Position",
+   "Output",
+   "Faceted Points",
+   "Position"
+  ],
+  [
    "Facts",
    "Attribute",
    "Profile Facts",
@@ -436,7 +652,7 @@
   [
    "Facts XYZ",
    "X",
-   "Reroute.023",
+   "Reroute.034",
    "Input"
   ],
   [
@@ -448,14 +664,86 @@
   [
    "Facts XYZ",
    "Z",
-   "Custom Missing",
-   "A"
+   "Reroute.015",
+   "Input"
   ],
   [
    "Facts XYZ",
    "Z",
    "Round Flag",
    "Value"
+  ],
+  [
+   "Fillet and Cove",
+   "Curves",
+   "Tag Fillet and Cove",
+   "Geometry"
+  ],
+  [
+   "Fillet and Cove Facts",
+   "Vector",
+   "Tag Fillet and Cove",
+   "Value"
+  ],
+  [
+   "Fillet and Cove Index",
+   "Index",
+   "Fillet and Cove Position",
+   "Index"
+  ],
+  [
+   "Fillet and Cove Order",
+   "Index",
+   "Fillet and Cove",
+   "Weight"
+  ],
+  [
+   "Fillet and Cove Points",
+   "Geometry",
+   "Fillet and Cove",
+   "Points"
+  ],
+  [
+   "Fillet and Cove Position",
+   "Output",
+   "Fillet and Cove Points",
+   "Position"
+  ],
+  [
+   "Flat Chamfer",
+   "Curves",
+   "Tag Flat Chamfer",
+   "Geometry"
+  ],
+  [
+   "Flat Chamfer Facts",
+   "Vector",
+   "Tag Flat Chamfer",
+   "Value"
+  ],
+  [
+   "Flat Chamfer Index",
+   "Index",
+   "Flat Chamfer Position",
+   "Index"
+  ],
+  [
+   "Flat Chamfer Order",
+   "Index",
+   "Flat Chamfer",
+   "Weight"
+  ],
+  [
+   "Flat Chamfer Points",
+   "Geometry",
+   "Flat Chamfer",
+   "Points"
+  ],
+  [
+   "Flat Chamfer Position",
+   "Output",
+   "Flat Chamfer Points",
+   "Position"
   ],
   [
    "Group Input (Profile Curve)",
@@ -466,7 +754,7 @@
   [
    "Group Input (Profile Curve)",
    "Socket_1",
-   "Reroute.018",
+   "Reroute.031",
    "Input"
   ],
   [
@@ -490,7 +778,7 @@
   [
    "Is Round",
    "Result",
-   "Reroute.008",
+   "Reroute.016",
    "Input"
   ],
   [
@@ -616,14 +904,14 @@
   [
    "Ogee X1",
    "Value",
-   "Reroute.001",
-   "Input"
+   "Ogee Point 1",
+   "X"
   ],
   [
    "Ogee X2",
    "Value",
-   "Reroute.002",
-   "Input"
+   "Ogee Point 2",
+   "X"
   ],
   [
    "Ogee X2 arc",
@@ -694,7 +982,7 @@
   [
    "Ogee t",
    "Value",
-   "Reroute.003",
+   "Reroute.011",
    "Input"
   ],
   [
@@ -736,7 +1024,7 @@
   [
    "Profile Type",
    "Output",
-   "Reroute.014",
+   "Reroute.025",
    "Input"
   ],
   [
@@ -754,116 +1042,104 @@
   [
    "Profile or Empty",
    "Output",
-   "Profile",
-   "False"
-  ],
-  [
-   "Profile or Empty",
-   "Output",
-   "Profile",
-   "True"
+   "Reroute.021",
+   "Input"
   ],
   [
    "Reroute",
    "Output",
-   "-Min",
-   "Vector"
+   "Reroute.027",
+   "Input"
   ],
   [
    "Reroute.001",
    "Output",
-   "Ogee Point 1",
-   "X"
-  ],
-  [
    "Reroute.002",
-   "Output",
-   "Ogee Point 2",
-   "X"
-  ],
-  [
-   "Reroute.003",
-   "Output",
-   "Ogee First Arc",
-   "A"
-  ],
-  [
-   "Reroute.004",
-   "Output",
-   "Reroute.005",
    "Input"
   ],
   [
-   "Reroute.005",
+   "Reroute.002",
    "Output",
    "Custom Curve",
    "Geometry"
   ],
   [
-   "Reroute.006",
+   "Reroute.003",
    "Output",
-   "Tag Custom",
-   "Geometry"
+   "Reroute.004",
+   "Input"
   ],
   [
+   "Reroute.004",
+   "Output",
    "Reroute.007",
-   "Output",
-   "Profile Type",
-   "Item_7"
+   "Input"
   ],
   [
-   "Reroute.008",
+   "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
    "Output",
    "Reroute.009",
    "Input"
   ],
   [
+   "Reroute.007",
+   "Output",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Profile Type",
+   "Item_10"
+  ],
+  [
    "Reroute.009",
    "Output",
-   "Reroute.019",
+   "Reroute.010",
    "Input"
   ],
   [
    "Reroute.010",
    "Output",
-   "Reroute.011",
-   "Input"
+   "Profile Type",
+   "Item_12"
   ],
   [
    "Reroute.011",
    "Output",
-   "To Origin",
-   "Geometry"
+   "Reroute.012",
+   "Input"
   ],
   [
    "Reroute.012",
    "Output",
-   "Reroute.013",
-   "Input"
+   "Ogee First Arc",
+   "A"
   ],
   [
    "Reroute.013",
    "Output",
-   "Profile Type",
-   "Item_8"
+   "Reroute.014",
+   "Input"
   ],
   [
    "Reroute.014",
    "Output",
-   "Reroute.015",
-   "Input"
+   "-Min",
+   "Vector"
   ],
   [
    "Reroute.015",
    "Output",
-   "Profile or Empty",
-   "False"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Swap Axes",
-   "Geometry"
+   "Custom Missing",
+   "A"
   ],
   [
    "Reroute.016",
@@ -874,14 +1150,14 @@
   [
    "Reroute.017",
    "Output",
-   "Mirrored or Empty",
-   "True"
+   "Reroute.029",
+   "Input"
   ],
   [
    "Reroute.018",
    "Output",
-   "No Profile Curve",
-   "A"
+   "Reroute.023",
+   "Input"
   ],
   [
    "Reroute.019",
@@ -892,8 +1168,8 @@
   [
    "Reroute.020",
    "Output",
-   "Mirrored or Empty",
-   "Switch"
+   "To Origin",
+   "Geometry"
   ],
   [
    "Reroute.021",
@@ -904,8 +1180,14 @@
   [
    "Reroute.022",
    "Output",
-   "Group Output",
-   "Socket_5"
+   "Profile",
+   "False"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Profile",
+   "True"
   ],
   [
    "Reroute.023",
@@ -916,6 +1198,78 @@
   [
    "Reroute.024",
    "Output",
+   "Swap Axes",
+   "Geometry"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Profile or Empty",
+   "False"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Mirrored or Empty",
+   "True"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Mirrored or Empty",
+   "Switch"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "No Profile Curve",
+   "A"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Group Output",
+   "Socket_5"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
    "Group Output",
    "Socket_6"
   ],
@@ -924,6 +1278,78 @@
    "Curve",
    "Drop Radius",
    "Curve"
+  ],
+  [
+   "Reverse Ogee",
+   "Curves",
+   "Tag Reverse Ogee",
+   "Geometry"
+  ],
+  [
+   "Reverse Ogee Facts",
+   "Vector",
+   "Tag Reverse Ogee",
+   "Value"
+  ],
+  [
+   "Reverse Ogee Index",
+   "Index",
+   "Reverse Ogee Position",
+   "Index"
+  ],
+  [
+   "Reverse Ogee Order",
+   "Index",
+   "Reverse Ogee",
+   "Weight"
+  ],
+  [
+   "Reverse Ogee Points",
+   "Geometry",
+   "Reverse Ogee",
+   "Points"
+  ],
+  [
+   "Reverse Ogee Position",
+   "Output",
+   "Reverse Ogee Points",
+   "Position"
+  ],
+  [
+   "Roman Ogee",
+   "Curves",
+   "Tag Roman Ogee",
+   "Geometry"
+  ],
+  [
+   "Roman Ogee Facts",
+   "Vector",
+   "Tag Roman Ogee",
+   "Value"
+  ],
+  [
+   "Roman Ogee Index",
+   "Index",
+   "Roman Ogee Position",
+   "Index"
+  ],
+  [
+   "Roman Ogee Order",
+   "Index",
+   "Roman Ogee",
+   "Weight"
+  ],
+  [
+   "Roman Ogee Points",
+   "Geometry",
+   "Roman Ogee",
+   "Points"
+  ],
+  [
+   "Roman Ogee Position",
+   "Output",
+   "Roman Ogee Points",
+   "Position"
   ],
   [
    "Round",
@@ -944,10 +1370,82 @@
    "A"
   ],
   [
+   "Scotia",
+   "Curves",
+   "Tag Scotia",
+   "Geometry"
+  ],
+  [
+   "Scotia Facts",
+   "Vector",
+   "Tag Scotia",
+   "Value"
+  ],
+  [
+   "Scotia Index",
+   "Index",
+   "Scotia Position",
+   "Index"
+  ],
+  [
+   "Scotia Order",
+   "Index",
+   "Scotia",
+   "Weight"
+  ],
+  [
+   "Scotia Points",
+   "Geometry",
+   "Scotia",
+   "Points"
+  ],
+  [
+   "Scotia Position",
+   "Output",
+   "Scotia Points",
+   "Position"
+  ],
+  [
    "Segments / Multiple",
    "Value",
    "Ceil",
    "Value"
+  ],
+  [
+   "Stair Round",
+   "Curves",
+   "Tag Stair Round",
+   "Geometry"
+  ],
+  [
+   "Stair Round Facts",
+   "Vector",
+   "Tag Stair Round",
+   "Value"
+  ],
+  [
+   "Stair Round Index",
+   "Index",
+   "Stair Round Position",
+   "Index"
+  ],
+  [
+   "Stair Round Order",
+   "Index",
+   "Stair Round",
+   "Weight"
+  ],
+  [
+   "Stair Round Points",
+   "Geometry",
+   "Stair Round",
+   "Points"
+  ],
+  [
+   "Stair Round Position",
+   "Output",
+   "Stair Round Points",
+   "Position"
   ],
   [
    "Step",
@@ -1040,6 +1538,24 @@
    "Position"
   ],
   [
+   "Tag Bead",
+   "Geometry",
+   "Profile Type",
+   "Item_16"
+  ],
+  [
+   "Tag Bullnose",
+   "Geometry",
+   "Profile Type",
+   "Item_14"
+  ],
+  [
+   "Tag Cavetto",
+   "Geometry",
+   "Profile Type",
+   "Item_7"
+  ],
+  [
    "Tag Chamfer",
    "Geometry",
    "Profile Type",
@@ -1049,7 +1565,7 @@
    "Tag Cove",
    "Geometry",
    "Profile Type",
-   "Item_4"
+   "Item_6"
   ],
   [
    "Tag Custom",
@@ -1058,10 +1574,40 @@
    "False"
   ],
   [
+   "Tag Double Bead",
+   "Geometry",
+   "Profile Type",
+   "Item_17"
+  ],
+  [
+   "Tag Double Cove",
+   "Geometry",
+   "Reroute.003",
+   "Input"
+  ],
+  [
    "Tag Double Step",
    "Geometry",
-   "Reroute.007",
-   "Input"
+   "Profile Type",
+   "Item_19"
+  ],
+  [
+   "Tag Faceted",
+   "Geometry",
+   "Profile Type",
+   "Item_5"
+  ],
+  [
+   "Tag Fillet and Cove",
+   "Geometry",
+   "Profile Type",
+   "Item_9"
+  ],
+  [
+   "Tag Flat Chamfer",
+   "Geometry",
+   "Profile Type",
+   "Item_4"
   ],
   [
    "Tag Missing",
@@ -1073,7 +1619,19 @@
    "Tag Ogee",
    "Geometry",
    "Profile Type",
-   "Item_5"
+   "Item_11"
+  ],
+  [
+   "Tag Reverse Ogee",
+   "Geometry",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Tag Roman Ogee",
+   "Geometry",
+   "Profile Type",
+   "Item_13"
   ],
   [
    "Tag Round",
@@ -1082,10 +1640,70 @@
    "Item_2"
   ],
   [
+   "Tag Scotia",
+   "Geometry",
+   "Profile Type",
+   "Item_8"
+  ],
+  [
+   "Tag Stair Round",
+   "Geometry",
+   "Profile Type",
+   "Item_21"
+  ],
+  [
    "Tag Step",
    "Geometry",
    "Profile Type",
-   "Item_6"
+   "Item_18"
+  ],
+  [
+   "Tag Thumbnail",
+   "Geometry",
+   "Profile Type",
+   "Item_15"
+  ],
+  [
+   "Tag Triple Step",
+   "Geometry",
+   "Profile Type",
+   "Item_20"
+  ],
+  [
+   "Thumbnail",
+   "Curves",
+   "Tag Thumbnail",
+   "Geometry"
+  ],
+  [
+   "Thumbnail Facts",
+   "Vector",
+   "Tag Thumbnail",
+   "Value"
+  ],
+  [
+   "Thumbnail Index",
+   "Index",
+   "Thumbnail Position",
+   "Index"
+  ],
+  [
+   "Thumbnail Order",
+   "Index",
+   "Thumbnail",
+   "Weight"
+  ],
+  [
+   "Thumbnail Points",
+   "Geometry",
+   "Thumbnail",
+   "Points"
+  ],
+  [
+   "Thumbnail Position",
+   "Output",
+   "Thumbnail Points",
+   "Position"
   ],
   [
    "To Origin",
@@ -1102,8 +1720,44 @@
   [
    "To Unit Square",
    "Geometry",
-   "Reroute.006",
-   "Input"
+   "Tag Custom",
+   "Geometry"
+  ],
+  [
+   "Triple Step",
+   "Curves",
+   "Tag Triple Step",
+   "Geometry"
+  ],
+  [
+   "Triple Step Facts",
+   "Vector",
+   "Tag Triple Step",
+   "Value"
+  ],
+  [
+   "Triple Step Index",
+   "Index",
+   "Triple Step Position",
+   "Index"
+  ],
+  [
+   "Triple Step Order",
+   "Index",
+   "Triple Step",
+   "Weight"
+  ],
+  [
+   "Triple Step Points",
+   "Geometry",
+   "Triple Step",
+   "Points"
+  ],
+  [
+   "Triple Step Position",
+   "Output",
+   "Triple Step Points",
+   "Position"
   ],
   [
    "Unit Scale",
@@ -1135,8 +1789,8 @@
    },
    "label": "-Min",
    "location": [
-    -1060,
-    -740
+    -1040,
+    -44160
    ],
    "mute": false,
    "name": "-Min",
@@ -1164,8 +1818,8 @@
    },
    "label": "1 / Extent X",
    "location": [
-    -1060,
-    -1140
+    -1040,
+    -43760
    ],
    "mute": false,
    "name": "1 / Extent X",
@@ -1194,8 +1848,8 @@
    },
    "label": "1 / Extent Y",
    "location": [
-    -1060,
-    -1300
+    -1040,
+    -43920
    ],
    "mute": false,
    "name": "1 / Extent Y",
@@ -1224,8 +1878,8 @@
    },
    "label": "Adjusted Segments",
    "location": [
-    1640,
-    20
+    1760,
+    -4220
    ],
    "mute": false,
    "name": "Adjusted Segments",
@@ -1240,6 +1894,1926 @@
    "width": 150.0
   },
   {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Bead",
+   "location": [
+    20,
+    -21780
+   ],
+   "mute": false,
+   "name": "Bead",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.48828
+    },
+    "Y": {
+     "name": "Y",
+     "value": 4.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Bead Facts",
+   "location": [
+    40,
+    -21960
+   ],
+   "mute": false,
+   "name": "Bead Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 104.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Bead Index",
+   "location": [
+    -560,
+    -21780
+   ],
+   "mute": false,
+   "name": "Bead Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Bead Order",
+   "location": [
+    -180,
+    -21940
+   ],
+   "mute": false,
+   "name": "Bead Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Bead Points",
+   "location": [
+    -180,
+    -21780
+   ],
+   "mute": false,
+   "name": "Bead Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.01754,
+      0.98246,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.17541,
+      0.82459,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.19295,
+      0.80705,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.21049,
+      0.78951,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.22803,
+      0.77197,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.24557,
+      0.75443,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.26311,
+      0.73689,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.28791,
+      0.73622,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.31263,
+      0.73427,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.33722,
+      0.73102,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.36161,
+      0.7265,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.03508,
+      0.96492,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.38573,
+      0.72071,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.40951,
+      0.71368,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.43289,
+      0.70541,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.45581,
+      0.69592,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.47819,
+      0.68523,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.49998,
+      0.67339,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.52113,
+      0.66042,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.54157,
+      0.64638,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.56125,
+      0.63128,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.58012,
+      0.61518,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.05262,
+      0.94738,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.59812,
+      0.59812,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.61518,
+      0.58012,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.63128,
+      0.56125,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.64638,
+      0.54157,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.66042,
+      0.52113,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.67339,
+      0.49998,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.68523,
+      0.47819,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.69592,
+      0.45581,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.70541,
+      0.43289,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.71368,
+      0.40951,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.07016,
+      0.92984,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.72071,
+      0.38573,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.7265,
+      0.36161,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.73102,
+      0.33722,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.73427,
+      0.31263,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.73622,
+      0.28791,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.73689,
+      0.26311,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.75443,
+      0.24557,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.77197,
+      0.22803,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.78951,
+      0.21049,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.80705,
+      0.19295,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0877,
+      0.9123,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.82459,
+      0.17541,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.84213,
+      0.15787,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.85967,
+      0.14033,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.87721,
+      0.12279,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.89476,
+      0.10524,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.9123,
+      0.0877,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.92984,
+      0.07016,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.94738,
+      0.05262,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.96492,
+      0.03508,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.98246,
+      0.01754,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.10524,
+      0.89476,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.12279,
+      0.87721,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.14033,
+      0.85967,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.15787,
+      0.84213,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Bead Position",
+   "location": [
+    -360,
+    -21780
+   ],
+   "mute": false,
+   "name": "Bead Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Bullnose",
+   "location": [
+    20,
+    -10860
+   ],
+   "mute": false,
+   "name": "Bullnose",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.69169
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Bullnose Facts",
+   "location": [
+    40,
+    -11040
+   ],
+   "mute": false,
+   "name": "Bullnose Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 124.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Bullnose Index",
+   "location": [
+    -560,
+    -10860
+   ],
+   "mute": false,
+   "name": "Bullnose Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Bullnose Order",
+   "location": [
+    -180,
+    -11020
+   ],
+   "mute": false,
+   "name": "Bullnose Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Bullnose Points",
+   "location": [
+    -180,
+    -10860
+   ],
+   "mute": false,
+   "name": "Bullnose Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.9718,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.0,
+      0.71804,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.02819,
+      0.71743,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.05633,
+      0.71579,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.08439,
+      0.71302,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.11232,
+      0.70914,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.14008,
+      0.70424,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.16761,
+      0.69815,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.19489,
+      0.69104,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.22187,
+      0.68286,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.24851,
+      0.67361,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94361,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.27478,
+      0.66338,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.30059,
+      0.65203,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.32597,
+      0.63974,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.35083,
+      0.62645,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.37515,
+      0.61218,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.39892,
+      0.59702,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.42202,
+      0.58086,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.44451,
+      0.56386,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.4663,
+      0.54597,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.48737,
+      0.52723,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.91541,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.50773,
+      0.50773,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.52723,
+      0.48737,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.54597,
+      0.4663,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.56386,
+      0.44451,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.58086,
+      0.42202,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.59702,
+      0.39892,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.61218,
+      0.37515,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.62645,
+      0.35083,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.63974,
+      0.32597,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.65203,
+      0.30059,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.88721,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.66338,
+      0.27478,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.67361,
+      0.24851,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.68286,
+      0.22187,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.69104,
+      0.19489,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.69815,
+      0.16761,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.70424,
+      0.14008,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.70914,
+      0.11232,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.71302,
+      0.08439,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.71579,
+      0.05633,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.71743,
+      0.02819,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.85902,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.71804,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.74623,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.77443,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.80262,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.83082,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.85902,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.88721,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.91541,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.94361,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.9718,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.83082,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.80262,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.77443,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.0,
+      0.74623,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Bullnose Position",
+   "location": [
+    -360,
+    -10860
+   ],
+   "mute": false,
+   "name": "Bullnose Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Cavetto",
+   "location": [
+    20,
+    21880
+   ],
+   "mute": false,
+   "name": "Cavetto",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.67797
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Cavetto Facts",
+   "location": [
+    40,
+    21720
+   ],
+   "mute": false,
+   "name": "Cavetto Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 119.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Cavetto Index",
+   "location": [
+    -800,
+    21840
+   ],
+   "mute": false,
+   "name": "Cavetto Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Cavetto Order",
+   "location": [
+    -180,
+    21720
+   ],
+   "mute": false,
+   "name": "Cavetto Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Cavetto Points",
+   "location": [
+    -180,
+    21880
+   ],
+   "mute": false,
+   "name": "Cavetto Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.97203,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.00064,
+      0.72033,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.00224,
+      0.69241,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.00493,
+      0.66458,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.00862,
+      0.63685,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.01337,
+      0.6093,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.01911,
+      0.58193,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.02589,
+      0.5548,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.03367,
+      0.52793,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.04245,
+      0.50138,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.05222,
+      0.47518,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94406,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.06294,
+      0.44935,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.07464,
+      0.42395,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.08724,
+      0.39899,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.10081,
+      0.37453,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.11524,
+      0.35057,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.1306,
+      0.3272,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.14676,
+      0.30438,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.16382,
+      0.28223,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.18163,
+      0.26067,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.20031,
+      0.23985,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.9161,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.21967,
+      0.21967,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.23985,
+      0.20031,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.26067,
+      0.18163,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.28223,
+      0.16382,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.30438,
+      0.14676,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.3272,
+      0.1306,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.35057,
+      0.11524,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.37453,
+      0.10081,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.39899,
+      0.08724,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.42395,
+      0.07464,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.88813,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.44935,
+      0.06294,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.47518,
+      0.05222,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.50138,
+      0.04245,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.52793,
+      0.03367,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.5548,
+      0.02589,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.58193,
+      0.01911,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.6093,
+      0.01337,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.63685,
+      0.00862,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.66458,
+      0.00493,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.69241,
+      0.00224,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.86016,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.72033,
+      0.00064,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.74829,
+      2e-05,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.77626,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.80423,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.83219,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.86016,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.88813,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.9161,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.94406,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.97203,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.83219,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.80423,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.77626,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      2e-05,
+      0.74829,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Cavetto Position",
+   "location": [
+    -560,
+    21840
+   ],
+   "mute": false,
+   "name": "Cavetto Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
    "hide": true,
    "idname": "ShaderNodeMath",
    "inputs": {
@@ -1250,8 +3824,8 @@
    },
    "label": "Ceil",
    "location": [
-    1480,
-    -40
+    1580,
+    -4260
    ],
    "mute": false,
    "name": "Ceil",
@@ -1288,8 +3862,8 @@
    },
    "label": "Chamfer",
    "location": [
-    60,
-    1480
+    20,
+    34780
    ],
    "mute": false,
    "name": "Chamfer",
@@ -1321,8 +3895,8 @@
    },
    "label": "Chamfer Facts",
    "location": [
-    80,
-    1180
+    40,
+    34480
    ],
    "mute": false,
    "name": "Chamfer Facts",
@@ -1344,7 +3918,7 @@
    "label": "Components",
    "location": [
     -2440,
-    -980
+    -44200
    ],
    "mute": false,
    "name": "Components",
@@ -1406,8 +3980,8 @@
    },
    "label": "Cove",
    "location": [
-    60,
-    1120
+    20,
+    34420
    ],
    "mute": false,
    "name": "Cove",
@@ -1442,8 +4016,8 @@
    },
    "label": "Cove Facts",
    "location": [
-    80,
-    580
+    40,
+    33880
    ],
    "mute": false,
    "name": "Cove Facts",
@@ -1469,7 +4043,7 @@
    "label": "Custom Bounds",
    "location": [
     -1480,
-    -980
+    -44000
    ],
    "mute": false,
    "name": "Custom Bounds",
@@ -1492,8 +4066,8 @@
    },
    "label": "Custom Curve",
    "location": [
-    -2060,
-    -980
+    -2040,
+    -44200
    ],
    "mute": false,
    "name": "Custom Curve",
@@ -1519,7 +4093,7 @@
    "label": "Custom Extent X",
    "location": [
     -1060,
-    -1060
+    -43680
    ],
    "mute": false,
    "name": "Custom Extent X",
@@ -1549,7 +4123,7 @@
    "label": "Custom Extent Y",
    "location": [
     -1060,
-    -1220
+    -43840
    ],
    "mute": false,
    "name": "Custom Extent Y",
@@ -1582,8 +4156,8 @@
    },
    "label": "Custom Facts",
    "location": [
-    -120,
-    -700
+    -180,
+    -44180
    ],
    "mute": false,
    "name": "Custom Facts",
@@ -1604,8 +4178,8 @@
    },
    "label": "Custom Length",
    "location": [
-    -320,
-    -660
+    -360,
+    -44140
    ],
    "mute": false,
    "name": "Custom Length",
@@ -1626,8 +4200,8 @@
    },
    "label": "Custom Max",
    "location": [
-    -1280,
-    -1000
+    -1260,
+    -44060
    ],
    "mute": false,
    "name": "Custom Max",
@@ -1650,8 +4224,8 @@
    },
    "label": "Custom Min",
    "location": [
-    -1280,
-    -1080
+    -1260,
+    -44140
    ],
    "mute": false,
    "name": "Custom Min",
@@ -1678,8 +4252,8 @@
    },
    "label": "Custom Missing",
    "location": [
-    1860,
-    600
+    1960,
+    -4780
    ],
    "mute": false,
    "name": "Custom Missing",
@@ -1713,8 +4287,8 @@
    },
    "label": "Custom or Missing",
    "location": [
-    300,
-    -540
+    280,
+    -44180
    ],
    "mute": false,
    "name": "Custom or Missing",
@@ -1744,10 +4318,1290 @@
      "name": "Weight"
     }
    },
+   "label": "Double Bead",
+   "location": [
+    20,
+    -27240
+   ],
+   "mute": false,
+   "name": "Double Bead",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.51458
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Double Bead Facts",
+   "location": [
+    20,
+    -27420
+   ],
+   "mute": false,
+   "name": "Double Bead Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 145.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Bead Index",
+   "location": [
+    -560,
+    -27240
+   ],
+   "mute": false,
+   "name": "Double Bead Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Bead Order",
+   "location": [
+    -180,
+    -27400
+   ],
+   "mute": false,
+   "name": "Double Bead Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Double Bead Points",
+   "location": [
+    -180,
+    -27240
+   ],
+   "mute": false,
+   "name": "Double Bead Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.01785,
+      0.98215,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.17853,
+      0.82147,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.20375,
+      0.82047,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.22881,
+      0.81749,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.25357,
+      0.81257,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.27786,
+      0.80572,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.30155,
+      0.797,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.32447,
+      0.78642,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.34648,
+      0.77408,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.36747,
+      0.76006,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.3873,
+      0.74444,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.03571,
+      0.96429,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.40584,
+      0.72731,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.42297,
+      0.70877,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.43859,
+      0.68894,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.45261,
+      0.66796,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.46495,
+      0.64594,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.47553,
+      0.62302,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.48425,
+      0.59934,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.4911,
+      0.57504,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.49602,
+      0.55029,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.49899,
+      0.52522,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.05356,
+      0.94644,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.52522,
+      0.49899,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.55029,
+      0.49602,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.57504,
+      0.4911,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.59934,
+      0.48425,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.62302,
+      0.47553,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.64594,
+      0.46495,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.66796,
+      0.45261,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.68894,
+      0.43859,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.70877,
+      0.42297,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.07141,
+      0.92859,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.72731,
+      0.40584,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.74444,
+      0.3873,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.76006,
+      0.36747,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.77408,
+      0.34648,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.78642,
+      0.32447,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.797,
+      0.30155,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.80572,
+      0.27786,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.81257,
+      0.25357,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.81749,
+      0.22881,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.82047,
+      0.20375,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.08926,
+      0.91074,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.82147,
+      0.17853,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.83932,
+      0.16068,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.85718,
+      0.14282,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.87503,
+      0.12497,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.89288,
+      0.10712,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.91074,
+      0.08926,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.92859,
+      0.07141,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.94644,
+      0.05356,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.96429,
+      0.03571,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.98215,
+      0.01785,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.10712,
+      0.89288,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.12497,
+      0.87503,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.14282,
+      0.85718,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.16068,
+      0.83932,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Double Bead Position",
+   "location": [
+    -360,
+    -27240
+   ],
+   "mute": false,
+   "name": "Double Bead Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Double Cove",
+   "location": [
+    20,
+    5500
+   ],
+   "mute": false,
+   "name": "Double Cove",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.51458
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Double Cove Facts",
+   "location": [
+    20,
+    5340
+   ],
+   "mute": false,
+   "name": "Double Cove Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 146.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Cove Index",
+   "location": [
+    -800,
+    5460
+   ],
+   "mute": false,
+   "name": "Double Cove Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Double Cove Order",
+   "location": [
+    -180,
+    5340
+   ],
+   "mute": false,
+   "name": "Double Cove Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Double Cove Points",
+   "location": [
+    -180,
+    5500
+   ],
+   "mute": false,
+   "name": "Double Cove Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.01785,
+      0.98215,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.17853,
+      0.82147,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.17953,
+      0.79625,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.18251,
+      0.77119,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.18743,
+      0.74643,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.19428,
+      0.72214,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.203,
+      0.69845,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.21358,
+      0.67553,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.22592,
+      0.65352,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.23994,
+      0.63253,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.25556,
+      0.6127,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.03571,
+      0.96429,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.27269,
+      0.59416,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.29123,
+      0.57703,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.31106,
+      0.56141,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.33204,
+      0.54739,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.35406,
+      0.53505,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.37698,
+      0.52447,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.40066,
+      0.51575,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.42496,
+      0.5089,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.44971,
+      0.50398,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.47478,
+      0.50101,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.05356,
+      0.94644,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.50101,
+      0.47478,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.50398,
+      0.44971,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.5089,
+      0.42496,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.51575,
+      0.40066,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.52447,
+      0.37698,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.53505,
+      0.35406,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.54739,
+      0.33204,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.56141,
+      0.31106,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.57703,
+      0.29123,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.07141,
+      0.92859,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.59416,
+      0.27269,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.6127,
+      0.25556,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.63253,
+      0.23994,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.65352,
+      0.22592,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.67553,
+      0.21358,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.69845,
+      0.203,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.72214,
+      0.19428,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.74643,
+      0.18743,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.77119,
+      0.18251,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.79625,
+      0.17953,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.08926,
+      0.91074,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.82147,
+      0.17853,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.83932,
+      0.16068,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.85718,
+      0.14282,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.87503,
+      0.12497,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.89288,
+      0.10712,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.91074,
+      0.08926,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.92859,
+      0.07141,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.94644,
+      0.05356,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.96429,
+      0.03571,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.98215,
+      0.01785,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.10712,
+      0.89288,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.12497,
+      0.87503,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.14282,
+      0.85718,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.16068,
+      0.83932,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Double Cove Position",
+   "location": [
+    -560,
+    5460
+   ],
+   "mute": false,
+   "name": "Double Cove Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
    "label": "Double Step",
    "location": [
-    60,
-    -160
+    20,
+    33100
    ],
    "mute": false,
    "name": "Double Step",
@@ -1768,8 +5622,8 @@
    },
    "label": "Double Step Ceil",
    "location": [
-    -840,
-    -180
+    -800,
+    33100
    ],
    "mute": false,
    "name": "Double Step Ceil",
@@ -1799,7 +5653,7 @@
    "label": "Double Step Drop",
    "location": [
     -560,
-    -320
+    33180
    ],
    "mute": false,
    "name": "Double Step Drop",
@@ -1832,8 +5686,8 @@
    },
    "label": "Double Step Facts",
    "location": [
-    60,
-    -320
+    20,
+    32940
    ],
    "mute": false,
    "name": "Double Step Facts",
@@ -1855,7 +5709,7 @@
    "label": "Double Step Floor",
    "location": [
     -560,
-    -280
+    33220
    ],
    "mute": false,
    "name": "Double Step Floor",
@@ -1875,8 +5729,8 @@
    "inputs": {},
    "label": "Double Step Index",
    "location": [
-    -1080,
-    -100
+    -1060,
+    33160
    ],
    "mute": false,
    "name": "Double Step Index",
@@ -1892,8 +5746,8 @@
    "inputs": {},
    "label": "Double Step Order",
    "location": [
-    -140,
-    -320
+    -180,
+    32940
    ],
    "mute": false,
    "name": "Double Step Order",
@@ -1922,8 +5776,8 @@
    },
    "label": "Double Step Point",
    "location": [
-    -320,
-    -220
+    -360,
+    33040
    ],
    "mute": false,
    "name": "Double Step Point",
@@ -1952,8 +5806,8 @@
    },
    "label": "Double Step Points",
    "location": [
-    -140,
-    -160
+    -180,
+    33100
    ],
    "mute": false,
    "name": "Double Step Points",
@@ -1978,8 +5832,8 @@
    },
    "label": "Double Step X",
    "location": [
-    -840,
-    -220
+    -780,
+    33060
    ],
    "mute": false,
    "name": "Double Step X",
@@ -2009,7 +5863,7 @@
    "label": "Double Step Y",
    "location": [
     -560,
-    -360
+    33140
    ],
    "mute": false,
    "name": "Double Step Y",
@@ -2038,8 +5892,8 @@
    },
    "label": "Double Step k/2",
    "location": [
-    -840,
-    -140
+    -800,
+    33140
    ],
    "mute": false,
    "name": "Double Step k/2",
@@ -2072,8 +5926,8 @@
    },
    "label": "Drop Radius",
    "location": [
-    -1700,
-    -960
+    -1660,
+    -44160
    ],
    "mute": false,
    "name": "Drop Radius",
@@ -2099,7 +5953,7 @@
    "label": "Edges to Curve",
    "location": [
     -2240,
-    -980
+    -44200
    ],
    "mute": false,
    "name": "Edges to Curve",
@@ -2122,8 +5976,8 @@
    },
    "label": "Empty",
    "location": [
-    1660,
-    100
+    1760,
+    -4480
    ],
    "mute": false,
    "name": "Empty",
@@ -2148,8 +6002,8 @@
    },
    "label": "Extent X Safe",
    "location": [
-    -1060,
-    -1100
+    -1040,
+    -43720
    ],
    "mute": false,
    "name": "Extent X Safe",
@@ -2178,8 +6032,8 @@
    },
    "label": "Extent Y Safe",
    "location": [
-    -1060,
-    -1260
+    -1040,
+    -43880
    ],
    "mute": false,
    "name": "Extent Y Safe",
@@ -2195,6 +6049,646 @@
   },
   {
    "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Faceted",
+   "location": [
+    20,
+    27340
+   ],
+   "mute": false,
+   "name": "Faceted",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.55291
+    },
+    "Y": {
+     "name": "Y",
+     "value": 3.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Faceted Facts",
+   "location": [
+    40,
+    27180
+   ],
+   "mute": false,
+   "name": "Faceted Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 120.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Faceted Index",
+   "location": [
+    -800,
+    27300
+   ],
+   "mute": false,
+   "name": "Faceted Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Faceted Order",
+   "location": [
+    -180,
+    27180
+   ],
+   "mute": false,
+   "name": "Faceted Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Faceted Points",
+   "location": [
+    -180,
+    27340
+   ],
+   "mute": false,
+   "name": "Faceted Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.025,
+      0.9933,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.25,
+      0.93301,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.275,
+      0.92631,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.3,
+      0.91962,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.325,
+      0.91292,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.35,
+      0.90622,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.375,
+      0.89952,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.4,
+      0.89282,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.425,
+      0.88612,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.45,
+      0.87942,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.475,
+      0.87272,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.05,
+      0.9866,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.5,
+      0.86603,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.5183,
+      0.84772,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.5366,
+      0.82942,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.5549,
+      0.81112,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.57321,
+      0.79282,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.59151,
+      0.77452,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.60981,
+      0.75622,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.62811,
+      0.73792,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.64641,
+      0.71962,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.66471,
+      0.70131,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.075,
+      0.9799,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.68301,
+      0.68301,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.70131,
+      0.66471,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.71962,
+      0.64641,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.73792,
+      0.62811,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.75622,
+      0.60981,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.77452,
+      0.59151,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.79282,
+      0.57321,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.81112,
+      0.5549,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.82942,
+      0.5366,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.84772,
+      0.5183,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.1,
+      0.97321,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.86603,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.87272,
+      0.475,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.87942,
+      0.45,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.88612,
+      0.425,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.89282,
+      0.4,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.89952,
+      0.375,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.90622,
+      0.35,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.91292,
+      0.325,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.91962,
+      0.3,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.92631,
+      0.275,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.125,
+      0.96651,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.93301,
+      0.25,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.93971,
+      0.225,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.94641,
+      0.2,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.95311,
+      0.175,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.95981,
+      0.15,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.96651,
+      0.125,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.97321,
+      0.1,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.9799,
+      0.075,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.9866,
+      0.05,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.9933,
+      0.025,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.15,
+      0.95981,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.175,
+      0.95311,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.2,
+      0.94641,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.225,
+      0.93971,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Faceted Position",
+   "location": [
+    -560,
+    27300
+   ],
+   "mute": false,
+   "name": "Faceted Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
     "Name": {
@@ -2204,8 +6698,8 @@
    },
    "label": "Facts",
    "location": [
-    920,
-    640
+    1020,
+    -4480
    ],
    "mute": false,
    "name": "Facts",
@@ -2230,8 +6724,8 @@
    },
    "label": "Facts XYZ",
    "location": [
-    1300,
-    520
+    1400,
+    -4580
    ],
    "mute": false,
    "name": "Facts XYZ",
@@ -2245,12 +6739,1292 @@
   },
   {
    "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Fillet and Cove",
+   "location": [
+    20,
+    10960
+   ],
+   "mute": false,
+   "name": "Fillet and Cove",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.69169
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Fillet and Cove Facts",
+   "location": [
+    20,
+    10800
+   ],
+   "mute": false,
+   "name": "Fillet and Cove Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 157.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Fillet and Cove Index",
+   "location": [
+    -800,
+    10920
+   ],
+   "mute": false,
+   "name": "Fillet and Cove Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Fillet and Cove Order",
+   "location": [
+    -180,
+    10800
+   ],
+   "mute": false,
+   "name": "Fillet and Cove Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Fillet and Cove Points",
+   "location": [
+    -180,
+    10960
+   ],
+   "mute": false,
+   "name": "Fillet and Cove Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.00061,
+      0.97181,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.05466,
+      0.72522,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.066,
+      0.69941,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.07829,
+      0.67403,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.09158,
+      0.64917,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.10585,
+      0.62485,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.12101,
+      0.60108,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.13717,
+      0.57798,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.15418,
+      0.55549,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.17206,
+      0.5337,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.1908,
+      0.51263,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.00225,
+      0.94367,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.21031,
+      0.49227,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.23067,
+      0.47277,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.25173,
+      0.45403,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.27353,
+      0.43614,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.29602,
+      0.41914,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.31912,
+      0.40298,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.34289,
+      0.38782,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.3672,
+      0.37355,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.39207,
+      0.36026,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.41744,
+      0.34797,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.00501,
+      0.91561,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.44326,
+      0.33662,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.46953,
+      0.32639,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.49616,
+      0.31714,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.52314,
+      0.30896,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.55043,
+      0.30185,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.57795,
+      0.29576,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.60572,
+      0.29086,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.63364,
+      0.28698,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.6617,
+      0.28421,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.68985,
+      0.28257,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.00889,
+      0.88768,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.71804,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.74623,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.77443,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.80262,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.83082,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.85902,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.88721,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.91541,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.94361,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.9718,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0138,
+      0.85992,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      1.0,
+      0.28196,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      1.0,
+      0.25377,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      1.0,
+      0.22557,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      1.0,
+      0.19738,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      1.0,
+      0.16918,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      1.0,
+      0.14098,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      1.0,
+      0.11279,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      1.0,
+      0.08459,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      1.0,
+      0.05639,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      1.0,
+      0.0282,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.01989,
+      0.83239,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.02699,
+      0.80511,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.03518,
+      0.77813,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.04443,
+      0.75149,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Fillet and Cove Position",
+   "location": [
+    -560,
+    10920
+   ],
+   "mute": false,
+   "name": "Fillet and Cove Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Flat Chamfer",
+   "location": [
+    20,
+    32800
+   ],
+   "mute": false,
+   "name": "Flat Chamfer",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.56722
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Flat Chamfer Facts",
+   "location": [
+    20,
+    32640
+   ],
+   "mute": false,
+   "name": "Flat Chamfer Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 146.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Flat Chamfer Index",
+   "location": [
+    -800,
+    32760
+   ],
+   "mute": false,
+   "name": "Flat Chamfer Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Flat Chamfer Order",
+   "location": [
+    -180,
+    32640
+   ],
+   "mute": false,
+   "name": "Flat Chamfer Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Flat Chamfer Points",
+   "location": [
+    -180,
+    32800
+   ],
+   "mute": false,
+   "name": "Flat Chamfer Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.97388,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.0,
+      0.7388,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.01847,
+      0.72033,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.03694,
+      0.70186,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.05541,
+      0.68339,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.07388,
+      0.66492,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.09235,
+      0.64645,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.11082,
+      0.62798,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.12929,
+      0.60951,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.14776,
+      0.59104,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.16623,
+      0.57257,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94776,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.1847,
+      0.5541,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.20317,
+      0.53563,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.22164,
+      0.51716,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.24011,
+      0.49869,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.25858,
+      0.48022,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.27705,
+      0.46175,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.29552,
+      0.44328,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.31399,
+      0.42481,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.33246,
+      0.40634,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.35093,
+      0.38787,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.92164,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.3694,
+      0.3694,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.38787,
+      0.35093,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.40634,
+      0.33246,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.42481,
+      0.31399,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.44328,
+      0.29552,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.46175,
+      0.27705,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.48022,
+      0.25858,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.49869,
+      0.24011,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.51716,
+      0.22164,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.53563,
+      0.20317,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.89552,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.5541,
+      0.1847,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.57257,
+      0.16623,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.59104,
+      0.14776,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.60951,
+      0.12929,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.62798,
+      0.11082,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.64645,
+      0.09235,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.66492,
+      0.07388,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.68339,
+      0.05541,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.70186,
+      0.03694,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.72033,
+      0.01847,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.8694,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.7388,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.76492,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.79104,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.81716,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.84328,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.8694,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.89552,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.92164,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.94776,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.97388,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.84328,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.81716,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.79104,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.0,
+      0.76492,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Flat Chamfer Position",
+   "location": [
+    -560,
+    32760
+   ],
+   "mute": false,
+   "name": "Flat Chamfer Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
    "idname": "NodeGroupInput",
    "inputs": {},
    "label": "",
    "location": [
-    -2820,
-    -960
+    -2800,
+    -44380
    ],
    "mute": false,
    "name": "Group Input (Profile Curve)",
@@ -2269,8 +8043,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    720,
-    80
+    780,
+    -4160
    ],
    "mute": false,
    "name": "Group Input (Select)",
@@ -2309,8 +8083,8 @@
    },
    "label": "",
    "location": [
-    3340,
-    560
+    3500,
+    -5020
    ],
    "mute": false,
    "name": "Group Output",
@@ -2336,8 +8110,8 @@
    },
    "label": "Is Round",
    "location": [
-    1680,
-    480
+    1780,
+    -4600
    ],
    "mute": false,
    "name": "Is Round",
@@ -2367,8 +8141,8 @@
    },
    "label": "Mirrored Profile",
    "location": [
-    2920,
-    260
+    3060,
+    -4680
    ],
    "mute": false,
    "name": "Mirrored Profile",
@@ -2397,8 +8171,8 @@
    },
    "label": "Mirrored or Empty",
    "location": [
-    3100,
-    320
+    3260,
+    -4600
    ],
    "mute": false,
    "name": "Mirrored or Empty",
@@ -2458,8 +8232,8 @@
    },
    "label": "Missing",
    "location": [
-    -140,
-    -780
+    -180,
+    -44500
    ],
    "mute": false,
    "name": "Missing",
@@ -2494,8 +8268,8 @@
    },
    "label": "Missing Facts",
    "location": [
-    -120,
-    -1300
+    -180,
+    -45020
    ],
    "mute": false,
    "name": "Missing Facts",
@@ -2520,8 +8294,8 @@
    },
    "label": "Multiple (min 1)",
    "location": [
-    1460,
-    60
+    1580,
+    -4160
    ],
    "mute": false,
    "name": "Multiple (min 1)",
@@ -2550,8 +8324,8 @@
    },
    "label": "No Profile Curve",
    "location": [
-    60,
-    -500
+    40,
+    -44380
    ],
    "mute": false,
    "name": "No Profile Curve",
@@ -2585,8 +8359,8 @@
    },
    "label": "Ogee",
    "location": [
-    60,
-    520
+    20,
+    33820
    ],
    "mute": false,
    "name": "Ogee",
@@ -2611,8 +8385,8 @@
    },
    "label": "Ogee Angle 1",
    "location": [
-    -1280,
-    460
+    -1460,
+    33760
    ],
    "mute": false,
    "name": "Ogee Angle 1",
@@ -2641,8 +8415,8 @@
    },
    "label": "Ogee Angle 2",
    "location": [
-    -1060,
-    580
+    -1260,
+    33780
    ],
    "mute": false,
    "name": "Ogee Angle 2",
@@ -2675,8 +8449,8 @@
    },
    "label": "Ogee Facts",
    "location": [
-    80,
-    340
+    40,
+    33640
    ],
    "mute": false,
    "name": "Ogee Facts",
@@ -2701,8 +8475,8 @@
    },
    "label": "Ogee First Arc",
    "location": [
-    -560,
-    680
+    -780,
+    33700
    ],
    "mute": false,
    "name": "Ogee First Arc",
@@ -2723,8 +8497,8 @@
    "inputs": {},
    "label": "Ogee Index",
    "location": [
-    -1480,
-    540
+    -1660,
+    33820
    ],
    "mute": false,
    "name": "Ogee Index",
@@ -2740,8 +8514,8 @@
    "inputs": {},
    "label": "Ogee Order",
    "location": [
-    -140,
-    360
+    -180,
+    33660
    ],
    "mute": false,
    "name": "Ogee Order",
@@ -2770,8 +8544,8 @@
    },
    "label": "Ogee Point",
    "location": [
-    -320,
-    520
+    -560,
+    33780
    ],
    "mute": false,
    "name": "Ogee Point",
@@ -2803,8 +8577,8 @@
    },
    "label": "Ogee Point 1",
    "location": [
-    -540,
-    620
+    -780,
+    33560
    ],
    "mute": false,
    "name": "Ogee Point 1",
@@ -2833,8 +8607,8 @@
    },
    "label": "Ogee Point 2",
    "location": [
-    -540,
-    140
+    -780,
+    33640
    ],
    "mute": false,
    "name": "Ogee Point 2",
@@ -2863,8 +8637,8 @@
    },
    "label": "Ogee Points",
    "location": [
-    -140,
-    520
+    -180,
+    33820
    ],
    "mute": false,
    "name": "Ogee Points",
@@ -2889,8 +8663,8 @@
    },
    "label": "Ogee X1",
    "location": [
-    -1060,
-    260
+    -1260,
+    33520
    ],
    "mute": false,
    "name": "Ogee X1",
@@ -2919,8 +8693,8 @@
    },
    "label": "Ogee X2",
    "location": [
-    -1060,
-    460
+    -1260,
+    33660
    ],
    "mute": false,
    "name": "Ogee X2",
@@ -2949,8 +8723,8 @@
    },
    "label": "Ogee X2 arc",
    "location": [
-    -1060,
-    500
+    -1260,
+    33700
    ],
    "mute": false,
    "name": "Ogee X2 arc",
@@ -2979,8 +8753,8 @@
    },
    "label": "Ogee Y1",
    "location": [
-    -1280,
-    320
+    -1460,
+    33620
    ],
    "mute": false,
    "name": "Ogee Y1",
@@ -3009,8 +8783,8 @@
    },
    "label": "Ogee Y1 arc",
    "location": [
-    -1280,
-    360
+    -1460,
+    33660
    ],
    "mute": false,
    "name": "Ogee Y1 arc",
@@ -3039,8 +8813,8 @@
    },
    "label": "Ogee Y2",
    "location": [
-    -820,
-    320
+    -1040,
+    33760
    ],
    "mute": false,
    "name": "Ogee Y2",
@@ -3069,8 +8843,8 @@
    },
    "label": "Ogee Y2 arc",
    "location": [
-    -820,
-    360
+    -1040,
+    33820
    ],
    "mute": false,
    "name": "Ogee Y2 arc",
@@ -3095,8 +8869,8 @@
    },
    "label": "Ogee cos 1",
    "location": [
-    -1280,
-    420
+    -1460,
+    33720
    ],
    "mute": false,
    "name": "Ogee cos 1",
@@ -3121,8 +8895,8 @@
    },
    "label": "Ogee cos 2",
    "location": [
-    -1060,
-    540
+    -1260,
+    33740
    ],
    "mute": false,
    "name": "Ogee cos 2",
@@ -3147,8 +8921,8 @@
    },
    "label": "Ogee sin 1",
    "location": [
-    -1060,
-    300
+    -1260,
+    33580
    ],
    "mute": false,
    "name": "Ogee sin 1",
@@ -3173,8 +8947,8 @@
    },
    "label": "Ogee sin 2",
    "location": [
-    -820,
-    400
+    -1040,
+    33860
    ],
    "mute": false,
    "name": "Ogee sin 2",
@@ -3203,8 +8977,8 @@
    },
    "label": "Ogee t",
    "location": [
-    -1280,
-    500
+    -1460,
+    33800
    ],
    "mute": false,
    "name": "Ogee t",
@@ -3233,8 +9007,8 @@
    },
    "label": "Ogee t - 1",
    "location": [
-    -1060,
-    620
+    -1260,
+    33840
    ],
    "mute": false,
    "name": "Ogee t - 1",
@@ -3267,8 +9041,8 @@
    },
    "label": "Profile",
    "location": [
-    2380,
-    560
+    2520,
+    -5020
    ],
    "mute": false,
    "name": "Profile",
@@ -3300,8 +9074,8 @@
    },
    "label": "Profile Facts",
    "location": [
-    1120,
-    640
+    1220,
+    -4480
    ],
    "mute": false,
    "name": "Profile Facts",
@@ -3338,7 +9112,7 @@
    "label": "Profile Object",
    "location": [
     -2620,
-    -980
+    -44200
    ],
    "mute": false,
    "name": "Profile Object",
@@ -3361,8 +9135,8 @@
    "inputs": {},
    "label": "Profile Position",
    "location": [
-    2200,
-    140
+    2340,
+    -4740
    ],
    "mute": false,
    "name": "Profile Position",
@@ -3376,9 +9150,61 @@
    "hide": false,
    "idname": "GeometryNodeMenuSwitch",
    "inputs": {
+    "Item_10": {
+     "linked": true,
+     "name": "Double Cove"
+    },
+    "Item_11": {
+     "linked": true,
+     "name": "Ogee"
+    },
+    "Item_12": {
+     "linked": true,
+     "name": "Reverse Ogee"
+    },
+    "Item_13": {
+     "linked": true,
+     "name": "Roman Ogee"
+    },
+    "Item_14": {
+     "linked": true,
+     "name": "Bullnose"
+    },
+    "Item_15": {
+     "linked": true,
+     "name": "Thumbnail"
+    },
+    "Item_16": {
+     "linked": true,
+     "name": "Bead"
+    },
+    "Item_17": {
+     "linked": true,
+     "name": "Double Bead"
+    },
+    "Item_18": {
+     "linked": true,
+     "name": "Step"
+    },
+    "Item_19": {
+     "linked": true,
+     "name": "Double Step"
+    },
     "Item_2": {
      "linked": true,
      "name": "Round"
+    },
+    "Item_20": {
+     "linked": true,
+     "name": "Triple Step"
+    },
+    "Item_21": {
+     "linked": true,
+     "name": "Stair Round"
+    },
+    "Item_22": {
+     "linked": true,
+     "name": "Custom"
     },
     "Item_3": {
      "linked": true,
@@ -3386,23 +9212,27 @@
     },
     "Item_4": {
      "linked": true,
-     "name": "Cove"
+     "name": "Flat Chamfer"
     },
     "Item_5": {
      "linked": true,
-     "name": "Ogee"
+     "name": "Faceted"
     },
     "Item_6": {
      "linked": true,
-     "name": "Step"
+     "name": "Cove"
     },
     "Item_7": {
      "linked": true,
-     "name": "Double Step"
+     "name": "Cavetto"
     },
     "Item_8": {
      "linked": true,
-     "name": "Custom"
+     "name": "Scotia"
+    },
+    "Item_9": {
+     "linked": true,
+     "name": "Fillet and Cove"
     },
     "Menu": {
      "linked": true,
@@ -3414,8 +9244,8 @@
    },
    "label": "Profile Type",
    "location": [
-    920,
-    420
+    1020,
+    -4680
    ],
    "mute": false,
    "name": "Profile Type",
@@ -3427,11 +9257,25 @@
     "Item_5",
     "Item_6",
     "Item_7",
-    "Item_8"
+    "Item_8",
+    "Item_9",
+    "Item_10",
+    "Item_11",
+    "Item_12",
+    "Item_13",
+    "Item_14",
+    "Item_15",
+    "Item_16",
+    "Item_17",
+    "Item_18",
+    "Item_19",
+    "Item_20",
+    "Item_21",
+    "Item_22"
    ],
    "parent": "[Select]",
    "props": {
-    "active_index": 6,
+    "active_index": 20,
     "active_item": {
      "id": "Custom",
      "type": "NodeEnumItem"
@@ -3451,8 +9295,8 @@
    },
    "label": "Profile XYZ",
    "location": [
-    2400,
-    140
+    2540,
+    -4740
    ],
    "mute": false,
    "name": "Profile XYZ",
@@ -3483,8 +9327,8 @@
    },
    "label": "Profile or Empty",
    "location": [
-    1860,
-    480
+    1960,
+    -4600
    ],
    "mute": false,
    "name": "Profile or Empty",
@@ -3508,92 +9352,17 @@
    },
    "label": "",
    "location": [
-    -1282,
-    -745
+    2100,
+    -4512
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Custom]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -690,
-    250
-   ],
-   "mute": false,
-   "name": "Reroute.001",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -689,
-    444
-   ],
-   "mute": false,
-   "name": "Reroute.002",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1080,
-    666
-   ],
-   "mute": false,
-   "name": "Reroute.003",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3609,10 +9378,10 @@
    "label": "",
    "location": [
     -2240,
-    -906
+    -44400
    ],
    "mute": false,
-   "name": "Reroute.004",
+   "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
@@ -3634,10 +9403,10 @@
    "label": "",
    "location": [
     -2100,
-    -906
+    -44400
    ],
    "mute": false,
-   "name": "Reroute.005",
+   "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
@@ -3658,36 +9427,11 @@
    },
    "label": "",
    "location": [
-    -321,
-    -623
+    584,
+    -4869
    ],
    "mute": false,
-   "name": "Reroute.006",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Custom]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    594,
-    208
-   ],
-   "mute": false,
-   "name": "Reroute.007",
+   "name": "Reroute.003",
    "outputs": [
     "Output"
    ],
@@ -3708,11 +9452,311 @@
    },
    "label": "",
    "location": [
-    1856,
-    540
+    632,
+    -4869
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    584,
+    -4887
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    632,
+    -4887
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -5059
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    930,
+    -5059
    ],
    "mute": false,
    "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    790,
+    -5077
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    930,
+    -5077
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1268,
+    33926
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -919,
+    33924
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Presets]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1262,
+    -44018
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1145,
+    -44018
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1558,
+    -4785
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1960,
+    -4551
+   ],
+   "mute": false,
+   "name": "Reroute.016",
    "outputs": [
     "Output"
    ],
@@ -3733,17 +9777,42 @@
    },
    "label": "",
    "location": [
-    1996,
-    540
+    2100,
+    -4551
    ],
    "mute": false,
-   "name": "Reroute.009",
+   "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
    "parent": null,
    "props": {
     "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2252,
+    -5167
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3759,10 +9828,10 @@
    "label": "",
    "location": [
     -1480,
-    -701
+    -44218
    ],
    "mute": false,
-   "name": "Reroute.010",
+   "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
@@ -3783,11 +9852,11 @@
    },
    "label": "",
    "location": [
-    -940,
-    -701
+    -920,
+    -44218
    ],
    "mute": false,
-   "name": "Reroute.011",
+   "name": "Reroute.020",
    "outputs": [
     "Output"
    ],
@@ -3808,11 +9877,11 @@
    },
    "label": "",
    "location": [
-    594,
-    -62
+    2204,
+    -5123
    ],
    "mute": false,
-   "name": "Reroute.012",
+   "name": "Reroute.021",
    "outputs": [
     "Output"
    ],
@@ -3833,15 +9902,15 @@
    },
    "label": "",
    "location": [
-    860,
-    -62
+    2480,
+    -5123
    ],
    "mute": false,
-   "name": "Reroute.013",
+   "name": "Reroute.022",
    "outputs": [
     "Output"
    ],
-   "parent": "[Select]",
+   "parent": "[Warning]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -3858,86 +9927,11 @@
    },
    "label": "",
    "location": [
-    1120,
-    225
+    2340,
+    -4910
    ],
    "mute": false,
-   "name": "Reroute.014",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Select]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1805,
-    225
-   ],
-   "mute": false,
-   "name": "Reroute.015",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1850,
-    36
-   ],
-   "mute": false,
-   "name": "Reroute.016",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Select]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3060,
-    36
-   ],
-   "mute": false,
-   "name": "Reroute.017",
+   "name": "Reroute.023",
    "outputs": [
     "Output"
    ],
@@ -3958,11 +9952,186 @@
    },
    "label": "",
    "location": [
-    -2620,
-    -505
+    2840,
+    -4910
    ],
    "mute": false,
-   "name": "Reroute.018",
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1220,
+    -5167
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1896,
+    -5167
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2200,
+    -4618
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3200,
+    -4618
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2196,
+    -4892
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3200,
+    -4892
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mirror]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2620,
+    -44445
+   ],
+   "mute": false,
+   "name": "Reroute.031",
    "outputs": [
     "Output"
    ],
@@ -3983,17 +10152,17 @@
    },
    "label": "",
    "location": [
-    2080,
-    310
+    -34,
+    -44445
    ],
    "mute": false,
-   "name": "Reroute.019",
+   "name": "Reroute.032",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Custom]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketObject"
    },
    "width": 140.0
   },
@@ -4008,61 +10177,11 @@
    },
    "label": "",
    "location": [
-    3060,
-    310
+    3400,
+    -4230
    ],
    "mute": false,
-   "name": "Reroute.020",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Mirror]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1850,
-    -4
-   ],
-   "mute": false,
-   "name": "Reroute.021",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Select]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3240,
-    -4
-   ],
-   "mute": false,
-   "name": "Reroute.022",
+   "name": "Reroute.033",
    "outputs": [
     "Output"
    ],
@@ -4083,11 +10202,11 @@
    },
    "label": "",
    "location": [
-    1454,
-    -110
+    1554,
+    -4432
    ],
    "mute": false,
-   "name": "Reroute.023",
+   "name": "Reroute.034",
    "outputs": [
     "Output"
    ],
@@ -4108,11 +10227,11 @@
    },
    "label": "",
    "location": [
-    3240,
-    -95
+    3400,
+    -4437
    ],
    "mute": false,
-   "name": "Reroute.024",
+   "name": "Reroute.035",
    "outputs": [
     "Output"
    ],
@@ -4149,8 +10268,8 @@
    },
    "label": "Resample Custom",
    "location": [
-    -1880,
-    -960
+    -1860,
+    -44160
    ],
    "mute": false,
    "name": "Resample Custom",
@@ -4160,6 +10279,1286 @@
    "parent": "[Custom]",
    "props": {
     "keep_last_segment": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Reverse Ogee",
+   "location": [
+    20,
+    40
+   ],
+   "mute": false,
+   "name": "Reverse Ogee",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.57054
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Reverse Ogee Facts",
+   "location": [
+    20,
+    -120
+   ],
+   "mute": false,
+   "name": "Reverse Ogee Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 149.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Reverse Ogee Index",
+   "location": [
+    -800,
+    0
+   ],
+   "mute": false,
+   "name": "Reverse Ogee Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Reverse Ogee Order",
+   "location": [
+    -180,
+    -120
+   ],
+   "mute": false,
+   "name": "Reverse Ogee Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Reverse Ogee Points",
+   "location": [
+    -180,
+    40
+   ],
+   "mute": false,
+   "name": "Reverse Ogee Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0007,
+      0.97383,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.06702,
+      0.75002,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.0807,
+      0.7277,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.09552,
+      0.70613,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.11145,
+      0.68536,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.12844,
+      0.66545,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.14645,
+      0.64645,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.16545,
+      0.62844,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.18536,
+      0.61145,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.20613,
+      0.59552,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.2277,
+      0.5807,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.00277,
+      0.94774,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.25002,
+      0.56702,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.27302,
+      0.55452,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.29664,
+      0.54324,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.32082,
+      0.53322,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.3455,
+      0.52449,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.3706,
+      0.51707,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.39605,
+      0.51096,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.42179,
+      0.50619,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.44774,
+      0.50277,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.47383,
+      0.5007,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.00619,
+      0.92179,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.52617,
+      0.4993,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.55226,
+      0.49723,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.57821,
+      0.49381,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.60395,
+      0.48904,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.6294,
+      0.48293,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.6545,
+      0.47551,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.67918,
+      0.46678,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.70336,
+      0.45676,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.72698,
+      0.44548,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.01096,
+      0.89605,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.74998,
+      0.43298,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.7723,
+      0.4193,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.79387,
+      0.40448,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.81464,
+      0.38855,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.83455,
+      0.37156,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.85355,
+      0.35355,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.87156,
+      0.33455,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.88855,
+      0.31464,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.90448,
+      0.29387,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.9193,
+      0.2723,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.01707,
+      0.8706,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.93298,
+      0.24998,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.94548,
+      0.22698,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.95676,
+      0.20336,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.96678,
+      0.17918,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.97551,
+      0.1545,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.98293,
+      0.1294,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.98904,
+      0.10395,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.99381,
+      0.07821,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.99723,
+      0.05226,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.9993,
+      0.02617,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.02449,
+      0.8455,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.03322,
+      0.82082,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.04324,
+      0.79664,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.05452,
+      0.77302,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Reverse Ogee Position",
+   "location": [
+    -560,
+    0
+   ],
+   "mute": false,
+   "name": "Reverse Ogee Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Roman Ogee",
+   "location": [
+    20,
+    -5400
+   ],
+   "mute": false,
+   "name": "Roman Ogee",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.69147
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Roman Ogee Facts",
+   "location": [
+    20,
+    -5580
+   ],
+   "mute": false,
+   "name": "Roman Ogee Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 145.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Roman Ogee Index",
+   "location": [
+    -560,
+    -5460
+   ],
+   "mute": false,
+   "name": "Roman Ogee Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Roman Ogee Order",
+   "location": [
+    -180,
+    -5560
+   ],
+   "mute": false,
+   "name": "Roman Ogee Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Roman Ogee Points",
+   "location": [
+    -180,
+    -5400
+   ],
+   "mute": false,
+   "name": "Roman Ogee Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.9718,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.0,
+      0.71804,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.02817,
+      0.71691,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.05616,
+      0.71359,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.0838,
+      0.70809,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.11094,
+      0.70045,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.13739,
+      0.69071,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.16298,
+      0.67889,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.18757,
+      0.66511,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.21101,
+      0.64945,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.23315,
+      0.632,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94361,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.25386,
+      0.61288,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.27299,
+      0.59217,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.29043,
+      0.57003,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.30609,
+      0.54659,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.31987,
+      0.522,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.33169,
+      0.49641,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.34143,
+      0.46995,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.34907,
+      0.44282,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.35457,
+      0.41518,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.35789,
+      0.38718,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.91541,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.35902,
+      0.35902,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.36014,
+      0.33085,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.36346,
+      0.30286,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.36896,
+      0.27521,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.37661,
+      0.24808,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.38635,
+      0.22163,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.39816,
+      0.19603,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.41194,
+      0.17145,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.4276,
+      0.14801,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.44505,
+      0.12587,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.88721,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.46417,
+      0.10515,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.48488,
+      0.08603,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.50703,
+      0.06859,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.53046,
+      0.05293,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.55505,
+      0.03915,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.58065,
+      0.02733,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.6071,
+      0.01759,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.63423,
+      0.00994,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.66188,
+      0.00445,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.68987,
+      0.00112,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.85902,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.71804,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.74623,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.77443,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.80262,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.83082,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.85902,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.88721,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.91541,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.94361,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.9718,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.83082,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.80262,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.77443,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.0,
+      0.74623,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Roman Ogee Position",
+   "location": [
+    -360,
+    -5400
+   ],
+   "mute": false,
+   "name": "Roman Ogee Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
    },
    "width": 140.0
   },
@@ -4210,8 +11609,8 @@
    },
    "label": "Round",
    "location": [
-    60,
-    2080
+    20,
+    35380
    ],
    "mute": false,
    "name": "Round",
@@ -4246,8 +11645,8 @@
    },
    "label": "Round Facts",
    "location": [
-    80,
-    1540
+    40,
+    34840
    ],
    "mute": false,
    "name": "Round Facts",
@@ -4272,8 +11671,8 @@
    },
    "label": "Round Flag",
    "location": [
-    1480,
-    480
+    1580,
+    -4600
    ],
    "mute": false,
    "name": "Round Flag",
@@ -4286,6 +11685,646 @@
     "use_clamp": false
    },
    "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Scotia",
+   "location": [
+    20,
+    16420
+   ],
+   "mute": false,
+   "name": "Scotia",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.63134
+    },
+    "Y": {
+     "name": "Y",
+     "value": 1.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Scotia Facts",
+   "location": [
+    40,
+    16260
+   ],
+   "mute": false,
+   "name": "Scotia Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 111.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Scotia Index",
+   "location": [
+    -800,
+    16380
+   ],
+   "mute": false,
+   "name": "Scotia Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Scotia Order",
+   "location": [
+    -180,
+    16260
+   ],
+   "mute": false,
+   "name": "Scotia Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Scotia Points",
+   "location": [
+    -180,
+    16420
+   ],
+   "mute": false,
+   "name": "Scotia Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.97281,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.00047,
+      0.7281,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.00221,
+      0.70097,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.00519,
+      0.67395,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.00953,
+      0.64711,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.01504,
+      0.62049,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.0219,
+      0.59418,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.02984,
+      0.56818,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.03907,
+      0.5426,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.04934,
+      0.51743,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.06073,
+      0.49274,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94562,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.07315,
+      0.46856,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.08651,
+      0.44488,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.1009,
+      0.42182,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.11612,
+      0.39928,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.13221,
+      0.37737,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.14912,
+      0.35608,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.16675,
+      0.33538,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.18512,
+      0.31534,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.20418,
+      0.29595,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.22383,
+      0.27716,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.91843,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.24409,
+      0.25902,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.26494,
+      0.24158,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.28629,
+      0.22474,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.30812,
+      0.20853,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.33042,
+      0.19298,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.35317,
+      0.17809,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.37631,
+      0.16382,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.39982,
+      0.15015,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.42367,
+      0.1371,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.44787,
+      0.12472,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.89124,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.47238,
+      0.11295,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.49717,
+      0.10178,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.52222,
+      0.09119,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.54751,
+      0.0812,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.57302,
+      0.07181,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.59876,
+      0.06306,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.62469,
+      0.05488,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.6508,
+      0.04727,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.67706,
+      0.04024,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.70347,
+      0.03378,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.86405,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.73001,
+      0.02788,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.75668,
+      0.02254,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.78345,
+      0.01782,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.81032,
+      0.01366,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.83727,
+      0.01005,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.86429,
+      0.007,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.89136,
+      0.00449,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.91848,
+      0.00255,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.94563,
+      0.00115,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.97281,
+      0.0003,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.83686,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.80967,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.78248,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.0,
+      0.75528,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Scotia Position",
+   "location": [
+    -560,
+    16380
+   ],
+   "mute": false,
+   "name": "Scotia Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
   },
   {
    "hide": true,
@@ -4302,8 +12341,8 @@
    },
    "label": "Segments / Multiple",
    "location": [
-    1460,
-    20
+    1560,
+    -4220
    ],
    "mute": false,
    "name": "Segments / Multiple",
@@ -4334,10 +12373,650 @@
      "name": "Weight"
     }
    },
+   "label": "Stair Round",
+   "location": [
+    20,
+    -38160
+   ],
+   "mute": false,
+   "name": "Stair Round",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.7849
+    },
+    "Y": {
+     "name": "Y",
+     "value": 2.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Stair Round Facts",
+   "location": [
+    20,
+    -38340
+   ],
+   "mute": false,
+   "name": "Stair Round Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Stair Round Index",
+   "location": [
+    -560,
+    -38160
+   ],
+   "mute": false,
+   "name": "Stair Round Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Stair Round Order",
+   "location": [
+    -180,
+    -38320
+   ],
+   "mute": false,
+   "name": "Stair Round Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Stair Round Points",
+   "location": [
+    -180,
+    -38160
+   ],
+   "mute": false,
+   "name": "Stair Round Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.02976,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.29728,
+      0.99548,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.32609,
+      0.98812,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.35383,
+      0.9774,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.3801,
+      0.96346,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.40453,
+      0.94651,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.42678,
+      0.92678,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.44651,
+      0.90453,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.46346,
+      0.8801,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.4774,
+      0.85383,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.48812,
+      0.82609,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.05951,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.49548,
+      0.79728,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.49936,
+      0.76779,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.5,
+      0.73805,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.5,
+      0.70829,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.5,
+      0.67854,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.5,
+      0.64878,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.5,
+      0.61903,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.5,
+      0.58927,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.5,
+      0.55951,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.5,
+      0.52976,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.08927,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.52976,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.55951,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.58927,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.61903,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.64878,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.67854,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.70829,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.73805,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.76779,
+      0.49936,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.11903,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.79728,
+      0.49548,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.82609,
+      0.48812,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.85383,
+      0.4774,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.8801,
+      0.46346,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.90453,
+      0.44651,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.92678,
+      0.42678,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.94651,
+      0.40453,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.96346,
+      0.3801,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.9774,
+      0.35383,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.98812,
+      0.32609,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.14878,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.99548,
+      0.29728,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.99936,
+      0.26779,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      1.0,
+      0.23805,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      1.0,
+      0.20829,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      1.0,
+      0.17854,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      1.0,
+      0.14878,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      1.0,
+      0.11903,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      1.0,
+      0.08927,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      1.0,
+      0.05951,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      1.0,
+      0.02976,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.17854,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.20829,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.23805,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.26779,
+      0.99936,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Stair Round Position",
+   "location": [
+    -360,
+    -38160
+   ],
+   "mute": false,
+   "name": "Stair Round Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
    "label": "Step",
    "location": [
-    60,
-    80
+    20,
+    33340
    ],
    "mute": false,
    "name": "Step",
@@ -4358,8 +13037,8 @@
    },
    "label": "Step Ceil",
    "location": [
-    -820,
-    60
+    -780,
+    33340
    ],
    "mute": false,
    "name": "Step Ceil",
@@ -4389,7 +13068,7 @@
    "label": "Step Drop",
    "location": [
     -540,
-    -120
+    33500
    ],
    "mute": false,
    "name": "Step Drop",
@@ -4422,8 +13101,8 @@
    },
    "label": "Step Facts",
    "location": [
-    80,
-    -80
+    40,
+    33180
    ],
    "mute": false,
    "name": "Step Facts",
@@ -4445,7 +13124,7 @@
    "label": "Step Floor",
    "location": [
     -540,
-    -80
+    33540
    ],
    "mute": false,
    "name": "Step Floor",
@@ -4465,8 +13144,8 @@
    "inputs": {},
    "label": "Step Index",
    "location": [
-    -1080,
-    140
+    -1060,
+    33400
    ],
    "mute": false,
    "name": "Step Index",
@@ -4482,8 +13161,8 @@
    "inputs": {},
    "label": "Step Order",
    "location": [
-    -140,
-    -80
+    -180,
+    33180
    ],
    "mute": false,
    "name": "Step Order",
@@ -4512,8 +13191,8 @@
    },
    "label": "Step Point",
    "location": [
-    -300,
-    20
+    -340,
+    33280
    ],
    "mute": false,
    "name": "Step Point",
@@ -4542,8 +13221,8 @@
    },
    "label": "Step Points",
    "location": [
-    -140,
-    80
+    -180,
+    33340
    ],
    "mute": false,
    "name": "Step Points",
@@ -4568,8 +13247,8 @@
    },
    "label": "Step X",
    "location": [
-    -820,
-    20
+    -780,
+    33300
    ],
    "mute": false,
    "name": "Step X",
@@ -4599,7 +13278,7 @@
    "label": "Step Y",
    "location": [
     -540,
-    -160
+    33460
    ],
    "mute": false,
    "name": "Step Y",
@@ -4628,8 +13307,8 @@
    },
    "label": "Step k/2",
    "location": [
-    -820,
-    100
+    -780,
+    33380
    ],
    "mute": false,
    "name": "Step k/2",
@@ -4670,8 +13349,8 @@
    },
    "label": "Swap Axes",
    "location": [
-    2740,
-    260
+    2880,
+    -4680
    ],
    "mute": false,
    "name": "Swap Axes",
@@ -4700,8 +13379,8 @@
    },
    "label": "Swapped",
    "location": [
-    2600,
-    140
+    2740,
+    -4740
    ],
    "mute": false,
    "name": "Swapped",
@@ -4732,10 +13411,124 @@
      "name": "Value"
     }
    },
+   "label": "Tag Bead",
+   "location": [
+    260,
+    -21780
+   ],
+   "mute": false,
+   "name": "Tag Bead",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Bullnose",
+   "location": [
+    260,
+    -10860
+   ],
+   "mute": false,
+   "name": "Tag Bullnose",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Cavetto",
+   "location": [
+    260,
+    21880
+   ],
+   "mute": false,
+   "name": "Tag Cavetto",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Tag Chamfer",
    "location": [
-    300,
-    1480
+    260,
+    34780
    ],
    "mute": false,
    "name": "Tag Chamfer",
@@ -4772,8 +13565,8 @@
    },
    "label": "Tag Cove",
    "location": [
-    300,
-    1120
+    260,
+    34420
    ],
    "mute": false,
    "name": "Tag Cove",
@@ -4810,8 +13603,8 @@
    },
    "label": "Tag Custom",
    "location": [
-    60,
-    -540
+    20,
+    -44180
    ],
    "mute": false,
    "name": "Tag Custom",
@@ -4846,10 +13639,86 @@
      "name": "Value"
     }
    },
+   "label": "Tag Double Bead",
+   "location": [
+    260,
+    -27240
+   ],
+   "mute": false,
+   "name": "Tag Double Bead",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Double Cove",
+   "location": [
+    260,
+    5500
+   ],
+   "mute": false,
+   "name": "Tag Double Cove",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Tag Double Step",
    "location": [
-    300,
-    -160
+    260,
+    33100
    ],
    "mute": false,
    "name": "Tag Double Step",
@@ -4884,10 +13753,124 @@
      "name": "Value"
     }
    },
+   "label": "Tag Faceted",
+   "location": [
+    260,
+    27340
+   ],
+   "mute": false,
+   "name": "Tag Faceted",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Fillet and Cove",
+   "location": [
+    260,
+    10960
+   ],
+   "mute": false,
+   "name": "Tag Fillet and Cove",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Flat Chamfer",
+   "location": [
+    260,
+    32800
+   ],
+   "mute": false,
+   "name": "Tag Flat Chamfer",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Tag Missing",
    "location": [
-    60,
-    -780
+    20,
+    -44500
    ],
    "mute": false,
    "name": "Tag Missing",
@@ -4924,8 +13907,8 @@
    },
    "label": "Tag Ogee",
    "location": [
-    300,
-    520
+    260,
+    33820
    ],
    "mute": false,
    "name": "Tag Ogee",
@@ -4960,10 +13943,86 @@
      "name": "Value"
     }
    },
+   "label": "Tag Reverse Ogee",
+   "location": [
+    260,
+    40
+   ],
+   "mute": false,
+   "name": "Tag Reverse Ogee",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Roman Ogee",
+   "location": [
+    260,
+    -5400
+   ],
+   "mute": false,
+   "name": "Tag Roman Ogee",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Tag Round",
    "location": [
-    300,
-    2080
+    260,
+    35380
    ],
    "mute": false,
    "name": "Tag Round",
@@ -4998,10 +14057,86 @@
      "name": "Value"
     }
    },
+   "label": "Tag Scotia",
+   "location": [
+    260,
+    16420
+   ],
+   "mute": false,
+   "name": "Tag Scotia",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Stair Round",
+   "location": [
+    260,
+    -38160
+   ],
+   "mute": false,
+   "name": "Tag Stair Round",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
    "label": "Tag Step",
    "location": [
-    300,
-    80
+    260,
+    33340
    ],
    "mute": false,
    "name": "Tag Step",
@@ -5014,6 +14149,722 @@
     "domain": "POINT"
    },
    "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Thumbnail",
+   "location": [
+    260,
+    -16320
+   ],
+   "mute": false,
+   "name": "Tag Thumbnail",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_profile"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Tag Triple Step",
+   "location": [
+    260,
+    -32700
+   ],
+   "mute": false,
+   "name": "Tag Triple Step",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Thumbnail",
+   "location": [
+    20,
+    -16320
+   ],
+   "mute": false,
+   "name": "Thumbnail",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 1.6546
+    },
+    "Y": {
+     "name": "Y",
+     "value": 5.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Thumbnail Facts",
+   "location": [
+    20,
+    -16500
+   ],
+   "mute": false,
+   "name": "Thumbnail Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 135.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Thumbnail Index",
+   "location": [
+    -560,
+    -16320
+   ],
+   "mute": false,
+   "name": "Thumbnail Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Thumbnail Order",
+   "location": [
+    -180,
+    -16480
+   ],
+   "mute": false,
+   "name": "Thumbnail Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Thumbnail Points",
+   "location": [
+    -180,
+    -16320
+   ],
+   "mute": false,
+   "name": "Thumbnail Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.0,
+      0.97242,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.0,
+      0.72422,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.0,
+      0.69664,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.0,
+      0.66906,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.02758,
+      0.66878,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.05514,
+      0.668,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.08269,
+      0.66672,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.11021,
+      0.66493,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.13769,
+      0.66264,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.16513,
+      0.65984,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.19251,
+      0.65653,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.0,
+      0.94484,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.21981,
+      0.65269,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.24704,
+      0.64829,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.27418,
+      0.64338,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.30121,
+      0.63793,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.32813,
+      0.63196,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.35493,
+      0.62546,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.3816,
+      0.61842,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.4081,
+      0.61079,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.43443,
+      0.60258,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.46057,
+      0.59382,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.0,
+      0.91726,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.48652,
+      0.58449,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.51226,
+      0.57459,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.53775,
+      0.56406,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.56297,
+      0.55291,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.58792,
+      0.54116,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.61258,
+      0.5288,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.63689,
+      0.51579,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.66083,
+      0.50209,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.68439,
+      0.48777,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.70755,
+      0.47279,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.0,
+      0.88969,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.7302,
+      0.45706,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.75237,
+      0.44067,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.77403,
+      0.4236,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.79504,
+      0.40574,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.81547,
+      0.38721,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.83516,
+      0.36791,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.85412,
+      0.34788,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.87227,
+      0.32713,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.88951,
+      0.30561,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.90583,
+      0.28338,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.0,
+      0.86211,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      0.92108,
+      0.2604,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      0.93524,
+      0.23674,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      0.94822,
+      0.21242,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      0.95988,
+      0.18743,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      0.97027,
+      0.16189,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      0.97913,
+      0.13577,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      0.98652,
+      0.10921,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      0.9924,
+      0.08227,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      0.99654,
+      0.05501,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      0.99909,
+      0.02756,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.0,
+      0.83453,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.0,
+      0.80695,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.0,
+      0.77937,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.0,
+      0.7518,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Thumbnail Position",
+   "location": [
+    -360,
+    -16320
+   ],
+   "mute": false,
+   "name": "Thumbnail Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
   },
   {
    "hide": false,
@@ -5053,8 +14904,8 @@
    },
    "label": "To Origin",
    "location": [
-    -860,
-    -880
+    -800,
+    -43860
    ],
    "mute": false,
    "name": "To Origin",
@@ -5103,7 +14954,7 @@
    "label": "To Unit Square",
    "location": [
     -580,
-    -660
+    -44180
    ],
    "mute": false,
    "name": "To Unit Square",
@@ -5112,6 +14963,646 @@
    ],
    "parent": "[Custom]",
    "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePointsToCurves",
+   "inputs": {
+    "Curve Group ID": {
+     "name": "Curve Group ID",
+     "value": 0
+    },
+    "Points": {
+     "linked": true,
+     "name": "Points"
+    },
+    "Weight": {
+     "linked": true,
+     "name": "Weight"
+    }
+   },
+   "label": "Triple Step",
+   "location": [
+    20,
+    -32700
+   ],
+   "mute": false,
+   "name": "Triple Step",
+   "outputs": [
+    "Curves"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 2.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 6.0
+    },
+    "Z": {
+     "name": "Z",
+     "value": 0.0
+    }
+   },
+   "label": "Triple Step Facts",
+   "location": [
+    20,
+    -32880
+   ],
+   "mute": false,
+   "name": "Triple Step Facts",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Mouldings]",
+   "width": 135.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Triple Step Index",
+   "location": [
+    -560,
+    -32700
+   ],
+   "mute": false,
+   "name": "Triple Step Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "Triple Step Order",
+   "location": [
+    -180,
+    -32860
+   ],
+   "mute": false,
+   "name": "Triple Step Order",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodePoints",
+   "inputs": {
+    "Count": {
+     "name": "Count",
+     "value": 61
+    },
+    "Position": {
+     "linked": true,
+     "name": "Position"
+    },
+    "Radius": {
+     "name": "Radius",
+     "value": 0.1
+    }
+   },
+   "label": "Triple Step Points",
+   "location": [
+    -180,
+    -32700
+   ],
+   "mute": false,
+   "name": "Triple Step Points",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Mouldings]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeIndexSwitch",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Item_0": {
+     "name": "0",
+     "value": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_1": {
+     "name": "1",
+     "value": [
+      0.03333,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_10": {
+     "name": "10",
+     "value": [
+      0.33333,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_11": {
+     "name": "11",
+     "value": [
+      0.33333,
+      0.96667,
+      0.0
+     ]
+    },
+    "Item_12": {
+     "name": "12",
+     "value": [
+      0.33333,
+      0.93333,
+      0.0
+     ]
+    },
+    "Item_13": {
+     "name": "13",
+     "value": [
+      0.33333,
+      0.9,
+      0.0
+     ]
+    },
+    "Item_14": {
+     "name": "14",
+     "value": [
+      0.33333,
+      0.86667,
+      0.0
+     ]
+    },
+    "Item_15": {
+     "name": "15",
+     "value": [
+      0.33333,
+      0.83333,
+      0.0
+     ]
+    },
+    "Item_16": {
+     "name": "16",
+     "value": [
+      0.33333,
+      0.8,
+      0.0
+     ]
+    },
+    "Item_17": {
+     "name": "17",
+     "value": [
+      0.33333,
+      0.76667,
+      0.0
+     ]
+    },
+    "Item_18": {
+     "name": "18",
+     "value": [
+      0.33333,
+      0.73333,
+      0.0
+     ]
+    },
+    "Item_19": {
+     "name": "19",
+     "value": [
+      0.33333,
+      0.7,
+      0.0
+     ]
+    },
+    "Item_2": {
+     "name": "2",
+     "value": [
+      0.06667,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_20": {
+     "name": "20",
+     "value": [
+      0.33333,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_21": {
+     "name": "21",
+     "value": [
+      0.36667,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_22": {
+     "name": "22",
+     "value": [
+      0.4,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_23": {
+     "name": "23",
+     "value": [
+      0.43333,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_24": {
+     "name": "24",
+     "value": [
+      0.46667,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_25": {
+     "name": "25",
+     "value": [
+      0.5,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_26": {
+     "name": "26",
+     "value": [
+      0.53333,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_27": {
+     "name": "27",
+     "value": [
+      0.56667,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_28": {
+     "name": "28",
+     "value": [
+      0.6,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_29": {
+     "name": "29",
+     "value": [
+      0.63333,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_3": {
+     "name": "3",
+     "value": [
+      0.1,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_30": {
+     "name": "30",
+     "value": [
+      0.66667,
+      0.66667,
+      0.0
+     ]
+    },
+    "Item_31": {
+     "name": "31",
+     "value": [
+      0.66667,
+      0.63333,
+      0.0
+     ]
+    },
+    "Item_32": {
+     "name": "32",
+     "value": [
+      0.66667,
+      0.6,
+      0.0
+     ]
+    },
+    "Item_33": {
+     "name": "33",
+     "value": [
+      0.66667,
+      0.56667,
+      0.0
+     ]
+    },
+    "Item_34": {
+     "name": "34",
+     "value": [
+      0.66667,
+      0.53333,
+      0.0
+     ]
+    },
+    "Item_35": {
+     "name": "35",
+     "value": [
+      0.66667,
+      0.5,
+      0.0
+     ]
+    },
+    "Item_36": {
+     "name": "36",
+     "value": [
+      0.66667,
+      0.46667,
+      0.0
+     ]
+    },
+    "Item_37": {
+     "name": "37",
+     "value": [
+      0.66667,
+      0.43333,
+      0.0
+     ]
+    },
+    "Item_38": {
+     "name": "38",
+     "value": [
+      0.66667,
+      0.4,
+      0.0
+     ]
+    },
+    "Item_39": {
+     "name": "39",
+     "value": [
+      0.66667,
+      0.36667,
+      0.0
+     ]
+    },
+    "Item_4": {
+     "name": "4",
+     "value": [
+      0.13333,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_40": {
+     "name": "40",
+     "value": [
+      0.66667,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_41": {
+     "name": "41",
+     "value": [
+      0.7,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_42": {
+     "name": "42",
+     "value": [
+      0.73333,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_43": {
+     "name": "43",
+     "value": [
+      0.76667,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_44": {
+     "name": "44",
+     "value": [
+      0.8,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_45": {
+     "name": "45",
+     "value": [
+      0.83333,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_46": {
+     "name": "46",
+     "value": [
+      0.86667,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_47": {
+     "name": "47",
+     "value": [
+      0.9,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_48": {
+     "name": "48",
+     "value": [
+      0.93333,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_49": {
+     "name": "49",
+     "value": [
+      0.96667,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_5": {
+     "name": "5",
+     "value": [
+      0.16667,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_50": {
+     "name": "50",
+     "value": [
+      1.0,
+      0.33333,
+      0.0
+     ]
+    },
+    "Item_51": {
+     "name": "51",
+     "value": [
+      1.0,
+      0.3,
+      0.0
+     ]
+    },
+    "Item_52": {
+     "name": "52",
+     "value": [
+      1.0,
+      0.26667,
+      0.0
+     ]
+    },
+    "Item_53": {
+     "name": "53",
+     "value": [
+      1.0,
+      0.23333,
+      0.0
+     ]
+    },
+    "Item_54": {
+     "name": "54",
+     "value": [
+      1.0,
+      0.2,
+      0.0
+     ]
+    },
+    "Item_55": {
+     "name": "55",
+     "value": [
+      1.0,
+      0.16667,
+      0.0
+     ]
+    },
+    "Item_56": {
+     "name": "56",
+     "value": [
+      1.0,
+      0.13333,
+      0.0
+     ]
+    },
+    "Item_57": {
+     "name": "57",
+     "value": [
+      1.0,
+      0.1,
+      0.0
+     ]
+    },
+    "Item_58": {
+     "name": "58",
+     "value": [
+      1.0,
+      0.06667,
+      0.0
+     ]
+    },
+    "Item_59": {
+     "name": "59",
+     "value": [
+      1.0,
+      0.03333,
+      0.0
+     ]
+    },
+    "Item_6": {
+     "name": "6",
+     "value": [
+      0.2,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_60": {
+     "name": "60",
+     "value": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Item_7": {
+     "name": "7",
+     "value": [
+      0.23333,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_8": {
+     "name": "8",
+     "value": [
+      0.26667,
+      1.0,
+      0.0
+     ]
+    },
+    "Item_9": {
+     "name": "9",
+     "value": [
+      0.3,
+      1.0,
+      0.0
+     ]
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Triple Step Position",
+   "location": [
+    -360,
+    -32700
+   ],
+   "mute": false,
+   "name": "Triple Step Position",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mouldings]",
+   "props": {
+    "data_type": "VECTOR"
+   },
+   "width": 140.0
   },
   {
    "hide": true,
@@ -5132,8 +15623,8 @@
    },
    "label": "Unit Scale",
    "location": [
-    -820,
-    -1160
+    -780,
+    -43780
    ],
    "mute": false,
    "name": "Unit Scale",
@@ -5158,8 +15649,8 @@
    },
    "label": "Warn Profile",
    "location": [
-    2200,
-    600
+    2340,
+    -4980
    ],
    "mute": false,
    "name": "Warn Profile",
@@ -5202,6 +15693,25 @@
    ],
    "mute": false,
    "name": "[Mirror]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Mouldings",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Mouldings]",
    "outputs": [],
    "parent": null,
    "props": {

@@ -16,7 +16,7 @@ import math
 import sys
 from collections import Counter
 
-from . import paths
+from . import mouldings, paths
 from .groups import registry
 from .groups.et_bevel import NARROWEST, NARROWEST_AT_MOST
 from .groups.et_outline import BEVEL_LIMIT
@@ -75,23 +75,30 @@ PROFILES = {
     "Ogee": _arc((0.0, 0.5), 0.5, math.pi / 2, 0.0) + _arc((1.0, 0.5), 0.5, math.pi, 3 * math.pi / 2)[1:],
     "Step": [(0.0, 1.0), (0.5, 1.0), (0.5, 0.5), (1.0, 0.5), (1.0, 0.0)],
 }
+# the named mouldings: the very point lists the group holds (order 21); .ET Profile rounds Segments up to the
+# multiple of each, so their shoulders fall on Mesh Bevel's samples
+PROFILES.update({name: points for name, (points, _multiple) in mouldings.MOULDINGS.items()})
+MULTIPLES = {name: multiple for name, (_points, multiple) in mouldings.MOULDINGS.items()}
 
 
 def _samples(points, segments):
-    """Mesh Bevel's samples of a profile, segments + 1 points evenly by length, as (distance to the cap, distance
-    to the wall, arc length from the cap end) in units of r; the profile starts on the wall and ends on the cap."""
+    """Mesh Bevel's samples of a profile: segments + 1 points linearly by point index over the profile's points
+    (`fill_from_custom`, mesh_bevel.cc, v5.3.1; evenly by length for a polyline of equal chords, which every profile
+    of .ET Profile is), as (distance to the cap, distance to the wall, arc length from the cap end) in units of r;
+    the profile starts on the wall and ends on the cap."""
     arcs = [0.0]
     for a, b in zip(points, points[1:], strict=False):
         arcs.append(arcs[-1] + math.dist(a, b))
     length = arcs[-1]
     samples = []
+    last = len(points) - 1
     for k in range(segments + 1):
-        s = length * k / segments
-        i = max(0, min(len(points) - 2, next(j for j in range(len(arcs)) if arcs[j] >= s - 1e-12) - 1))
-        span = arcs[i + 1] - arcs[i]
-        t = 0.0 if span == 0.0 else (s - arcs[i]) / span
-        x = points[i][0] + t * (points[i + 1][0] - points[i][0])
-        y = points[i][1] + t * (points[i + 1][1] - points[i][1])
+        t = k * last / segments
+        i = min(int(t), last - 1)
+        f = t - i
+        x = points[i][0] + f * (points[i + 1][0] - points[i][0])
+        y = points[i][1] + f * (points[i + 1][1] - points[i][1])
+        s = arcs[i] + f * (arcs[i + 1] - arcs[i])
         samples.append((1.0 - x, 1.0 - y, length - s))
     return length, samples
 
@@ -378,7 +385,9 @@ def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
     corners) and ring vertices pulled towards the walls by the clamped offset at sharp convex corners get an
     approximate V; they are counted, not checked."""
     problems: list[str] = []
-    length, samples = _samples(PROFILES[profile], SEGMENTS)
+    multiple = int(MULTIPLES.get(profile, 1.0))
+    segments = math.ceil(SEGMENTS / multiple) * multiple  # what .ET Profile makes of SEGMENTS for this profile
+    length, samples = _samples(PROFILES[profile], segments)
     groups = [d.value for d in mesh.attributes["et_face_group"].data]
     uvs = [d.vector for d in mesh.attributes["UVMap"].data]
     xs = [v.co.x for v in mesh.vertices]

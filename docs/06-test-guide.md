@@ -1,8 +1,9 @@
-# Test guide (first round, Blender 5.2 LTS)
+# Test guide (Blender 5.3)
 
-Everything below was verified here with Blender 5.2.0 (headless builds, Cycles renders, and real windows on a
-virtual display). What cannot be checked here: the feel on your monitor, your system fonts, EEVEE in the
-viewport, and the K-Cycles build. That is what this round is for.
+Everything below was verified here with Blender 5.3.1 (the bpy 5.3.1 wheel headless, Cycles renders, and real
+windows on a virtual display); on the PC the same checks run with the installed Blender 5.3.1 and nodebpy 530.0.3 in
+`dist/build-deps-53` (`tools/blender_run.py`). What cannot be checked here: the feel on your monitor, your system
+fonts, EEVEE in the viewport, and the K-Cycles build. That is what this round is for.
 
 ## What to download
 
@@ -46,6 +47,10 @@ wrong place.
 3. Bevel Width larger than half the Depth. Expected: the bevel is capped and the modifier shows an info note.
    Bevel Width far wider than the strokes (Depth 0.6, Bevel Width 0.2, Segments 8). Expected: every letter
    keeps its shape, the bevel meets in a ridge along the middle of each stroke, no torn or dark faces.
+   Profile Type through the mouldings (Flat Chamfer, Faceted, Cavetto, Scotia, Fillet and Cove, Double Cove,
+   Reverse Ogee, Roman Ogee, Bullnose, Thumbnail, Bead, Double Bead, Triple Step, Stair Round) at Segments 3 and
+   8. Expected: the shoulders stay sharp at any Segments (the group rounds the count up to the profile's
+   multiple), the shape reads as its name on the front and the back cap alike, the UV band stays one piece.
 4. Empty text. Expected: a warning on the modifier, no crash.
 5. Your own fonts: load a heavy script font and a thin one, Resolution 6 and 24, Simplify 0 and 2. Expected:
    clean fills even with overlapping outlines (Fill Rule Even-Odd vs Non-Zero).
