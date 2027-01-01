@@ -5,11 +5,13 @@ Run inside Blender: tools/blender_run.py -- shape_check, on the built assets/eas
   EASYTEXT_SHAPE          record writes the reference; compare (the default) compares the build against it
   EASYTEXT_SHAPE_DIR      folder of the reference (default dist/shape-ref under the repository root)
   EASYTEXT_SHAPE_NUDGE    1: add 0.001 to Depth in every case (self-test: the check must report it)
+                          2: swap et_pivot and et_line_index of the first two letters of what was measured
   EASYTEXT_SHAPE_SHUFFLE  1: permute vertices, faces and corners of what was measured (self-test: no difference)
 
-Strict cases compare counts, areas, bounds, letters, attribute layout and the nearest distances between the two
-sets of vertices and of (u, v, face group) corners. The others (the Grid fill) compare bounds, the areas per face
-group and the number of letters; what else differs is printed as information and does not fail the run.
+Strict cases compare counts, areas, bounds, letters and their attribute values, sharp edges, material slots,
+attribute layout and the nearest distances between the two sets of vertices and of (u, v, face group) corners. The
+others (the Grid fill) compare bounds, the areas per face group and the number of letters; what else differs is
+printed as information and does not fail the run.
 """
 
 import json
@@ -81,6 +83,10 @@ NUDGE = 0.001
 AREA_REL, LOOSE_AREA_REL = 1e-4, 1e-3
 BOUNDS_TOL, LOOSE_BOUNDS_TOL = 1e-5, 1e-4
 CENTROID_TOL = 1e-5
+PIVOT_TOL = WEIGHT_TOL = 1e-5
+SHARP_REL = 1e-4
+LETTER_VALUES = ("et_char_index", "et_word_index", "et_line_index")  # one integer per letter
+POINT_VALUES = (*LETTER_VALUES, "et_pivot", "et_weight")
 VERTEX_TOL = 2e-5
 CORNER_TOL = 1e-4
 GROUP_SCALE = 10.0  # corners of different face groups are never near each other
@@ -98,8 +104,18 @@ def _measure(mesh) -> dict:
         if uvs is not None:
             u, v = uvs[corners, 0], uvs[corners, 1]
             face_uv_area[poly.index] = abs(np.dot(u, np.roll(v, -1)) - np.dot(v, np.roll(u, -1))) / 2
+    positions = np.array(_positions(mesh), dtype=np.float32).reshape(-1, 3)
+    sharp = None
+    if "sharp_edge" in mesh.attributes:
+        ends = np.array([e.vertices[:] for e in mesh.edges], dtype=np.int64).reshape(-1, 2)
+        ends = ends[np.array(_values(mesh, "sharp_edge"), dtype=bool)]
+        length = np.linalg.norm(positions[ends[:, 0]].astype(np.float64) - positions[ends[:, 1]], axis=1).sum()
+        sharp = {"edges": len(ends), "length": float(length)}
     return {
-        "positions": np.array(_positions(mesh), dtype=np.float32).reshape(-1, 3),
+        **{name: np.array(_values(mesh, name)) if name in mesh.attributes else None for name in POINT_VALUES},
+        "sharp": sharp,
+        "material_names": [m.name if m else None for m in mesh.materials],
+        "positions": positions,
         "letter": np.array(_values(mesh, "et_letter_index"), dtype=np.int64),
         "edges": len(mesh.edges),
         "face_area": np.array([p.area for p in mesh.polygons], dtype=np.float64),
@@ -120,8 +136,9 @@ def _shuffle(raw: dict) -> dict:
     faces = rng.permutation(len(raw["face_area"]))
     corners = rng.permutation(len(raw["corner_face"]))
     out = dict(raw)
-    for key in ("positions", "letter"):
-        out[key] = raw[key][vertices]
+    for key in ("positions", "letter", *POINT_VALUES):
+        if raw[key] is not None:
+            out[key] = raw[key][vertices]
     for key in ("face_area", "face_uv_area", "face_group", "face_material"):
         out[key] = raw[key][faces]
     out["corner_vertex"] = np.argsort(vertices)[raw["corner_vertex"]][corners]
@@ -129,6 +146,33 @@ def _shuffle(raw: dict) -> dict:
     if raw["corner_uv"] is not None:
         out["corner_uv"] = raw["corner_uv"][corners]
     return out
+
+
+def _swap(raw: dict) -> dict:
+    """The first two letters trade their et_pivot and et_line_index."""
+    letters = np.unique(raw["letter"][raw["letter"] >= 0])
+    if len(letters) < 2:
+        return raw
+    first, second = (raw["letter"] == letter for letter in letters[:2])
+    out = dict(raw)
+    for key in ("et_pivot", "et_line_index"):
+        if raw[key] is not None:
+            out[key] = raw[key].copy()
+            out[key][first] = raw[key][second][0]
+            out[key][second] = raw[key][first][0]
+    return out
+
+
+def _letter_values(raw: dict, own) -> dict:
+    """The attribute values of one letter's vertices; None where the mesh has no such attribute."""
+    values = {name: None if raw[name] is None else np.unique(raw[name][own]).tolist() for name in LETTER_VALUES}
+    pivot, weight = raw["et_pivot"], raw["et_weight"]
+    values["et_pivot"] = None if pivot is None else [pivot[own].min(axis=0).tolist(), pivot[own].max(axis=0).tolist()]
+    if weight is not None:
+        weight = weight[own].astype(np.float64)
+        weight = [float(weight.min()), float(weight.max()), float(weight.mean())]
+    values["et_weight"] = weight
+    return values
 
 
 def _by_value(values, areas) -> dict:
@@ -151,6 +195,7 @@ def _summarise(raw: dict) -> tuple[dict, np.ndarray, np.ndarray]:
             "faces": int((face_letter == letter).sum()),
             "area": float(raw["face_area"][face_letter == letter].sum()),
             "centroid": positions[own].astype(np.float64).mean(axis=0).tolist(),
+            **_letter_values(raw, own),
         }
     corners = np.zeros((0, 3), dtype=np.float32)
     uv_groups = {}
@@ -164,12 +209,17 @@ def _summarise(raw: dict) -> tuple[dict, np.ndarray, np.ndarray]:
                 "max": own.max(axis=0).tolist(),
                 "area": float(raw["face_uv_area"][groups == group].sum()),
             }
+    names = raw["material_names"]
+    face_name = np.array([str(names[i] if i < len(names) else None) for i in raw["face_material"]])
     summary = {
         "vertices": len(positions),
         "edges": raw["edges"],
         "faces": len(raw["face_area"]),
         "face_groups": _by_value(groups, raw["face_area"]),
         "materials": _by_value(raw["face_material"], raw["face_area"]),
+        "material_names": names,
+        "materials_by_name": _by_value(face_name, raw["face_area"]),
+        "sharp": raw["sharp"],
         "bounds": [positions.min(axis=0).tolist(), positions.max(axis=0).tolist()],
         "letters": letters,
         "uv": uv_groups,
@@ -198,10 +248,25 @@ def _compare_bounds(ref: dict, new: dict, tol: float) -> list[str]:
     return [f"bounds off by {off:.3g}"] if off > tol else []
 
 
+def _values_differ(a, b, tol: float) -> bool:
+    """Two recorded values of an attribute; None (absent) equals only None."""
+    if a is None or b is None:
+        return a is not b
+    return np.shape(a) != np.shape(b) or bool(np.abs(np.subtract(a, b)).max() > tol)
+
+
+def _compare_sharp(ref, new) -> list[str]:
+    if ref is None or new is None:
+        return [] if ref is new else [f"sharp_edge present {ref is not None} -> {new is not None}"]
+    if ref["edges"] != new["edges"] or _area_differs(ref["length"], new["length"], SHARP_REL):
+        return [f"sharp edges {ref['edges']} ({ref['length']:.7g}) -> {new['edges']} ({new['length']:.7g})"]
+    return []
+
+
 def _compare_letters(ref: dict, new: dict) -> list[str]:
     if ref.keys() != new.keys():
         return [f"letters {len(ref)} -> {len(new)}"]
-    wrong = {"vertex count": [], "face count": [], "area": [], "centroid": []}
+    wrong = {name: [] for name in ("vertex count", "face count", "area", "centroid", *POINT_VALUES)}
     for key, a in ref.items():
         b = new[key]
         if a["vertices"] != b["vertices"]:
@@ -212,6 +277,12 @@ def _compare_letters(ref: dict, new: dict) -> list[str]:
             wrong["area"].append(key)
         if np.abs(np.subtract(a["centroid"], b["centroid"])).max() > CENTROID_TOL:
             wrong["centroid"].append(key)
+        for name in LETTER_VALUES:
+            if a[name] != b[name]:
+                wrong[name].append(key)
+        for name, tol in (("et_pivot", PIVOT_TOL), ("et_weight", WEIGHT_TOL)):
+            if _values_differ(a[name], b[name], tol):
+                wrong[name].append(key)
     return [f"{len(keys)} letters differ in {what} (first {keys[0]})" for what, keys in wrong.items() if keys]
 
 
@@ -252,6 +323,10 @@ def _compare(ref, new, strict: bool) -> tuple[list[str], list[str]]:
     if strict:
         found = counts + _compare_faces("face group", a["face_groups"], b["face_groups"], AREA_REL) + materials
         found += _compare_bounds(a, b, BOUNDS_TOL) + _compare_letters(a["letters"], b["letters"])
+        if a["material_names"] != b["material_names"]:
+            found.append(f"material slots {a['material_names']} -> {b['material_names']}")
+        found += _compare_faces("material name", a["materials_by_name"], b["materials_by_name"], AREA_REL)
+        found += _compare_sharp(a["sharp"], b["sharp"])
         return found + layout + distances, []
     found = _compare_bounds(a, b, LOOSE_BOUNDS_TOL)
     groups_a, groups_b = a["face_groups"], b["face_groups"]
@@ -306,6 +381,8 @@ def main() -> int:
             label = f"[shape] {case} f{frame}:"
             files = folder / f"{key}_positions.npy", folder / f"{key}_corners.npy"
             raw = _evaluate_case(text, settings, frame)
+            if os.environ.get("EASYTEXT_SHAPE_NUDGE") == "2":
+                raw = _swap(raw)
             if os.environ.get("EASYTEXT_SHAPE_SHUFFLE") == "1":
                 raw = _shuffle(raw)
             summary, positions, corners = _summarise(raw)
