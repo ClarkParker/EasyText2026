@@ -73,6 +73,8 @@ into the main branch and the releases.
       result in `docs/08-concept-upgrades.md` §3e. Recommendation: Blender's own remote repository with an
       `index.json` on every GitHub release, no key while the repository is public, no add-on code. Waits for the
       owner's answers to the five questions (docs/08 §4 no. 11) and a live test on the PC.
+- [x] **3.0.24 released** on the owner's word ("go", local chat, 2027-01-01, to the question whether to release
+      3.0.24): tag `v3.0.24`, set from the PC; CI publishes the zip. The first release since 3.0.6.
 - [x] **3.0.6 released** (tag `v3.0.6`, CI release with the zip; built on the owner's PC, branch `claude/local-update-button-3.0.6`, `CHANGELOG.md`): the
       Update button brings a file made with an older version to the installed one (`docs/07-handover.md` §1).
       An independent review of the first commit (2c9d8bc) found five ways to lose the user's data; they are

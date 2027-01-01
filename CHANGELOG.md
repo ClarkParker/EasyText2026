@@ -5,6 +5,11 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
 
 ## 3.0.24 - 2027-01-01
 
+The first release since 3.0.6. New since then, each with its own section below: the animation engine (3.0.8),
+Layers and colour layers (3.0.14, 3.0.16), fifteen more motion presets (3.0.15), the material library and the
+GPL-3.0-or-later licence (3.0.17), exact loops (3.0.18), Blender 5.3 as the minimum (3.0.19), Levels with bevel
+and UV (3.0.20, 3.0.22), My Presets and Variants (3.0.21), the update for copies of the control panel (3.0.23).
+
 ### Added
 
 - Fourteen named edge profiles (Flat Chamfer, Faceted, Cavetto, Scotia, Fillet and Cove, Double Cove, Reverse

@@ -748,6 +748,8 @@ For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut fr
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, release: tag `v3.0.24` on the owner's word ("go", local chat). The commit under the tag adds
+  three lines of text to 3.0.24 (changelog, ledger, this line); code and assets are those of a09b558.
 - 2027-01-01, `claude/local-profiles-3.0.24`: 3.0.24. Merge of `claude/cloud-profiles` (order 21: fourteen
   named mouldings in `.ET Profile` from `mouldings.py`, the bevel zone of `.ET Text UV` with its boundary
   planes). Build, smoke, verify (the profile cases), update check (21 old versions) and add-on check with
