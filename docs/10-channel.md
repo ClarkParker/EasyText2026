@@ -771,6 +771,33 @@ For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut fr
 - `levels.py`, `.ET Levels` and `check_levels` (a joined level of two touching letters: one island, closed,
   fewer faces than apart; off: as before). The update check with the old assets.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-level-join`, first cut from a09b558 (3.0.24),
+  rebased onto 7190400 (3.0.25, order 23 with Rounding in it) on the local session's request and rebuilt there.
+- Done: per level the switch `Join Letters` (off by default; in each Level panel after Round, drawn in the
+  sidebar under Round Corners). The bake offsets every letter as before and then unions the offset polygons of
+  the letters of a word (same line and word index; pyclipper `CT_UNION`, non-zero fill, so the holes the offset
+  returns stay holes) into one body, which carries the attributes of the word's first letter (lowest character
+  index): et_char_index, et_letter_index, et_word_index, et_line_index, et_pivot. So `.ET Solid` fills it as
+  one letter with holes, and in a per-letter animation the body moves, turns and scales with the first letter
+  of its word, the simple rule of the order; a word of one letter is written as without the switch. The add-on
+  treats the field as optional: a text of 3.0.20 to 3.0.24 reads it as off and its sidebar leaves the row out
+  until the update; BAKE_VERSION 2 so every helper is baked afresh once. `.ET Levels` itself only gained the
+  input (355 nodes as before); the node fields are now `NODE_FIELDS`, the bake fields `BAKE_FIELDS`.
+- Checks (bpy 5.3.1, container): build, smoke, verify, addon_check with the new case on both kinds of text (a
+  word of four letters, Offset 0.12: joined one island, closed, fewer faces than apart, letter 0 on every level
+  face; with a Linear entrance, Duration 20, Stagger 10, at frame 11 the joined body moves exactly with letter
+  0 while letter 3 differs by 0.3; apart four islands, letters 0 to 3, the body of letter 3 moves with letter
+  3), update_check with 3.0.4, 3.0.6, 3.0.16, 3.0.19, 3.0.20 and 3.0.22 (the 3.0.24 asset carries this build's
+  stamp and reads as up to date until the merge gives the number; after the rebase 3.0.24 as well), pytest,
+  ruff. Snapshots of `.ET Levels`, `.ET Mesh Generation`, `ET Text Mesh` and `Easy Text` regenerated; docs/03
+  (Levels), docs/06 step 6c, ledger.
+- Changelog, Added: "Join Letters per level: the offset outlines of a word's letters become one rim without
+  faces inside each other; the rim moves with the word's first letter in a per-letter animation."
+- Open: nothing from my side. For the local session: a look at a wide outset with and without the switch in a
+  window (docs/06 step 6c) and the version number at the merge.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.

@@ -6,6 +6,9 @@ centre of the text and a Material. Shift, Depth, Scale and Material are plain no
 
 The Offset is not: no node offsets an outline. So the add-on does it with a polygon offset (pyclipper) and
 stores the result as edge loops in the mesh of a helper object, which the nodes read (input Level Outlines).
+With Join Letters (order 24) the offset outlines of the letters of a word are merged into one body that carries
+the first letter's attributes, so a wide outset has no faces inside each other and a per-letter animation moves
+the body with that letter.
 The helper belongs to the text, sits in no collection and is saved with the file. The outlines to offset are
 read from the evaluated text itself, where `.ET Levels` hands them out as an instance of scale zero.
 
@@ -44,7 +47,7 @@ SOURCE = "Level Outlines"
 SIGNATURE_KEY = "et_levels_signature"  # on the helper's mesh: what the bake was made from
 OWNER_KEY = "et_levels_owner"  # on the helper: the name of the text it was made for
 HELPER_KEY = "et_levels_helper"  # on the helper's mesh: the add-on made it; the bake writes to no other mesh
-BAKE_VERSION = 1  # part of the signature: raise it when the bake itself changes
+BAKE_VERSION = 2  # part of the signature: raise it when the bake itself changes (2: Join Letters, order 24)
 UNITS = 100000.0  # the polygon offset works on integers: 1 unit = 0.00001 m
 MITER_LIMIT = 3.0  # a sharp corner may reach this many offsets out before it is cut square
 ARC = 0.008  # how far a round corner may leave the true arc, as a share of the offset: as round at any size
@@ -52,6 +55,7 @@ DEFAULTS = {  # the fields of a slot ("" is its on/off toggle) with the values o
     "": False,
     "Offset": 0.04,
     "Round": False,
+    "Join Letters": False,
     "Shift": 0.0,
     "Depth": 0.1,
     "Scale": 1.0,
@@ -133,10 +137,15 @@ def wired(mod, name: str) -> bool:
     return sock is not None and sock.is_linked
 
 
+# Fields a later version added: a text of 3.0.20 to 3.0.24 lacks them until the update and reads them as their
+# default; writing them is skipped there.
+OPTIONAL = ("Join Letters",)
+
+
 def available(mod) -> bool:
     """True for a text whose node groups have the levels (3.0.20 and later)."""
     try:
-        for name in (COUNT, SOURCE, *(field(1, name) for name in DEFAULTS)):
+        for name in (COUNT, SOURCE, *(field(1, name) for name in DEFAULTS if name not in OPTIONAL)):
             holder(mod, name)
     except (KeyError, AttributeError):
         return False
@@ -149,7 +158,12 @@ def editable(ob) -> bool:
 
 
 def get(mod, slot: int, name: str):
-    owner, attribute = holder(mod, field(slot, name))
+    try:
+        owner, attribute = holder(mod, field(slot, name))
+    except KeyError:
+        if name in OPTIONAL:
+            return DEFAULTS[name]
+        raise
     return getattr(owner, attribute)
 
 
@@ -159,7 +173,11 @@ def read(mod, slot: int) -> dict:
 
 def write(mod, slot: int, values: dict) -> None:
     for name, value in values.items():
-        rigs.set_modifier_input(mod, field(slot, name), value)
+        try:
+            rigs.set_modifier_input(mod, field(slot, name), value)
+        except KeyError:
+            if name not in OPTIONAL:
+                raise
 
 
 def count(mod) -> int:
@@ -308,10 +326,12 @@ def outline(ob, depsgraph) -> dict | None:
     }
 
 
-def settings(mod) -> list[tuple[float, bool]]:
-    """What the bake needs of every level in the stack: its offset and whether its corners are round."""
+def settings(mod) -> list[tuple[float, bool, bool]]:
+    """What the bake needs of every level in the stack: its offset, whether its corners are round and whether the
+    letters of a word are joined."""
     return [
-        (round(float(get(mod, slot, "Offset")), 6), bool(get(mod, slot, "Round"))) for slot in range(1, count(mod) + 1)
+        (round(float(get(mod, slot, "Offset")), 6), bool(get(mod, slot, "Round")), bool(get(mod, slot, "Join Letters")))
+        for slot in range(1, count(mod) + 1)
     ]
 
 
@@ -332,11 +352,38 @@ def signature(shape: dict, levels: list, rule: str) -> str:
     return digest.hexdigest()
 
 
+def _offset(clean: list, delta: float, rounded: bool) -> list:
+    """The clean polygons of a letter offset by `delta` metres (the grid is in UNITS); [] when the offset fails."""
+    if not clean or abs(delta) <= 1e-7:
+        return clean
+    offset = pyclipper.PyclipperOffset(MITER_LIMIT, max(abs(delta) * ARC * UNITS, 1.0))
+    try:
+        offset.AddPaths(clean, pyclipper.JT_ROUND if rounded else pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON)
+        return offset.Execute(delta * UNITS)
+    except pyclipper.ClipperException:
+        return []
+
+
+def _union(paths: list) -> list:
+    """One polygon set from the offset polygons of several letters. Non-zero fill: the offset returns outer rings
+    and holes in opposite directions, so the holes stay holes and overlapping letters become one ring."""
+    clipper = pyclipper.Pyclipper()
+    try:
+        clipper.AddPaths(paths, pyclipper.PT_SUBJECT, True)
+        return clipper.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
+    except pyclipper.ClipperException:
+        return []
+
+
 def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
     """Write the offset outlines of every level into `mesh` as edge loops; returns the number of points.
 
     Letter by letter: the outlines of a letter are first made one clean polygon set under the text's fill rule,
-    then offset once per level. An inset that is wider than a stroke leaves nothing of that stroke."""
+    then offset once per level. An inset that is wider than a stroke leaves nothing of that stroke. A level with
+    Join Letters merges the offset outlines of the letters of a word (same line, same word index) into one body
+    that carries the attributes of the word's first letter, the lowest character index: .ET Solid fills it as
+    one letter with holes and .ET Animation moves it as that letter. A word of one letter is written as without
+    the switch."""
     fill = pyclipper.PFT_NONZERO if rule == "Non-Zero" else pyclipper.PFT_EVENODD
     grid = np.round(shape["position"] * UNITS).astype(np.int64)
     offsets, char = shape["offsets"], shape["char"]
@@ -345,34 +392,42 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
         start, end = int(offsets[curve]), int(offsets[curve + 1])
         if end - start >= 3:
             letters.setdefault(int(char[curve]), (curve, []))[1].append(grid[start:end].tolist())
-    points, edges, index, rows = [], [], [], []
-    total = 0
+    cleaned: dict[int, tuple[int, list]] = {}  # letter index -> (its first curve, its clean polygons)
     for letter, (curve, paths) in letters.items():
         try:
-            clean = pyclipper.SimplifyPolygons(paths, fill)
+            cleaned[letter] = (curve, pyclipper.SimplifyPolygons(paths, fill))
         except pyclipper.ClipperException:
             continue
-        for level, (delta, rounded) in enumerate(levels, start=1):
-            result = clean
-            if clean and abs(delta) > 1e-7:
-                offset = pyclipper.PyclipperOffset(MITER_LIMIT, max(abs(delta) * ARC * UNITS, 1.0))
-                try:
-                    offset.AddPaths(
-                        clean, pyclipper.JT_ROUND if rounded else pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON
-                    )
-                    result = offset.Execute(delta * UNITS)
-                except pyclipper.ClipperException:
-                    result = []
-            for path in result:
-                size = len(path)
-                if size < 3:
-                    continue
-                points.append(np.asarray(path, dtype=np.float64) / UNITS)
-                ring = np.arange(total, total + size, dtype=np.int32)
-                edges.append(np.stack((ring, np.roll(ring, -1)), axis=1))
-                index.append(np.full(size, letter * LEVEL_BASE + level, dtype=np.int32))
-                rows.append(np.full(size, curve, dtype=np.int32))
-                total += size
+    points, edges, index, rows = [], [], [], []
+    total = 0
+
+    def emit(result: list, letter: int, curve: int, level: int) -> None:
+        nonlocal total
+        for path in result:
+            size = len(path)
+            if size < 3:
+                continue
+            points.append(np.asarray(path, dtype=np.float64) / UNITS)
+            ring = np.arange(total, total + size, dtype=np.int32)
+            edges.append(np.stack((ring, np.roll(ring, -1)), axis=1))
+            index.append(np.full(size, letter * LEVEL_BASE + level, dtype=np.int32))
+            rows.append(np.full(size, curve, dtype=np.int32))
+            total += size
+
+    for level, (delta, rounded, joined) in enumerate(levels, start=1):
+        bodies: dict[tuple[int, int], list] = {}  # (line, word) -> [first letter, its curve, paths, letters]
+        for letter, (curve, clean) in cleaned.items():
+            result = _offset(clean, delta, rounded)
+            if not joined:
+                emit(result, letter, curve, level)
+                continue
+            body = bodies.setdefault((int(shape["line"][curve]), int(shape["word"][curve])), [letter, curve, [], 0])
+            if letter < body[0]:
+                body[0], body[1] = letter, curve
+            body[2].extend(result)
+            body[3] += 1
+        for letter, curve, paths, members in bodies.values():
+            emit(_union(paths) if members > 1 and paths else paths, letter, curve, level)
     mesh.clear_geometry()
     if total:
         row = np.concatenate(rows)
@@ -713,7 +768,10 @@ def _prop(layout, mod, slot: int, name: str, **kwargs) -> None:
         text = kwargs.get("text") or name or "On"
         layout.label(text=f"{text}: wired in the node editor", icon="LINKED")
         return
-    owner, attribute = holder(mod, full)
+    try:
+        owner, attribute = holder(mod, full)
+    except KeyError:  # a field a later version added (OPTIONAL): the text shows it after the update
+        return
     layout.prop(owner, attribute, **kwargs)
 
 
@@ -798,6 +856,7 @@ def draw(layout, mod) -> None:
         col.active = on
         _prop(col, mod, slot, "Offset", text="Offset")
         _prop(col, mod, slot, "Round", text="Round Corners")
+        _prop(col, mod, slot, "Join Letters", text="Join Letters")
         col.separator()
         _prop(col, mod, slot, "Shift", text="Shift")
         _prop(col, mod, slot, "Depth", text="Depth")

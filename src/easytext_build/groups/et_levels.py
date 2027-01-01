@@ -32,8 +32,10 @@ FACE_LEVEL = 5  # et_face_group of a level's faces
 LEVEL_BASE = 8  # et_char_index of a baked outline = letter index * LEVEL_BASE + level
 COUNT = "Level Count"
 SOURCE = "Level Outlines"
-# Per-slot fields; "" is the panel toggle. Offset and Round are read by the add-on's bake, the others by nodes.
-SLOT_FIELDS = ("", "Offset", "Round", "Shift", "Depth", "Scale", "Material")
+# Per-slot fields; "" is the panel toggle. The bake fields are read by the add-on's bake, the node fields by nodes.
+BAKE_FIELDS = ("Offset", "Round", "Join Letters")
+NODE_FIELDS = ("Shift", "Depth", "Scale", "Material")
+SLOT_FIELDS = ("", *BAKE_FIELDS, *NODE_FIELDS)
 # Inputs of .ET Mesh Generation that the levels take under the same names: the text's outline cleaning, fill,
 # bevel, UV and finish settings. A level's depth is its own.
 SHARED_INPUTS = (
@@ -98,6 +100,13 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
                     "keyframed offset follows in the viewport, not in a render.",
                 )
                 inp("Round", "bool", False, description="Round corners on the offset outline instead of sharp ones.")
+                inp(
+                    "Join Letters",
+                    "bool",
+                    False,
+                    description="One body per word: the offset outlines of a word's letters are merged, so a wide "
+                    "outset has no faces inside each other. The body moves with the word's first letter.",
+                )
                 inp(
                     "Shift",
                     "float",
@@ -176,7 +185,7 @@ def build():
     levels = []
     for slot, is_on in zip(slots, on, strict=True):
         with g.frame(f"Level {slot}"):
-            gi = g.inputs(*SHARED_INPUTS, *(n(slot, field) for field in SLOT_FIELDS[3:]), label=f"Level {slot}")
+            gi = g.inputs(*SHARED_INPUTS, *(n(slot, field) for field in NODE_FIELDS), label=f"Level {slot}")
             depth = gi[n(slot, "Depth")]
             is_level = g.compare("EQUAL", level, slot, data_type="INT", name=f"L{slot} Points")[0]
             loops = g.node(

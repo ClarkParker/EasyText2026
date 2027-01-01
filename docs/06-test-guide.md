@@ -89,6 +89,10 @@ wrong place.
    inputs are wired in the node editor (control panel) shows those fields as wired; a modifier after Easy Text
    that realizes instances gets a note in the panel (the levels lose their outlines); a linked text or a
    library override shows its levels read-only.
+6c. **Join Letters**: on a level, Offset 0.12 and Join Letters on. Expected: the letters of a word share one
+   rim with no faces inside each other (a wide outset without the switch shows the letter rims cutting through
+   each other); with a staggered animation (Reveal) the rim moves with the first letter of its word; off: one
+   rim per letter as before. A text of an older version shows the row after the Update button.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.

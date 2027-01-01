@@ -223,6 +223,17 @@ section as its notes (job `release` in `.github/workflows/build.yml`). Nobody up
   keyed rewrite the driver keeps its index and drives Smooth Angle after the update.
 - `NodeSocket.hide = True` on an unlinked input of a group node hides it on the node; the sidebar still reaches
   it by identifier (`Level Count` and `Level Outlines` on the panel's Mesh Generation node).
+- Order 24 (cloud, 2027-01-01), Join Letters per level: the bake offsets every letter as before, then unions the
+  offset polygons of the letters of a word (keyed by line and word index; pyclipper `CT_UNION` with non-zero
+  fill, which keeps the outer rings and the holes the offset returns in opposite directions) into one body. The
+  body carries et_char_index, et_letter_index, et_word_index, et_line_index and et_pivot of the word's first
+  letter (the lowest character index), so `.ET Solid` fills it as one letter with holes and `.ET Animation`
+  moves it with that letter; a word of one letter is written as without the switch. The field sits in each
+  Level panel after Round; the add-on treats it as optional (`OPTIONAL` in levels.py): a text of 3.0.20 to
+  3.0.24 reads it as off and the sidebar leaves the row out until the update. BAKE_VERSION 2. `check_levels`
+  proves it on a word of four touching letters: joined one island, closed, fewer faces, letter 0 on every level
+  face, and with a staggered entrance the body moves with letter 0; apart, four islands and the body of letter
+  3 moves with letter 3.
 
 ### Rigs (found while building ET Light Rig and the camera orbit)
 
