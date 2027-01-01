@@ -335,7 +335,8 @@ def build():
         gi = g.inputs("Mesh", label="Join")
         joined = g.node("GeometryNodeJoinGeometry", "Text + Levels", inputs={"Geometry": [gi["Mesh"], *levels]})[0]
         # without a level the text passes through untouched: same mesh, same material slots as before
-        g.set_output("Mesh", g.switch("GEOMETRY", any_level, gi["Mesh"], joined, name="Levels?")[0])
+        with_levels = g.switch("GEOMETRY", any_level, gi["Mesh"], joined, name="Levels?")[0]
+        g.set_output("Mesh", with_levels)
 
     with g.frame("Probe"):
         gi = g.inputs("Outline", label="Probe")
@@ -354,6 +355,17 @@ def build():
         )[0]
         in_viewport = g.node("GeometryNodeIsViewport", "Is Viewport")[0]
         wanted = g.boolean("AND", any_level, in_viewport, name="Probe Wanted")[0]
+        # Order of work, not a value (docs/03 "Glyph cache"): the probe waits for the mesh. Its outlines are put
+        # on every letter by small steps on one thread; before the levels they let the worker threads fall
+        # asleep, after the mesh they cost nothing.
+        built = g.node(
+            "GeometryNodeAttributeDomainSize",
+            "Mesh Built",
+            props={"component": "MESH"},
+            inputs={"Geometry": with_levels},
+        )["Point Count"]
+        after_mesh = g.compare("GREATER_EQUAL", built, 0, data_type="INT", name="After the Mesh")[0]
+        wanted = g.boolean("AND", wanted, after_mesh, name="Probe after the Mesh")[0]
         probe = g.node(
             "GeometryNodeSwitch",
             "Probe?",

@@ -569,7 +569,7 @@
   [
    "Character Count",
    "Length",
-   "Reroute.031",
+   "Reroute.029",
    "Input"
   ],
   [
@@ -647,8 +647,8 @@
   [
    "Frame Rate",
    "Value",
-   "Fraction in Frames",
-   "Value_001"
+   "Reroute.002",
+   "Input"
   ],
   [
    "Frames",
@@ -675,6 +675,12 @@
    "Value"
   ],
   [
+   "Glyph Reference",
+   "Reference Index",
+   "Store et_glyph",
+   "Value"
+  ],
+  [
    "Glyphs So Far",
    "Leading",
    "Letter Index",
@@ -683,20 +689,20 @@
   [
    "Group Input (Font)",
    "Socket_2",
-   "Font Fallback",
-   "False"
-  ],
-  [
-   "Group Input (Font)",
-   "Socket_2",
    "Font Is None",
    "A"
   ],
   [
+   "Group Input (Font)",
+   "Socket_2",
+   "Reroute",
+   "Input"
+  ],
+  [
    "Group Input (Number)",
    "Socket_17",
-   "Source",
-   "Menu"
+   "Reroute.020",
+   "Input"
   ],
   [
    "Group Input (Number)",
@@ -731,37 +737,43 @@
   [
    "Group Input (Number)",
    "Socket_22",
-   "Reroute.001",
+   "Reroute.003",
    "Input"
   ],
   [
    "Group Input (Number)",
+   "Socket_22",
+   "Steps per Unit",
+   "Value_001"
+  ],
+  [
+   "Group Input (Number)",
    "Socket_23",
-   "Reroute.006",
+   "Reroute.008",
    "Input"
   ],
   [
    "Group Input (Number)",
    "Socket_24",
-   "Reroute.017",
+   "Reroute.018",
    "Input"
   ],
   [
    "Group Input (Number)",
    "Socket_25",
-   "Reroute.019",
+   "Reroute.021",
    "Input"
   ],
   [
    "Group Input (Number)",
    "Socket_26",
-   "Reroute.021",
+   "Reroute.023",
    "Input"
   ],
   [
    "Group Input (Text)",
    "Socket_0",
-   "Reroute.029",
+   "Reroute.027",
    "Input"
   ],
   [
@@ -869,8 +881,8 @@
   [
    "Minutes",
    "Value",
-   "Minutes Text",
-   "Value"
+   "Reroute.005",
+   "Input"
   ],
   [
    "Minutes Text",
@@ -893,7 +905,7 @@
   [
    "Number",
    "String",
-   "Reroute.008",
+   "Reroute.007",
    "Input"
   ],
   [
@@ -923,140 +935,134 @@
   [
    "Reroute",
    "Output",
-   "Fraction",
-   "Value"
+   "Reroute.001",
+   "Input"
   ],
   [
    "Reroute.001",
    "Output",
-   "Reroute.002",
-   "Input"
+   "Font Fallback",
+   "False"
   ],
   [
    "Reroute.002",
    "Output",
-   "Reroute.014",
-   "Input"
-  ],
-  [
-   "Reroute.002",
-   "Output",
-   "Steps per Unit",
+   "Fraction in Frames",
    "Value_001"
   ],
   [
    "Reroute.003",
    "Output",
-   "String to Curves",
-   "String"
+   "Reroute.004",
+   "Input"
   ],
   [
    "Reroute.004",
-   "Output",
-   "Reroute.005",
-   "Input"
-  ],
-  [
-   "Reroute.005",
-   "Output",
-   "Rounding",
-   "Item_2"
-  ],
-  [
-   "Reroute.006",
-   "Output",
-   "Reroute.007",
-   "Input"
-  ],
-  [
-   "Reroute.007",
-   "Output",
-   "Rounding",
-   "Menu"
-  ],
-  [
-   "Reroute.008",
-   "Output",
-   "Format",
-   "Item_2"
-  ],
-  [
-   "Reroute.008",
-   "Output",
-   "Percent",
-   "Strings"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Reroute.010",
-   "Input"
-  ],
-  [
-   "Reroute.010",
-   "Output",
-   "Reroute.011",
-   "Input"
-  ],
-  [
-   "Reroute.011",
-   "Output",
-   "Reroute.012",
-   "Input"
-  ],
-  [
-   "Reroute.012",
-   "Output",
-   "Reroute.003",
-   "Input"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "Reroute.015",
-   "Input"
-  ],
-  [
-   "Reroute.014",
    "Output",
    "Number",
    "Decimals"
   ],
   [
-   "Reroute.015",
+   "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Minutes Text",
+   "Value"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Percent",
+   "Strings"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Rounding",
+   "Menu"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Format",
+   "Item_2"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Reroute.012",
    "Output",
    "Reroute.016",
    "Input"
   ],
   [
-   "Reroute.016",
+   "Reroute.013",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Reroute.015",
    "Output",
    "Store et_word_index",
    "Value"
   ],
   [
-   "Reroute.017",
+   "Reroute.016",
    "Output",
-   "Reroute.018",
+   "Reroute.017",
    "Input"
   ],
   [
+   "Reroute.017",
+   "Output",
+   "Store et_line_index",
+   "Value"
+  ],
+  [
    "Reroute.018",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.019",
    "Output",
    "Format",
    "Menu"
   ],
   [
-   "Reroute.019",
-   "Output",
-   "Reroute.020",
-   "Input"
-  ],
-  [
    "Reroute.020",
    "Output",
-   "Prefix + Number + Suffix",
-   "Strings"
+   "Source",
+   "Menu"
   ],
   [
    "Reroute.021",
@@ -1079,8 +1085,8 @@
   [
    "Reroute.024",
    "Output",
-   "Group Output",
-   "Socket_28"
+   "Prefix + Number + Suffix",
+   "Strings"
   ],
   [
    "Reroute.025",
@@ -1091,8 +1097,8 @@
   [
    "Reroute.026",
    "Output",
-   "Store et_line_index",
-   "Value"
+   "Glyph Pivot",
+   "Vector_001"
   ],
   [
    "Reroute.027",
@@ -1103,32 +1109,20 @@
   [
    "Reroute.028",
    "Output",
-   "Glyph Pivot",
-   "Vector_001"
-  ],
-  [
-   "Reroute.029",
-   "Output",
-   "Reroute.030",
-   "Input"
-  ],
-  [
-   "Reroute.030",
-   "Output",
    "Source",
    "Item_2"
   ],
   [
-   "Reroute.031",
+   "Reroute.029",
+   "Output",
+   "Group Output",
+   "Socket_28"
+  ],
+  [
+   "Reroute.029",
    "Output",
    "No Text",
    "A"
-  ],
-  [
-   "Reroute.031",
-   "Output",
-   "Reroute.023",
-   "Input"
   ],
   [
    "Rounded Down",
@@ -1151,8 +1145,8 @@
   [
    "Run",
    "Result",
-   "Reroute.004",
-   "Input"
+   "Rounding",
+   "Item_2"
   ],
   [
    "Run",
@@ -1199,8 +1193,8 @@
   [
    "Seconds",
    "Value",
-   "Reroute",
-   "Input"
+   "Fraction",
+   "Value"
   ],
   [
    "Seconds",
@@ -1229,8 +1223,8 @@
   [
    "Source",
    "Output",
-   "Reroute.009",
-   "Input"
+   "String to Curves",
+   "String"
   ],
   [
    "Steps Down",
@@ -1269,6 +1263,12 @@
    "Geometry"
   ],
   [
+   "Store et_glyph",
+   "Geometry",
+   "Realize Glyphs",
+   "Geometry"
+  ],
+  [
    "Store et_letter_index",
    "Geometry",
    "Curves",
@@ -1289,7 +1289,7 @@
   [
    "Store et_pivot",
    "Geometry",
-   "Realize Glyphs",
+   "Store et_glyph",
    "Geometry"
   ],
   [
@@ -1307,13 +1307,13 @@
   [
    "String to Curves",
    "Line",
-   "Reroute.025",
+   "Reroute.011",
    "Input"
   ],
   [
    "String to Curves",
    "Pivot Point",
-   "Reroute.027",
+   "Reroute.025",
    "Input"
   ],
   [
@@ -1390,8 +1390,8 @@
    },
    "label": "Character Count",
    "location": [
-    120,
-    1100
+    140,
+    1480
    ],
    "mute": false,
    "name": "Character Count",
@@ -1412,8 +1412,8 @@
    },
    "label": "Character of Curve",
    "location": [
-    2440,
-    -740
+    2700,
+    -720
    ],
    "mute": false,
    "name": "Character of Curve",
@@ -1446,8 +1446,8 @@
    },
    "label": "Count Glyph",
    "location": [
-    3000,
-    -700
+    3260,
+    -680
    ],
    "mute": false,
    "name": "Count Glyph",
@@ -1479,8 +1479,8 @@
    },
    "label": "Curves",
    "location": [
-    4220,
-    -540
+    4440,
+    -520
    ],
    "mute": false,
    "name": "Curves",
@@ -1508,8 +1508,8 @@
    },
    "label": "Curves of Glyph",
    "location": [
-    2640,
-    -740
+    2880,
+    -720
    ],
    "mute": false,
    "name": "Curves of Glyph",
@@ -1540,8 +1540,8 @@
    },
    "label": "Down Slack",
    "location": [
-    -1720,
-    660
+    -1740,
+    -20
    ],
    "mute": false,
    "name": "Down Slack",
@@ -1570,8 +1570,8 @@
    },
    "label": "End Frame",
    "location": [
-    -2120,
-    420
+    -2180,
+    200
    ],
    "mute": false,
    "name": "End Frame",
@@ -1600,8 +1600,8 @@
    },
    "label": "First Curve of Glyph",
    "location": [
-    2820,
-    -780
+    3060,
+    -740
    ],
    "mute": false,
    "name": "First Curve of Glyph",
@@ -1638,8 +1638,8 @@
    },
    "label": "Font Fallback",
    "location": [
-    120,
-    -520
+    140,
+    -440
    ],
    "mute": false,
    "name": "Font Fallback",
@@ -1668,7 +1668,7 @@
    "label": "Font Is None",
    "location": [
     -40,
-    -580
+    -520
    ],
    "mute": false,
    "name": "Font Is None",
@@ -1713,8 +1713,8 @@
    },
    "label": "Format",
    "location": [
-    -480,
-    800
+    -460,
+    480
    ],
    "mute": false,
    "name": "Format",
@@ -1751,8 +1751,8 @@
    },
    "label": "Fraction",
    "location": [
-    -1300,
-    -280
+    -1320,
+    380
    ],
    "mute": false,
    "name": "Fraction",
@@ -1785,8 +1785,8 @@
    },
    "label": "Fraction in Frames",
    "location": [
-    -1320,
-    -340
+    -1340,
+    320
    ],
    "mute": false,
    "name": "Fraction in Frames",
@@ -1815,8 +1815,8 @@
    },
    "label": "Frame Rate",
    "location": [
-    -1920,
-    -320
+    -1960,
+    -220
    ],
    "mute": false,
    "name": "Frame Rate",
@@ -1841,8 +1841,8 @@
    },
    "label": "Frames",
    "location": [
-    -1120,
-    -260
+    -1140,
+    380
    ],
    "mute": false,
    "name": "Frames",
@@ -1874,8 +1874,8 @@
    },
    "label": "Frames Text",
    "location": [
-    -940,
-    -260
+    -920,
+    380
    ],
    "mute": false,
    "name": "Frames Text",
@@ -1894,8 +1894,8 @@
    "inputs": {},
    "label": "Glyph Origin",
    "location": [
-    1520,
-    -840
+    1560,
+    -740
    ],
    "mute": false,
    "name": "Glyph Origin",
@@ -1920,8 +1920,8 @@
    },
    "label": "Glyph Pivot",
    "location": [
-    1720,
-    -840
+    1780,
+    -760
    ],
    "mute": false,
    "name": "Glyph Pivot",
@@ -1933,6 +1933,23 @@
     "operation": "ADD"
    },
    "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputInstanceReference",
+   "inputs": {},
+   "label": "Glyph Reference",
+   "location": [
+    1960,
+    -700
+   ],
+   "mute": false,
+   "name": "Glyph Reference",
+   "outputs": [
+    "Reference Index"
+   ],
+   "parent": "[Instances]",
+   "width": 140.0
   },
   {
    "hide": false,
@@ -1949,8 +1966,8 @@
    },
    "label": "Glyphs So Far",
    "location": [
-    3180,
-    -700
+    3440,
+    -680
    ],
    "mute": false,
    "name": "Glyphs So Far",
@@ -1972,8 +1989,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -260,
-    -580
+    -240,
+    -520
    ],
    "mute": false,
    "name": "Group Input (Font)",
@@ -2011,8 +2028,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2400,
-    780
+    -2460,
+    1000
    ],
    "mute": false,
    "name": "Group Input (Number)",
@@ -2050,8 +2067,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2760,
-    -520
+    -2800,
+    -560
    ],
    "mute": false,
    "name": "Group Input (Text)",
@@ -2090,7 +2107,7 @@
    "label": "",
    "location": [
     480,
-    -780
+    -720
    ],
    "mute": false,
    "name": "Group Input (Typography)",
@@ -2140,8 +2157,8 @@
    },
    "label": "",
    "location": [
-    4440,
-    -540
+    4660,
+    -520
    ],
    "mute": false,
    "name": "Group Output",
@@ -2167,8 +2184,8 @@
    },
    "label": "Hours",
    "location": [
-    -1100,
-    220
+    -1120,
+    920
    ],
    "mute": false,
    "name": "Hours",
@@ -2200,8 +2217,8 @@
    },
    "label": "Hours Text",
    "location": [
-    -940,
-    280
+    -920,
+    760
    ],
    "mute": false,
    "name": "Hours Text",
@@ -2220,8 +2237,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1120,
-    -700
+    1160,
+    -620
    ],
    "mute": false,
    "name": "Index",
@@ -2246,8 +2263,8 @@
    },
    "label": "Letter Index",
    "location": [
-    3360,
-    -740
+    3620,
+    -700
    ],
    "mute": false,
    "name": "Letter Index",
@@ -2276,7 +2293,7 @@
    "label": "Minute of Hour",
    "location": [
     -1120,
-    40
+    800
    ],
    "mute": false,
    "name": "Minute of Hour",
@@ -2304,8 +2321,8 @@
    },
    "label": "Minutes",
    "location": [
-    -1300,
-    140
+    -1320,
+    780
    ],
    "mute": false,
    "name": "Minutes",
@@ -2337,8 +2354,8 @@
    },
    "label": "Minutes Text",
    "location": [
-    -940,
-    640
+    -920,
+    1120
    ],
    "mute": false,
    "name": "Minutes Text",
@@ -2370,8 +2387,8 @@
    },
    "label": "Minutes of Hour Text",
    "location": [
-    -940,
-    100
+    -920,
+    580
    ],
    "mute": false,
    "name": "Minutes of Hour Text",
@@ -2399,8 +2416,8 @@
    },
    "label": "No Text",
    "location": [
-    3900,
-    -520
+    4120,
+    -540
    ],
    "mute": false,
    "name": "No Text",
@@ -2430,8 +2447,8 @@
    },
    "label": "Number",
    "location": [
-    -1120,
-    840
+    -1140,
+    100
    ],
    "mute": false,
    "name": "Number",
@@ -2459,8 +2476,8 @@
    },
    "label": "Percent",
    "location": [
-    -700,
-    600
+    -680,
+    1100
    ],
    "mute": false,
    "name": "Percent",
@@ -2476,8 +2493,8 @@
    "inputs": {},
    "label": "Percent Sign",
    "location": [
-    -940,
-    760
+    -920,
+    180
    ],
    "mute": false,
    "name": "Percent Sign",
@@ -2505,8 +2522,8 @@
    },
    "label": "Prefix + Number + Suffix",
    "location": [
-    -260,
-    800
+    -240,
+    -200
    ],
    "mute": false,
    "name": "Prefix + Number + Suffix",
@@ -2543,8 +2560,8 @@
    },
    "label": "Realize Glyphs",
    "location": [
-    2120,
-    -580
+    2360,
+    -500
    ],
    "mute": false,
    "name": "Realize Glyphs",
@@ -2568,17 +2585,17 @@
    },
    "label": "",
    "location": [
-    -1540,
-    -286
+    -52,
+    -606
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Number]",
+   "parent": "[Font]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketFont"
    },
    "width": 140.0
   },
@@ -2593,17 +2610,17 @@
    },
    "label": "",
    "location": [
-    -2138,
-    211
+    88,
+    -606
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
-   "parent": "[Number]",
+   "parent": "[Font]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFont"
    },
    "width": 140.0
   },
@@ -2618,8 +2635,8 @@
    },
    "label": "",
    "location": [
-    -1786,
-    210
+    -1434,
+    -218
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -2628,6 +2645,31 @@
    ],
    "parent": "[Number]",
    "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1758,
+    -276
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Number]",
+   "props": {
     "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
@@ -2643,33 +2685,8 @@
    },
    "label": "",
    "location": [
-    480,
-    -722
-   ],
-   "mute": false,
-   "name": "Reroute.003",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Typeset]",
-   "props": {
-    "socket_idname": "NodeSocketString"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1720,
-    784
+    -1198,
+    -276
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -2678,7 +2695,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2693,8 +2710,8 @@
    },
    "label": "",
    "location": [
-    -1386,
-    784
+    -1127,
+    742
    ],
    "mute": false,
    "name": "Reroute.005",
@@ -2703,7 +2720,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2718,8 +2735,8 @@
    },
    "label": "",
    "location": [
-    -2140,
-    803
+    -987,
+    742
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -2728,7 +2745,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketMenu"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2743,8 +2760,8 @@
    },
    "label": "",
    "location": [
-    -1386,
-    803
+    -780,
+    65
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -2753,6 +2770,31 @@
    ],
    "parent": "[Number]",
    "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2200,
+    -294
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Number]",
+   "props": {
     "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
@@ -2768,33 +2810,8 @@
    },
    "label": "",
    "location": [
-    -800,
-    805
-   ],
-   "mute": false,
-   "name": "Reroute.008",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Number]",
-   "props": {
-    "socket_idname": "NodeSocketString"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    120,
-    998
+    -1434,
+    -282
    ],
    "mute": false,
    "name": "Reroute.009",
@@ -2803,7 +2820,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketString"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -2818,15 +2835,15 @@
    },
    "label": "",
    "location": [
-    260,
-    998
+    -540,
+    65
    ],
    "mute": false,
    "name": "Reroute.010",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Number]",
    "props": {
     "socket_idname": "NodeSocketString"
    },
@@ -2843,8 +2860,8 @@
    },
    "label": "",
    "location": [
-    350,
-    -535
+    1000,
+    -482
    ],
    "mute": false,
    "name": "Reroute.011",
@@ -2853,7 +2870,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketString"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2868,8 +2885,8 @@
    },
    "label": "",
    "location": [
-    398,
-    -535
+    1052,
+    -482
    ],
    "mute": false,
    "name": "Reroute.012",
@@ -2878,7 +2895,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketString"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -2893,8 +2910,8 @@
    },
    "label": "",
    "location": [
-    1042,
-    -681
+    1052,
+    -601
    ],
    "mute": false,
    "name": "Reroute.013",
@@ -2918,15 +2935,15 @@
    },
    "label": "",
    "location": [
-    -1178,
-    211
+    1160,
+    -807
    ],
    "mute": false,
    "name": "Reroute.014",
    "outputs": [
     "Output"
    ],
-   "parent": "[Number]",
+   "parent": "[Instances]",
    "props": {
     "socket_idname": "NodeSocketInt"
    },
@@ -2943,8 +2960,8 @@
    },
    "label": "",
    "location": [
-    1120,
-    -780
+    1500,
+    -807
    ],
    "mute": false,
    "name": "Reroute.015",
@@ -2968,8 +2985,8 @@
    },
    "label": "",
    "location": [
-    1460,
-    -780
+    1160,
+    -708
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -2993,17 +3010,17 @@
    },
    "label": "",
    "location": [
-    -2140,
-    877
+    1710,
+    -708
    ],
    "mute": false,
    "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
-   "parent": "[Number]",
+   "parent": "[Instances]",
    "props": {
-    "socket_idname": "NodeSocketMenu"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -3018,8 +3035,8 @@
    },
    "label": "",
    "location": [
-    -560,
-    877
+    -2200,
+    -313
    ],
    "mute": false,
    "name": "Reroute.018",
@@ -3043,8 +3060,8 @@
    },
    "label": "",
    "location": [
-    -2140,
-    942
+    -540,
+    -313
    ],
    "mute": false,
    "name": "Reroute.019",
@@ -3053,7 +3070,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketString"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -3068,8 +3085,8 @@
    },
    "label": "",
    "location": [
-    -350,
-    942
+    -2200,
+    1359
    ],
    "mute": false,
    "name": "Reroute.020",
@@ -3078,7 +3095,7 @@
    ],
    "parent": "[Number]",
    "props": {
-    "socket_idname": "NodeSocketString"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -3093,8 +3110,8 @@
    },
    "label": "",
    "location": [
-    -2140,
-    -438
+    -2200,
+    -346
    ],
    "mute": false,
    "name": "Reroute.021",
@@ -3118,8 +3135,8 @@
    },
    "label": "",
    "location": [
-    -350,
-    -438
+    -320,
+    -346
    ],
    "mute": false,
    "name": "Reroute.022",
@@ -3143,186 +3160,11 @@
    },
    "label": "",
    "location": [
-    3900,
-    -746
+    -2200,
+    -366
    ],
    "mute": false,
    "name": "Reroute.023",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    4360,
-    -746
-   ],
-   "mute": false,
-   "name": "Reroute.024",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    990,
-    -798
-   ],
-   "mute": false,
-   "name": "Reroute.025",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1670,
-    -798
-   ],
-   "mute": false,
-   "name": "Reroute.026",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Instances]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    994,
-    -918
-   ],
-   "mute": false,
-   "name": "Reroute.027",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1670,
-    -918
-   ],
-   "mute": false,
-   "name": "Reroute.028",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Instances]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2526,
-    984
-   ],
-   "mute": false,
-   "name": "Reroute.029",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketString"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -110,
-    984
-   ],
-   "mute": false,
-   "name": "Reroute.030",
    "outputs": [
     "Output"
    ],
@@ -3343,11 +3185,136 @@
    },
    "label": "",
    "location": [
-    3802,
-    1065
+    -320,
+    -366
    ],
    "mute": false,
-   "name": "Reroute.031",
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Number]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1000,
+    -828
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1710,
+    -828
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Instances]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2586,
+    1438
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -90,
+    1438
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Number]",
+   "props": {
+    "socket_idname": "NodeSocketString"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4032,
+    1445
+   ],
+   "mute": false,
+   "name": "Reroute.029",
    "outputs": [
     "Output"
    ],
@@ -3372,8 +3339,8 @@
    },
    "label": "Rounded Down",
    "location": [
-    -1520,
-    680
+    -1560,
+    0
    ],
    "mute": false,
    "name": "Rounded Down",
@@ -3402,8 +3369,8 @@
    },
    "label": "Rounded Up",
    "location": [
-    -1520,
-    280
+    -1560,
+    -140
    ],
    "mute": false,
    "name": "Rounded Up",
@@ -3443,8 +3410,8 @@
    },
    "label": "Rounding",
    "location": [
-    -1320,
-    840
+    -1340,
+    100
    ],
    "mute": false,
    "name": "Rounding",
@@ -3492,8 +3459,8 @@
    },
    "label": "Run",
    "location": [
-    -1920,
-    720
+    -1980,
+    560
    ],
    "mute": false,
    "name": "Run",
@@ -3514,8 +3481,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2140,
-    -280
+    -2200,
+    -180
    ],
    "mute": false,
    "name": "Scene Time",
@@ -3541,8 +3508,8 @@
    },
    "label": "Second of Minute",
    "location": [
-    -1120,
-    -140
+    -1140,
+    1220
    ],
    "mute": false,
    "name": "Second of Minute",
@@ -3570,8 +3537,8 @@
    },
    "label": "Seconds",
    "location": [
-    -1720,
-    -140
+    -1740,
+    740
    ],
    "mute": false,
    "name": "Seconds",
@@ -3604,8 +3571,8 @@
    },
    "label": "Seconds Text",
    "location": [
-    -940,
-    460
+    -920,
+    1300
    ],
    "mute": false,
    "name": "Seconds Text",
@@ -3637,8 +3604,8 @@
    },
    "label": "Seconds of Minute Text",
    "location": [
-    -940,
-    -80
+    -920,
+    940
    ],
    "mute": false,
    "name": "Seconds of Minute Text",
@@ -3673,8 +3640,8 @@
    },
    "label": "Source",
    "location": [
-    -60,
-    1100
+    -40,
+    1440
    ],
    "mute": false,
    "name": "Source",
@@ -3705,8 +3672,8 @@
    },
    "label": "Steps Down",
    "location": [
-    -1720,
-    600
+    -1740,
+    -60
    ],
    "mute": false,
    "name": "Steps Down",
@@ -3731,8 +3698,8 @@
    },
    "label": "Steps Up",
    "location": [
-    -1520,
-    320
+    -1560,
+    -100
    ],
    "mute": false,
    "name": "Steps Up",
@@ -3761,8 +3728,8 @@
    },
    "label": "Steps per Unit",
    "location": [
-    -1720,
-    740
+    -1760,
+    60
    ],
    "mute": false,
    "name": "Steps per Unit",
@@ -3799,11 +3766,49 @@
    },
    "label": "Store et_char_index",
    "location": [
-    1300,
-    -580
+    1340,
+    -500
    ],
    "mute": false,
    "name": "Store et_char_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Instances]",
+   "props": {
+    "data_type": "INT",
+    "domain": "INSTANCE"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_glyph"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Store et_glyph",
+   "location": [
+    2160,
+    -500
+   ],
+   "mute": false,
+   "name": "Store et_glyph",
    "outputs": [
     "Geometry"
    ],
@@ -3837,8 +3842,8 @@
    },
    "label": "Store et_letter_index",
    "location": [
-    3520,
-    -580
+    3760,
+    -540
    ],
    "mute": false,
    "name": "Store et_letter_index",
@@ -3875,8 +3880,8 @@
    },
    "label": "Store et_line_index",
    "location": [
-    1700,
-    -580
+    1740,
+    -500
    ],
    "mute": false,
    "name": "Store et_line_index",
@@ -3913,8 +3918,8 @@
    },
    "label": "Store et_pivot",
    "location": [
-    1920,
-    -580
+    1960,
+    -500
    ],
    "mute": false,
    "name": "Store et_pivot",
@@ -3951,8 +3956,8 @@
    },
    "label": "Store et_word_index",
    "location": [
-    1500,
-    -580
+    1540,
+    -500
    ],
    "mute": false,
    "name": "Store et_word_index",
@@ -4021,8 +4026,8 @@
    },
    "label": "",
    "location": [
-    700,
-    -580
+    720,
+    -500
    ],
    "mute": false,
    "name": "String to Curves",
@@ -4051,8 +4056,8 @@
    },
    "label": "Up Slack",
    "location": [
-    -1520,
-    360
+    -1560,
+    -60
    ],
    "mute": false,
    "name": "Up Slack",
@@ -4081,8 +4086,8 @@
    },
    "label": "Value in Steps",
    "location": [
-    -1720,
-    700
+    -1760,
+    20
    ],
    "mute": false,
    "name": "Value in Steps",
@@ -4111,8 +4116,8 @@
    },
    "label": "Warn Empty",
    "location": [
-    4040,
-    -480
+    4260,
+    -500
    ],
    "mute": false,
    "name": "Warn Empty",
@@ -4136,8 +4141,8 @@
    },
    "label": "Whole Seconds",
    "location": [
-    -1540,
-    -80
+    -1580,
+    820
    ],
    "mute": false,
    "name": "Whole Seconds",
@@ -4298,8 +4303,8 @@
    },
    "label": "hh:mm:ss:ff",
    "location": [
-    -700,
-    -120
+    -680,
+    380
    ],
    "mute": false,
    "name": "hh:mm:ss:ff",
@@ -4324,8 +4329,8 @@
    },
    "label": "mm:ss",
    "location": [
-    -700,
-    500
+    -680,
+    1200
    ],
    "mute": false,
    "name": "mm:ss",

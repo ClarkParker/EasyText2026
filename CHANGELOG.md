@@ -3,6 +3,42 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.29 - 2027-01-01
+
+3.0.28 was no build: the number went to the owner's cleaned demo file.
+
+### Changed
+
+- Speed: the text builds every different glyph once and puts it on every letter. Measured with Blender 5.3.1,
+  per change of a value, bevel on: a credits block of 132 letters 181 ms before, 53 ms now; 528 letters
+  620 ms before, 64 ms now; with six bevel segments 1240 ms before, 96 ms now. A text that repeats no glyph
+  takes the time it took. Fill Mode Grid keeps the old way (one grid over the whole text). The levels are
+  still built for the whole text: with levels on they set the time, as before (the demo text with three
+  levels: 129 ms before, 134 ms now; without levels 116 ms before, 83 ms now).
+- A letter is the same wherever it stands. Where letters overlap (tight Character Spacing, script fonts) the
+  neighbour no longer narrows the bevel of a letter. Letters that do not overlap are built as before.
+- Smooth Angle: an edge at the angle is smooth, with one degree to spare. The default bevel turns by exactly
+  the default 30 degrees from strip to strip, and rounding decided edge by edge which strips were sharp
+  ("Easy Text" with the default bevel: 1203 sharp edges before, 384 now, the same on every build).
+
+### Added
+
+- Variants: Remove Variants takes away the variants of the active text, with their level helpers and their
+  own copies of the control panel; it asks once. Variants of other texts stay.
+
+### Fixed
+
+- Update Groups stopped on a file whose text has an effect ("'Socket_0' object has no attribute 'value'").
+  Nothing had changed in such a file; it updates now, with every value of the effect kept.
+- Update Groups left the modules of an effect twice in the file (`FN Deform.001`). They keep their plain names
+  now; a module your own node trees still use stays as it is.
+
+### Internal
+
+- Function library: `.ET Range Shape` (the six range shapes, once for `.ET Animation` and `.ET Select`) beside
+  `.ET Falloff`; results equal in 936 compared cases.
+- Check `shape_check`: 44 texts compared by shape with a recorded build, whatever the order of the points.
+
 ## 3.0.27 - 2027-01-01
 
 ### Added

@@ -120,6 +120,12 @@
   [
    "Angle (rad)",
    "Value",
+   "Angle + Tolerance",
+   "Value"
+  ],
+  [
+   "Angle + Tolerance",
+   "Value",
    "Is Sharp",
    "B"
   ],
@@ -293,8 +299,8 @@
    },
    "label": "Angle (rad)",
    "location": [
-    540,
-    -100
+    520,
+    -20
    ],
    "mute": false,
    "name": "Angle (rad)",
@@ -307,6 +313,36 @@
     "use_clamp": false
    },
    "width": 105.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.01745
+    }
+   },
+   "label": "Angle + Tolerance",
+   "location": [
+    500,
+    -60
+   ],
+   "mute": false,
+   "name": "Angle + Tolerance",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Shading]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 142.0
   },
   {
    "hide": false,
@@ -330,8 +366,8 @@
    },
    "label": "Bevel Material Fallback",
    "location": [
-    -180,
-    20
+    -200,
+    -20
    ],
    "mute": false,
    "name": "Bevel Material Fallback",
@@ -359,8 +395,8 @@
    },
    "label": "Bevel Material Is None",
    "location": [
-    -420,
-    -180
+    -440,
+    -220
    ],
    "mute": false,
    "name": "Bevel Material Is None",
@@ -381,8 +417,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    520,
-    0
+    500,
+    80
    ],
    "mute": false,
    "name": "Edge Angle",
@@ -404,8 +440,8 @@
    },
    "label": "Face Group",
    "location": [
-    -600,
-    140
+    -620,
+    100
    ],
    "mute": false,
    "name": "Face Group",
@@ -425,8 +461,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -820,
-    220
+    -840,
+    180
    ],
    "mute": false,
    "name": "Group Input (Mesh, Side Material, Bevel Material)",
@@ -446,8 +482,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    340,
-    -100
+    320,
+    0
    ],
    "mute": false,
    "name": "Group Input (Smooth Angle)",
@@ -475,8 +511,8 @@
    },
    "label": "",
    "location": [
-    1240,
-    120
+    1220,
+    180
    ],
    "mute": false,
    "name": "Group Output",
@@ -502,8 +538,8 @@
    },
    "label": "Is Bevel",
    "location": [
-    -160,
-    80
+    -180,
+    40
    ],
    "mute": false,
    "name": "Is Bevel",
@@ -533,8 +569,8 @@
    },
    "label": "Is Sharp",
    "location": [
-    700,
-    -20
+    680,
+    40
    ],
    "mute": false,
    "name": "Is Sharp",
@@ -564,8 +600,8 @@
    },
    "label": "Is Side",
    "location": [
-    -380,
-    140
+    -400,
+    100
    ],
    "mute": false,
    "name": "Is Side",
@@ -591,8 +627,8 @@
    },
    "label": "Not Sharp",
    "location": [
-    860,
-    -20
+    840,
+    40
    ],
    "mute": false,
    "name": "Not Sharp",
@@ -616,8 +652,8 @@
    },
    "label": "",
    "location": [
-    -620,
-    -230
+    -640,
+    -268
    ],
    "mute": false,
    "name": "Reroute",
@@ -641,8 +677,8 @@
    },
    "label": "",
    "location": [
-    -460,
-    -230
+    -480,
+    -268
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -666,8 +702,8 @@
    },
    "label": "",
    "location": [
-    -620,
-    -164
+    -640,
+    -202
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -691,8 +727,8 @@
    },
    "label": "",
    "location": [
-    -460,
-    -164
+    -480,
+    -202
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -716,8 +752,8 @@
    },
    "label": "",
    "location": [
-    -256,
-    -230
+    -276,
+    -268
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -749,8 +785,8 @@
    },
    "label": "Set Bevel Material",
    "location": [
-    20,
-    220
+    -20,
+    180
    ],
    "mute": false,
    "name": "Set Bevel Material",
@@ -779,8 +815,8 @@
    },
    "label": "Set Side Material",
    "location": [
-    -180,
-    220
+    -200,
+    180
    ],
    "mute": false,
    "name": "Set Side Material",
@@ -809,8 +845,8 @@
    },
    "label": "Sharp Edges",
    "location": [
-    1020,
-    140
+    1000,
+    200
    ],
    "mute": false,
    "name": "Sharp Edges",
@@ -845,8 +881,8 @@
    },
    "label": "Side Material Fallback",
    "location": [
-    -400,
-    20
+    -420,
+    -20
    ],
    "mute": false,
    "name": "Side Material Fallback",
@@ -874,8 +910,8 @@
    },
    "label": "Side Material Is None",
    "location": [
-    -620,
-    -40
+    -640,
+    -80
    ],
    "mute": false,
    "name": "Side Material Is None",
@@ -909,8 +945,8 @@
    },
    "label": "Smooth Faces",
    "location": [
-    840,
-    140
+    820,
+    200
    ],
    "mute": false,
    "name": "Smooth Faces",

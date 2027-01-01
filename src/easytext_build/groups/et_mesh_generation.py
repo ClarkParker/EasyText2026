@@ -147,6 +147,7 @@ def build():
                 "Bevel": gi["Bevel"],
             },
         )["Curves"]
+        glyph_outline = outline  # as built, before it is put on every letter: the levels wait for it
 
     with g.frame("Solid"):
         gi = g.inputs(
@@ -241,8 +242,21 @@ def build():
     with g.frame("Levels"):
         names = (*et_levels.SHARED_INPUTS, *et_levels.LEVEL_INPUTS)
         gi = g.inputs(*names, label="Levels")
+        # Order of work, not a value (docs/03 "Glyph cache"): the levels read their count first, and the count
+        # waits for the outlines of the glyphs. So the outlines are cleaned before the first level starts, the
+        # worker threads are awake when the levels and the text are handed out, and both run side by side.
+        # Without it this thread takes a level and the text one after the other (measured: 200 against 130 ms).
+        waited = g.node(
+            "GeometryNodeAttributeDomainSize",
+            "Glyph Outlines Built",
+            props={"component": "CURVE"},
+            inputs={"Geometry": glyph_outline},
+        )["Spline Count"]
+        count = g.int_math("ADD", gi[et_levels.COUNT], waited, name="Count + Outlines")[0]
+        count = g.int_math("SUBTRACT", count, waited, name="Level Count after the Outlines")[0]
         levels = g.group(
-            et_levels.NAME, inputs={"Mesh": final, "Outline": outline, **{name: gi[name] for name in names}}
+            et_levels.NAME,
+            inputs={"Mesh": final, "Outline": outline, **{name: gi[name] for name in names}, et_levels.COUNT: count},
         )
         final = levels["Mesh"]
 

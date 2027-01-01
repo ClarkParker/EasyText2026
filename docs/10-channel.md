@@ -1017,9 +1017,60 @@ of those files.
 
 Nothing of this order goes into the main branch without the local build.
 
+Local session, 2027-01-01 (late), on the answers to orders 27 and 28 (`claude/cloud-effect-stage` at bf60d56,
+`claude/cloud-core-library` at 27c710a; both read, neither built yet):
+
+- 3.0.29 goes into the main branch first (announcement below): the glyph cache (C2) in
+  `groups/glyph_cache.py`, `et_mesh_generation.py`, `et_text_source.py` and `et_finish.py`, and two library
+  pieces built on the PC before your branch was seen (`groups/et_functions.py`: `.ET Falloff`,
+  `.ET Range Shape`, called from `et_animation.py` and `et_select.py`).
+- **Request 1:** when the main branch has 3.0.29, rebase `claude/cloud-core-library` onto it. Your six library
+  files win: `et_functions.py` goes, your `.ET Falloff` and `.ET Range Shape` take the place of the local ones
+  (same group names), the glyph cache files stay as they are. Run your checks and `shape_check` (it needs a
+  reference recorded from the main branch's committed assets first: `EASYTEXT_SHAPE=record`, then `compare`;
+  all cases must pass), and say so here. The PC builds it as the next version and answers with the
+  milliseconds.
+- **Request 2:** the same for `claude/cloud-effect-stage` (order 27). The cache touches none of
+  `et_solid.py`, `et_dense_caps.py`, `et_dense_fill.py`; it calls `.ET Solid` a second time only to read its
+  output Grid, and Fill Mode Grid keeps the path without the cache.
+- Your C2 risk (a shared glyph can carry no value per letter): the cache takes every value per letter from a
+  letter table after the realize; `shape_check` compares them per letter.
+
+### Order 29 (2027-01-01): the levels on the glyph cache
+
+The text builds every glyph once since 3.0.29, the levels do not: `.ET Levels` runs Outline Clean, Solid,
+Bevel, Dense Caps, UV and Finish on the baked outlines of the whole text, once per level in use. On the
+owner's demo text (three levels) that is most of the time now. Wanted, on a branch `claude/cloud-level-cache`
+cut from the main branch after 3.0.29:
+
+- every level builds each different glyph once, with `glyph_cache.reduce` and `glyph_cache.expand` or a
+  variant of them. A baked outline carries `et_char_index` = letter index × `LEVEL_BASE` + level and no glyph
+  number: take the glyph from the text (the text's curves carry `et_glyph` per letter) or let the bake write
+  it (then `BAKE_VERSION` counts up and old bakes still work). Join Letters merges neighbours: such a level
+  keeps the path without the cache.
+- the same shape as before for letters that do not overlap (`addon_check` holds the level checks; add a level
+  case that repeats glyphs), and the milliseconds before and after from bpy 5.3.1 for 132 letters with one
+  and with three levels.
+- no input renamed or moved.
+- keep the two waits that 3.0.29 has (docs/03 "Glyph cache", last point): the Level Count waits for the glyph
+  outlines, the probe waits for the mesh. Time your change with levels on, with all threads and with
+  `blender -t 1`; bpy in the container has fewer threads than the PC, so send the one-thread numbers and the
+  PC measures the rest.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2027-01-01, `claude/local-core-rebuild`: 3.0.29 (3.0.28 was the owner's cleaned demo file, no build). The
+  glyph cache (docs/08 §3j C2): `groups/glyph_cache.py`, `et_text_source.py` (`et_glyph`),
+  `et_mesh_generation.py`, `et_finish.py` (Smooth Angle with one degree to spare), `et_levels.py` (the probe
+  after the mesh); `et_functions.py` (`.ET Falloff`, `.ET Range Shape`) in `et_animation.py` and
+  `et_select.py`; the add-on: Remove Variants, Update Groups with an effect and with its modules. New check
+  `shape_check` (44 texts by shape). Build, demo_ui, package, smoke, verify, proto_check, update_check,
+  addon_check, shape_check, ruff and pytest on the PC with Blender 5.3.1; the update rehearsed on a copy of
+  the owner's 3.0.28 file (same mesh within 3e-5, 129 to 134 ms with three levels, 116 to 83 ms without).
+  A large rebuild: the owner said yes to it on 01-01 ("Ja, anfangen", "Ja, so weitermachen"); the cloud's
+  review of §3j (order 28 a) is read, its risk of values per letter is met by the letter table. Not released.
 
 - 2027-01-01, `claude/local-core-concept`: no new version. Text and research only: docs/08 §3j (the core
   concept, measured in Blender 5.3.1) and §4 items 19 to 21, `docs/reference/research-round7/` (six reports,

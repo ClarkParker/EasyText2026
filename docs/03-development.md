@@ -798,3 +798,49 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
    link only. `ob.modifiers.move(from, to)` reorders the stack; the sidebar keeps every effect after the text.
 10. **The bpy wheel** (measured): `import mathutils` fails before `import bpy` in a script run with the wheel
     (`ModuleNotFoundError`); import `bpy` first, or stay with the vectors the mesh hands out.
+
+## Glyph cache (3.0.29, tag `v5.3.1`; measured in Blender 5.3.1, source read by function name)
+
+- **Same glyph, same reference.** String to Curves makes one instance reference per character code
+  (`node_geo_string_to_curves.cc`, `create_curve_instances`: a code that `handles` already has is skipped), and
+  the Pivot Point is kept per character code too. The node Instance Reference
+  (`node_geo_input_instance_reference.cc`) gives that reference per instance: "ABA B", line break, "AAC" gave
+  0, 1, 0, 2, 1, 2, 0, 0, 3 (space and line break share the empty reference).
+- **Split to Instances has no order by Group ID.** The groups come in the order of their first element
+  (`node_geo_split_to_instances.cc` through `IndexMask::from_group_ids`): 22 letters came as 0, 1, 2, 3, 4, 5,
+  89, 9. Sort Elements on the instance domain by the node's output Group ID puts them in order; it is stable
+  and keeps reference, transform and attributes (`node_geo_sort_elements.cc`, `reorder.cc`).
+- **Realize Instances:** an attribute of the instances lands on the point domain of a mesh and on the curve
+  domain of curves; the geometry's own attribute of the same name wins (`realize_instances.cc`,
+  `gather_attributes_to_propagate`). So a value per copy must be removed from the instanced geometry first.
+- Fill Curve carries no curve attribute to its mesh, and Sample Nearest finds nothing on curves.
+- A menu input of a group can feed one Menu Switch only; a second one on the same input fails at build time
+  (`enum "N-gons" not found in ()`). A second node of the group that already reads the menu is the way.
+- **Angles of thin faces move with rounding.** The strips of a bevel are a few millimetres wide; the same edge
+  measured 30.107 and 30.089 degrees in two builds that place the letter at other coordinates. A limit that
+  sits on a structural angle needs room: `.ET Finish` gives Smooth Angle one degree.
+- **Text and levels side by side is a matter of order (measured, 32 threads, the owner's demo text: 23
+  letters, bevel of 8 segments, three levels).** With one thread (`blender -t 1`) 3.0.27 takes 464 ms and the
+  glyph cache 450 ms: the work is the same. With all threads 3.0.27 takes 129 ms, the first build of the
+  cache took 227 ms (with one level 210 ms: the text and one level one after the other), and 134 ms since
+  two inputs wait:
+  - the Level Count of `.ET Levels` waits for the outlines of the glyphs (`Glyph Outlines Built`, added and
+    subtracted again), so `.ET Outline Clean` has run right before the first level starts;
+  - the probe waits for the mesh (`Mesh Built`, `Probe after the Mesh`), so the small single-thread steps that
+    put the outline on every letter come last.
+  Each alone does not help (197 and 196 ms), a probe fed without those steps does (120 ms), no probe at all
+  does not (204 ms). In the source (tag `v5.3.1`, by function name): `parallel_for_impl`
+  (`blenlib/intern/task_range.cc`) calls `lazy_threading::send_hint()` before a loop that is larger than its
+  grain size; the node executor (`GenericGraphExecutor::execute_node`,
+  `functions/intern/lazy_function_graph_executor_generic.hh`) listens with a `HintReceiver` and then pushes
+  the nodes it has scheduled to a task pool (`push_all_scheduled_nodes_to_task_pool`); scheduled nodes are
+  taken last in, first out; `threading::isolate_task` (`BLI_task.hh`) keeps hints from passing
+  (`ReceiverIsolation`). Reading of the numbers, not shown by the source: the thread that sent the hint
+  waits in its loop, takes a chain it has just pushed while the other threads are still asleep, and runs
+  both one after the other; after parallel work just before, the other threads are awake and take the
+  chains. A change near these nodes is timed with levels on, with all threads and with one.
+- **A glyph can differ by one outline point with the place it is built at.** 94 different glyphs in one text
+  (Bfont, bevel on): the "J" has 296 vertices built in its cell and 288 built in place or alone: one more
+  point on its outline near the lower left end, 3e-5 off the straight line between its neighbours. The other
+  93 glyphs have the same vertex counts. Where the glyph is built decides such a point; since the cache it
+  is the same for every "J" of one text.
