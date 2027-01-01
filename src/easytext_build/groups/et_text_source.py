@@ -6,6 +6,7 @@ timecode (mm:ss, or hh:mm:ss:ff with the frame part from the scene's frame rate)
 (order 23)."""
 
 from ..core import GroupBuilder, builtin_font, heading
+from . import glyph_cache
 
 NAME = ".ET Text Source"
 TYPOGRAPHY_INPUTS = (
@@ -263,6 +264,9 @@ def build():
         glyph_origin = g.node("GeometryNodeInputPosition", "Glyph Origin")[0]
         pivot = g.vmath("ADD", glyph_origin, curves_inst["Pivot Point"], name="Glyph Pivot")[0]
         inst = g.store(inst, "et_pivot", pivot, domain="INSTANCE", data_type="FLOAT_VECTOR", name="Store et_pivot")[0]
+        # the same glyph is the same reference of the instances: the glyph cache builds each of them once
+        reference = g.node("GeometryNodeInputInstanceReference", "Glyph Reference")[0]
+        inst = g.store(inst, glyph_cache.GLYPH, reference, domain="INSTANCE", data_type="INT", name="Store et_glyph")[0]
         curves = g.node("GeometryNodeRealizeInstances", "Realize Glyphs", inputs={"Geometry": inst})[0]
 
     with g.frame("Letters"):

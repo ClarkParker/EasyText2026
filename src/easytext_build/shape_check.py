@@ -26,6 +26,7 @@ from .proto_check import _mesh, _positions, _text_object, _values
 PLAIN = "Easy Text"
 ACCENTS = "öÄ€&@ iij%"
 TWO_LINES = "AV To."
+REPEAT = "Hello Bello"  # l four times, e and o twice: the glyph cache builds five of its ten letters
 CREDITS = "\n".join(
     (
         "DIRECTED BY",
@@ -77,6 +78,38 @@ CASES = (
     ("box", CREDITS, {"Box Width": 2.0, "Overflow": "Scale To Fit", **BEVEL}, (1,), True),
     ("align", TWO_LINES, {"Line 2": "Line two", "Align X": "Center", "Size": 0.5}, (1,), True),
     ("motion", PLAIN, MOTION, (1, 10, 30), True),
+    # the same settings on texts that repeat glyphs: there the chain builds each glyph once (glyph_cache)
+    ("r_plain", REPEAT, {}, (1,), True),
+    ("r_bevel", REPEAT, {**BEVEL, "Bevel Width": 0.01, "Segments": 3}, (1,), True),
+    ("r_bevel_wide", REPEAT, {**BEVEL, "Bevel Width": 0.03, "Segments": 6}, (1,), True),
+    ("r_profile", REPEAT, {**BEVEL, "Profile Type": "Chamfer"}, (1,), True),
+    ("r_triangles", REPEAT, {"Fill Mode": "Triangles", **BEVEL}, (1,), True),
+    ("r_grid", REPEAT, {"Fill Mode": "Grid", **BEVEL}, (1,), False),
+    ("r_nonzero", "öÄÄö€&@@", {"Fill Rule": "Non-Zero", **BEVEL}, (1,), True),
+    ("r_flat", REPEAT, {"Depth": 0.0}, (1,), True),
+    ("r_uv_units", REPEAT, {**BEVEL, "Normalize to Text": False, "UV Scale": 2.0}, (1,), True),
+    ("r_no_uv", REPEAT, {"UV": False}, (1,), True),
+    ("r_plate", REPEAT, {**BEVEL, "Plate": True}, (1,), True),
+    ("r_tight", REPEAT, {"Character Spacing": 0.8, **BEVEL}, (1,), True),
+    ("r_overlap", REPEAT, {"Character Spacing": 0.5, **BEVEL}, (1,), True),
+    ("r_wide", REPEAT, {"Character Spacing": 1.6, **BEVEL}, (1,), True),
+    ("r_pivot", REPEAT, {"Pivot": "Bottom Left", **BEVEL}, (1,), True),
+    ("r_align", REPEAT, {"Line 2": "Yellow Jello", "Align X": "Right", "Align Y": "Bottom", "Size": 0.5}, (1,), True),
+    (
+        "r_layer_hue",
+        CREDITS,
+        {"Layer 1": True, "Layer 1 Mode": "Random Hue", "Layer 1 Rule": "Every Letter"},
+        (1,),
+        True,
+    ),
+    (
+        "r_layer_word",
+        CREDITS,
+        {"Layer 1": True, "Layer 1 Mode": "Gradient", "Layer 1 Rule": "Every Nth Word"},
+        (1,),
+        True,
+    ),
+    ("r_motion", REPEAT, MOTION, (1, 10, 30), True),
 )
 
 NUDGE = 0.001
@@ -87,8 +120,10 @@ PIVOT_TOL = WEIGHT_TOL = 1e-5
 SHARP_REL = 1e-4
 LETTER_VALUES = ("et_char_index", "et_word_index", "et_line_index")  # one integer per letter
 POINT_VALUES = (*LETTER_VALUES, "et_pivot", "et_weight")
-VERTEX_TOL = 2e-5
-CORNER_TOL = 1e-4
+# A letter is built in a cell of the glyph cache and no longer where it stands, so rounding differs from the
+# build before it: up to 6e-5 at sharp corners (0.1 % of the vertices), up to 1e-4 in a UV map of scale 2.
+VERTEX_TOL = 1e-4
+CORNER_TOL = 2e-4
 GROUP_SCALE = 10.0  # corners of different face groups are never near each other
 
 
@@ -307,6 +342,26 @@ def _nearest(what: str, a: np.ndarray, b: np.ndarray, tol: float) -> list[str]:
     return found
 
 
+# A letter is the same wherever it stands: the glyph cache builds every glyph on its own. So the letters of a
+# text with tight spacing, where they overlap, have the shape they have with room around them.
+PAIRS = (("r_tight", "r_wide"), ("r_overlap", "r_wide"))
+
+
+def _own_shapes(raw: dict) -> dict:
+    """The vertices of every letter, measured from the letter's pivot."""
+    pivot = np.asarray(raw["et_pivot"], dtype=np.float64).reshape(-1, 3)
+    letters = raw["letter"]
+    return {int(i): raw["positions"][letters == i].astype(np.float64) - pivot[letters == i] for i in np.unique(letters)}
+
+
+def _compare_pair(one: dict, other: dict) -> list[str]:
+    a, b = _own_shapes(one), _own_shapes(other)
+    if a.keys() != b.keys():
+        return [f"letters {len(a)} -> {len(b)}"]
+    wrong = [letter for letter in a if _nearest("letter", b[letter], a[letter], VERTEX_TOL)]
+    return [f"{len(wrong)} letters differ in their own shape (first {wrong[0]})"] if wrong else []
+
+
 def _compare(ref, new, strict: bool) -> tuple[list[str], list[str]]:
     """(differences, information) between two (summary, positions, corners)."""
     (a, positions_a, corners_a), (b, positions_b, corners_b) = ref, new
@@ -375,12 +430,15 @@ def main() -> int:
 
     bpy.ops.wm.open_mainfile(filepath=str(paths.BLEND_FILE))
     total = differ = failed = 0
+    paired = {}
     for case, text, settings, frames, strict in CASES:
         for frame in frames:
             key = f"{case}_f{frame}"
             label = f"[shape] {case} f{frame}:"
             files = folder / f"{key}_positions.npy", folder / f"{key}_corners.npy"
             raw = _evaluate_case(text, settings, frame)
+            if frame == frames[0] and any(case in pair for pair in PAIRS):
+                paired[case] = raw
             if os.environ.get("EASYTEXT_SHAPE_NUDGE") == "2":
                 raw = _swap(raw)
             if os.environ.get("EASYTEXT_SHAPE_SHUFFLE") == "1":
@@ -403,6 +461,10 @@ def main() -> int:
                 print(f"{label} information (not strict): {'; '.join(info)}")
             differ += bool(found)
             failed += bool(found) and strict
+    for tight, wide in PAIRS:
+        found = _compare_pair(paired[tight], paired[wide])
+        print(f"[shape] {tight}, each letter as in {wide}: {'DIFF ' + '; '.join(found) if found else 'PASS'}")
+        failed += bool(found) and mode == "compare"
     if mode == "record":
         summary_file.write_text(json.dumps(reference, indent=1), encoding="utf-8")
         print(f"[shape] {total} cases recorded in {folder}")

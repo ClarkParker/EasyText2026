@@ -1,10 +1,18 @@
 """Materials and shading. The et_* helper attributes stay on the mesh; .ET Animation removes them at the end."""
 
+import math
+
 from .. import materials
 from ..core import GroupBuilder
 from .et_solid import FACE_BEVEL, FACE_SIDE
 
 NAME = ".ET Finish"
+# An edge at Smooth Angle is smooth, with one degree to spare. A round bevel of three segments turns by the
+# default 30 degrees from strip to strip, and without the spare degree rounding decided edge by edge: of the
+# 82,907 edges of a credits block 21,413 lay within 0.01 degrees of the limit and about half of them came out
+# sharp (5.3.1). The strips of a bevel are a few millimetres wide, so rounding moves their angle by up to some
+# tenths of a degree: edges of 30.09 and 30.11 degrees were the same edge in two builds.
+LIMIT_TOLERANCE = math.radians(1.0)
 
 
 def build():
@@ -43,7 +51,8 @@ def build():
         )[0]
         edge_angle = g.node("GeometryNodeInputMeshEdgeAngle", "Edge Angle")["Unsigned Angle"]
         threshold = g.math("RADIANS", gi["Smooth Angle"], name="Angle (rad)")[0]
-        is_sharp = g.compare("GREATER_THAN", edge_angle, threshold, name="Is Sharp")[0]
+        limit = g.math("ADD", threshold, LIMIT_TOLERANCE, name="Angle + Tolerance")[0]
+        is_sharp = g.compare("GREATER_THAN", edge_angle, limit, name="Is Sharp")[0]
         mesh = g.node(
             "GeometryNodeSetShadeSmooth",
             "Sharp Edges",

@@ -19,6 +19,7 @@ from . import (
     et_profile,
     et_solid,
     et_uv,
+    glyph_cache,
 )
 
 NAME = ".ET Mesh Generation"
@@ -122,12 +123,25 @@ def build():
         g.menu_default(name, value)
 
     # ------------------------------------------------------------------ Stages
+    cached = None  # True where the chain builds every glyph once (glyph_cache)
+    if glyph_cache.ENABLED:
+        with g.frame("Glyph Cache"):
+            gi = g.inputs("Curves", "Fill Mode", label="Glyph Cache")
+            cache = glyph_cache.reduce(g, gi["Curves"])
+            # Grid cuts every letter from one grid over the whole text, so no two letters are the same there.
+            # A menu can be read in one place only (two Menu Switch nodes on one input are a conflict), so a
+            # second node of .ET Solid reads it: asked for its output Grid alone, it computes nothing else.
+            is_grid = g.group(et_solid.NAME, "Fill Mode of Solid", inputs={"Fill Mode": gi["Fill Mode"]})["Grid"]
+            no_grid = g.boolean("NOT", is_grid, name="No Grid Fill")[0]
+            cached = no_grid
+            to_build = g.switch("GEOMETRY", cached, gi["Curves"], cache["Curves"], name="Letters to Build")[0]
+
     with g.frame("Outline"):
         gi = g.inputs("Curves", "Resolution", "Simplify", "Bevel", label="Outline")
         outline = g.group(
             et_outline.NAME,
             inputs={
-                "Curves": gi["Curves"],
+                "Curves": gi["Curves"] if cached is None else to_build,
                 "Resolution": gi["Resolution"],
                 "Simplify": gi["Simplify"],
                 "Bevel": gi["Bevel"],
@@ -182,6 +196,17 @@ def build():
                 "Front Material": gi["Front Material"],
             },
         )["Mesh"]
+
+    if cached is not None:
+        with g.frame("Every Letter"):
+            # the UV, the finish and everything behind them work on the whole text, as before
+            def on_every_letter(built, domain: str, label: str):
+                every = glyph_cache.expand(g, built, cache["Letters"], domain=domain, label=label)
+                return g.switch("GEOMETRY", cached, built, every, name=f"{label} of Text")[0]
+
+            capped = on_every_letter(capped, "FACE", "Mesh")
+            solid = on_every_letter(solid, "FACE", "Reference")
+            outline = on_every_letter(outline, "CURVE", "Outline")
 
     with g.frame("UV"):
         gi = g.inputs("UV", "Normalize to Text", "UV Scale", "Depth", label="UV")
