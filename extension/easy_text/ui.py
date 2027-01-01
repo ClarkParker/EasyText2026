@@ -9,7 +9,7 @@ the node group appears here automatically, in the same order and grouping, with 
   Each node gets a section named like its card; the interface is the node's group, each input is the node's
   socket with its `default_value`. So the sidebar and the node editor show and change the same values.
 
-Either way `layout.prop` draws the right widget. On top of that: a font picker for system fonts, presets,
+Either way `layout.prop` draws the right widget. On top of that: a font picker for system fonts, Freeze, presets,
 scene rigs and export."""
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, effects, layers, levels, materials, ops, rigs, update, user_presets, variants
+from . import assets, effects, freeze, layers, levels, materials, ops, rigs, update, user_presets, variants
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -175,6 +175,7 @@ class EASYTEXT_PT_text(bpy.types.Panel):
         row = layout.row(align=True)
         row.operator(ops.EASYTEXT_OT_set_font.bl_idname, text=font.name if font else "System Font", icon="FONT_DATA")
         row.operator(ops.EASYTEXT_OT_load_font.bl_idname, text="", icon="FILEBROWSER")
+        freeze.draw(layout, mod)
         if rigs.is_panel(mod.node_group):
             draw_panel_inputs(layout, mod.node_group)
         else:

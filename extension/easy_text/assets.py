@@ -13,6 +13,7 @@ import re
 import tomllib
 
 import bpy
+from bpy_extras.anim_utils import action_get_channelbag_for_slot
 
 from .rigs import PANEL_GROUP, SOCKET_MAP_KEY, is_panel  # the control panel in the node editor; the build's mark
 
@@ -203,3 +204,24 @@ def text_modifier(ob: bpy.types.Object | None) -> bpy.types.NodesModifier | None
             if mod.node_group.name in TEXT_GROUPS or is_panel(mod.node_group):
                 return mod
     return None
+
+
+# ---------------------------------------------------------------------------------------------- animation
+
+
+def animated(item: bpy.types.ID) -> list:
+    """What holds an action on a data-block: its animation data and the strips of its NLA tracks."""
+    data = item.animation_data
+    if data is None:
+        return []
+    strips = [strip for track in data.nla_tracks for strip in track.strips]
+    return [holder for holder in (data, *strips) if holder.action is not None]
+
+
+def animated_paths(item: bpy.types.ID) -> set[str]:
+    """The data paths that keyframes (also in NLA strips) or drivers write on a data-block."""
+    curves = list(item.animation_data.drivers) if item.animation_data is not None else []
+    for holder in animated(item):
+        bag = action_get_channelbag_for_slot(holder.action, holder.action_slot)
+        curves += bag.fcurves if bag is not None else ()
+    return {curve.data_path for curve in curves}

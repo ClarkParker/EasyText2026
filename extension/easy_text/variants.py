@@ -16,7 +16,6 @@ import random
 
 import bpy
 from bpy.props import BoolProperty, IntProperty
-from bpy_extras.anim_utils import action_get_channelbag_for_slot
 from mathutils import Vector
 
 from . import assets, levels, ops, rigs
@@ -50,37 +49,19 @@ def _collection(context) -> bpy.types.Collection:
     return coll
 
 
-def _animated(item: bpy.types.ID) -> list:
-    """What holds an action on a data-block: its animation data and the strips of its NLA tracks."""
-    data = item.animation_data
-    if data is None:
-        return []
-    strips = [strip for track in data.nla_tracks for strip in track.strips]
-    return [holder for holder in (data, *strips) if holder.action is not None]
-
-
 def _own_actions(*items: bpy.types.ID) -> None:
     """Give copied data-blocks copies of their actions: Blender's copy shares them with the original."""
     copies: dict[bpy.types.Action, bpy.types.Action] = {}  # an object and its data can share one action
     for item in items:
         if item.animation_data is not None:
             item.animation_data.use_tweak_mode = False  # in NLA tweak mode the action is read-only
-        for holder in _animated(item):
+        for holder in assets.animated(item):
             action, slot = holder.action, holder.action_slot
             identifier = slot.identifier if slot is not None else None
             if action not in copies:
                 copies[action] = action.copy()
             holder.action = copies[action]
             holder.action_slot = copies[action].slots[identifier] if identifier is not None else None
-
-
-def _animated_paths(item: bpy.types.ID) -> set[str]:
-    """The data paths that keyframes (also in NLA strips) or drivers write on a data-block."""
-    curves = list(item.animation_data.drivers) if item.animation_data is not None else []
-    for holder in _animated(item):
-        bag = action_get_channelbag_for_slot(holder.action, holder.action_slot)
-        curves += bag.fcurves if bag is not None else ()
-    return {curve.data_path for curve in curves}
 
 
 def _original(context, ob: bpy.types.Object) -> bpy.types.Object:
@@ -161,7 +142,7 @@ def _place(variant: bpy.types.Object, source: bpy.types.Object, spot: Vector) ->
     """Move a fresh copy of `source` to `spot`, a point in the world. Rotation, scale and parent stay."""
     parent = (source.matrix_world @ source.matrix_basis.inverted_safe()).to_3x3()
     shift = parent.inverted_safe() @ (spot - source.matrix_world.translation)
-    if "location" in _animated_paths(variant):  # the animation writes the location; the delta adds to it
+    if "location" in assets.animated_paths(variant):  # the animation writes the location; the delta adds to it
         variant.delta_location += shift
     else:
         variant.location += shift
@@ -238,7 +219,7 @@ def remove_variants(context, ob: bpy.types.Object) -> int:
                 trees.add(mod.node_group)
                 parts.append(mod.node_group)
         data.add(variant.data)
-        actions.update(holder.action for part in parts for holder in _animated(part))
+        actions.update(holder.action for part in parts for holder in assets.animated(part))
     bpy.data.batch_remove(found)
     # the copies of the panel go before the helpers: on the control panel the tree holds the helper
     bpy.data.batch_remove([tree for tree in trees if _shown_only(tree)])
@@ -264,7 +245,7 @@ def _vary(mod, draws: tuple, presets: bool, depth: bool, bevel: bool, fonts: lis
 
     def fixed(name: str) -> bool:
         holder, attribute = rigs.value_holder(mod, name)
-        return holder.path_from_id(attribute) in _animated_paths(holder.id_data)
+        return holder.path_from_id(attribute) in assets.animated_paths(holder.id_data)
 
     original_depth = rigs.get_modifier_input(mod, "Depth")
     if presets:

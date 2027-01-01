@@ -3,7 +3,7 @@
 Nine stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Dense Caps (Fill
 Mode Grid only, order 26), Text UV, Finish, Levels, Plate, Layers. The outline probe of the levels is joined last, so
 the plate and the layers never see it. A level runs the same stages with the text's bevel and UV settings and its own
-depth (order 22).
+depth (order 22). The last node, Freeze, is a Bake node: the add-on bakes the finished still mesh there.
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
@@ -23,6 +23,7 @@ from . import (
 )
 
 NAME = ".ET Mesh Generation"
+FREEZE = "Freeze"  # the Bake node; the add-on (freeze.py) finds it by this name
 MESH_INPUTS = (
     "Resolution",
     "Simplify",
@@ -275,5 +276,24 @@ def build():
     with g.frame("Probe"):
         # the probe rides along as an instance; .ET Animation sets it aside and hands it on untouched
         final = g.node("GeometryNodeJoinGeometry", "Mesh + Probe", inputs={"Geometry": [final, levels["Probe"]]})[0]
+
+    with g.frame("Freeze"):
+        # The end of the still build: behind it only .ET Animation reads the time. Not baked, the node hands the
+        # mesh on; the add-on's "Freeze for Playback" bakes it, and then nothing before it is computed. It sits
+        # here, not in ET Text Mesh, because this group is what both kinds of text share, and because every
+        # version has to keep the nodes of the control panel (the update compares edited copies by them).
+        freeze = g.node("GeometryNodeBake", FREEZE)
+        freeze.node.bake_items.clear()
+        freeze.node.bake_items.new("GEOMETRY", "Mesh")
+        g.set_input(freeze, "Mesh", final)
+        # A bake is made in the viewport, so it holds the probe; a render gets the mesh alone, as without a bake.
+        mesh_only = g.node("GeometryNodeSeparateComponents", "Mesh without Probe", inputs={"Geometry": freeze["Mesh"]})
+        final = g.switch(
+            "GEOMETRY",
+            g.node("GeometryNodeIsViewport", "Is Viewport")[0],
+            mesh_only["Mesh"],
+            freeze["Mesh"],
+            name="Probe in Viewport",
+        )[0]
     g.set_output("Mesh", final)
     return g.finish()
