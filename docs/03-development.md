@@ -596,3 +596,32 @@ nodes, the Attribute node's new Light type. To watch, not a feature: Extrude Mes
 faces are mixed ("groups without any source values get the default value", `mix_groups_or_default` in
 `G/node_geo_extrude_mesh.cc`); smoke and verify give the same numbers with 5.3.1 as with 5.2.0. Here "G/" is
 `source/blender/nodes/geometry/nodes/`.
+
+## Levels: the facts behind `.ET Levels` and the bake (tag `v5.3.1`, order 20, 2027-01-01)
+
+- **The modifier feeds its geometry into the group's first input only when that input is a geometry socket**:
+  `source/blender/nodes/intern/geometry_nodes_execute.cc:598-603` (`socket_type == SOCK_GEOMETRY && i == 0`);
+  any other geometry input stays empty. So `ET Text Mesh` and the control panel got a `Geometry` input in first
+  place (the object's own mesh, which holds the baked level outlines); every later input moved one identifier
+  and one index on, which the update path carries by name.
+- **Reading instances from Python**: `Object.evaluated_geometry()` gives a `bpy.types.GeometrySet`;
+  `instances_pointcloud()` is "a point per instance, per-instance data in point attributes, transforms in
+  `instance_transform`"; `instance_references()` lists what they instance.
+  `source/blender/python/intern/bpy_geometry_set.cc` (`from_evaluated_object`, `instances_pointcloud`). The
+  add-on reads the exported outline this way; a mesh attribute would be lost to Remove Named Attribute or
+  changed by the animation, instances are not.
+- **Instance on Points with nothing on `Instance`** makes instances that draw nothing:
+  `source/blender/nodes/geometry/nodes/node_geo_instance_on_points.cc:28`
+  (`params.get_input<GeometrySet>("Instance")`, an empty set when unlinked). That is the `Outline Export`.
+- **Curve to Points, Evaluated mode, carries the curve-domain attributes to the points**
+  (`copy_curve_domain_attributes` in `source/blender/nodes/geometry/nodes/node_geo_curve_to_points.cc`) and
+  gives a cyclic curve's points once, in order. `easytext_outline_curve` (the contour index, stored on the
+  CURVE domain) tells the bake where one contour ends and the next begins.
+- **`wheels` in the manifest**: a list of paths ending in `.whl`, forward slashes, file names with 5 or 6 dash
+  parts (`scripts/addons_core/bl_pkg/cli/blender_ext.py:2015`); the platform tag maps `manylinux` → `linux`,
+  `win` → `windows`, `macosx` → `macos`, and a `universal2` wheel serves `macos-x64` and `macos-arm64` both
+  (`blender_ext.py:2263-2331`). Hence three pyclipper wheels, not four.
+- **Drivers copied between node trees**: `AnimData.drivers.from_existing(src_driver=...)` copies an F-curve; to
+  rewrite its path afterwards, key the new path by the old `(data_path, array_index)`, not by `id()` of the
+  Python object (bpy returns a new wrapper object on each access; found when the `Geometry` input moved `Depth`
+  from index 1 to 2 on the panel's Mesh Generation node and the panel's `Depth` driver kept the old index).

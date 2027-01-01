@@ -60,6 +60,12 @@ a large profile library and the profile editor (P1/P2) serve every level. The ha
 offset (self-intersections, corners); candidates are a polygon-offset library as a wheel (Clipper-type), the SDF
 route in nodes, or a native curve-offset node if 5.2/5.3 has one. Research round 2 settles which (bucket 3).
 Benchmarks: Element 3D "bevel copies" (up to five per shape, own material each), C4D MoText caps.
+**First cut built (order 20, 2027-01-01, branch `claude/cloud-levels`)**: five slots with Offset, Depth Shift,
+Scale from the centre and Material; the offset is baked by the add-on with pyclipper (wheels in the extension)
+into the object's own mesh, `.ET Levels` builds the copies from it with the text's stages (same depth, bevel,
+UVs, attributes, so they animate with the letters). Left for later: own profile and image per level, per-level
+depth and bevel, a live (node) offset, overlapping outsets of neighbouring letters (they are united per letter,
+not per word).
 
 ### Bucket 4 — Multi-material layer system
 

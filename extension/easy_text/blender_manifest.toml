@@ -17,6 +17,15 @@ blender_version_min = "5.3.0"
 license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2026 Clark Parker"]
 
+# pyclipper (MIT; Clipper, BSL-1.0) bakes the outline offsets of the levels (`levels.py`). One wheel per
+# platform Blender ships for; the universal2 wheel serves both macOS architectures (blender_ext.py, v5.3.1:
+# blender_platforms_from_wheel_platform). Sources and licence: wheels/README.md.
+wheels = [
+  "./wheels/pyclipper-1.4.0-cp313-cp313-win_amd64.whl",
+  "./wheels/pyclipper-1.4.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "./wheels/pyclipper-1.4.0-cp313-cp313-macosx_10_13_universal2.whl",
+]
+
 [permissions]
 files = "Load font files from the system font folders"
 

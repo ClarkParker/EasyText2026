@@ -6,14 +6,16 @@ the node assets never disagree."""
 
 import bpy
 
-from . import layers, materials, ops, ui
+from . import layers, levels, materials, ops, ui
 
 
 def register() -> None:
-    for cls in (*ops.CLASSES, *layers.CLASSES, *materials.CLASSES, *ui.CLASSES):
+    for cls in (*ops.CLASSES, *layers.CLASSES, *levels.CLASSES, *materials.CLASSES, *ui.CLASSES):
         bpy.utils.register_class(cls)
+    levels.register()
 
 
 def unregister() -> None:
-    for cls in reversed((*ops.CLASSES, *layers.CLASSES, *materials.CLASSES, *ui.CLASSES)):
+    levels.unregister()
+    for cls in reversed((*ops.CLASSES, *layers.CLASSES, *levels.CLASSES, *materials.CLASSES, *ui.CLASSES)):
         bpy.utils.unregister_class(cls)

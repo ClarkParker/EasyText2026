@@ -492,6 +492,51 @@ add-on feature"): stacked copies of the text inside one object.
 - With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
 - No version number. Branch `claude/cloud-levels`, cut from the main branch with 3.0.19 in it.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-levels`, cut from c4750b6 (3.0.19).
+- Done: `.ET Levels` (new group, `et_levels.py`): five slots, each a toggle, Offset, Depth Shift, Scale and
+  Material, hidden in the modifier like the layer slots. A level runs the text's own stages (Outline Clean,
+  Solid, Bevel, Text UV, Finish) on the baked outline loops from the object's mesh, gets one material or keeps
+  the text's, is scaled about the centre of the text block in the text plane and shifted along the depth; its
+  et_pivot moves with it, so the animation turns the copy with its letter. `ET Text Mesh` and the control panel
+  have a `Geometry` input in first place (the only place the modifier fills with the object's geometry,
+  docs/03 "Levels") and join an `Outline Export` after the animation: the cleaned glyph outline as invisible
+  instances with the letter attributes and the contour index, empty while no level is on. The add-on
+  (`levels.py`) reads it through `evaluated_geometry().instances_pointcloud()`, unites each letter's contours
+  with pyclipper (Even-Odd or Non-Zero as the text), offsets them (round joins) and writes closed loops with
+  `et_level` and the letter attributes into the object's own mesh; a `depsgraph_update_post` handler bakes
+  again when the outline inputs or an offset change (signature on the mesh), 6 ms for the default text, 18 ms
+  for the panel's four lines. Sidebar: Levels panel like Layers (eye, title, up, down, remove, fields, library
+  button at the material, a bake button, the reason when the object's mesh is in use or pyclipper is missing).
+  Wheels: pyclipper 1.4.0 for windows-x64, linux-x64 and macOS universal2 (serves both macOS platforms) in
+  `extension/easy_text/wheels/`, named in the manifest, licences in `wheels/README.md`; the zip is 4.4 MB.
+  `Add Level` puts the new level one depth behind the last and 0.02 wider, with a material "Text Level k".
+- Not in this cut: own profile and image per level, per-level depth or bevel, a live offset (it bakes on
+  release of the slider; a keyframed Offset bakes per frame), and the union of neighbouring letters' outsets
+  (contours are united per letter, wide outsets of two letters overlap). No better 5.3 way was found: no curve
+  offset node exists in v5.3.1, so the bake stays as decided.
+- Also fixed on the way: the update's driver move keyed the new paths by `id(fcurve)`, which bpy does not
+  keep, so a rewritten driver path was never applied. Harmless until now (no index before an animated socket
+  had moved); with the `Geometry` input the panel's Depth driver pointed at Geometry. Keyed by
+  `(data_path, array_index)` now; the update check caught it. Footer of the control panel corrected to
+  "Blender 5.3 · GPL-3.0-or-later".
+- Checks (bpy 5.3.1, nodebpy 530.0.3, pyclipper 1.4.0, container): build, smoke, verify, addon_check with the
+  new `check_levels` on both kinds (21 and 63 loops baked for an inset and an outset, closed solids, no
+  self-crossing, the handler, move and remove) and every other case, update_check with 3.0.4, 3.0.6 and a
+  3.0.16 asset (the 3.0.19 asset is "up to date" until the version moves), pytest 7, ruff, package. Snapshots
+  regenerated (`ET Text Mesh`, `Easy Text`, `.ET Levels` in the groups list). docs/06 step 6b, docs/07 §2 and
+  §3 name the 5.3 route; docs/03 has the source facts.
+- Changelog, Added: "Levels: up to five copies of the text inside one object, each an inset or outset of the
+  outline, shifted in depth, scaled from the centre, with its own material. The offset is baked by the add-on
+  (pyclipper, bundled as wheels) into the object's own mesh when the text or an offset changes." Changed: "The
+  node groups have a Geometry input in first place (the object's mesh); the modifier and panel inputs moved one
+  place, the update carries their values and animation by name." Fixed: "A driver on the control panel kept
+  its old path after an update when an input before it had moved."
+- Open for the local session: the feel of the bake in a window (handler on slider drag, undo), the wheels
+  installing on Windows (Preferences → Get Extensions shows the wheel), the look of the defaults. The version
+  number is yours at the merge; the manifest keeps 3.0.19.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.

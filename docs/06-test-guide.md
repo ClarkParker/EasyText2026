@@ -1,7 +1,9 @@
-# Test guide (first round, Blender 5.2 LTS)
+# Test guide (Blender 5.3)
 
-Everything below was verified here with Blender 5.2.0 (headless builds, Cycles renders, and real windows on a
-virtual display). What cannot be checked here: the feel on your monitor, your system fonts, EEVEE in the
+Everything below is verified with Blender 5.3.1: in the container with the `bpy==5.3.1` wheel and `nodebpy
+530.0.3` (headless builds, smoke, verify, update and add-on checks), on the PC with the installed Blender 5.3.1
+and `dist/build-deps-53` (`tools/blender_run.py`). The first round ran on Blender 5.2.0 (headless builds, Cycles
+renders, and real windows on a virtual display); 5.3.0 is the minimum since 3.0.19. What cannot be checked here: the feel on your monitor, your system fonts, EEVEE in the
 viewport, and the K-Cycles build. That is what this round is for.
 
 ## What to download
@@ -68,6 +70,14 @@ wrong place.
    every letter its own hue; the presets Sunset Gradient and Confetti do the same in one click. Every Nth Letter
    and Letter Range count letters without the spaces. The modifier panel shows no Layer slots any more; the
    node editor and the sidebar still do.
+6b. **Levels**: Add Level twice. Expected: two copies of the text appear behind it, each one depth further
+   back and a little wider than the one before, the lower one darker (materials "Text Level 1" and "Text Level
+   2"); the panel lists them top level first. Set Offset of level 1 to -0.02: the copy shrinks inside the
+   letters' outline, thin strokes vanish without a self-cut. Drag Offset: the outline bakes as you release (the
+   object's own mesh holds it). Change the text: the levels follow. Scale 1.2 on a level grows it from the
+   centre of the text block; the eye hides it. The modifier panel shows no Level slots; the node editor and the
+   sidebar do. A text whose object has its own mesh (not created by Easy Text) shows the reason instead of the
+   button.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.

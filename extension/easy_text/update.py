@@ -91,7 +91,7 @@ def _modifier_values(mod: bpy.types.NodesModifier) -> dict[str, tuple]:
     found = {}
     for name, identifier in (mod.node_group.get(rigs.SOCKET_MAP_KEY) or {}).items():
         slot = getattr(mod.properties.inputs, identifier, None)
-        if slot is not None:
+        if slot is not None and hasattr(slot, "value"):  # a geometry input (the object's mesh) has no value
             found[name] = (_plain(slot.value), getattr(slot, "attribute_name", None))
     return found
 
@@ -522,7 +522,7 @@ class _Carry:
         if panel is None:
             return count
         index_of = {key: index for (_node, index), key in _panel_positions(panel).items()}
-        rewritten = []
+        rewritten: dict[tuple[str, int], str] = {}
         for holder, key, rebuild in self.panel_paths:
             if key in index_of:
                 holder.data_path = rebuild(key[0], index_of[key])
@@ -533,15 +533,16 @@ class _Carry:
             target.id = panel
         for fcurve, key, rebuild in self.panel_drivers:
             if key in index_of and rebuild is not None:
-                rewritten.append((fcurve, rebuild(key[0], index_of[key])))
+                rewritten[(fcurve.data_path, fcurve.array_index)] = rebuild(key[0], index_of[key])
                 count += 1
-        _move_animation(self.panel, panel, dict((id(f), p) for f, p in rewritten))
+        _move_animation(self.panel, panel, rewritten)
         return count
 
 
 def _move_animation(source_tree: bpy.types.NodeTree, target_tree: bpy.types.NodeTree, paths: dict) -> None:
     """The animation data of one node tree onto another: the action with its slot, the NLA tracks with their
-    action strips, the drivers (`paths` gives a driver's new data path by `id(driver)`)."""
+    action strips, the drivers (`paths` gives a driver's new data path by its old (data path, array index); a
+    Python `id()` would not do, bpy makes a new wrapper object on every access)."""
     source = source_tree.animation_data
     if source is None:
         return
@@ -563,8 +564,9 @@ def _move_animation(source_tree: bpy.types.NodeTree, target_tree: bpy.types.Node
                 setattr(new_strip, prop, getattr(strip, prop))
     for driver in source.drivers:
         copy = target.drivers.from_existing(src_driver=driver)
-        if id(driver) in paths:
-            copy.data_path = paths[id(driver)]
+        key = (driver.data_path, driver.array_index)
+        if key in paths:
+            copy.data_path = paths[key]
     target_tree.update_tag()
 
 

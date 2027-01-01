@@ -18,11 +18,11 @@ import re
 
 import bpy
 
-from . import assets, layers, materials, ops, rigs, update
+from . import assets, layers, levels, materials, ops, rigs, update
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
-OWN_PANELS = {"Layers"}  # interface panels with a sidebar panel of their own: not drawn with the inputs
+OWN_PANELS = {"Layers", "Levels"}  # interface panels with a sidebar panel of their own: not drawn with the inputs
 
 
 def _plain(name: str) -> str:
@@ -170,6 +170,22 @@ class EASYTEXT_PT_layers(bpy.types.Panel):
         layers.draw(self.layout, assets.text_modifier(context.active_object))
 
 
+class EASYTEXT_PT_levels(bpy.types.Panel):
+    bl_label = "Levels"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = CATEGORY
+    bl_options = {"DEFAULT_CLOSED"}
+
+    @classmethod
+    def poll(cls, context):
+        mod = assets.text_modifier(context.active_object)
+        return mod is not None and levels.available(mod)
+
+    def draw(self, context):
+        levels.draw(self.layout, assets.text_modifier(context.active_object))
+
+
 class EASYTEXT_PT_presets(bpy.types.Panel):
     bl_label = "Presets"
     bl_space_type = "VIEW_3D"
@@ -223,4 +239,11 @@ class EASYTEXT_PT_export(bpy.types.Panel):
         layout.label(text="Then File > Export (glTF, FBX, OBJ).", icon="EXPORT")
 
 
-CLASSES = (EASYTEXT_PT_text, EASYTEXT_PT_layers, EASYTEXT_PT_presets, EASYTEXT_PT_scene, EASYTEXT_PT_export)
+CLASSES = (
+    EASYTEXT_PT_text,
+    EASYTEXT_PT_layers,
+    EASYTEXT_PT_levels,
+    EASYTEXT_PT_presets,
+    EASYTEXT_PT_scene,
+    EASYTEXT_PT_export,
+)

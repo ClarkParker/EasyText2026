@@ -156,13 +156,15 @@ of a file with the bundled ones and carries the values over by name; the sidebar
 git clone https://github.com/ClarkParker/EasyText2026 -b claude/lucid-babbage-9b3k4k
 cd EasyText2026
 python -m venv .venv && .venv\Scripts\activate          # Python 3.13
-python -m pip install -e ".[dev,bpy]"                   # bpy 5.2.0 wheel, ~400 MB
+python -m pip install -e ".[dev,bpy]"                   # bpy 5.3.1 wheel (~400 MB), nodebpy 530.0.3, pyclipper 1.4.0
 python -m easytext_build.build && python -m easytext_build.smoke && python -m easytext_build.verify
 python -m easytext_build.package                         # dist/easy_text-<version>.zip
 ```
 
-Without Python on the PC (the state on 2026-12-28): an installed Blender 5.2 LTS does the same, see
-`tools/blender_run.py`. nodebpy goes once into `dist/build-deps` with Blender's own Python; then
+Without Python on the PC (the state on 2026-12-28): the installed Blender 5.3.1 does the same, see
+`tools/blender_run.py`. nodebpy 530.0.3 and pyclipper 1.4.0 go once into `dist/build-deps-53` with Blender's
+own Python (`<blender>/5.3/python/bin/python -m pip install --no-deps --target dist/build-deps-53 nodebpy==530.0.3
+pyclipper==1.4.0`); then
 `blender -b --factory-startup --python tools/blender_run.py -- build smoke verify`, the same with `demo_ui`
 in a window, and with `package`. ruff and pytest do not run this way; CI runs them.
 
@@ -189,10 +191,11 @@ server does not start. Alternative without Claude Code: Claude Desktop → Custo
 A **cloud** session cannot use any of this: the bridge would run in the cloud container and its localhost is not
 the PC. There, `tools/report.py` run inside Blender gives the same facts as text.
 
-Note: the owner tests in Blender 5.3 (confirmed), not the 5.2.0 LTS the assets were built with. Checked here with
-bpy 5.3.1: assets load, smoke and verify pass with identical numbers, a 5.3 rebuild differs only by the new
-"Preserve Normals" input of Realize Instances. A file saved by 5.3 cannot be opened by 5.2 again: never save the
-owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner saves.
+Note: since 3.0.19 the assets are built with Blender 5.3.1 (`bpy==5.3.1`, nodebpy 530.0.3; 5.3.0 is the
+minimum of the extension) and the PC builds with `dist/build-deps-53`. Before that they were built with 5.2.0
+and checked in both; the 5.3 rebuild differed only by the "Preserve Normals" input of Realize Instances. A file
+saved by 5.3 cannot be opened by 5.2 again: never save the owner's 5.2 files in place from 5.3 (backup rule),
+and say so when the owner saves.
 
 ## 4. Rules on the owner's computer
 
@@ -265,6 +268,9 @@ the channel as an order or a request, on its branch.
   not talk to each other. Any instruction that names the community one is outdated; only the official one applies.
 - A card started in the cloud cannot do the live check. Start it "on my machine" in the Claude app.
 - Blender 5.3 writes files that 5.2 cannot open: keep the 5.2 copies, save test files under new names.
+- `id()` of a bpy object is no key: every access makes a new wrapper. The update's driver move keyed the new
+  paths by `id(fcurve)` and silently kept the old path; harmless until order 20 moved an index on the panel's
+  Mesh Generation node. Key by `(data_path, array_index)` (docs/03, "Levels").
 - A test profile (`BLENDER_USER_RESOURCES=<folder>`) must exist before Blender starts: with a folder that is not
   there, Blender 5.2.0 and 5.3.1 read the owner's real profile instead (seen 2026-12-29: the owner's add-ons
   loaded, one of them rewrote its own version file; the extension itself still went to the test folder).

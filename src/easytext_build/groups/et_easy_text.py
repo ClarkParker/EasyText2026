@@ -47,12 +47,15 @@ FOOT = 30.0  # card edge below its content
 STACK = 30.0  # gap between two stacked cards; the text wire runs in it
 
 # Node heights as Blender 5.2 draws them at 100 % (measured in a window); the grid is computed from them.
-H_TEXT, H_FONT, H_MESH, H_ANIM, H_OUT = 135.0, 344.0, 429.0, 882.0, 72.0
+H_TEXT, H_FONT, H_MESH, H_ANIM, H_OUT, H_JOIN = 135.0, 344.0, 455.0, 882.0, 72.0, 100.0
 SOCKET_OUT = 35.0  # first output row below the node top
 SOCKET_IN = 57.0  # first input row below the node top, on a node that has one output row
 
 TOP = HEAD  # top edge of the first card of every column
+RESULT_BOTTOM = -(H_JOIN + STACK + H_OUT + FOOT)  # the Result card: the join of mesh and outline export, the output
+OBJECT_MESH_TOP = -(H_MESH + 40.0)  # the Group Input (the object's mesh) under Mesh Generation, above the export note
 BOTTOM = -(H_ANIM + FOOT)  # bottom edge of the last card of every column: the Animation node sets the height
+BUS = BOTTOM - 60.0  # y of the outline-export wire under the cards (the footer ends 50 below BOTTOM)
 FONT_TOP = -(H_TEXT + FOOT) - STACK - HEAD  # top of the Text Settings node, in the card under Text Input
 TEXT_BUS = -(H_TEXT + FOOT) - STACK / 2  # y of the text wire between the two stacked cards
 TIP_GAP = 4.0
@@ -68,7 +71,7 @@ TIPS = (
 )
 EXPORT = "Apply the modifier on the modifier tab.\nThe mesh keeps UVMap and materials."
 EXPORT_H = 128.0  # label, two lines and the reserve for a third
-FOOTER = "Easy Text 2026  ·  Blender 5.2 LTS  ·  node assets CC0"
+FOOTER = "Easy Text 2026  ·  Blender 5.3  ·  GPL-3.0-or-later"
 FOOTER_SIZE = (WIDE_W + 2 * PAD, 30.0)
 
 
@@ -114,6 +117,11 @@ def build():
         default_width=int(NODE_W),
         compact=False,
         arrange=False,
+    )
+    g.input(
+        "Geometry",
+        "geometry",
+        description="The object's own mesh: the outlines of the levels, baked by the add-on; empty otherwise.",
     )
     g.output("Geometry", "geometry")
 
@@ -170,6 +178,12 @@ def build():
             style.note(g.tree, "Export Note", EXPORT, (WIDE_W, EXPORT_H), box, parent=card, label="Export")
             mesh = _panel_node(g, et_mesh_generation, "Mesh Generation", WIDE_W, {"Curves": glyph_wire})
             group_socket(mesh.node, "Bevel").default_value = True  # the good-looking default
+            # the object's own mesh (the baked level outlines) comes in under the settings node
+            object_mesh = NodeRef(g.group_in)
+            g.group_in.parent = card
+            g.group_in.label = "Object Mesh (levels)"
+            g.group_in.width = WIDE_W
+            g.set_input(mesh, "Geometry", object_mesh["Geometry"])
             for name, value in (
                 ("Fill Mode", "N-gons"),
                 ("Fill Rule", "Even-Odd"),
@@ -202,14 +216,33 @@ def build():
         final_wire = _route(
             g, anim["Mesh"], ((X[2] + WIDE_W + PAD + CHANNEL / 2, -SOCKET_OUT),), label="final", label_at=0
         )
-        with _card(g, 3, "Result", TOP, -(H_OUT + FOOT)) as card:
+        # the outline export (invisible instances for the level bake) runs under the cards into the result,
+        # after the animation, so it stays in rest position
+        left_channel = X[1] + WIDE_W + PAD + CHANNEL / 2 - 24.0
+        right_channel = X[2] + WIDE_W + PAD + CHANNEL / 2 - 24.0
+        export_wire = _route(
+            g,
+            mesh["Outline Export"],
+            (
+                (left_channel, -(SOCKET_OUT + 22.0)),
+                (left_channel, BUS),
+                (right_channel, BUS),
+                (right_channel, -(SOCKET_IN + 12.0)),
+            ),
+            label="outline",
+            label_at=1,
+        )
+        with _card(g, 3, "Result", TOP, RESULT_BOTTOM) as card:
+            result = g.node(
+                "GeometryNodeJoinGeometry", "Result", inputs={"Geometry": [final_wire, export_wire]}, width=WIDE_W
+            )
             g.group_out.parent = card
             g.group_out.label = "Easy Text Mesh"
             g.group_out.width = WIDE_W
-        g.set_output("Geometry", final_wire)
+        g.set_output("Geometry", result[0])
 
         # ---------------------------------------------------------- tips: one box per step, in one card
-        tips_top = -(H_OUT + FOOT) - STACK
+        tips_top = RESULT_BOTTOM - STACK
         with _card(g, 3, "Tips", tips_top, BOTTOM) as card:
             first = tips_top - TIP_HEAD
             height = (first - (BOTTOM + FOOT) - TIP_GAP * (len(TIPS) - 1)) / len(TIPS)
@@ -224,6 +257,8 @@ def build():
     g.place(lines, X[0], 0.0)
     g.place(text, X[0], FONT_TOP)
     g.place(mesh, X[1], 0.0)
+    g.place(object_mesh, X[1], OBJECT_MESH_TOP)
     g.place(anim, X[2], 0.0)
-    g.place(NodeRef(g.group_out), X[3], 0.0)
+    g.place(result, X[3], 0.0)
+    g.place(NodeRef(g.group_out), X[3], -(H_JOIN + STACK))
     return g.finish()

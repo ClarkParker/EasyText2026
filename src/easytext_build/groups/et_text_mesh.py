@@ -6,7 +6,16 @@ Lines Join, Text Source ("Text Settings") and Mesh Generation.
 
 from .. import catalog, materials
 from ..core import GroupBuilder, builtin_font
-from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_plate, et_profile, et_text_source
+from . import (
+    et_animation,
+    et_layers,
+    et_levels,
+    et_lines_join,
+    et_mesh_generation,
+    et_plate,
+    et_profile,
+    et_text_source,
+)
 
 NAME = "ET Text Mesh"
 LINE_INPUTS = ("Text", "Line 2", "Line 3", "Line 4")
@@ -24,6 +33,11 @@ def build():
     )
 
     # ------------------------------------------------------------------ Interface (order defines identifiers)
+    g.input(
+        "Geometry",
+        "geometry",
+        description="The object's own mesh. It holds the outlines of the levels, baked by the add-on; empty otherwise.",
+    )
     with g.panel("Text", description="Up to four lines; empty lines are skipped."):
         g.input("Text", "string", "Easy Text", description="First line.")
         for i in (2, 3, 4):
@@ -81,6 +95,7 @@ def build():
         g.input("UV Scale", "float", 1.0, min=0.0001, max=1000.0, description="Additional UV factor.")
     et_plate.declare_inputs(g, decorated=False)
     et_layers.declare_inputs(g, decorated=False)
+    et_levels.declare_inputs(g, decorated=False)
     et_animation.declare_inputs(g, decorated=False)
     with g.panel("Outline", description="Quality of the glyph outlines.", default_closed=True):
         g.input("Resolution", "int", 12, min=1, max=64, description="Points per curve segment.")
@@ -131,12 +146,17 @@ def build():
 
     # ------------------------------------------------------------------ Mesh: curves -> finished mesh
     with g.frame("Mesh"):
-        gi = g.inputs(*et_mesh_generation.MESH_INPUTS, label="Mesh")
-        mesh = g.group(
+        gi = g.inputs("Geometry", *et_mesh_generation.MESH_INPUTS, label="Mesh")
+        generated = g.group(
             et_mesh_generation.NAME,
             "Mesh Generation",
-            inputs={"Curves": curves, **{name: gi[name] for name in et_mesh_generation.MESH_INPUTS}},
-        )["Mesh"]
+            inputs={
+                "Curves": curves,
+                "Geometry": gi["Geometry"],
+                **{name: gi[name] for name in et_mesh_generation.MESH_INPUTS},
+            },
+        )
+        mesh = generated["Mesh"]
 
     # ------------------------------------------------------------------ Animation: per-letter motion, cleanup
     with g.frame("Animation"):
@@ -144,6 +164,14 @@ def build():
         gi = g.inputs(*names, label="Animation")
         final = g.group(et_animation.NAME, "Animation", inputs={"Mesh": mesh, **{name: gi[name] for name in names}})[
             "Mesh"
+        ]
+
+    # ------------------------------------------------------------------ Result: the outline export rides along
+    with g.frame("Result"):
+        # The exported outline (invisible instances for the level bake) joins after the animation, so it stays in
+        # rest position and keeps its attributes when Keep Helper Attributes is off.
+        final = g.node("GeometryNodeJoinGeometry", "Result", inputs={"Geometry": [final, generated["Outline Export"]]})[
+            0
         ]
     g.set_output("Geometry", final)
     return g.finish()

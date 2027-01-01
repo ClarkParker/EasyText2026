@@ -66,6 +66,11 @@ In the 3D viewport sidebar (N) a tab **Easy Text** appears:
   over the fonts installed on the computer) and a font-file loader. For a text on the `Easy Text` control panel
   the panel shows the four cards instead (1. Text Input, 2. Font Settings, 3. Mesh Settings, 4. Animation) with
   the same controls and the same values as the node editor; presets and the font picker work on it too.
+- **Levels**: up to five copies of the text inside the same object, each an inset or outset of the outline,
+  shifted in depth, scaled from the centre, with a material of its own (library button). The offset is baked by
+  the add-on with pyclipper (the wheels ship in the extension, `extension/easy_text/wheels/`) into the object's
+  own mesh whenever the text or an offset changes; the node groups build the copies from it with the text's
+  depth, bevel and UVs, so they animate with the letters.
 - **Presets**: Headline, Sign (bevel + plate with relief), Reveal (letters rise and turn into place), Typewriter,
   Bounce. The plate belongs to Sign; every other preset switches it off.
 - **Camera and Light**: Add Light Rig (ET Light Rig with key, fill, rim), Add Camera Orbit, Fit Camera to Text,
@@ -145,4 +150,5 @@ blender -b --python-expr "import sys; sys.path.insert(0, 'src'); import easytext
 
 Code (builder, extension, tools) and, from version 3.0.17, the node assets and example scenes under `assets/`:
 GPL-3.0-or-later, see `LICENSE`. The assets of the versions up to 3.0.16 are CC0 1.0. The bundled materials keep
-their own licences (CC0 1.0, MIT, GPL-3.0), see `assets/materials/CREDITS.md`.
+their own licences (CC0 1.0, MIT, GPL-3.0), see `assets/materials/CREDITS.md`; the bundled pyclipper wheels are
+MIT (Clipper inside them BSL-1.0), see `extension/easy_text/wheels/README.md`.

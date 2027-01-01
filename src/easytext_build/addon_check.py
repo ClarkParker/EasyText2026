@@ -198,6 +198,133 @@ def check_layers(errors: list[str]) -> None:
         print(f"[addon] {where}: add, move, remove, the colour modes and {len(layers.PRESETS)} presets")
 
 
+def _loops_of(mesh) -> list[list[tuple[float, float]]]:
+    """The closed edge loops of a baked level mesh, as lists of XY points."""
+    from collections import defaultdict
+
+    adjacent = defaultdict(list)
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        adjacent[a].append(b)
+        adjacent[b].append(a)
+    seen, loops = set(), []
+    for start in range(len(mesh.vertices)):
+        if start in seen:
+            continue
+        loop, previous, current = [start], None, start
+        seen.add(start)
+        while True:
+            following = [v for v in adjacent[current] if v != previous and v not in seen]
+            if not following:
+                break
+            previous, current = current, following[0]
+            loop.append(current)
+            seen.add(current)
+        loops.append([tuple(mesh.vertices[i].co.xy) for i in loop])
+    return loops
+
+
+def _self_crossings(loop: list[tuple[float, float]]) -> int:
+    """Pairs of non-adjacent edges of one closed loop that cross (0 for a simple polygon)."""
+
+    def orient(p, q, r) -> float:
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+    n, crossings = len(loop), 0
+    for i in range(n):
+        a, b = loop[i], loop[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            c, d = loop[j], loop[(j + 1) % n]
+            if orient(a, b, c) * orient(a, b, d) < 0 and orient(c, d, a) * orient(c, d, b) < 0:
+                crossings += 1
+    return crossings
+
+
+def _edges_not_in_two_faces(ob, material) -> int:
+    """Edges of the faces that carry `material` in the evaluated mesh that are not shared by exactly two of
+    them: 0 for a closed solid."""
+    from collections import Counter
+
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot == material}
+    uses: Counter = Counter()
+    for polygon in mesh.polygons:
+        if polygon.material_index in slots:
+            for key in polygon.edge_keys:
+                uses[key] += 1
+    return sum(1 for count in uses.values() if count != 2)
+
+
+def check_levels(errors: list[str]) -> None:
+    """The level stack on both kinds of text (order 20): two levels, one inset and one outset, baked by the
+    add-on into the object's mesh; the evaluated mesh carries closed solids with each level's material; the
+    baked loops have no self-crossing (the default text, Even-Odd); the depsgraph handler bakes again when an
+    offset changes; move and remove keep the stack in order."""
+    import bpy
+
+    _addon()
+    levels = importlib.import_module("easy_text.levels")
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"levels, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        if not levels.available(mod) or levels.status(mod) is not None:
+            errors.append(f"{where}: not available ({levels.status(mod)})")
+            continue
+        slots = levels.add(mod), levels.add(mod)
+        if slots != (1, 2) or levels.count(mod) != 2:
+            errors.append(f"{where}: two added levels give slots {slots}, count {levels.count(mod)}")
+            continue
+        levels.write(mod, 1, {"Offset": -0.02})
+        levels.write(mod, 2, {"Offset": 0.05})
+        loops = levels.bake(ob, mod)
+        baked = _loops_of(ob.data)
+        if loops < 8 or len(baked) != loops or ob.data.get(levels.BAKE_KEY) != levels.signature(mod):
+            errors.append(
+                f"{where}: bake gave {loops} loops, {len(baked)} in the mesh, signature stored: "
+                f"{ob.data.get(levels.BAKE_KEY) == levels.signature(mod)}"
+            )
+        crossings = sum(_self_crossings(loop) for loop in baked)
+        if crossings:
+            errors.append(f"{where}: {crossings} self-crossings in the baked loops")
+        for slot in (1, 2):
+            material = levels.get(mod, slot, "Material")
+            faces, open_edges = _faces_with(ob, material), _edges_not_in_two_faces(ob, material)
+            if faces < 50 or open_edges:
+                errors.append(f"{where}: level {slot}: {faces} faces, {open_edges} edges not in two faces")
+        # the handler: an offset change bakes again
+        bpy.app.handlers.depsgraph_update_post.append(levels.on_depsgraph_update)
+        try:
+            before = ob.data.get(levels.BAKE_KEY)
+            levels.write(mod, 2, {"Offset": 0.08})
+            depsgraph = bpy.context.evaluated_depsgraph_get()
+            depsgraph.update()
+            after = ob.data.get(levels.BAKE_KEY)
+            if after == before or after != levels.signature(mod):
+                errors.append(f"{where}: the handler did not bake after an offset change")
+        finally:
+            bpy.app.handlers.depsgraph_update_post.remove(levels.on_depsgraph_update)
+        upper = levels.get(mod, 2, "Material")
+        if not levels.move(mod, 2, -1) or levels.get(mod, 1, "Material") != upper:
+            errors.append(f"{where}: moving level 2 down did not swap the levels")
+        if not levels.remove(mod, 2) or levels.count(mod) != 1 or levels.get(mod, 1, "Material") != upper:
+            errors.append(f"{where}: after removing level 2, {levels.count(mod)} levels are left")
+        levels.remove(mod, 1)
+        if levels.count(mod) or not levels.needs_bake(mod):
+            errors.append(f"{where}: after removing every level {levels.count(mod)} are left")
+        print(
+            f"[addon] {where}: {loops} loops baked for an inset and an outset, closed solids, no self-crossing, "
+            "the handler bakes on a change, move and remove"
+        )
+
+
 def check_material_library(errors: list[str]) -> None:
     """The bundled material library on both kinds of text: every material appends once, complete and without a
     library entry, and the menu's operator puts it on a layer and on a base material input."""
@@ -276,7 +403,7 @@ def _values(mod) -> dict:
     found = dict(_panel_values(mod.node_group))
     for name, identifier in dict(mod.node_group.get(SOCKET_MAP_KEY) or {}).items():
         slot = getattr(mod.properties.inputs, identifier, None)
-        if slot is not None:
+        if slot is not None and hasattr(slot, "value"):  # a geometry input has no value
             found[name] = _norm(slot.value)
     return found
 
@@ -333,6 +460,7 @@ def main() -> int:
     errors: list[str] = []
     check_presets(errors)
     check_layers(errors)
+    check_levels(errors)
     check_material_library(errors)
     check_old_texts(errors)
     if errors:

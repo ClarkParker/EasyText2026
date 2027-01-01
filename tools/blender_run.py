@@ -1,9 +1,10 @@
 """Run modules of easytext_build inside a Blender, for a computer without Python and the bpy wheel.
 
-Blender 5.3 brings Python 3.13 and bpy; only nodebpy is missing. Install it once into dist/build-deps-53
+Blender 5.3 brings Python 3.13 and bpy; nodebpy and pyclipper are missing. Install them once into dist/build-deps-53
 (git-ignored) with Blender's own Python, then build, check and package from the repository root:
 
-    <blender>/5.3/python/bin/python -m pip install --no-deps --target dist/build-deps-53 nodebpy==530.0.3
+    <blender>/5.3/python/bin/python -m pip install --no-deps --target dist/build-deps-53 \
+        nodebpy==530.0.3 pyclipper==1.4.0
     blender -b --factory-startup --python tools/blender_run.py -- build smoke verify
     blender --factory-startup -p 60 60 1920 1080 --python tools/blender_run.py -- demo_ui   (needs a window)
     blender -b --factory-startup --python tools/blender_run.py -- package

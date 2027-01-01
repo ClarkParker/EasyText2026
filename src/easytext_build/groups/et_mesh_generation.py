@@ -1,12 +1,13 @@
 """Mesh generation ("Mesh Generation" on the control panel): glyph curves -> clean, export-ready mesh.
 
-Seven stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
-Plate, Layers.
+Eight stages, left to right, each a frame with one sub-group node: Outline Clean, Solid, Bevel, Text UV, Finish,
+Plate, Layers, Levels. The levels (order 20) read the object's own mesh, which holds the outlines the add-on
+baked, and export the cleaned glyph outline for that bake (`Outline Export`).
 The inputs are organised in panels so the node itself reads like a settings panel."""
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_finish, et_layers, et_outline, et_plate, et_profile, et_solid, et_uv
+from . import et_bevel, et_finish, et_layers, et_levels, et_outline, et_plate, et_profile, et_solid, et_uv
 
 NAME = ".ET Mesh Generation"
 MESH_INPUTS = (
@@ -30,6 +31,7 @@ MESH_INPUTS = (
     "UV Scale",
     *et_plate.PLATE_INPUTS,
     *et_layers.LAYER_INPUTS,
+    *et_levels.LEVEL_INPUTS,
 )
 
 
@@ -44,6 +46,7 @@ def build():
 
     # ------------------------------------------------------------------ Interface (order defines identifiers)
     g.input("Curves", "geometry", description="Glyph outlines from Text Settings.")
+    g.input("Geometry", "geometry", description="The object's own mesh: the level outlines the add-on baked.")
     with g.panel(heading("Shape")):
         g.input("Depth", "float", 0.1, min=0.0, max=10.0, subtype="DISTANCE", description="Extrusion depth.")
         with g.panel(subheading("Bevel"), description="Rounded front and back edges."):
@@ -84,6 +87,7 @@ def build():
         g.input("UV Scale", "float", 1.0, min=0.0001, max=1000.0, description="Additional UV factor.")
     et_plate.declare_inputs(g, decorated=True)
     et_layers.declare_inputs(g, decorated=True)
+    et_levels.declare_inputs(g, decorated=True)
     with g.panel(heading("Outline"), description="Quality of the glyph outlines.", default_closed=True):
         g.input("Resolution", "int", 12, min=1, max=64, description="Points per curve segment.")
         g.input(
@@ -97,6 +101,9 @@ def build():
         g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
     g.output("Mesh", "geometry")
+    g.output(
+        "Outline Export", "geometry", description="Glyph outline for the add-on's level bake; empty without levels."
+    )
     for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
         g.menu_default(name, value)
 
@@ -185,5 +192,14 @@ def build():
         final = g.group(et_layers.NAME, inputs={"Mesh": final, **{name: gi[name] for name in et_layers.LAYER_INPUTS}})[
             "Mesh"
         ]
-    g.set_output("Mesh", final)
+
+    with g.frame("Levels"):
+        names = (*et_levels.SHARED_INPUTS, *et_levels.LEVEL_INPUTS)
+        gi = g.inputs("Geometry", *names, label="Levels")
+        levels = g.group(
+            et_levels.NAME,
+            inputs={"Mesh": final, "Outline": gi["Geometry"], "Curves": outline, **{name: gi[name] for name in names}},
+        )
+    g.set_output("Mesh", levels["Mesh"])
+    g.set_output("Outline Export", levels["Outline Export"])
     return g.finish()

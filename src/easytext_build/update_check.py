@@ -134,7 +134,7 @@ def _modifier_values(mod) -> dict:
     found = {}
     for name, identifier in dict(mod.node_group[SOCKET_MAP_KEY]).items():
         slot = getattr(mod.properties.inputs, identifier, None)
-        if slot is not None:
+        if slot is not None and hasattr(slot, "value"):  # a geometry input has no value
             found[name] = _norm(slot.value)
     return found
 
@@ -257,7 +257,7 @@ def check_modifier(label: str, old: pathlib.Path, *, strip: bool, errors: list[s
         if after[name] != fresh[name]
     ]
     for name, identifier in dict(reference.node_group[SOCKET_MAP_KEY]).items():  # the same values, set by name
-        if name in before:
+        if name in before and hasattr(getattr(reference.properties.inputs, identifier), "value"):
             getattr(reference.properties.inputs, identifier).value = getattr(
                 mod.properties.inputs, dict(mod.node_group[SOCKET_MAP_KEY])[name]
             ).value
