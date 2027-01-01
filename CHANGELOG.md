@@ -3,6 +3,19 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.24 - 2027-01-01
+
+### Added
+
+- Fourteen named edge profiles (Flat Chamfer, Faceted, Cavetto, Scotia, Fillet and Cove, Double Cove, Reverse
+  Ogee, Roman Ogee, Bullnose, Thumbnail, Bead, Double Bead, Triple Step, Stair Round); their shoulders stay
+  sharp at any Segments.
+
+### Fixed
+
+- A profile with a shoulder along the wall put its rings on the bevel's boundary plane, where the UV band took
+  the wall's value: the band now follows such profiles too.
+
 ## 3.0.23 - 2027-01-01
 
 ### Added

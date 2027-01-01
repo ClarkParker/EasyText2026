@@ -9,19 +9,28 @@ this group rounds Segments up for the step presets.
 One Menu Switch selects the curve (a menu socket accepts exactly one Menu Switch; a second one invalidates the
 links), so every preset carries its facts as a point attribute `et_profile` = (length, segment multiple, flags) that
 is read back after the switch. Round is a tagged quarter circle inside and an empty geometry at the output.
+
+The named mouldings (Bullnose, Bead, Cavetto, Scotia, Roman Ogee, ...; order 21) are point lists in
+`easytext_build.mouldings`, shared with `verify` and the unit tests: each comes in as one Index Switch that holds its
+points (equal chords, so Mesh Bevel's sampling by point index is sampling by length) and a Points node that reads
+them per index.
 """
 
 import math
 
+from .. import mouldings
 from ..core import GroupBuilder
 
 NAME = ".ET Profile"
-PROFILE_TYPES = ("Round", "Chamfer", "Cove", "Ogee", "Step", "Double Step", "Custom")
-TYPE_DESCRIPTION = "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, Step, Double Step or a Custom curve object."
+PROFILE_TYPES = mouldings.PROFILE_TYPES  # menu order; the mouldings themselves are point lists in that module
+TYPE_DESCRIPTION = (
+    "Edge shape: Round (uses Profile), Chamfer, Cove, Ogee, the steps, the named mouldings (Bullnose, Bead, Cavetto, "
+    "Scotia, Roman Ogee, ...) or a Custom curve object."
+)
 CURVE_DESCRIPTION = (
     "For Profile Type Custom: a curve object drawn in XY from the top-left to the bottom-right; scaled to fit."
 )
-ARC_RESOLUTION = 16  # points per quarter arc of a preset
+ARC_RESOLUTION = 16  # points per quarter arc of a node-built preset (equal chords: index and length sampling agree)
 CUSTOM_RESOLUTION = 64  # points of the normalised custom curve
 QUARTER = math.pi / 2  # length of a quarter circle with radius 1 (round, cove) and of the ogee (two of radius 0.5)
 FACTS_ATTR = "et_profile"  # (length in the unit square, segment multiple, flags: 1 = round, 2 = custom missing)
@@ -33,6 +42,14 @@ def _polyline(g: GroupBuilder, name: str, count: int, position):
     points = g.node("GeometryNodePoints", f"{name} Points", inputs={"Count": count, "Position": position})["Points"]
     order = g.node("GeometryNodeInputIndex", f"{name} Order")[0]
     return g.node("GeometryNodePointsToCurves", name, inputs={"Points": points, "Weight": order})["Curves"]
+
+
+def _fixed_polyline(g: GroupBuilder, name: str, points):
+    """A poly curve through the fixed `points` (x, y): one Index Switch holds them, a Points node of that count reads
+    them per index (the mouldings of easytext_build.mouldings come in this way)."""
+    index = g.node("GeometryNodeInputIndex", f"{name} Index")[0]
+    position = g.index_switch("VECTOR", index, [(x, y, 0.0) for x, y in points], name=f"{name} Position")[0]
+    return _polyline(g, name, len(points), position)
 
 
 def _stairs(g: GroupBuilder, name: str, steps: int):
@@ -118,6 +135,13 @@ def build():
         step = tagged(_stairs(g, "Step", 2), "Step", 2.0, multiple=4.0)
         double_step = tagged(_stairs(g, "Double Step", 4), "Double Step", 2.0, multiple=8.0)
 
+    # ------------------------------------------------------------------ the named mouldings, fixed point lists
+    with g.frame("Mouldings"):
+        shaped = {
+            name: tagged(_fixed_polyline(g, name, points), name, mouldings.length(points), multiple)
+            for name, (points, multiple) in mouldings.MOULDINGS.items()
+        }
+
     # ------------------------------------------------------------------ custom curve object -> unit square
     with g.frame("Custom"):
         gi = g.inputs("Profile Curve")
@@ -178,17 +202,20 @@ def build():
     # ------------------------------------------------------------------ selection and the facts it carries
     with g.frame("Select"):
         gi = g.inputs("Profile Type", "Segments", label="Select")
+        curves = {
+            "Round": round_arc,
+            "Chamfer": chamfer,
+            "Cove": cove,
+            "Ogee": ogee,
+            "Step": step,
+            "Double Step": double_step,
+            **shaped,
+            "Custom": custom,
+        }
+        assert set(curves) == set(PROFILE_TYPES), set(curves) ^ set(PROFILE_TYPES)
         selected = g.menu(
             "Profile Type",
-            {
-                "Round": round_arc,
-                "Chamfer": chamfer,
-                "Cove": cove,
-                "Ogee": ogee,
-                "Step": step,
-                "Double Step": double_step,
-                "Custom": custom,
-            },
+            {name: curves[name] for name in PROFILE_TYPES},
             type="GEOMETRY",
             select=gi["Profile Type"],
         )[0]

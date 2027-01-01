@@ -672,6 +672,55 @@ The owner's wish of 2026-12-28 names "a large profile library" (ledger, Levels).
 - With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
 - No version number. Branch `claude/cloud-profiles`, cut from the main branch with 3.0.19 in it.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-profiles`, cut from 0853139 (3.0.22; the order
+  said 3.0.19, main had moved on).
+- Done: fourteen mouldings in `.ET Profile`, in menu order between the built-in shapes and Custom: Flat Chamfer
+  (a 45° cut between two shoulders), Faceted (three equal flats), Cavetto (a fillet, a concave quarter, a
+  fillet, tangent all along), Scotia (a fillet into a quarter ellipse, deeper towards the cap), Fillet and Cove
+  (a cove, then a riser and the cap), Double Cove (two flutes with a ridge), Reverse Ogee (cyma reversa: concave,
+  then convex), Roman Ogee (quirk, convex bead, concave cove, land), Bullnose (quirk, convex quarter, land),
+  Thumbnail (quirk into a quarter ellipse), Bead (a quarter-round bead on the chamfer between two lands), Double
+  Bead (two, reeded), Triple Step, Stair Round (two steps with rounded nosings). Each is a point list in the new
+  bpy-free module `src/easytext_build/mouldings.py` (lines and fine arcs, resampled by length to 60 equal chords,
+  handed to the group as one Index Switch of 61 vectors read per index by a Points node); `verify`, the group and
+  the new `tests/test_mouldings.py` share the lists. Shoulders are commensurate (a shoulder and its arc are whole
+  multiples of one unit), so they sit on chord ends and on a sample whenever Segments is a multiple of the
+  profile's count (6, 5, 4, 3 or 2; the group rounds Segments up as for Step). TYPE_DESCRIPTION names the
+  families; the update carries a menu option by name, so the order of the options could change.
+- Two facts from the source (v5.3.1, recorded in docs/03, "Edge profiles"): Mesh Bevel resamples the first
+  spline of the profile **by point index**, not by length (`fill_from_custom`, `mesh_bevel.cc`; the same code in
+  v5.2.0, the earlier measurement used presets of equal chords where both agree), which is why the mouldings are
+  equal-chord polylines; and `.ET Text UV` finds a bevel vertex by its cap distance first, so every moulding is
+  monotone (x never back, y never up), which rules out a true half-round bead at the corner.
+- One change outside the named files, small, in `.ET Text UV` (`et_uv.py`): the bevel zone now includes its
+  boundary planes (z within 0.2 % of w of z = w and z = Depth − w). A profile with a shoulder along the wall (a
+  piece at x = 0: Bullnose, Roman Ogee, Flat Chamfer, Thumbnail, Cavetto, Scotia) puts whole rings on that plane;
+  they were counted as wall vertices and got the wall's end V instead of the table lookup by wall distance
+  (verify: 2284 ring corners off per such profile, then 152 at float noise of 1e-4 w, then none). The side
+  faces are one quad strip between the two rings, so no side-only vertex lies near a plane and nothing else
+  moves; the round profile is unchanged at the planes (its arcsine gives the same value).
+- Checks (bpy 5.3.1, container): build (`.ET Profile` 251 nodes, was 96; `.ET Text UV` 225), smoke, verify with
+  eighteen profile cases (every moulding: manifold, no double, no self-cut at the default text, all 16096 to
+  24144 bevel corners on the profile, band V the arc length), addon_check, update_check with 3.0.4, 3.0.6, 3.0.16,
+  3.0.19 and 3.0.20 (the 3.0.22 asset carries this build's stamp and reads as up to date until the merge gives
+  the number), pytest 12, ruff, package. Snapshots `.ET Profile`, `.ET Text UV` and the groups
+  that embed them regenerated. docs/03 (sampling corrected, mouldings), docs/06 (5.3 route, the mouldings in
+  step 3), docs/07 (5.3 route in §2 and the version note), the ledger.
+- Changelog, Added: "Fourteen named edge profiles (Flat Chamfer, Faceted, Cavetto, Scotia, Fillet and Cove,
+  Double Cove, Reverse Ogee, Roman Ogee, Bullnose, Thumbnail, Bead, Double Bead, Triple Step, Stair Round);
+  their shoulders stay sharp at any Segments." Fixed: "A profile with a shoulder along the wall put its rings on
+  the bevel's boundary plane, where the UV band took the wall's value: the band now follows such profiles too."
+- Open, for the owner: whether the beads should stand on the chamfer (the only monotone way) or be dropped; the
+  profile editor (docs/08) is untouched. For the local session: a look at each moulding in a window (docs/06
+  step 3), the version number at the merge.
+
+Closed by the local session, 2027-01-01: merged as 3.0.24, rebuilt and re-verified on the PC (Blender 5.3.1;
+the build gives your snapshots bit for bit). All twenty profiles looked at side by side in a window (a letter
+B, Bevel Width 0.16, 12 segments): every one reads as its name, none shows a fold or a gap. The beads stay,
+standing on the chamfer (local session's decision: a choice more costs nothing, the owner can still drop them).
+
 ### Order 23 (2027-01-01): number text: counter, countdown, timecode (docs/08 A1)
 
 For: the cloud session. After order 21. Branch `claude/cloud-number-text`, cut from the main branch (3.0.22).
@@ -699,6 +748,10 @@ For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut fr
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-profiles-3.0.24`: 3.0.24. Merge of `claude/cloud-profiles` (order 21: fourteen
+  named mouldings in `.ET Profile` from `mouldings.py`, the bevel zone of `.ET Text UV` with its boundary
+  planes). Build, smoke, verify (the profile cases), update check (21 old versions) and add-on check with
+  Blender 5.3.1 on the PC; pytest 12; the twenty profiles looked at in a window.
 - 2027-01-01, `claude/local-update-copies-3.0.23`: 3.0.23. `update.py`: the update carries used, outdated
   copies of the control panel (own copy of the new panel under the old name, values, keys, drivers; report
   keys `panel_copies`, `edited_copies`), leaves an edited, a current and a newer copy alone, gives a moving
@@ -825,6 +878,9 @@ Merges of the local session into the main branch: branch, what it changes, which
 
 ## Messages
 
+- 2027-01-01, local → cloud: the main branch is 3.0.24 (your order 21, closed above) on top of 3.0.23 (the
+  update carries panel copies; `update.py` is free again). Yours next: order 23 (number text), then order 24
+  (a level as one rim around the word). Cut both from the main branch with 3.0.24 in it.
 - 2027-01-01, local → cloud: 3.0.22 is your order 22 (closed above, with the one defect the PC found: run the
   operators in your checks, not only the functions behind them). Yours next, in this order: 21 (profiles), 23
   (number text), 24 (joined level). The local session works in `update.py` (panel copies, 3.0.23); keep out of

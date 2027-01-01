@@ -156,13 +156,13 @@ of a file with the bundled ones and carries the values over by name; the sidebar
 git clone https://github.com/ClarkParker/EasyText2026 -b claude/lucid-babbage-9b3k4k
 cd EasyText2026
 python -m venv .venv && .venv\Scripts\activate          # Python 3.13
-python -m pip install -e ".[dev,bpy]"                   # bpy 5.2.0 wheel, ~400 MB
+python -m pip install -e ".[dev,bpy]"                   # bpy 5.3.1 wheel, ~400 MB
 python -m easytext_build.build && python -m easytext_build.smoke && python -m easytext_build.verify
 python -m easytext_build.package                         # dist/easy_text-<version>.zip
 ```
 
-Without Python on the PC (the state on 2026-12-28): an installed Blender 5.2 LTS does the same, see
-`tools/blender_run.py`. nodebpy goes once into `dist/build-deps` with Blender's own Python; then
+Without Python on the PC (the state on 2026-12-28): the installed Blender 5.3.1 does the same, see
+`tools/blender_run.py`. nodebpy 530.0.3 goes once into `dist/build-deps-53` with Blender's own Python; then
 `blender -b --factory-startup --python tools/blender_run.py -- build smoke verify`, the same with `demo_ui`
 in a window, and with `package`. ruff and pytest do not run this way; CI runs them.
 
@@ -189,10 +189,10 @@ server does not start. Alternative without Claude Code: Claude Desktop → Custo
 A **cloud** session cannot use any of this: the bridge would run in the cloud container and its localhost is not
 the PC. There, `tools/report.py` run inside Blender gives the same facts as text.
 
-Note: the owner tests in Blender 5.3 (confirmed), not the 5.2.0 LTS the assets were built with. Checked here with
-bpy 5.3.1: assets load, smoke and verify pass with identical numbers, a 5.3 rebuild differs only by the new
-"Preserve Normals" input of Realize Instances. A file saved by 5.3 cannot be opened by 5.2 again: never save the
-owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner saves.
+Note: Blender 5.3 is the target since 2026-12-31 (owner's decision; build and CI on bpy 5.3.1, nodebpy 530.0.3,
+manifest `blender_version_min` 5.3.0). Assets up to 3.0.17 were built with 5.2.0 and checked in both; a 5.3 rebuild
+differed only by the new "Preserve Normals" input of Realize Instances. A file saved by 5.3 cannot be opened by 5.2
+again: never save the owner's 5.2 files in place from 5.3 (backup rule), and say so when the owner saves.
 
 ## 4. Rules on the owner's computer
 

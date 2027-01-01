@@ -9,7 +9,10 @@ to the wall r (1 - y). The table therefore stores (1 - x, 1 - y) with the arc le
 vertex is looked up by its distance to the cap plane and to the wall it came from, both in units of r. The wall
 distance only breaks ties, scaled down by WALL_WEIGHT: it matters on the risers of the step profiles, where several
 points share one cap distance, and it is not exact inside the patches Mesh Bevel builds at outline corners. .ET Bevel
-runs the back cap loop with the mirrored profile, so one table serves both caps.
+runs the back cap loop with the mirrored profile, so one table serves both caps. The bevel zone includes its
+boundary planes (z = w and z = Depth - w, with a small tolerance): a profile with a shoulder along the wall (a piece
+at x = 0, as in Bullnose or Cavetto) puts whole rings on that plane, and they need the table lookup by wall distance,
+not the wall's end value (order 21).
 
 .ET Bevel narrows the bevel at sharp corners and in thin strokes: there r is the width of that vertex (corner_width
 in et_bevel), read from the limit the bevel vertices carry. Positions are measured in units of that width, V stays in
@@ -25,6 +28,7 @@ from .et_solid import FACE_BACK, FACE_FRONT, FACE_SIDE
 NAME = ".ET Text UV"
 TABLE_PER_SEGMENT = 16  # table points per bevel segment: Mesh Bevel's samples fall exactly on table points
 WALL_WEIGHT = 0.05  # weight of the wall distance in the lookup; the cap distance decides, the wall breaks ties
+ZONE_EPSILON = 0.002  # a vertex this share of w below the bevel's boundary plane is still in the bevel zone
 
 
 def build():
@@ -126,9 +130,13 @@ def build():
         w = corner_width(g, r)  # the bevel width at this vertex: r, less at a limited corner
         w_safe = g.math("MAXIMUM", w, 0.000001, name="Width Safe")[0]
         quarter = g.math("MULTIPLY", r, length, name="Profile Arc")[0]  # r * pi/2 for the round profile
-        in_back = g.compare("LESS_THAN", z, w, name="In Back Bevel")[0]
+        # the side faces are one quad strip between the two bevel rings, so no side-only vertex lies near a plane
+        w_zone = g.math("MULTIPLY", w, 1.0 + ZONE_EPSILON, name="w + eps")[0]
+        in_back = g.compare("LESS_EQUAL", z, w_zone, name="In Back Bevel")[0]
         front_start = g.math("SUBTRACT", depth, w, name="Depth - w")[0]
-        in_front = g.compare("GREATER_THAN", z, front_start, name="In Front Bevel")[0]
+        in_front = g.compare(
+            "GREATER_EQUAL", z, g.math("SUBTRACT", depth, w_zone, name="Depth - w - eps")[0], name="In Front Bevel"
+        )[0]
         side_len = g.math("SUBTRACT", depth, g.math("MULTIPLY", r, 2.0, name="2r")[0], name="Depth - 2r")[0]
         # profile curve: arc length from the cap end, looked up by (distance to the cap, distance to the wall) / w
         ref_group = g.named("et_face_group", "INT", name="Reference Face Group")["Attribute"]

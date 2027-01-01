@@ -338,8 +338,16 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
 - **Placement:** profile point (x, y) lands at the inner point plus r (x along the cap normal, y along the wall
   normal). The profile therefore starts on the wall (0, 1) and ends on the cap (1, 0); a vertex's distance to the
   cap is r (1 - x), to the wall r (1 - y). The direction is taken from the geometry, the point order is irrelevant.
-- **Sampling:** the curve is resampled evenly by length to Segments + 1 points. Corners of a step profile stay sharp
-  only when Segments is a multiple of the step count (Step: 4, Double Step: 8); `.ET Profile` rounds Segments up.
+- **Sampling (corrected in order 21, source v5.3.1, the same code in v5.2.0):** Mesh Bevel takes the evaluated
+  points of the profile's *first* spline (`sample_profile_curve`, `source/blender/nodes/geometry/nodes/
+  node_geo_mesh_bevel.cc`) and resamples them to Segments + 1 points **linearly by point index**, not by length
+  (`fill_from_custom` in `set_profile_spacing`, `source/blender/geometry/intern/mesh_bevel.cc`; the same table is
+  built for the power-of-two segment count of the vertex meshes). The earlier measurement "evenly by length" was
+  made on presets of equal chords (Round, Ogee, Step), where both agree. Every profile of `.ET Profile` is such a
+  polyline: the node arcs have equal chords, the custom curve is resampled to 64 points, and the mouldings come as
+  60 equal chords, so `.ET Text UV` (which resamples by length) and `verify` (which samples by index) see the same
+  points. Corners of a step profile stay sharp only when Segments is a multiple of the step count (Step: 4, Double
+  Step: 8); `.ET Profile` rounds Segments up.
 - **Front and back loops run in opposite directions,** so an asymmetric profile (Ogee, Custom) comes out mirrored
   on the back cap when one Mesh Bevel does both loops. `.ET Bevel` bevels the front loop (Face Set Boundaries of the
   front faces) with the profile and the back loop with the mirrored profile (positions swapped, curve reversed).
@@ -368,6 +376,25 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
   clearance): none at clamped corners, 2304 on a narrowed bevel.
 - **nodebpy layout** aborts on `.ET Text UV` with an assertion in its stack contraction although the tree is
   acyclic; `GroupBuilder._arrange` falls back to the block layout for that tree.
+- **Mouldings (order 21, 2027-01-01):** the fourteen named profiles are point lists in
+  `src/easytext_build/mouldings.py` (no bpy), shared by the group, `verify` and `tests/test_mouldings.py`. Each is
+  built from lines and fine arcs (64 points a quarter), then resampled by length to 60 equal chords and handed to
+  the group as one Index Switch of 61 vectors read per index by a Points node (one node holds the shape; Index
+  Switch has no item limit, `node_geo_index_switch.cc`). Shoulders are commensurate: a shoulder and the arc beside
+  it are whole multiples of one unit (Bullnose: shoulder q = L/(4 + L) with L the length of a unit quarter arc, the
+  arc four shoulders long), so the shoulder sits on a chord end and on a sample whenever Segments is a multiple of
+  the profile's count (6 for Bullnose, Roman Ogee, Flat Chamfer, Fillet and Cove, Double Bead, Double Cove, Triple
+  Step; 5 Thumbnail; 4 Bead; 3 Faceted; 2 Stair Round; none for Cavetto, Scotia, Reverse Ogee). `.ET Text UV` finds
+  a bevel vertex by its cap distance first, so every moulding is monotone (x never back, y never up): a true
+  half-round bead at the corner is impossible this way; Bead and Double Bead stand on the chamfer as quarter arcs,
+  Double Cove is their mirror. The update carries a menu option by name, so the new options could go in before
+  Custom (the identifiers of a rebuilt Menu Switch are its creation order, `next_identifier` in
+  `node_geo_menu_switch.cc`).
+- **Bevel zone at its planes (order 21):** `.ET Text UV` sorted a vertex into the bevel by `z > Depth - w` (and
+  `z < w`), so a ring exactly on that plane counted as wall and took the wall's end V. A shoulder along the wall
+  (a profile piece at x = 0) puts whole rings there; the zone now includes the planes with a tolerance of 0.2 % of
+  w (`ZONE_EPSILON`; Mesh Bevel's rings sit off the plane by up to 1e-4 w). The side faces are one quad strip
+  between the two rings, so no side-only vertex is near a plane and the round profile's value there is the same.
 
 ### Demo file: window layout and screenshots
 
