@@ -6,13 +6,14 @@ the node assets never disagree."""
 
 import bpy
 
-from . import effects, layers, levels, materials, ops, ui, user_presets, variants
+from . import effects, freeze, layers, levels, materials, ops, ui, user_presets, variants
 
 CLASSES = (
     *ops.CLASSES,
     *layers.CLASSES,
     *levels.CLASSES,
     *effects.CLASSES,
+    *freeze.CLASSES,
     *materials.CLASSES,
     *user_presets.CLASSES,
     *variants.CLASSES,
@@ -24,9 +25,11 @@ def register() -> None:
     for cls in CLASSES:
         bpy.utils.register_class(cls)
     levels.register_handlers()
+    freeze.register_handlers()
 
 
 def unregister() -> None:
+    freeze.unregister_handlers()
     levels.unregister_handlers()
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

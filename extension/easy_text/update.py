@@ -48,7 +48,7 @@ from collections.abc import Callable, Iterator
 
 import bpy
 
-from . import assets, rigs
+from . import assets, freeze, rigs
 from .assets import VERSION_KEY, addon_version, built, group_version, is_outdated
 
 __all__ = [
@@ -1128,7 +1128,8 @@ def update_file(asset: pathlib.Path | str | None = None) -> dict:
     panel's copies that were updated with them), `carried` (values carried over), `animated`
     (F-curve and driver paths rewritten), `lost` (what could not be carried over), `kept` (what still uses old
     groups), `notes` (old notes kept as texts), `copies` (copies of Easy Text groups of another version, left as
-    they are) and `edited_copies` (those of them whose nodes or links the user changed, with the changes).
+    they are), `edited_copies` (those of them whose nodes or links the user changed, with the changes) and
+    `released` (how many frozen texts were released).
     Raises `UpdateError` with the file as it was: before the first change, or after a step back. Raises
     `NotRestored` when the step back could not put everything back."""
     libraries = {library.session_uid for library in bpy.data.libraries}
@@ -1209,6 +1210,7 @@ def _update(asset: pathlib.Path) -> dict:
             notes.append(text)
 
     wanted = [*top, assets.PANEL_GROUP] if spare else top
+    released = freeze.release_all(old)  # a bake of the old groups would not follow the new ones
     try:
         for tree in old:  # they step aside, so the new ones come in under their own names
             tree.name += OLD_SUFFIX
@@ -1339,4 +1341,5 @@ def _update(asset: pathlib.Path) -> dict:
         "notes": kept_notes,
         "copies": copies,
         "edited_copies": edited_copies,
+        "released": released,
     }

@@ -871,6 +871,53 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
   93 glyphs have the same vertex counts. Where the glyph is built decides such a point; since the cache it
   is the same for every "J" of one text.
 
+## Freeze for playback (tag `v5.3.1`; measured in Blender 5.3.1)
+
+The Bake node "Freeze" is the last stage of `.ET Mesh Generation`; `extension/easy_text/freeze.py` bakes and
+releases it. It sits in that group because both kinds of text use it: the control panel `Easy Text` does not
+contain `ET Text Mesh`, and its nodes have to stay the same in every version (the update finds edited copies by
+them).
+
+- **The node** (`source/blender/nodes/geometry/nodes/node_geo_bake.cc`): its sockets are its `bake_items`; not
+  baked it passes them through (`pass_through`), baked it reads the stored state and asks for no input, so the lazy
+  evaluation computes nothing in front of it. In a loop or a closure it only passes through.
+- **Finding the bake:** `mod.bakes` lists every Bake node, nested ones too; `bake.node` is the node inside its
+  group and `bake.bake_id` the number the operators want (`makesrna/intern/rna_modifier.cc`,
+  `rna_NodesModifierBake_node_get`). A new entry is Still with the target Inherit. RNA does not say whether a bake
+  exists; `bake.data_blocks` lists the materials of the baked mesh and is empty without a bake.
+- **Bake** (`editors/object/object_bake_simulation.cc`, `bake_single_node_exec`, `_invoke`): called from Python it
+  runs at once (`BakeRequestsMode::Sync`), with INVOKE it starts a job. Still bakes the current frame. It takes the
+  object by `session_uid`; its poll needs an active, editable object that is not hidden
+  (`editors/screen/screen_ops.cc`, `ED_operator_object_active_editable`), and the modifier must be on in the viewport.
+- **Delete** (`delete_single_bake_exec`): the same poll, any object by `session_uid`. With `hide_viewport` on, the
+  text itself fails the poll ("Cannot edit hidden object"); with another object as the active one of a
+  `temp_override`, also one in no collection, its bake is deleted.
+- **Copy, save, undo** (`modifiers/intern/MOD_nodes.cc`, `copy_data`, `blend_write`): the packed bake goes along with
+  a copy of the object and into the file. Undo and redo bring back the bake of their step.
+- **A change does not touch the bake.** The text shows its old mesh until the bake is deleted. Every change was
+  measured to list the text among `depsgraph.updates`: a value on the modifier or on a panel node, a keyframe, a
+  driver (without the geometry flag), a value in a nested group, the font's file, the points of the profile curve. A
+  text with `hide_viewport` on is not listed, but the handler runs; so the add-on always looks at texts that are not
+  in the depsgraph. A frame change calls `frame_change_post` only.
+- **Edit and render in one script:** the depsgraph handler came after the render had taken the old mesh. So the
+  add-on also looks in `render_init`, when that runs on the main thread. The render of a window is a job on its own
+  thread: a text changed while it runs keeps the old mesh in the remaining frames and is released afterwards.
+- **Reports from a timer:** the reports of an operator that Python calls stay with the caller (`RPT_OP_HOLD`); for one
+  that goes on as a modal operator the flag is taken away again, "show reports in the info window"
+  (`python/intern/bpy_operator_function.cc`). Hence `easytext.freeze_released`, read in the source, not seen in a
+  window yet.
+- **Renders use the bake.** Made in the viewport it holds the outline probe of the levels; `Probe in Viewport`
+  behind the node keeps that out of renders. Open and frozen renders of a text with three levels are the same image.
+- **File size** (132 letters with bevel): 16.2 MB open, 22.3 MB frozen; saved with compression 0.9 and 2.2 MB. With
+  three levels 17.0 and 40.6 MB, compressed 1.0 and 6.9 MB. After Release the file has its old size.
+- **Per frame** (least of 7 runs, bevel and entrance on, open / frozen): "Easy Text" 38.9 / 1.5 ms, 132 letters
+  59.2 / 2.0, 528 letters 67.7 / 3.4, 132 letters with Fill Mode Grid 551.9 / 3.7, 132 letters with three levels
+  271.4 / 3.7. The node costs an open text nothing that stands out of the noise: 61.2 ms without it, 61.7 with it
+  (medians of 8, each from 60 to 63).
+- **The signature** takes 1 to 2 ms, after a change inside a node group 40 to 100 ms once (every group is read again).
+- A bake made with Blender's own button in the modifier is Blender's: the sidebar shows it as frozen and can release
+  it, but the add-on has no signature for it and does not release it by itself.
+
 ## Function library and the form of the stack (order 28, tag `v5.3.1`)
 
 - The modifier stack hands one geometry set along: `source/blender/blenkernel/intern/mesh_data_update.cc`,

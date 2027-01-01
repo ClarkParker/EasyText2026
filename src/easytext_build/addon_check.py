@@ -20,9 +20,9 @@ import re
 import sys
 
 from . import paths
-from .core import SOCKET_MAP_KEY
+from .core import SOCKET_MAP_KEY, group_socket
 from .groups import registry
-from .update_check import _addon, _norm, _panel_values, _start, _text_object
+from .update_check import _addon, _norm, _panel_values, _start, _strip_stamps, _text_object
 
 PLATE_MATERIAL = "ET Plate"
 _COPY_SUFFIX = re.compile(
@@ -1509,6 +1509,254 @@ def check_old_texts(errors: list[str]) -> None:
             )
 
 
+def _points(ob, frame: int):
+    """The places of all points of a text at a frame."""
+    import bpy
+    import numpy as np
+
+    bpy.context.scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    mesh = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    places = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", places)
+    return places
+
+
+def _apart(one, other) -> float:
+    """The largest distance between two results of `_points`; infinite when the numbers of points differ."""
+    return float(abs(one - other).max(initial=0.0)) if one.shape == other.shape else float("inf")
+
+
+FREEZE_FRAMES = (4, 9, 20)  # in the entrance that `check_freeze` plays
+UNSEEN = ("a value inside a node group", "the keys of Depth")  # changes that leave the mesh of this text as it is
+
+
+def check_freeze(errors: list[str]) -> None:
+    """Freeze for Playback on both kinds of text, through the registered operators and handlers: the frozen
+    frames are the open ones; every change of the still text releases it and shows, wherever it is made; a change
+    of the animation does not; what moves by itself is refused; update, variants, save and reopen, levels."""
+    import tempfile
+
+    import bpy
+
+    update, rigs, assets = _addon()
+    addon = sys.modules["easy_text"]
+    freeze = importlib.import_module("easy_text.freeze")
+    levels = importlib.import_module("easy_text.levels")
+    variants = importlib.import_module("easy_text.variants")
+    run = bpy.ops.easytext
+
+    def motion_input(mod, name: str) -> tuple:
+        """(owner, property) of an input of the animation. On the control panel two nodes have a Duration, and by its
+        name alone the one of the number text is found."""
+        if rigs.is_panel(mod.node_group):
+            return group_socket(mod.node_group.nodes["Animation"], name), "default_value"
+        return rigs.value_holder(mod, name)
+
+    def start(group: str, **values):
+        """A bevelled, animated text in an empty file."""
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        bpy.context.view_layer.objects.active = ob
+        motion = {"Animate": True, "Start": 1, "Duration": 12, "Stagger": 1.0, "Offset": (0.0, 0.0, 0.5)}
+        for name, value in {"Bevel": True, **values}.items():
+            rigs.set_modifier_input(mod, name, value)
+        for name, value in motion.items():
+            setattr(*motion_input(mod, name), value)
+        bpy.context.view_layer.update()
+        return ob, mod
+
+    def shots(ob) -> list:
+        return [_points(ob, frame) for frame in FREEZE_FRAMES]
+
+    def most_apart(one: list, other: list) -> float:
+        return max(map(_apart, one, other))
+
+    def is_frozen(ob) -> bool:
+        return freeze.KEY in ob and freeze.frozen(assets.text_modifier(ob))
+
+    def is_open(ob) -> bool:
+        return freeze.KEY not in ob and not freeze.frozen(assets.text_modifier(ob))
+
+    def frozen(ob) -> bool:
+        bpy.context.view_layer.objects.active = ob
+        bpy.context.view_layer.update()
+        return is_frozen(ob) or (run.freeze.poll() and run.freeze() == {"FINISHED"} and is_frozen(ob))
+
+    def changes(ob, mod, line: str) -> dict:
+        """{what: a function that changes it} for the still part of a text, in every place it can be changed."""
+        fonts = pathlib.Path(bpy.utils.system_resource("DATAFILES", path="fonts"))
+        font = bpy.data.fonts.load(str(fonts / "DejaVuSansMono.woff2"))
+        data = bpy.data.curves.new("Profile", "CURVE")
+        spline = data.splines.new("POLY")
+        spline.points.add(2)
+        for point, place in zip(spline.points, ((0, 0), (0.2, 0.8), (1, 1)), strict=True):
+            point.co = (*place, 0.0, 1.0)
+        rigs.set_modifier_input(mod, "Profile Type", "Custom")
+        rigs.set_modifier_input(mod, "Profile Curve", bpy.data.objects.new("Profile", data))
+        levels.add(mod)
+        bpy.context.view_layer.update()
+        levels.refresh(ob, bpy.context.evaluated_depsgraph_get())
+        depth, attribute = rigs.value_holder(mod, "Depth")
+        inner = bpy.data.node_groups[".ET Mesh Generation"].nodes["Width if Bevel"].inputs["False"]
+
+        def change_profile():
+            spline.points[1].co = (0.8, 0.2, 0.0, 1.0)
+            data.update_tag()
+
+        def change_hidden():
+            ob.hide_viewport = True
+            bpy.context.view_layer.update()
+            rigs.set_modifier_input(mod, "Depth", 0.3)
+
+        return {
+            line: lambda: rigs.set_modifier_input(mod, line, "Another"),
+            "Size": lambda: rigs.set_modifier_input(mod, "Size", 1.5),
+            "Font": lambda: rigs.set_modifier_input(mod, "Font", font),
+            "Level 1 Offset": lambda: levels.write(mod, 1, {"Offset": 0.2}),
+            "Depth, written to its socket": lambda: setattr(depth, attribute, 0.25),
+            "the curve in Profile Curve": change_profile,
+            "Depth of a hidden text": change_hidden,
+            "a value inside a node group": lambda: setattr(inner, "default_value", 0.001),
+            "the keys of Depth": lambda: depth.keyframe_insert(attribute, frame=1),
+        }
+
+    def refused(ob, mod, why: str) -> None:
+        bpy.context.view_layer.update()
+        if run.freeze.poll() or freeze.freeze(bpy.context, ob, mod) is None or not is_open(ob):
+            errors.append(f"{where}: a text with {why} is not refused")
+
+    addon.register()
+    try:
+        for kind, group, line in (
+            ("modifier text", registry.MAIN, "Text"),
+            ("control panel text", registry.PANEL, "Line 1"),
+        ):
+            where = f"freeze, {kind}"
+            # (a) the frozen frames are the open ones
+            ob, mod = start(group)
+            opened = shots(ob)
+            if _apart(opened[0], opened[2]) < 0.1:
+                errors.append(f"{where}: the animation of the check does not move the text")
+            if not frozen(ob) or not len(freeze._bakes(mod)[0].data_blocks):
+                errors.append(f"{where}: after Freeze the bake holds no data")
+            if most_apart(opened, shots(ob)) > 1e-6:
+                errors.append(f"{where}: frozen and open frames are {most_apart(opened, shots(ob))} apart")
+            if run.unfreeze() != {"FINISHED"} or not is_open(ob) or most_apart(opened, shots(ob)) > 1e-6:
+                errors.append(f"{where}: Release leaves a bake, a signature or another mesh")
+
+            # (b) a change of the still text releases it, and it shows
+            for name, change in changes(ob, mod, line).items():
+                if not frozen(ob):
+                    errors.append(f"{where}: the text cannot be frozen before the change of {name}")
+                before = _points(ob, 20)
+                change()
+                bpy.context.view_layer.update()
+                if not is_open(ob):
+                    errors.append(f"{where}: a change of {name} does not release the freeze")
+                ob.hide_viewport = False
+                bpy.context.view_layer.update()
+                levels.refresh(ob, bpy.context.evaluated_depsgraph_get())
+                if name not in UNSEEN and _apart(before, _points(ob, 20)) < 1e-4:
+                    errors.append(f"{where}: after a change of {name} the text shows its old mesh")
+
+            # (c) the animation is behind the bake: it changes, and the text stays frozen
+            ob, mod = start(group)
+            ready = frozen(ob)
+            for name, value in {"Duration": 30, "Stagger": 2.0, "Offset": (0.3, 0.0, 1.0), "Seed": 3}.items():
+                setattr(*motion_input(mod, name), value)
+                bpy.context.view_layer.update()
+                if not ready or not is_frozen(ob):
+                    errors.append(f"{where}: a change of {name} releases the freeze")
+            changed = shots(ob)
+            freeze.release(ob, mod)
+            if most_apart(changed, opened) < 0.01 or most_apart(changed, shots(ob)) > 1e-6:
+                errors.append(f"{where}: a frozen text does not follow its animation inputs")
+
+            # (d) what moves by itself is refused
+            rigs.set_modifier_input(mod, "Source", "Number")
+            refused(ob, mod, "Source on Number")
+            rigs.set_modifier_input(mod, "Source", "Text")
+            slot, attribute = motion_input(mod, "Duration")
+            slot.keyframe_insert(attribute, frame=1)
+            if not frozen(ob):
+                errors.append(f"{where}: a keyframe on Duration keeps the text from being frozen")
+            freeze.release(ob, mod)
+            slot, attribute = rigs.value_holder(mod, "Size")
+            slot.keyframe_insert(attribute, frame=1)
+            refused(ob, mod, "a keyframe on Size")
+            slot.keyframe_delete(attribute, frame=1)
+            slot.driver_add(attribute)
+            refused(ob, mod, "a driver on Size")
+
+            # (e) the update releases, and the new groups can be frozen
+            ob, mod = start(group)
+            ready = frozen(ob)
+            _strip_stamps()
+            bpy.context.view_layer.update()
+            ready = ready and frozen(ob)  # the version is part of the signature
+            report = update.update_file(paths.BLEND_FILE)
+            bpy.context.view_layer.update()
+            if not ready or report["released"] != 1 or not is_open(ob):
+                errors.append(f"{where}: Update Groups released {report['released']} of 1 frozen text")
+            if assets.is_outdated(mod.node_group) or most_apart(opened, shots(ob)) > 1e-6 or not frozen(ob):
+                errors.append(f"{where}: after Update Groups the text is not the same or cannot be frozen")
+
+            # (f) a variant with values of its own is released and shows them; the original stays frozen
+            setattr(*motion_input(mod, "Animate"), False)
+            still = _shape(ob)
+            run.variations(count=3, columns=3, seed=2, vary_preset=False, vary_depth=True, vary_bevel=False)
+            bpy.context.view_layer.update()
+            made = [item for item in bpy.data.objects if variants.SEED_KEY in item]
+            for item in made:
+                depth = rigs.get_modifier_input(assets.text_modifier(item), "Depth")
+                thick = _shape(item)[2][2] - _shape(item)[1][2]
+                if not is_open(item) or abs(thick - depth) > 1e-3:
+                    errors.append(f"{where}: {item.name} is {thick} deep, its Depth is {depth}, open: {is_open(item)}")
+            if len(made) != 3 or not is_frozen(ob) or _shape(ob) != still:
+                errors.append(f"{where}: {len(made)} of 3 variants, the original is frozen: {is_frozen(ob)}")
+
+            # (g) save and reopen; (h) three levels and a plate
+            ob, mod = start(group, Plate=True)
+            levels.apply_preset(mod, "STEPS")
+            bpy.context.view_layer.update()
+            levels.refresh(ob, bpy.context.evaluated_depsgraph_get())
+            opened = shots(ob)
+            if not frozen(ob) or most_apart(opened, shots(ob)) > 1e-6:
+                errors.append(f"{where}: three levels and a plate: {most_apart(opened, shots(ob))} apart when frozen")
+            if levels.refresh(ob, bpy.context.evaluated_depsgraph_get()) or not is_frozen(ob):
+                errors.append(f"{where}: the levels of a frozen text are baked again without a change")
+            with tempfile.TemporaryDirectory(dir=paths.ROOT / "dist") as folder:
+                file = str(pathlib.Path(folder) / "frozen.blend")
+                bpy.ops.wm.save_as_mainfile(filepath=file)
+                bpy.ops.wm.open_mainfile(filepath=file)
+                ob = bpy.data.objects["text"]
+                if not is_frozen(ob) or most_apart(opened, shots(ob)) > 1e-6:
+                    errors.append(f"{where}: reopened: frozen {is_frozen(ob)}, {most_apart(opened, shots(ob))} apart")
+                # a file saved between a change and its release: opening it releases
+                freeze.unregister_handlers()
+                rigs.set_modifier_input(assets.text_modifier(ob), "Size", 2.0)
+                bpy.ops.wm.save_as_mainfile(filepath=file)
+                freeze.register_handlers()
+                bpy.ops.wm.open_mainfile(filepath=file)
+                if not is_open(bpy.data.objects["text"]):
+                    errors.append(f"{where}: a file saved with an outdated bake opens frozen")
+                # a script that changes a text and renders at once: the render asks before it starts
+                ob = bpy.data.objects["text"]
+                ready = frozen(ob)
+                rigs.set_modifier_input(assets.text_modifier(ob), "Size", 1.0)
+                freeze._on_render_init()
+                if not ready or not is_open(ob):
+                    errors.append(f"{where}: a render right after a change starts with the old bake")
+                bpy.ops.wm.read_factory_settings(use_empty=True)
+            print(
+                f"[addon] {where}: {len(FREEZE_FRAMES)} equal frames, 9 changes release, 4 of the "
+                "animation do not, Number, keyframe and driver refused, update, variants, levels and plate, reopen"
+            )
+    finally:
+        addon.unregister()
+
+
 def main() -> int:
     if not paths.BLEND_FILE.exists():
         print(f"[addon] build the assets first: {paths.BLEND_FILE} is missing")
@@ -1522,6 +1770,7 @@ def main() -> int:
     check_user_presets(errors)
     check_variants(errors)
     check_builtin_font(errors)
+    check_freeze(errors)
     check_effects(errors)
     check_old_texts(errors)
     if errors:
