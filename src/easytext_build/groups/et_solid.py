@@ -2,8 +2,11 @@
 
 from .. import materials
 from ..core import GroupBuilder
+from . import et_dense_fill
 
 NAME = ".ET Solid"
+FILL_MODES = ("N-gons", "Triangles", "Grid")  # Grid: the dense fill of order 25 (docs/08 §3i), on the n-gon fill
+GRID_FLOOR = 300.0  # at most this many cells across the cap's larger side, whatever Grid Cells asks
 FACE_SIDE, FACE_FRONT, FACE_BACK, FACE_BEVEL = 0, 1, 2, 3
 # Letters that touch at one point (w and v of the built-in font) must stay separate solids (order 9): the fill
 # runs per letter (Fill Curve's Group ID), and the weld that closes each solid runs per letter too, by lifting
@@ -20,6 +23,23 @@ def build():
     g.input("Fill Mode", "menu")
     g.input("Fill Rule", "menu")
     g.input("Front Material", "material", materials.ensure("ET Front"))
+    g.input(
+        "Grid Cells",
+        "int",
+        48,
+        min=2,
+        max=200,
+        description="Fill Mode Grid: cells per line height (the cell is the cap's height over lines × cells).",
+    )
+    g.input(
+        "Cap Margin",
+        "float",
+        0.0,
+        min=0.0,
+        max=10.0,
+        subtype="DISTANCE",
+        description="Grid fill: the cells keep this distance from the outline (the bevel width) on top of 0.75 cells.",
+    )
     g.output("Mesh", "geometry")
     g.menu_default("Fill Mode", "N-gons")
     g.menu_default("Fill Rule", "Even-Odd")
@@ -29,11 +49,22 @@ def build():
         # Filling is done separately for each Group ID (node_geo_curve_fill.cc, v5.2.0): two letters that share a
         # point of their outlines get their own vertices there instead of one pinch vertex.
         letter = g.named("et_char_index", "INT", name="Letter of Curve")["Attribute"]
-        fill = g.node(
-            "GeometryNodeFillCurve",
-            "Fill",
-            inputs={"Curve": gi["Curves"], "Group ID": letter, "Mode": gi["Fill Mode"], "Fill Rule": gi["Fill Rule"]},
-        )["Mesh"]
+        # The three fill modes are this group's own menu (the Grid mode is not Fill Curve's): one Menu Switch
+        # defines the items (two on one socket would clash), an Index Switch picks the Fill Curve node of the
+        # mode and evaluates only that branch.
+        fills = {}
+        for mode in ("N-gons", "Triangles"):
+            fills[mode] = g.node(
+                "GeometryNodeFillCurve",
+                f"Fill {mode}",
+                inputs={"Curve": gi["Curves"], "Group ID": letter, "Mode": mode, "Fill Rule": gi["Fill Rule"]},
+            )["Mesh"]
+        mode = g.menu("Fill Mode", {name: i for i, name in enumerate(FILL_MODES)}, type="INT", select=gi["Fill Mode"])[
+            0
+        ]
+        fill = g.index_switch(
+            "GEOMETRY", mode, [fills["N-gons"], fills["Triangles"], fills["N-gons"]], name="Fill by Mode"
+        )[0]
         normal_z = g.separate_xyz(g.node("GeometryNodeInputNormal", "Normal")["Normal"], name="Normal XYZ")["Z"]
         faces_down = g.compare("LESS_THAN", normal_z, 0.0, name="Faces Down")[0]
         fill_up = g.node("GeometryNodeFlipFaces", "Face +Z", inputs={"Mesh": fill, "Selection": faces_down})[0]
@@ -87,6 +118,41 @@ def build():
                 name=f"Fetch {attr}",
             )[0]
             cap = g.store(cap, attr, value, data_type=data_type, name=f"Store {attr}")[0]
+
+    with g.frame("Grid Fill"):
+        gi = g.inputs("Grid Cells", "Cap Margin", label="Grid Fill")
+        bounds = g.node("GeometryNodeBoundBox", "Cap Bounds", inputs={"Geometry": cap})
+        size = g.separate_xyz(g.vmath("SUBTRACT", bounds["Max"], bounds["Min"], name="Cap Size")[0], name="Size XYZ")
+        lines = g.math(
+            "ADD",
+            g.node(
+                "GeometryNodeAttributeStatistic",
+                "Last Line",
+                inputs={
+                    "Geometry": cap,
+                    "Attribute": g.named("et_line_index", "INT", name="Line of Point")["Attribute"],
+                },
+                props={"data_type": "FLOAT", "domain": "POINT"},
+            )["Max"],
+            1.0,
+            name="Lines",
+        )[0]
+        wanted = g.math(
+            "DIVIDE",
+            size["Y"],
+            g.math("MULTIPLY", lines, gi["Grid Cells"], name="Cells over the Height")[0],
+            name="Cell",
+        )[0]
+        floor = g.math(
+            "DIVIDE", g.math("MAXIMUM", size["X"], size["Y"], name="Larger Side")[0], GRID_FLOOR, name="Smallest Cell"
+        )[0]
+        cell = g.math("MAXIMUM", wanted, floor, name="Cell Size")[0]
+        dense = g.group(
+            et_dense_fill.NAME,
+            inputs={"Cap": cap, "Cell Size": cell, "Margin": gi["Cap Margin"], "Material": mat_front},
+        )["Mesh"]
+        is_grid = g.compare("EQUAL", mode, FILL_MODES.index("Grid"), data_type="INT", name="Grid Fill?")[0]
+        cap = g.switch("GEOMETRY", is_grid, cap, dense, name="Dense Cap?")[0]
 
     with g.frame("Back Face + Extrude"):
         gi = g.inputs("Depth")

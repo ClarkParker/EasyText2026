@@ -32,6 +32,8 @@ SOCKET_ALIASES = {
     "matrix": "NodeSocketMatrix",
     "menu": "NodeSocketMenu",
     "font": "NodeSocketFont",
+    "closure": "NodeSocketClosure",  # a node function passed as a value (Blender 5.3, order 25)
+    "bundle": "NodeSocketBundle",
 }
 
 COLUMN_GAP = 50  # gap between columns inside a block (Essentials: ~40-60)
@@ -443,6 +445,34 @@ class GroupBuilder:
         self.set_input(ref, "Index", index)
         for i, value in enumerate(items):
             self.set_input(ref, f"Item_{i}", value)
+        return ref
+
+    def closure(self, name: str, inputs: dict[str, str], outputs: dict[str, str]) -> tuple[NodeRef, NodeRef]:
+        """A Closure zone (Blender 5.3): `inputs` and `outputs` map socket names to socket types ("GEOMETRY",
+        "FLOAT", ...). Returns (zone input node, zone output node): the zone input's outputs are the closure's
+        parameters, the zone output's inputs its results, and the zone output's `Closure` socket is the value.
+        The items live on the output node (node_geo_closure.cc, v5.3.1) and are paired like any zone."""
+        zone_in = self.node("NodeClosureInput", f"{name} In", label=name)
+        zone_out = self.node("NodeClosureOutput", f"{name} Out", label=name)
+        zone_in.node.pair_with_output(zone_out.node)
+        for item_name, item_type in inputs.items():
+            zone_out.node.input_items.new(item_type, item_name)
+        for item_name, item_type in outputs.items():
+            zone_out.node.output_items.new(item_type, item_name)
+        return zone_in, zone_out
+
+    def evaluate(
+        self, closure, inputs: dict[str, str], outputs: dict[str, str], values: dict, *, name: str | None = None
+    ) -> NodeRef:
+        """Evaluate Closure (Blender 5.3): the signature as in `closure()`, `values` the inputs to pass."""
+        ref = self.node("NodeEvaluateClosure", name)
+        for item_name, item_type in inputs.items():
+            ref.node.input_items.new(item_type, item_name)
+        for item_name, item_type in outputs.items():
+            ref.node.output_items.new(item_type, item_name)
+        self.set_input(ref, "Closure", closure)
+        for key, value in values.items():
+            self.set_input(ref, key, value)
         return ref
 
     def fallback(self, type: str, value, default, *, name: str | None = None) -> SocketRef:

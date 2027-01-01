@@ -15,7 +15,7 @@
    "description": "",
    "hide_in_modifier": false,
    "hide_value": false,
-   "identifier": "Socket_234",
+   "identifier": "Socket_235",
    "in_out": "OUTPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3796,7 +3796,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": "N-gons",
-   "description": "N-gons or triangles on the caps.",
+   "description": "Caps as n-gons, triangles or Grid: even small quads that deformers and displacement can bend.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_184",
@@ -3832,6 +3832,29 @@
    "structure_type": "AUTO"
   },
   {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 48,
+   "description": "Grid fill: cells over the height of a line (at most 300 across the text).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_186",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 200,
+   "menu_expanded": false,
+   "min_value": 2,
+   "name": "Grid Cells",
+   "optional_label": false,
+   "parent": "-=| Outline |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
    "default_closed": true,
    "description": "Up to five stacked copies of the text from inset or outset outlines.",
    "item_type": "PANEL",
@@ -3846,7 +3869,7 @@
    "description": "Number of levels in use.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_187",
+   "identifier": "Socket_188",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3869,7 +3892,7 @@
    "description": "Helper object with the baked outlines of the levels; the add-on makes and fills it.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_188",
+   "identifier": "Socket_189",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3896,7 +3919,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_190",
+   "identifier": "Socket_191",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -3916,7 +3939,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_191",
+   "identifier": "Socket_192",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3939,7 +3962,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_192",
+   "identifier": "Socket_193",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3959,7 +3982,7 @@
    "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_193",
+   "identifier": "Socket_194",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -3979,7 +4002,7 @@
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_194",
+   "identifier": "Socket_195",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4002,7 +4025,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_195",
+   "identifier": "Socket_196",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4025,7 +4048,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_196",
+   "identifier": "Socket_197",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4048,7 +4071,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_197",
+   "identifier": "Socket_198",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4075,7 +4098,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_199",
+   "identifier": "Socket_200",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -4095,7 +4118,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_200",
+   "identifier": "Socket_201",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4118,7 +4141,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_201",
+   "identifier": "Socket_202",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4138,7 +4161,7 @@
    "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_202",
+   "identifier": "Socket_203",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4158,7 +4181,7 @@
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_203",
+   "identifier": "Socket_204",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4181,7 +4204,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_204",
+   "identifier": "Socket_205",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4204,7 +4227,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_205",
+   "identifier": "Socket_206",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4227,7 +4250,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_206",
+   "identifier": "Socket_207",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4254,7 +4277,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_208",
+   "identifier": "Socket_209",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -4274,7 +4297,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_209",
+   "identifier": "Socket_210",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4297,7 +4320,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_210",
+   "identifier": "Socket_211",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4317,7 +4340,7 @@
    "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_211",
+   "identifier": "Socket_212",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4337,7 +4360,7 @@
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_212",
+   "identifier": "Socket_213",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4360,7 +4383,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_213",
+   "identifier": "Socket_214",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4383,7 +4406,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_214",
+   "identifier": "Socket_215",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4406,7 +4429,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_215",
+   "identifier": "Socket_216",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4433,7 +4456,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_217",
+   "identifier": "Socket_218",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -4453,7 +4476,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_218",
+   "identifier": "Socket_219",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4476,7 +4499,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_219",
+   "identifier": "Socket_220",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4496,7 +4519,7 @@
    "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_220",
+   "identifier": "Socket_221",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4516,7 +4539,7 @@
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_221",
+   "identifier": "Socket_222",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4539,7 +4562,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_222",
+   "identifier": "Socket_223",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4562,7 +4585,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_223",
+   "identifier": "Socket_224",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4585,7 +4608,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_224",
+   "identifier": "Socket_225",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4612,7 +4635,7 @@
    "description": "",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_226",
+   "identifier": "Socket_227",
    "in_out": "INPUT",
    "is_panel_toggle": true,
    "item_type": "SOCKET",
@@ -4632,7 +4655,7 @@
    "description": "Outset (positive) or inset (negative) of the outline. The add-on bakes it, so a keyframed offset follows in the viewport, not in a render.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_227",
+   "identifier": "Socket_228",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4655,7 +4678,7 @@
    "description": "Round corners on the offset outline instead of sharp ones.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_228",
+   "identifier": "Socket_229",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4675,7 +4698,7 @@
    "description": "One body per word: the offset outlines of a word's letters are merged, so a wide outset has no faces inside each other. The body moves with the word's first letter.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_229",
+   "identifier": "Socket_230",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4695,7 +4718,7 @@
    "description": "Moves the level along the depth: negative behind the text, positive in front.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_230",
+   "identifier": "Socket_231",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4718,7 +4741,7 @@
    "description": "Thickness of the level.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_231",
+   "identifier": "Socket_232",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4741,7 +4764,7 @@
    "description": "Scales the level from the text's centre.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_232",
+   "identifier": "Socket_233",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4764,7 +4787,7 @@
    "description": "Material of the level; empty = the front material.",
    "hide_in_modifier": true,
    "hide_value": false,
-   "identifier": "Socket_233",
+   "identifier": "Socket_234",
    "in_out": "INPUT",
    "is_panel_toggle": false,
    "item_type": "SOCKET",
@@ -4779,22 +4802,34 @@
  ],
  "links": [
   [
+   "Cap Margin",
+   "Output",
+   "ET Solid",
+   "Socket_6"
+  ],
+  [
+   "Corner Reach",
+   "Value",
+   "Cap Margin",
+   "True"
+  ],
+  [
    "ET Bevel",
    "Socket_11",
-   "Reroute.001",
-   "Input"
+   "ET Text UV",
+   "Socket_5"
   ],
   [
    "ET Bevel",
    "Socket_12",
-   "Reroute.003",
-   "Input"
+   "ET Text UV",
+   "Socket_7"
   ],
   [
    "ET Bevel",
    "Socket_13",
-   "Reroute.012",
-   "Input"
+   "ET Text UV",
+   "Socket_6"
   ],
   [
    "ET Bevel",
@@ -4823,8 +4858,8 @@
   [
    "ET Levels",
    "Socket_64",
-   "Reroute.015",
-   "Input"
+   "ET Plate",
+   "Socket_0"
   ],
   [
    "ET Levels",
@@ -4835,19 +4870,19 @@
   [
    "ET Outline Clean",
    "Socket_4",
-   "Reroute",
+   "Reroute.015",
    "Input"
   ],
   [
    "ET Plate",
    "Socket_18",
-   "Reroute.016",
+   "Reroute.017",
    "Input"
   ],
   [
    "ET Solid",
-   "Socket_5",
-   "Reroute.004",
+   "Socket_7",
+   "Reroute.013",
    "Input"
   ],
   [
@@ -5782,253 +5817,253 @@
   ],
   [
    "Group Input (Levels)",
-   "Socket_187",
+   "Socket_188",
    "ET Levels",
    "Socket_17"
   ],
   [
    "Group Input (Levels)",
-   "Socket_188",
+   "Socket_189",
    "ET Levels",
    "Socket_18"
   ],
   [
    "Group Input (Levels)",
-   "Socket_190",
+   "Socket_191",
    "ET Levels",
    "Socket_20"
   ],
   [
    "Group Input (Levels)",
-   "Socket_191",
+   "Socket_192",
    "ET Levels",
    "Socket_21"
   ],
   [
    "Group Input (Levels)",
-   "Socket_192",
+   "Socket_193",
    "ET Levels",
    "Socket_22"
   ],
   [
    "Group Input (Levels)",
-   "Socket_193",
+   "Socket_194",
    "ET Levels",
    "Socket_23"
   ],
   [
    "Group Input (Levels)",
-   "Socket_194",
+   "Socket_195",
    "ET Levels",
    "Socket_24"
   ],
   [
    "Group Input (Levels)",
-   "Socket_195",
+   "Socket_196",
    "ET Levels",
    "Socket_25"
   ],
   [
    "Group Input (Levels)",
-   "Socket_196",
+   "Socket_197",
    "ET Levels",
    "Socket_26"
   ],
   [
    "Group Input (Levels)",
-   "Socket_197",
+   "Socket_198",
    "ET Levels",
    "Socket_27"
   ],
   [
    "Group Input (Levels)",
-   "Socket_199",
+   "Socket_200",
    "ET Levels",
    "Socket_29"
   ],
   [
    "Group Input (Levels)",
-   "Socket_200",
+   "Socket_201",
    "ET Levels",
    "Socket_30"
   ],
   [
    "Group Input (Levels)",
-   "Socket_201",
+   "Socket_202",
    "ET Levels",
    "Socket_31"
   ],
   [
    "Group Input (Levels)",
-   "Socket_202",
+   "Socket_203",
    "ET Levels",
    "Socket_32"
   ],
   [
    "Group Input (Levels)",
-   "Socket_203",
+   "Socket_204",
    "ET Levels",
    "Socket_33"
   ],
   [
    "Group Input (Levels)",
-   "Socket_204",
+   "Socket_205",
    "ET Levels",
    "Socket_34"
   ],
   [
    "Group Input (Levels)",
-   "Socket_205",
+   "Socket_206",
    "ET Levels",
    "Socket_35"
   ],
   [
    "Group Input (Levels)",
-   "Socket_206",
+   "Socket_207",
    "ET Levels",
    "Socket_36"
   ],
   [
    "Group Input (Levels)",
-   "Socket_208",
+   "Socket_209",
    "ET Levels",
    "Socket_38"
   ],
   [
    "Group Input (Levels)",
-   "Socket_209",
+   "Socket_210",
    "ET Levels",
    "Socket_39"
   ],
   [
    "Group Input (Levels)",
-   "Socket_210",
+   "Socket_211",
    "ET Levels",
    "Socket_40"
   ],
   [
    "Group Input (Levels)",
-   "Socket_211",
+   "Socket_212",
    "ET Levels",
    "Socket_41"
   ],
   [
    "Group Input (Levels)",
-   "Socket_212",
+   "Socket_213",
    "ET Levels",
    "Socket_42"
   ],
   [
    "Group Input (Levels)",
-   "Socket_213",
+   "Socket_214",
    "ET Levels",
    "Socket_43"
   ],
   [
    "Group Input (Levels)",
-   "Socket_214",
+   "Socket_215",
    "ET Levels",
    "Socket_44"
   ],
   [
    "Group Input (Levels)",
-   "Socket_215",
+   "Socket_216",
    "ET Levels",
    "Socket_45"
   ],
   [
    "Group Input (Levels)",
-   "Socket_217",
+   "Socket_218",
    "ET Levels",
    "Socket_47"
   ],
   [
    "Group Input (Levels)",
-   "Socket_218",
+   "Socket_219",
    "ET Levels",
    "Socket_48"
   ],
   [
    "Group Input (Levels)",
-   "Socket_219",
+   "Socket_220",
    "ET Levels",
    "Socket_49"
   ],
   [
    "Group Input (Levels)",
-   "Socket_220",
+   "Socket_221",
    "ET Levels",
    "Socket_50"
   ],
   [
    "Group Input (Levels)",
-   "Socket_221",
+   "Socket_222",
    "ET Levels",
    "Socket_51"
   ],
   [
    "Group Input (Levels)",
-   "Socket_222",
+   "Socket_223",
    "ET Levels",
    "Socket_52"
   ],
   [
    "Group Input (Levels)",
-   "Socket_223",
+   "Socket_224",
    "ET Levels",
    "Socket_53"
   ],
   [
    "Group Input (Levels)",
-   "Socket_224",
+   "Socket_225",
    "ET Levels",
    "Socket_54"
   ],
   [
    "Group Input (Levels)",
-   "Socket_226",
+   "Socket_227",
    "ET Levels",
    "Socket_56"
   ],
   [
    "Group Input (Levels)",
-   "Socket_227",
+   "Socket_228",
    "ET Levels",
    "Socket_57"
   ],
   [
    "Group Input (Levels)",
-   "Socket_228",
+   "Socket_229",
    "ET Levels",
    "Socket_58"
   ],
   [
    "Group Input (Levels)",
-   "Socket_229",
+   "Socket_230",
    "ET Levels",
    "Socket_59"
   ],
   [
    "Group Input (Levels)",
-   "Socket_230",
+   "Socket_231",
    "ET Levels",
    "Socket_60"
   ],
   [
    "Group Input (Levels)",
-   "Socket_231",
+   "Socket_232",
    "ET Levels",
    "Socket_61"
   ],
   [
    "Group Input (Levels)",
-   "Socket_232",
+   "Socket_233",
    "ET Levels",
    "Socket_62"
   ],
   [
    "Group Input (Levels)",
-   "Socket_233",
+   "Socket_234",
    "ET Levels",
    "Socket_63"
   ],
@@ -6185,26 +6220,44 @@
   [
    "Group Input (Solid)",
    "Socket_12",
-   "ET Solid",
-   "Socket_4"
+   "Reroute.002",
+   "Input"
   ],
   [
    "Group Input (Solid)",
    "Socket_184",
-   "ET Solid",
-   "Socket_2"
+   "Reroute.004",
+   "Input"
   ],
   [
    "Group Input (Solid)",
    "Socket_185",
-   "ET Solid",
-   "Socket_3"
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Group Input (Solid)",
+   "Socket_186",
+   "Reroute.008",
+   "Input"
   ],
   [
    "Group Input (Solid)",
    "Socket_2",
-   "ET Solid",
-   "Socket_1"
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Group Input (Solid)",
+   "Socket_4",
+   "Cap Margin",
+   "Switch"
+  ],
+  [
+   "Group Input (Solid)",
+   "Socket_5",
+   "Corner Reach",
+   "Value"
   ],
   [
    "Group Input (UV)",
@@ -6234,37 +6287,31 @@
    "Mesh + Probe",
    "Geometry",
    "Group Output",
-   "Socket_234"
+   "Socket_235"
   ],
   [
    "Reroute",
    "Output",
-   "ET Solid",
-   "Socket_0"
-  ],
-  [
-   "Reroute",
-   "Output",
-   "Reroute.017",
+   "Reroute.001",
    "Input"
   ],
   [
    "Reroute.001",
    "Output",
-   "Reroute.002",
-   "Input"
+   "ET Solid",
+   "Socket_1"
   ],
   [
    "Reroute.002",
    "Output",
-   "Reroute.006",
+   "Reroute.003",
    "Input"
   ],
   [
    "Reroute.003",
    "Output",
-   "Reroute.008",
-   "Input"
+   "ET Solid",
+   "Socket_4"
   ],
   [
    "Reroute.004",
@@ -6275,14 +6322,8 @@
   [
    "Reroute.005",
    "Output",
-   "ET Bevel",
-   "Socket_0"
-  ],
-  [
-   "Reroute.005",
-   "Output",
-   "Reroute.014",
-   "Input"
+   "ET Solid",
+   "Socket_2"
   ],
   [
    "Reroute.006",
@@ -6293,8 +6334,8 @@
   [
    "Reroute.007",
    "Output",
-   "ET Text UV",
-   "Socket_5"
+   "ET Solid",
+   "Socket_3"
   ],
   [
    "Reroute.008",
@@ -6305,8 +6346,8 @@
   [
    "Reroute.009",
    "Output",
-   "ET Text UV",
-   "Socket_7"
+   "ET Solid",
+   "Socket_5"
   ],
   [
    "Reroute.010",
@@ -6316,45 +6357,57 @@
   ],
   [
    "Reroute.011",
-   "Output",
-   "ET Levels",
-   "Socket_1"
-  ],
-  [
-   "Reroute.012",
-   "Output",
-   "Reroute.013",
-   "Input"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "ET Text UV",
-   "Socket_6"
-  ],
-  [
-   "Reroute.014",
    "Output",
    "ET Text UV",
    "Socket_4"
   ],
   [
+   "Reroute.012",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "ET Bevel",
+   "Socket_0"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
    "Reroute.015",
    "Output",
-   "ET Plate",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "ET Solid",
    "Socket_0"
   ],
   [
    "Reroute.016",
    "Output",
-   "ET Layers",
-   "Socket_0"
+   "Reroute.020",
+   "Input"
   ],
   [
    "Reroute.017",
    "Output",
-   "Reroute.010",
-   "Input"
+   "ET Layers",
+   "Socket_0"
   ],
   [
    "Reroute.018",
@@ -6367,10 +6420,79 @@
    "Output",
    "Mesh + Probe",
    "Geometry"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "ET Levels",
+   "Socket_1"
   ]
  ],
  "name": ".ET Mesh Generation",
  "nodes": [
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Cap Margin",
+   "location": [
+    -1300,
+    180
+   ],
+   "mute": false,
+   "name": "Cap Margin",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Solid]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 2.0
+    }
+   },
+   "label": "Corner Reach",
+   "location": [
+    -1460,
+    60
+   ],
+   "mute": false,
+   "name": "Corner Reach",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Solid]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 117.0
+  },
   {
    "hide": false,
    "idname": "GeometryNodeGroup",
@@ -6410,8 +6532,8 @@
    },
    "label": "ET Bevel",
    "location": [
-    -1020,
-    -180
+    -440,
+    160
    ],
    "mute": false,
    "name": "ET Bevel",
@@ -6455,8 +6577,8 @@
    },
    "label": "ET Finish",
    "location": [
-    140,
-    -100
+    760,
+    300
    ],
    "mute": false,
    "name": "ET Finish",
@@ -7027,8 +7149,8 @@
    },
    "label": "ET Layers",
    "location": [
-    2140,
-    1560
+    2740,
+    400
    ],
    "mute": false,
    "name": "ET Layers",
@@ -7283,8 +7405,8 @@
    },
    "label": "ET Levels",
    "location": [
-    800,
-    -20
+    1400,
+    380
    ],
    "mute": false,
    "name": "ET Levels",
@@ -7324,8 +7446,8 @@
    },
    "label": "ET Outline Clean",
    "location": [
-    -2260,
-    0
+    -2040,
+    380
    ],
    "mute": false,
    "name": "ET Outline Clean",
@@ -7412,8 +7534,8 @@
    },
    "label": "ET Plate",
    "location": [
-    1480,
-    240
+    2080,
+    -780
    ],
    "mute": false,
    "name": "ET Plate",
@@ -7452,17 +7574,25 @@
     "Socket_4": {
      "linked": true,
      "name": "Front Material"
+    },
+    "Socket_5": {
+     "linked": true,
+     "name": "Grid Cells"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Cap Margin"
     }
    },
    "label": "ET Solid",
    "location": [
-    -1680,
-    -100
+    -1100,
+    240
    ],
    "mute": false,
    "name": "ET Solid",
    "outputs": [
-    "Socket_5"
+    "Socket_7"
    ],
    "parent": "[Solid]",
    "props": {
@@ -7520,8 +7650,8 @@
    },
    "label": "ET Text UV",
    "location": [
-    -420,
-    -100
+    180,
+    200
    ],
    "mute": false,
    "name": "ET Text UV",
@@ -7543,8 +7673,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1280,
-    -180
+    -700,
+    160
    ],
    "mute": false,
    "name": "Group Input (Bevel)",
@@ -7719,9 +7849,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -7729,7 +7859,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -7737,7 +7867,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -7745,7 +7875,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -7753,7 +7883,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -7761,6 +7891,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Bevel]",
@@ -7772,8 +7903,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -40,
-    -220
+    580,
+    160
    ],
    "mute": false,
    "name": "Group Input (Finish)",
@@ -7948,9 +8079,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -7958,7 +8089,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -7966,7 +8097,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -7974,7 +8105,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -7982,7 +8113,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -7990,6 +8121,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Finish]",
@@ -8001,8 +8133,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1880,
-    1440
+    2480,
+    280
    ],
    "mute": false,
    "name": "Group Input (Layers)",
@@ -8177,9 +8309,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -8187,7 +8319,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -8195,7 +8327,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -8203,7 +8335,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -8211,7 +8343,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -8219,6 +8351,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Layers]",
@@ -8230,8 +8363,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    540,
-    -180
+    1140,
+    240
    ],
    "mute": false,
    "name": "Group Input (Levels)",
@@ -8406,9 +8539,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -8416,7 +8549,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -8424,7 +8557,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -8432,7 +8565,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -8440,7 +8573,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -8448,6 +8581,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Levels]",
@@ -8459,8 +8593,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2440,
-    0
+    -2220,
+    380
    ],
    "mute": false,
    "name": "Group Input (Outline)",
@@ -8635,9 +8769,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -8645,7 +8779,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -8653,7 +8787,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -8661,7 +8795,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -8669,7 +8803,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -8677,6 +8811,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Outline]",
@@ -8688,8 +8823,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1220,
-    120
+    1820,
+    -900
    ],
    "mute": false,
    "name": "Group Input (Plate)",
@@ -8864,9 +8999,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -8874,7 +9009,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -8882,7 +9017,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -8890,7 +9025,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -8898,7 +9033,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -8906,6 +9041,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Plate]",
@@ -8917,8 +9053,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -1860,
-    -100
+    -1640,
+    180
    ],
    "mute": false,
    "name": "Group Input (Solid)",
@@ -9093,9 +9229,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -9103,7 +9239,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -9111,7 +9247,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -9119,7 +9255,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -9127,7 +9263,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -9135,6 +9271,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[Solid]",
@@ -9146,8 +9283,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -620,
-    -280
+    -40,
+    300
    ],
    "mute": false,
    "name": "Group Input (UV)",
@@ -9322,9 +9459,9 @@
     "Socket_183",
     "Socket_184",
     "Socket_185",
-    "Socket_187",
+    "Socket_186",
     "Socket_188",
-    "Socket_190",
+    "Socket_189",
     "Socket_191",
     "Socket_192",
     "Socket_193",
@@ -9332,7 +9469,7 @@
     "Socket_195",
     "Socket_196",
     "Socket_197",
-    "Socket_199",
+    "Socket_198",
     "Socket_200",
     "Socket_201",
     "Socket_202",
@@ -9340,7 +9477,7 @@
     "Socket_204",
     "Socket_205",
     "Socket_206",
-    "Socket_208",
+    "Socket_207",
     "Socket_209",
     "Socket_210",
     "Socket_211",
@@ -9348,7 +9485,7 @@
     "Socket_213",
     "Socket_214",
     "Socket_215",
-    "Socket_217",
+    "Socket_216",
     "Socket_218",
     "Socket_219",
     "Socket_220",
@@ -9356,7 +9493,7 @@
     "Socket_222",
     "Socket_223",
     "Socket_224",
-    "Socket_226",
+    "Socket_225",
     "Socket_227",
     "Socket_228",
     "Socket_229",
@@ -9364,6 +9501,7 @@
     "Socket_231",
     "Socket_232",
     "Socket_233",
+    "Socket_234",
     "__extend__"
    ],
    "parent": "[UV]",
@@ -9373,7 +9511,7 @@
    "hide": false,
    "idname": "NodeGroupOutput",
    "inputs": {
-    "Socket_234": {
+    "Socket_235": {
      "linked": true,
      "name": "Mesh"
     },
@@ -9383,8 +9521,8 @@
    },
    "label": "",
    "location": [
-    2880,
-    1560
+    3480,
+    400
    ],
    "mute": false,
    "name": "Group Output",
@@ -9406,8 +9544,8 @@
    },
    "label": "Mesh + Probe",
    "location": [
-    2680,
-    1560
+    3280,
+    400
    ],
    "mute": false,
    "name": "Mesh + Probe",
@@ -9428,17 +9566,17 @@
    },
    "label": "",
    "location": [
-    -1720,
-    -34
+    -1460,
+    220
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -9453,17 +9591,17 @@
    },
    "label": "",
    "location": [
-    -750,
-    -261
+    -1160,
+    220
    ],
    "mute": false,
    "name": "Reroute.001",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -9478,17 +9616,17 @@
    },
    "label": "",
    "location": [
-    -698,
-    -261
+    -1460,
+    1
    ],
    "mute": false,
    "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -9503,17 +9641,17 @@
    },
    "label": "",
    "location": [
-    -698,
-    -302
+    -1160,
+    1
    ],
    "mute": false,
    "name": "Reroute.003",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketMaterial"
    },
    "width": 140.0
   },
@@ -9528,17 +9666,17 @@
    },
    "label": "",
    "location": [
-    -1410,
-    -129
+    -1460,
+    -18
    ],
    "mute": false,
    "name": "Reroute.004",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -9553,17 +9691,17 @@
    },
    "label": "",
    "location": [
-    -1140,
-    -129
+    -1160,
+    -18
    ],
    "mute": false,
    "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -9578,17 +9716,17 @@
    },
    "label": "",
    "location": [
-    -620,
-    -212
+    -1460,
+    -36
    ],
    "mute": false,
    "name": "Reroute.006",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -9603,17 +9741,17 @@
    },
    "label": "",
    "location": [
-    -480,
-    -212
+    -1160,
+    -36
    ],
    "mute": false,
    "name": "Reroute.007",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
+   "parent": "[Solid]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketMenu"
    },
    "width": 140.0
   },
@@ -9628,15 +9766,15 @@
    },
    "label": "",
    "location": [
-    -620,
-    -230
+    -1460,
+    -55
    ],
    "mute": false,
    "name": "Reroute.008",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
+   "parent": "[Solid]",
    "props": {
     "socket_idname": "NodeSocketInt"
    },
@@ -9653,15 +9791,15 @@
    },
    "label": "",
    "location": [
-    -480,
-    -230
+    -1160,
+    -55
    ],
    "mute": false,
    "name": "Reroute.009",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
+   "parent": "[Solid]",
    "props": {
     "socket_idname": "NodeSocketInt"
    },
@@ -9678,15 +9816,15 @@
    },
    "label": "",
    "location": [
-    536,
-    -41
+    -40,
+    131
    ],
    "mute": false,
    "name": "Reroute.010",
    "outputs": [
     "Output"
    ],
-   "parent": "[Levels]",
+   "parent": "[UV]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -9703,15 +9841,15 @@
    },
    "label": "",
    "location": [
-    680,
-    -41
+    100,
+    131
    ],
    "mute": false,
    "name": "Reroute.011",
    "outputs": [
     "Output"
    ],
-   "parent": "[Levels]",
+   "parent": "[UV]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -9728,8 +9866,8 @@
    },
    "label": "",
    "location": [
-    -750,
-    -430
+    -118,
+    211
    ],
    "mute": false,
    "name": "Reroute.012",
@@ -9738,7 +9876,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -9753,40 +9891,15 @@
    },
    "label": "",
    "location": [
-    -480,
-    -430
+    -830,
+    211
    ],
    "mute": false,
    "name": "Reroute.013",
    "outputs": [
     "Output"
    ],
-   "parent": "[UV]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -480,
-    -129
-   ],
-   "mute": false,
-   "name": "Reroute.014",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[UV]",
+   "parent": null,
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -9803,8 +9916,33 @@
    },
    "label": "",
    "location": [
-    1094,
-    159
+    -560,
+    211
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1770,
+    351
    ],
    "mute": false,
    "name": "Reroute.015",
@@ -9828,8 +9966,8 @@
    },
    "label": "",
    "location": [
-    1754,
-    1479
+    -1160,
+    351
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -9853,8 +9991,8 @@
    },
    "label": "",
    "location": [
-    458,
-    -34
+    2354,
+    319
    ],
    "mute": false,
    "name": "Reroute.017",
@@ -9878,8 +10016,8 @@
    },
    "label": "",
    "location": [
-    1090,
-    -1592
+    1694,
+    -2752
    ],
    "mute": false,
    "name": "Reroute.018",
@@ -9903,8 +10041,8 @@
    },
    "label": "",
    "location": [
-    2578,
-    -1592
+    3178,
+    -2752
    ],
    "mute": false,
    "name": "Reroute.019",
@@ -9912,6 +10050,31 @@
     "Output"
    ],
    "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1280,
+    351
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Levels]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },

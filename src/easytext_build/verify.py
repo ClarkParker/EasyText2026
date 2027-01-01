@@ -491,6 +491,12 @@ def main() -> int:
     cases["holes, one glyph"] = {"Text": ONE_GLYPH_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": False}
     cases["holes, one glyph, bevel"] = {"Text": ONE_GLYPH_TEXT, "Font": shipped_font(), "Depth": 0.6, "Bevel": True}
     cases["touching letters, bevel"] = {**touching, "Bevel": True, "Bevel Width": 0.02}
+    # the Grid fill (order 25): the caps as small quads with a ring of triangles, closed and without doubles,
+    # with the bevel, with holes, and letters that touch stay their own solids
+    cases["grid fill"] = {"Fill Mode": "Grid", "Bevel": False}
+    cases["grid fill, bevel"] = {**bevel, "Fill Mode": "Grid"}
+    cases["grid fill, holes"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Fill Mode": "Grid", "Bevel": False}
+    cases["touching letters, grid fill"] = {**touching, "Fill Mode": "Grid", "Bevel": False}
     open_findings = {"euro, even-odd": ("non-manifold edges",), "euro, even-odd, bevel": ("non-manifold edges",)}
     problems: list[str] = []
     walls = None

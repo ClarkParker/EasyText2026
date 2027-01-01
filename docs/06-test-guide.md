@@ -54,6 +54,10 @@ wrong place.
 4. Empty text. Expected: a warning on the modifier, no crash.
 5. Your own fonts: load a heavy script font and a thin one, Resolution 6 and 24, Simplify 0 and 2. Expected:
    clean fills even with overlapping outlines (Fill Rule Even-Odd vs Non-Zero).
+6. Fill Mode Grid, Grid Cells 48 (prototype of order 25, in the node group, not in the sidebar yet). Expected:
+   the caps are even small quads with a ring of triangles along the outline, still manifold and without
+   doubles, the bevel sits on them as before, the front material covers them. Grid Cells 16 on a thin font:
+   only the ring remains (strokes narrower than 2.5 cells get no cells), still closed.
 
 ## 3. Add-on (10 minutes)
 

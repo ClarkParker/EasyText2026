@@ -828,6 +828,30 @@ falloff inside the animation.
   geometry, selection and strength), so any group of that shape can be plugged in.
 - Answer with the open points as questions for the owner, each with a recommendation.
 
+Answer (cloud, 2027-01-01, branch `claude/cloud-effect-stage`, cut from 2eb057e; no version change):
+- Taken by: the cloud session. Prototype and design are on the branch; nothing is merged, the owner looks first.
+- Done: docs/03 "Open-ended stack in 5.3" (closures, bundles, lists, Fill Curve order, Sort Elements, Field on
+  Domain, material slots, the modules' interfaces; paths at `v5.3.1`). docs/08 §3i (selection, stage, operator
+  contract, letter data, Grid fill, axes, letter frame, old files, input count, shipping) and §4 items 12 to 18.
+  Code: `.ET Select` (139 nodes, 16 inputs), `.ET Effects` (83 nodes, 26 inputs; FN Deform, FN Displace, FN
+  Scatter as closures of one contract, plus Custom), `.ET Dense Fill` (205 nodes) as Fill Mode Grid with `Grid
+  Cells` (48) on `.ET Solid`, `.ET Mesh Generation` and `ET Text Mesh` (273 → 274 inputs); `modules.py` appends
+  the three groups from `FN-Operatoren.blend` and `FN-Mesh-Kurve.blend` unchanged (asset 782 → 901 KB, the zip
+  stays one file); builder helpers `closure()` and `evaluate()`; `proto_check.py` as a CI step. docs/06 step 2
+  got the Grid line; CREDITS.md row of `FN-Operatoren.blend`: the file holds `FN Scatter`, not `Scatter.001`.
+- Checks (bpy 5.3.1, container): build; smoke OK; verify OK with four new grid cases (grid, grid + bevel,
+  holes, touching letters); proto_check OK (7 selection rules; grid 48 cells: 1654 front faces, 419 quads,
+  longest edge 3.3 cells; twist per letter alike to 4 decimals, half at Strength 0.5, unselected letters still;
+  displace moves 1446 vertices on the grid and 290 on n-gons, within Amount; scatter adds on selected letters
+  only; a custom closure lifts by 1); addon_check OK; update_check OK (8 old versions); pytest 12; ruff clean.
+  Not checked: a Blender window (the grid's look in the viewport, the FN groups in the asset browser).
+- Changelog, Added: "Fill Mode Grid with Grid Cells: caps of even small quads that deformers and displacement
+  can bend." Added: "Hidden groups .ET Select and .ET Effects, one selection and one effect stage with the
+  owner's FN Deform, FN Displace and FN Scatter as operators (prototype, not in the sidebar)."
+- Open: the seven questions in docs/08 §4 items 12 to 18, each with a recommendation (which modules ship, their
+  catalog, the grid defaults, slots or list, the Custom input, the shared selection rebuild, strength from the
+  engine). For the local session: a look at the grid and the bevel on it in Blender 5.3 on the PC.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.

@@ -1,0 +1,3886 @@
+{
+ "asset_catalog_id": null,
+ "description": "One effect on the text: operator × selection × strength.",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 200,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_30",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mesh",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mesh",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": false,
+   "description": "Operator, its strength and its parameters.",
+   "item_type": "PANEL",
+   "name": "-=| Effect |=-",
+   "parent": null
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "None",
+   "description": "None, Deform, Displace, Scatter, or Custom (the Operator closure).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Effect",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "Custom: a closure with the operator contract (the group's note).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Operator",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketClosure",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "0..1; a value, or the engine's timing.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Strength",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Twist",
+   "description": "Deform: Bend, Twist, Taper or Stretch (FN Deform).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_5",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Deform Mode",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Y",
+   "description": "Deform: the axis in the text's space (X along the line, Y up, Z depth).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_6",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Axis",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": true,
+   "description": "Deform: every letter about its own pivot; off: the whole text about its centre.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_7",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Letter Frame",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Deform: degrees (Bend, Twist); Displace: height; Scatter: instances per area.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_8",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": -1000.0,
+   "name": "Amount",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Deform: factor (Taper, Stretch); Displace: noise scale; Scatter: instance size.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_9",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0001,
+   "name": "Scale",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Displace and Scatter.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_10",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Seed",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "Scatter: what to place; empty places a small sphere.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_11",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Source",
+   "optional_label": false,
+   "parent": "-=| Effect |=-",
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "Which elements of the text: rule × falloff × face side.",
+   "item_type": "PANEL",
+   "name": "-=| Selection |=-",
+   "parent": null
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Letters",
+   "description": "What counts as one element: letters (no spaces), words or lines.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_13",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Basis",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Every Element",
+   "description": "Every Element; Every Nth with N and Shift; Range with a Shape; Random with a Share.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_14",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Rule",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 2,
+   "description": "Every Nth: the step.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_15",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000,
+   "menu_expanded": false,
+   "min_value": 1,
+   "name": "N",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Every Nth: 0 starts with the first element.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_16",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000,
+   "menu_expanded": false,
+   "min_value": -1000,
+   "name": "Shift",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.5,
+   "description": "Random: share of the elements.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_21",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Share",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0,
+   "description": "Random: the seed; Noise falloff: its offset.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_22",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10000,
+   "menu_expanded": false,
+   "min_value": 0,
+   "name": "Select Seed",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketInt",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "All",
+   "description": "Faces the selection reaches: All, Caps, Front, Back, Sides, Bevel.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_28",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Face Side",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": false,
+   "description": "1 - weight.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_29",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Invert",
+   "optional_label": false,
+   "parent": "-=| Selection |=-",
+   "socket_type": "NodeSocketBool",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "",
+   "item_type": "PANEL",
+   "name": "-- Range --",
+   "parent": "-=| Selection |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Range: first element 0, last 1.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_18",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2.0,
+   "menu_expanded": false,
+   "min_value": -1.0,
+   "name": "Range Start",
+   "optional_label": false,
+   "parent": "-- Range --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Range: end, 0 to 1.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_19",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 2.0,
+   "menu_expanded": false,
+   "min_value": -1.0,
+   "name": "Range End",
+   "optional_label": false,
+   "parent": "-- Range --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "Square",
+   "description": "Weight across the range: Square, Ramp Up, Ramp Down, Triangle, Round, Smooth.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_20",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Shape",
+   "optional_label": false,
+   "parent": "-- Range --",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "default_closed": true,
+   "description": "",
+   "item_type": "PANEL",
+   "name": "-- Falloff --",
+   "parent": "-=| Selection |=-"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": "None",
+   "description": "Weight by distance of the element's pivot from Origin: None, Linear, Sphere, Box, Noise.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_24",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Falloff",
+   "optional_label": false,
+   "parent": "-- Falloff --",
+   "socket_type": "NodeSocketMenu",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Object for Linear (along its X), Sphere and Box.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_25",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Origin",
+   "optional_label": false,
+   "parent": "-- Falloff --",
+   "socket_type": "NodeSocketObject",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 1.0,
+   "description": "Full weight inside, none outside.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_26",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Radius",
+   "optional_label": false,
+   "parent": "-- Falloff --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.5,
+   "description": "Soft edge of the falloff; 0 is a hard edge.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_27",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 1000.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Feather",
+   "optional_label": false,
+   "parent": "-- Falloff --",
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "NONE"
+  }
+ ],
+ "links": [
+  [
+   "- Origin",
+   "Vector",
+   "To Frame",
+   "Offset"
+  ],
+  [
+   "Angle",
+   "Value",
+   "FN Deform",
+   "Socket_3"
+  ],
+  [
+   "Default Sphere",
+   "Mesh",
+   "Instance",
+   "False"
+  ],
+  [
+   "Deform In",
+   "Item_0",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Deform In",
+   "Item_0",
+   "Text Bounds",
+   "Geometry"
+  ],
+  [
+   "Deform In",
+   "Item_1",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Deform In",
+   "Item_2",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Deform In",
+   "Item_3",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Deform In",
+   "Item_4",
+   "Reroute.036",
+   "Input"
+  ],
+  [
+   "Deform Out",
+   "Closure",
+   "Effect",
+   "Item_3"
+  ],
+  [
+   "Deform: Selected",
+   "Result",
+   "FN Deform",
+   "Socket_9"
+  ],
+  [
+   "Deform: Strength × Weight",
+   "Value",
+   "FN Deform",
+   "Socket_8"
+  ],
+  [
+   "Displace In",
+   "Item_0",
+   "FN Displace",
+   "Socket_0"
+  ],
+  [
+   "Displace In",
+   "Item_1",
+   "Displace: Selected",
+   "A"
+  ],
+  [
+   "Displace In",
+   "Item_1",
+   "Displace: Strength × Weight",
+   "Value_001"
+  ],
+  [
+   "Displace In",
+   "Item_2",
+   "Displace: Strength × Weight",
+   "Value"
+  ],
+  [
+   "Displace In",
+   "Item_3",
+   "FN Displace",
+   "Socket_3"
+  ],
+  [
+   "Displace In",
+   "Item_4",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Displace In",
+   "Item_5",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Displace Out",
+   "Closure",
+   "Effect",
+   "Item_4"
+  ],
+  [
+   "Displace: Selected",
+   "Result",
+   "FN Displace",
+   "Socket_6"
+  ],
+  [
+   "Displace: Strength × Weight",
+   "Value",
+   "FN Displace",
+   "Socket_5"
+  ],
+  [
+   "ET Select",
+   "Socket_19",
+   "Run Operator",
+   "Item_1"
+  ],
+  [
+   "Effect",
+   "Output",
+   "Run Operator",
+   "Closure"
+  ],
+  [
+   "FN Deform",
+   "Socket_10",
+   "From Frame",
+   "Geometry"
+  ],
+  [
+   "FN Displace",
+   "Socket_16",
+   "Displace Out",
+   "Item_0"
+  ],
+  [
+   "FN Scatter",
+   "Socket_15",
+   "Text + Scatter",
+   "Geometry"
+  ],
+  [
+   "Frame Origin",
+   "Output",
+   "- Origin",
+   "Vector"
+  ],
+  [
+   "Frame Origin",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "From Frame",
+   "Geometry",
+   "Deform Out",
+   "Item_0"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_0",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_10",
+   "Run Operator",
+   "Item_5"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_11",
+   "Run Operator",
+   "Item_6"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_2",
+   "Effect",
+   "Menu"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_3",
+   "Effect",
+   "Item_6"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_4",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_8",
+   "Run Operator",
+   "Item_3"
+  ],
+  [
+   "Group Input (Apply)",
+   "Socket_9",
+   "Run Operator",
+   "Item_4"
+  ],
+  [
+   "Group Input (Deform)",
+   "Socket_5",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Group Input (Deform)",
+   "Socket_6",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Group Input (Deform)",
+   "Socket_7",
+   "Frame Origin",
+   "Switch"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_0",
+   "ET Select",
+   "Socket_0"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_13",
+   "ET Select",
+   "Socket_2"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_14",
+   "ET Select",
+   "Socket_3"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_15",
+   "ET Select",
+   "Socket_4"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_16",
+   "ET Select",
+   "Socket_5"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_18",
+   "ET Select",
+   "Socket_7"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_19",
+   "ET Select",
+   "Socket_8"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_20",
+   "ET Select",
+   "Socket_9"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_21",
+   "ET Select",
+   "Socket_10"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_22",
+   "ET Select",
+   "Socket_11"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_24",
+   "ET Select",
+   "Socket_13"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_25",
+   "ET Select",
+   "Socket_14"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_26",
+   "ET Select",
+   "Socket_15"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_27",
+   "ET Select",
+   "Socket_16"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_28",
+   "ET Select",
+   "Socket_17"
+  ],
+  [
+   "Group Input (Selection)",
+   "Socket_29",
+   "ET Select",
+   "Socket_18"
+  ],
+  [
+   "Has Source",
+   "Result",
+   "Instance",
+   "Switch"
+  ],
+  [
+   "Instance",
+   "Output",
+   "FN Scatter",
+   "Socket_1"
+  ],
+  [
+   "Letter Pivot",
+   "Attribute",
+   "Frame Origin",
+   "True"
+  ],
+  [
+   "Min + Max",
+   "Vector",
+   "Text Centre",
+   "Vector"
+  ],
+  [
+   "Pass In",
+   "Item_0",
+   "Pass Out",
+   "Item_0"
+  ],
+  [
+   "Pass Out",
+   "Closure",
+   "Effect",
+   "Item_2"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "FN Displace",
+   "Socket_12"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "FN Displace",
+   "Socket_15"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Run Operator",
+   "Item_0"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Run Operator",
+   "Item_2"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Angle",
+   "Value"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Effect",
+   "Item_5"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "FN Deform",
+   "Socket_1"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "FN Deform",
+   "Socket_2"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Instance",
+   "True"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Text + Scatter",
+   "Geometry"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Scatter: Strength × Weight",
+   "Value"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Scatter: Selected",
+   "A"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Scatter: Strength × Weight",
+   "Value_001"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "To Frame",
+   "Geometry"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Deform: Strength × Weight",
+   "Value"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Deform: Selected",
+   "A"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Deform: Strength × Weight",
+   "Value_001"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "FN Scatter",
+   "Socket_4"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "From Frame",
+   "Offset"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "FN Scatter",
+   "Socket_8"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "FN Scatter",
+   "Socket_0"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "FN Scatter",
+   "Socket_12"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "FN Scatter",
+   "Socket_13"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "FN Deform",
+   "Socket_4"
+  ],
+  [
+   "Run Operator",
+   "Item_0",
+   "Group Output",
+   "Socket_30"
+  ],
+  [
+   "Scatter In",
+   "Item_0",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_1",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_2",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_3",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_4",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_5",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Scatter In",
+   "Item_6",
+   "Source Realized",
+   "Geometry"
+  ],
+  [
+   "Scatter Out",
+   "Closure",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Scatter: Selected",
+   "Result",
+   "FN Scatter",
+   "Socket_7"
+  ],
+  [
+   "Scatter: Strength × Weight",
+   "Value",
+   "FN Scatter",
+   "Socket_5"
+  ],
+  [
+   "Source Realized",
+   "Geometry",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Source Realized",
+   "Geometry",
+   "Source Size",
+   "Geometry"
+  ],
+  [
+   "Source Size",
+   "Point Count",
+   "Has Source",
+   "A"
+  ],
+  [
+   "Text + Scatter",
+   "Geometry",
+   "Scatter Out",
+   "Item_0"
+  ],
+  [
+   "Text Bounds",
+   "Max",
+   "Min + Max",
+   "Vector_001"
+  ],
+  [
+   "Text Bounds",
+   "Min",
+   "Min + Max",
+   "Vector"
+  ],
+  [
+   "Text Centre",
+   "Vector",
+   "Frame Origin",
+   "False"
+  ],
+  [
+   "To Frame",
+   "Geometry",
+   "FN Deform",
+   "Socket_0"
+  ]
+ ],
+ "name": ".ET Effects",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": -1.0
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "- Origin",
+   "location": [
+    -360,
+    1040
+   ],
+   "mute": false,
+   "name": "- Origin",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Angle",
+   "location": [
+    -40,
+    880
+   ],
+   "mute": false,
+   "name": "Angle",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "operation": "RADIANS",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshIcoSphere",
+   "inputs": {
+    "Radius": {
+     "name": "Radius",
+     "value": 0.02
+    },
+    "Subdivisions": {
+     "name": "Subdivisions",
+     "value": 2
+    }
+   },
+   "label": "Default Sphere",
+   "location": [
+    -380,
+    -620
+   ],
+   "mute": false,
+   "name": "Default Sphere",
+   "outputs": [
+    "Mesh",
+    "UV Map"
+   ],
+   "parent": "[Scatter]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureInput",
+   "inputs": {},
+   "label": "Deform",
+   "location": [
+    -1260,
+    640
+   ],
+   "mute": false,
+   "name": "Deform In",
+   "outputs": [
+    "Item_0",
+    "Item_1",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "__extend__"
+   ],
+   "parent": "[Deform]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureOutput",
+   "inputs": {
+    "Item_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Deform",
+   "location": [
+    800,
+    1040
+   ],
+   "mute": false,
+   "name": "Deform Out",
+   "outputs": [
+    "Closure"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "active_input_index": 6,
+    "active_output_index": 0,
+    "define_signature": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Deform: Selected",
+   "location": [
+    -60,
+    760
+   ],
+   "mute": false,
+   "name": "Deform: Selected",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 136.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Deform: Strength × Weight",
+   "location": [
+    -80,
+    820
+   ],
+   "mute": false,
+   "name": "Deform: Strength × Weight",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 188.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureInput",
+   "inputs": {},
+   "label": "Displace",
+   "location": [
+    -60,
+    100
+   ],
+   "mute": false,
+   "name": "Displace In",
+   "outputs": [
+    "Item_0",
+    "Item_1",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "__extend__"
+   ],
+   "parent": "[Displace]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureOutput",
+   "inputs": {
+    "Item_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Displace",
+   "location": [
+    800,
+    160
+   ],
+   "mute": false,
+   "name": "Displace Out",
+   "outputs": [
+    "Closure"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "active_input_index": 6,
+    "active_output_index": 0,
+    "define_signature": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Displace: Selected",
+   "location": [
+    260,
+    -200
+   ],
+   "mute": false,
+   "name": "Displace: Selected",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 142.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Displace: Strength × Weight",
+   "location": [
+    220,
+    -100
+   ],
+   "mute": false,
+   "name": "Displace: Strength × Weight",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 194.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Socket_10": {
+     "linked": true,
+     "name": "Share"
+    },
+    "Socket_11": {
+     "linked": true,
+     "name": "Select Seed"
+    },
+    "Socket_13": {
+     "linked": true,
+     "name": "Falloff"
+    },
+    "Socket_14": {
+     "linked": true,
+     "name": "Origin"
+    },
+    "Socket_15": {
+     "linked": true,
+     "name": "Radius"
+    },
+    "Socket_16": {
+     "linked": true,
+     "name": "Feather"
+    },
+    "Socket_17": {
+     "linked": true,
+     "name": "Face Side"
+    },
+    "Socket_18": {
+     "linked": true,
+     "name": "Invert"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Basis"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Rule"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "N"
+    },
+    "Socket_5": {
+     "linked": true,
+     "name": "Shift"
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Range Start"
+    },
+    "Socket_8": {
+     "linked": true,
+     "name": "Range End"
+    },
+    "Socket_9": {
+     "linked": true,
+     "name": "Shape"
+    }
+   },
+   "label": "ET Select",
+   "location": [
+    760,
+    -1200
+   ],
+   "mute": false,
+   "name": "ET Select",
+   "outputs": [
+    "Socket_19",
+    "Socket_20"
+   ],
+   "parent": "[Selection]",
+   "props": {
+    "node_tree": {
+     "id": ".ET Select",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 200.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMenuSwitch",
+   "inputs": {
+    "Item_2": {
+     "linked": true,
+     "name": "None"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Deform"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Displace"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Scatter"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Custom"
+    },
+    "Menu": {
+     "linked": true,
+     "name": "Menu"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Effect",
+   "location": [
+    1440,
+    300
+   ],
+   "mute": false,
+   "name": "Effect",
+   "outputs": [
+    "Output",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "active_index": 4,
+    "active_item": {
+     "id": "Custom",
+     "type": "NodeEnumItem"
+    },
+    "data_type": "CLOSURE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Socket_1": {
+     "linked": true,
+     "name": "Mode"
+    },
+    "Socket_2": {
+     "linked": true,
+     "name": "Axis"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Angle"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "Factor"
+    },
+    "Socket_5": {
+     "name": "Limit Min",
+     "value": 0.0
+    },
+    "Socket_6": {
+     "name": "Limit Max",
+     "value": 1.0
+    },
+    "Socket_7": {
+     "name": "Pivot",
+     "value": "Origin"
+    },
+    "Socket_8": {
+     "linked": true,
+     "name": "Mask"
+    },
+    "Socket_9": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "FN Deform",
+   "location": [
+    260,
+    1040
+   ],
+   "mute": false,
+   "name": "FN Deform",
+   "outputs": [
+    "Socket_10",
+    "Socket_11"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "node_tree": {
+     "id": "FN Deform",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Socket_1": {
+     "name": "Source",
+     "value": "Noise"
+    },
+    "Socket_10": {
+     "name": "Axis",
+     "value": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Socket_12": {
+     "linked": true,
+     "name": "Noise Scale"
+    },
+    "Socket_13": {
+     "name": "Detail",
+     "value": 2.0
+    },
+    "Socket_14": {
+     "name": "Roughness",
+     "value": 0.5
+    },
+    "Socket_15": {
+     "linked": true,
+     "name": "Seed"
+    },
+    "Socket_2": {
+     "name": "Direction",
+     "value": "Normal"
+    },
+    "Socket_3": {
+     "linked": true,
+     "name": "Strength"
+    },
+    "Socket_4": {
+     "name": "Midlevel",
+     "value": 0.5
+    },
+    "Socket_5": {
+     "linked": true,
+     "name": "Mask"
+    },
+    "Socket_6": {
+     "linked": true,
+     "name": "Selection"
+    },
+    "Socket_8": {
+     "name": "Value",
+     "value": 1.0
+    },
+    "Socket_9": {
+     "name": "Value Vector",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "label": "FN Displace",
+   "location": [
+    520,
+    160
+   ],
+   "mute": false,
+   "name": "FN Displace",
+   "outputs": [
+    "Socket_16",
+    "Socket_17"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "node_tree": {
+     "id": "FN Displace",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeGroup",
+   "inputs": {
+    "Socket_0": {
+     "linked": true,
+     "name": "Surface"
+    },
+    "Socket_1": {
+     "linked": true,
+     "name": "Instance"
+    },
+    "Socket_10": {
+     "name": "Align to Normal",
+     "value": true
+    },
+    "Socket_11": {
+     "name": "Random Rotation",
+     "value": [
+      0.0,
+      0.0,
+      3.14159
+     ]
+    },
+    "Socket_12": {
+     "linked": true,
+     "name": "Scale Min"
+    },
+    "Socket_13": {
+     "linked": true,
+     "name": "Scale Max"
+    },
+    "Socket_14": {
+     "name": "Realize",
+     "value": true
+    },
+    "Socket_2": {
+     "name": "On",
+     "value": "Faces"
+    },
+    "Socket_3": {
+     "name": "Method",
+     "value": "Random"
+    },
+    "Socket_4": {
+     "linked": true,
+     "name": "Density"
+    },
+    "Socket_5": {
+     "linked": true,
+     "name": "Density Factor"
+    },
+    "Socket_6": {
+     "name": "Distance Min",
+     "value": 0.1
+    },
+    "Socket_7": {
+     "linked": true,
+     "name": "Selection"
+    },
+    "Socket_8": {
+     "linked": true,
+     "name": "Seed"
+    }
+   },
+   "label": "FN Scatter",
+   "location": [
+    260,
+    -560
+   ],
+   "mute": false,
+   "name": "FN Scatter",
+   "outputs": [
+    "Socket_15",
+    "Socket_16",
+    "Socket_17",
+    "Socket_18",
+    "Socket_19"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "node_tree": {
+     "id": "FN Scatter",
+     "type": "GeometryNodeTree"
+    }
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Frame Origin",
+   "location": [
+    -580,
+    640
+   ],
+   "mute": false,
+   "name": "Frame Origin",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "input_type": "VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetPosition",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Offset": {
+     "linked": true,
+     "name": "Offset"
+    },
+    "Position": {
+     "name": "Position",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "From Frame",
+   "location": [
+    520,
+    1040
+   ],
+   "mute": false,
+   "name": "From Frame",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Deform]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    1200,
+    80
+   ],
+   "mute": false,
+   "name": "Group Input (Apply)",
+   "outputs": [
+    "Socket_0",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "Socket_7",
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_16",
+    "Socket_21",
+    "Socket_22",
+    "Socket_28",
+    "Socket_29",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_24",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "__extend__"
+   ],
+   "parent": "[Apply]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -760,
+    740
+   ],
+   "mute": false,
+   "name": "Group Input (Deform)",
+   "outputs": [
+    "Socket_0",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "Socket_7",
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_16",
+    "Socket_21",
+    "Socket_22",
+    "Socket_28",
+    "Socket_29",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_24",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "__extend__"
+   ],
+   "parent": "[Deform]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    520,
+    -1200
+   ],
+   "mute": false,
+   "name": "Group Input (Selection)",
+   "outputs": [
+    "Socket_0",
+    "Socket_2",
+    "Socket_3",
+    "Socket_4",
+    "Socket_5",
+    "Socket_6",
+    "Socket_7",
+    "Socket_8",
+    "Socket_9",
+    "Socket_10",
+    "Socket_11",
+    "Socket_13",
+    "Socket_14",
+    "Socket_15",
+    "Socket_16",
+    "Socket_21",
+    "Socket_22",
+    "Socket_28",
+    "Socket_29",
+    "Socket_18",
+    "Socket_19",
+    "Socket_20",
+    "Socket_24",
+    "Socket_25",
+    "Socket_26",
+    "Socket_27",
+    "__extend__"
+   ],
+   "parent": "[Selection]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_30": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    1880,
+    220
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0
+    }
+   },
+   "label": "Has Source",
+   "location": [
+    -360,
+    -560
+   ],
+   "mute": false,
+   "name": "Has Source",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 106.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Instance",
+   "location": [
+    -60,
+    -560
+   ],
+   "mute": false,
+   "name": "Instance",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_pivot"
+    }
+   },
+   "label": "Letter Pivot",
+   "location": [
+    -760,
+    480
+   ],
+   "mute": false,
+   "name": "Letter Pivot",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Min + Max",
+   "location": [
+    -740,
+    580
+   ],
+   "mute": false,
+   "name": "Min + Max",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureInput",
+   "inputs": {},
+   "label": "Pass",
+   "location": [
+    520,
+    1380
+   ],
+   "mute": false,
+   "name": "Pass In",
+   "outputs": [
+    "Item_0",
+    "Item_1",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "__extend__"
+   ],
+   "parent": "[None]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureOutput",
+   "inputs": {
+    "Item_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Pass",
+   "location": [
+    800,
+    1380
+   ],
+   "mute": false,
+   "name": "Pass Out",
+   "outputs": [
+    "Closure"
+   ],
+   "parent": "[None]",
+   "props": {
+    "active_input_index": 6,
+    "active_output_index": 0,
+    "define_signature": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -990,
+    1070
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    234,
+    -334
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    234,
+    -400
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Displace]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1580,
+    45
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1440,
+    -179
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1580,
+    -179
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -84,
+    870
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1200,
+    132
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "socket_idname": "NodeSocketClosure"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    102,
+    705
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    102,
+    680
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketMenu"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -580,
+    -870
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -240,
+    -870
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    420,
+    -520
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -938
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -240,
+    -938
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1088,
+    -595
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketClosure"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -956
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -237,
+    -956
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    1078
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -240,
+    1078
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1000,
+    277
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -234,
+    277
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1000,
+    314
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -240,
+    314
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1000,
+    258
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -234,
+    258
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -919
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    101,
+    -919
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -380,
+    240
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    414,
+    240
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -974
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    101,
+    -974
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -520
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    104,
+    -520
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -760,
+    -1054
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    101,
+    -1054
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1000,
+    296
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    104,
+    296
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeEvaluateClosure",
+   "inputs": {
+    "Closure": {
+     "linked": true,
+     "name": "Closure"
+    },
+    "Item_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Item_1": {
+     "linked": true,
+     "name": "Weight"
+    },
+    "Item_2": {
+     "linked": true,
+     "name": "Strength"
+    },
+    "Item_3": {
+     "linked": true,
+     "name": "Amount"
+    },
+    "Item_4": {
+     "linked": true,
+     "name": "Scale"
+    },
+    "Item_5": {
+     "linked": true,
+     "name": "Seed"
+    },
+    "Item_6": {
+     "linked": true,
+     "name": "Source"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Run Operator",
+   "location": [
+    1680,
+    300
+   ],
+   "mute": false,
+   "name": "Run Operator",
+   "outputs": [
+    "Item_0",
+    "__extend__"
+   ],
+   "parent": "[Apply]",
+   "props": {
+    "active_input_index": 6,
+    "active_output_index": 0,
+    "define_signature": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureInput",
+   "inputs": {},
+   "label": "Scatter",
+   "location": [
+    -1000,
+    -560
+   ],
+   "mute": false,
+   "name": "Scatter In",
+   "outputs": [
+    "Item_0",
+    "Item_1",
+    "Item_2",
+    "Item_3",
+    "Item_4",
+    "Item_5",
+    "Item_6",
+    "__extend__"
+   ],
+   "parent": "[Scatter]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeClosureOutput",
+   "inputs": {
+    "Item_0": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "Scatter",
+   "location": [
+    800,
+    -560
+   ],
+   "mute": false,
+   "name": "Scatter Out",
+   "outputs": [
+    "Closure"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "active_input_index": 6,
+    "active_output_index": 0,
+    "define_signature": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Scatter: Selected",
+   "location": [
+    -60,
+    -800
+   ],
+   "mute": false,
+   "name": "Scatter: Selected",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 134.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Scatter: Strength × Weight",
+   "location": [
+    -80,
+    -740
+   ],
+   "mute": false,
+   "name": "Scatter: Strength × Weight",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 186.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeRealizeInstances",
+   "inputs": {
+    "Depth": {
+     "name": "Depth",
+     "value": 0
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Preserve Normals": {
+     "name": "Preserve Normals",
+     "value": false
+    },
+    "Realize All": {
+     "name": "Realize All",
+     "value": true
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Source Realized",
+   "location": [
+    -760,
+    -560
+   ],
+   "mute": false,
+   "name": "Source Realized",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "realize_to_point_domain": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeDomainSize",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Source Size",
+   "location": [
+    -580,
+    -560
+   ],
+   "mute": false,
+   "name": "Source Size",
+   "outputs": [
+    "Point Count",
+    "Edge Count",
+    "Face Count",
+    "Face Corner Count"
+   ],
+   "parent": "[Scatter]",
+   "props": {
+    "component": "MESH"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Text + Scatter",
+   "location": [
+    520,
+    -560
+   ],
+   "mute": false,
+   "name": "Text + Scatter",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Scatter]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "Text Bounds",
+   "location": [
+    -1000,
+    640
+   ],
+   "mute": false,
+   "name": "Text Bounds",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": "[Deform]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": 0.5
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Text Centre",
+   "location": [
+    -740,
+    540
+   ],
+   "mute": false,
+   "name": "Text Centre",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Deform]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetPosition",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Offset": {
+     "linked": true,
+     "name": "Offset"
+    },
+    "Position": {
+     "name": "Position",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "To Frame",
+   "location": [
+    -60,
+    1040
+   ],
+   "mute": false,
+   "name": "To Frame",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Deform]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Apply",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Apply]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Deform",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Deform]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Displace",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Displace]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "None",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[None]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Scatter",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Scatter]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Selection",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Selection]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

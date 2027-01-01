@@ -692,3 +692,59 @@ nodes, the Attribute node's new Light type. To watch, not a feature: Extrude Mes
 faces are mixed ("groups without any source values get the default value", `mix_groups_or_default` in
 `G/node_geo_extrude_mesh.cc`); smoke and verify give the same numbers with 5.3.1 as with 5.2.0. Here "G/" is
 `source/blender/nodes/geometry/nodes/`.
+
+## Open-ended stack in 5.3: closures, bundles, lists (order 25, tag `v5.3.1`)
+
+Looked up for the selection group and the effect stage of docs/08 §3i. "G/" is `source/blender/nodes/geometry/nodes/`,
+"RNA/" is `source/blender/makesrna/intern/`. Everything at tag `v5.3.1` unless marked "measured", which means
+run in bpy 5.3.1 in the container (`PYTHONPATH=src python -m easytext_build.proto_check` repeats it).
+
+1. **Closures.** A zone of `NodeClosureInput` and `NodeClosureOutput` (`G/node_geo_closure.cc:138,274`; the two
+   share a base with the shader nodes, so their idnames carry no `GeometryNode` prefix) gives a value of type
+   closure that `NodeEvaluateClosure` (`G/node_geo_evaluate_closure.cc:550`) runs. The zone's input and output
+   items live on the output node (`input_items` / `output_items`, `RNA/rna_nodetree.cc:5044-5065`, created with
+   `new(socket_type, name)`); the input node is paired with `pair_with_output` (`RNA/rna_nodetree.cc:3800`).
+   Items default to structure type Auto, which becomes Dynamic (`G/node_geo_closure.cc:98-102,172-176`), so a
+   field passed in stays a field. Evaluate Closure with no closure linked writes its outputs' defaults
+   (`G/node_geo_evaluate_closure.cc:296-299`): a geometry output comes back empty, with no warning. Measured: a
+   zone reads the group's own inputs from outside the zone (captured), so an operator wrapper can take the
+   stage's Amount, Axis or Mode directly.
+2. **Closure sockets and menus.** `NodeSocketClosure` and `NodeSocketBundle` are interface socket types
+   (`RNA/rna_node_socket.cc:2485-2486`) and geometry trees accept them (`G/../node_geometry_tree.cc:128-142`,
+   with Font and Sound). Menu Switch takes data types Bundle and Closure, so one menu picks the operator. The
+   modifier panel gives no value for a Geometry, Matrix, Bundle or Closure input
+   (`source/blender/modifiers/intern/MOD_nodes.cc` via `geometry_nodes_execute.cc:336-356`): a closure input
+   is for node users with a link, never a panel setting.
+3. **Bundles and lists.** Bundles: `NodeCombineBundle`, `NodeSeparateBundle`, `NodeJoinBundle`,
+   `NodeGetBundleItem`, `NodeStoreBundleItem`, `GeometryNodeGetGeometryBundle`, `GeometryNodeSetGeometryBundle`.
+   Lists: `GeometryNodeCombineList` (new in 5.3), `GeometryNodeClosureToList`, `GeometryNodeFieldToList`,
+   `GeometryNodeListGetItem`, `GeometryNodeListLength`, `GeometryNodeSortList`, `GeometryNodeFilterList`; the
+   zones `GeometryNodeRepeatInput/Output` and `GeometryNodeForeachGeometryElementInput/Output`. An open stack of
+   effect slots is a list of closures walked by a Repeat zone; the prototype keeps one slot.
+4. **Fill Curve** (`G/node_geo_curve_fill.cc:276-293`): N-gons use `CDT_CONSTRAINTS_VALID_BMESH_WITH_HOLES`,
+   Triangles `CDT_INSIDE_WITH_HOLES`. It propagates no attributes, but writes its output group by group (Group
+   ID), and within a group the input points come first in input order: attributes can be read back by index
+   when the curves are sorted by group first (the dense fill does that with Sort Elements).
+5. **Sort Elements** (`G/node_geo_sort_elements.cc:31-38`: Geometry, Selection, Group ID, Sort Weight; the sort
+   is `sort_indices_by_weights` in `source/blender/geometry/intern/reorder.cc:495`, ties in no fixed order).
+   **Attribute Domain Size** outputs `Point Count` and `Spline Count` for curves
+   (`G/node_geo_attribute_domain_size.cc:22,42`). **Vertex Neighbors** outputs `Vertex Count` and `Face Count`.
+   **Compare** has one socket pair `A`/`B` per data type (no `_INT` identifiers).
+6. **Field on Domain** (measured): evaluated in a face context, a point field is first adapted to the face
+   (position becomes the face centre, a neighbour count the mean of the corners), so "every corner passes" is
+   `Field on Domain` with domain Point and the face reads the mean of that (1.0 only when all corners pass).
+7. **Material slots** (measured, source for the join): Mesh Grid comes with one empty slot; a join of a mesh
+   without slots adds an empty slot to the result (`source/blender/geometry/intern/realize_instances.cc:1552-1554`,
+   `info.materials.add(nullptr)`). Replace Material with Old unset swaps the empty slot for the new material;
+   Set Material would add a second slot and leave the empty one.
+8. **The modules' interfaces** (read from the files in `assets/modules/`, built with 5.3.1): FN Deform has
+   Geometry, Mode (Bend, Twist, Taper, Stretch), Axis (X, Y, Z), Angle, Factor, Limit Min/Max, Pivot (Bounds
+   Center, Origin), Mask, Selection → Geometry, Factor; FN Displace has Geometry, Source (Noise, Field),
+   Direction (Normal, Axis, Vector), Strength, Midlevel, Mask, Selection, Value, Value Vector, Axis, Noise Scale,
+   Detail, Roughness, Seed → Geometry, Offset; FN Scatter has Surface, Instance, On (Faces, Edges, Volume),
+   Method (Random, Poisson), Density, Density Factor, Distance Min, Selection, Seed, Align to Normal, Random
+   Rotation, Scale Min/Max, Realize → Instances, Points, Normal, Rotation, Scale. `FN-Operatoren.blend` holds FN
+   Array, Curve Deform, Deform, Project, Scatter, Smooth; `FN-Mesh-Kurve.blend` Curve to Mesh, Displace,
+   Extrude, Mirror. Groups appended with `bpy.data.libraries.load(path, link=False)` keep their asset data and
+   catalog id.
+

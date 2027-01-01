@@ -15,6 +15,7 @@ MESH_INPUTS = (
     "Simplify",
     "Fill Mode",
     "Fill Rule",
+    "Grid Cells",
     "Depth",
     "Bevel",
     "Bevel Width",
@@ -96,8 +97,20 @@ def build():
             max=10.0,
             description="Remove points whose direction changes less than this angle (degrees). 0 = off.",
         )
-        g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
+        g.input(
+            "Fill Mode",
+            "menu",
+            description="Caps as n-gons, triangles or Grid: even small quads that deformers and displacement can bend.",
+        )
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
+        g.input(
+            "Grid Cells",
+            "int",
+            48,
+            min=2,
+            max=200,
+            description="Grid fill: cells over the height of a line (at most 300 across the text).",
+        )
     et_levels.declare_inputs(g, decorated=True)  # last: the identifiers of the inputs before it stay
     g.output("Mesh", "geometry")
     for name, value in (("Fill Mode", "N-gons"), ("Fill Rule", "Even-Odd"), ("Profile Type", "Round")):
@@ -117,13 +130,24 @@ def build():
         )["Curves"]
 
     with g.frame("Solid"):
-        gi = g.inputs("Fill Mode", "Fill Rule", "Front Material", "Depth", label="Solid")
+        gi = g.inputs(
+            "Fill Mode", "Fill Rule", "Grid Cells", "Front Material", "Depth", "Bevel", "Bevel Width", label="Solid"
+        )
         solid = g.group(
             et_solid.NAME,
             inputs={
                 "Curves": outline,
                 "Fill Mode": gi["Fill Mode"],
                 "Fill Rule": gi["Fill Rule"],
+                "Grid Cells": gi["Grid Cells"],
+                # the bevel reaches Bevel Width into the cap, at a corner up to twice that: the cells start behind it
+                "Cap Margin": g.switch(
+                    "FLOAT",
+                    gi["Bevel"],
+                    0.0,
+                    g.math("MULTIPLY", gi["Bevel Width"], 2.0, name="Corner Reach")[0],
+                    name="Cap Margin",
+                )[0],
                 "Front Material": gi["Front Material"],
                 "Depth": gi["Depth"],
             },

@@ -1,0 +1,7627 @@
+{
+ "asset_catalog_id": null,
+ "description": "The flat cap as a grid of quads with a ring of small triangles at the outline.",
+ "flags": {
+  "color_tag": "NONE",
+  "default_group_node_width": 200,
+  "is_modifier": false,
+  "is_tool": false
+ },
+ "interface": [
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_4",
+   "in_out": "OUTPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Mesh",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "description": "The filled cap with its point attributes, flat in XY.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_0",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Cap",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketGeometry",
+   "structure_type": "AUTO"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.02,
+   "description": "Edge of a grid cell.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_1",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0001,
+   "name": "Cell Size",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": 0.0,
+   "description": "Extra distance the cells keep from the outline (the bevel's reach), on top of 0.75 cells.",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_2",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "max_value": 10.0,
+   "menu_expanded": false,
+   "min_value": 0.0,
+   "name": "Margin",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketFloat",
+   "structure_type": "AUTO",
+   "subtype": "DISTANCE"
+  },
+  {
+   "attribute_domain": "POINT",
+   "default_attribute_name": "",
+   "default_input": "VALUE",
+   "default_value": null,
+   "description": "Material of the cap, set on cells and ring (a bare grid has an empty slot, a join adds one).",
+   "hide_in_modifier": false,
+   "hide_value": false,
+   "identifier": "Socket_3",
+   "in_out": "INPUT",
+   "is_panel_toggle": false,
+   "item_type": "SOCKET",
+   "layer_selection_field": false,
+   "menu_expanded": false,
+   "name": "Material",
+   "optional_label": false,
+   "parent": null,
+   "socket_type": "NodeSocketMaterial",
+   "structure_type": "AUTO"
+  }
+ ],
+ "links": [
+  [
+   "- 1",
+   "Value",
+   "≥ 0",
+   "Value"
+  ],
+  [
+   "1 at Pinch 1",
+   "Output",
+   "Pinch (points) 1",
+   "Value"
+  ],
+  [
+   "1 at Pinch 2",
+   "Output",
+   "Pinch (points) 2",
+   "Value"
+  ],
+  [
+   "1 if Inside",
+   "Output",
+   "Corner Inside (points)",
+   "Value"
+  ],
+  [
+   "2 Faces 1",
+   "Result",
+   "Pinch Vertex 1",
+   "Boolean_001"
+  ],
+  [
+   "2 Faces 2",
+   "Result",
+   "Pinch Vertex 2",
+   "Boolean_001"
+  ],
+  [
+   "4 Edges 1",
+   "Result",
+   "Pinch Vertex 1",
+   "Boolean"
+  ],
+  [
+   "4 Edges 2",
+   "Result",
+   "Pinch Vertex 2",
+   "Boolean"
+  ],
+  [
+   "Any Cap?",
+   "Output",
+   "Group Output",
+   "Socket_4"
+  ],
+  [
+   "Cap Boundary Edge",
+   "Result",
+   "Cap Outline",
+   "Selection"
+  ],
+  [
+   "Cap Bounds",
+   "Max",
+   "Cap Size",
+   "Vector"
+  ],
+  [
+   "Cap Bounds",
+   "Max",
+   "Min + Max",
+   "Vector_001"
+  ],
+  [
+   "Cap Bounds",
+   "Min",
+   "Cap Size",
+   "Vector_001"
+  ],
+  [
+   "Cap Bounds",
+   "Min",
+   "Min + Max",
+   "Vector"
+  ],
+  [
+   "Cap Edge Faces",
+   "Face Count",
+   "Cap Boundary Edge",
+   "A"
+  ],
+  [
+   "Cap Has Faces",
+   "Result",
+   "Any Cap?",
+   "Switch"
+  ],
+  [
+   "Cap Outline",
+   "Curve",
+   "Outline Edges",
+   "Curve"
+  ],
+  [
+   "Cap Outline",
+   "Curve",
+   "Subdivide Outline",
+   "Curve"
+  ],
+  [
+   "Cap Size",
+   "Vector",
+   "Size XYZ",
+   "Vector"
+  ],
+  [
+   "Cap Size.001",
+   "Face Count",
+   "Cap Has Faces",
+   "A"
+  ],
+  [
+   "Cell Margin",
+   "Value",
+   "Keep Out",
+   "Value"
+  ],
+  [
+   "Cell Touches Outline",
+   "Result",
+   "Keep Inner Cells",
+   "Selection"
+  ],
+  [
+   "Cells + Ring",
+   "Geometry",
+   "Weld Ring",
+   "Geometry"
+  ],
+  [
+   "Cells Boundary Edge",
+   "Result",
+   "Cells Outline",
+   "Selection"
+  ],
+  [
+   "Cells Edge Faces",
+   "Face Count",
+   "Cells Boundary Edge",
+   "A"
+  ],
+  [
+   "Cells Material",
+   "Geometry",
+   "Keep Inner Cells",
+   "Geometry"
+  ],
+  [
+   "Cells Outline",
+   "Curve",
+   "Outline + Inner",
+   "Geometry"
+  ],
+  [
+   "Cells X",
+   "Integer",
+   "Vertices X",
+   "Value"
+  ],
+  [
+   "Cells X (int)",
+   "Value",
+   "Math",
+   "Value"
+  ],
+  [
+   "Cells Y",
+   "Integer",
+   "Vertices Y",
+   "Value"
+  ],
+  [
+   "Cells Y (int)",
+   "Value",
+   "Math.001",
+   "Value"
+  ],
+  [
+   "Cells et_bevel_limit",
+   "Geometry",
+   "Cells et_char_index",
+   "Geometry"
+  ],
+  [
+   "Cells et_char_index",
+   "Geometry",
+   "Cells et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Cells et_letter_index",
+   "Geometry",
+   "Cells et_word_index",
+   "Geometry"
+  ],
+  [
+   "Cells et_line_index",
+   "Geometry",
+   "Cells et_pivot",
+   "Geometry"
+  ],
+  [
+   "Cells et_loop_len",
+   "Geometry",
+   "Cells et_bevel_limit",
+   "Geometry"
+  ],
+  [
+   "Cells et_pivot",
+   "Geometry",
+   "Cells Outline",
+   "Mesh"
+  ],
+  [
+   "Cells et_pivot",
+   "Geometry",
+   "Reroute.058",
+   "Input"
+  ],
+  [
+   "Cells et_u",
+   "Geometry",
+   "Cells et_loop_len",
+   "Geometry"
+  ],
+  [
+   "Cells et_word_index",
+   "Geometry",
+   "Cells et_line_index",
+   "Geometry"
+  ],
+  [
+   "Centre",
+   "Vector",
+   "Reroute.040",
+   "Input"
+  ],
+  [
+   "Clear of Outline",
+   "Result",
+   "Corner Inside",
+   "Boolean_001"
+  ],
+  [
+   "Corner Inside",
+   "Boolean",
+   "1 if Inside",
+   "Switch"
+  ],
+  [
+   "Corner Inside (points)",
+   "Value",
+   "Cell Touches Outline",
+   "A"
+  ],
+  [
+   "Curve Count",
+   "Spline Count",
+   "Curves + 1",
+   "Value"
+  ],
+  [
+   "Curves + 1",
+   "Value",
+   "Index Share",
+   "Value_001"
+  ],
+  [
+   "Curves by Letter",
+   "Geometry",
+   "Fill Ring",
+   "Curve"
+  ],
+  [
+   "Curves by Letter",
+   "Geometry",
+   "Ring Points",
+   "Curve"
+  ],
+  [
+   "Cuts",
+   "Integer",
+   "Subdivide Outline",
+   "Cuts"
+  ],
+  [
+   "Distance to Cap",
+   "Distance",
+   "On Cap",
+   "A"
+  ],
+  [
+   "Distance to Cells",
+   "Distance",
+   "On a Cell Vertex",
+   "A"
+  ],
+  [
+   "Distance to Outline",
+   "Distance",
+   "Clear of Outline",
+   "A"
+  ],
+  [
+   "Drop Pinched Cells 1",
+   "Geometry",
+   "Drop Pinched Cells 2",
+   "Geometry"
+  ],
+  [
+   "Drop Pinched Cells 2",
+   "Geometry",
+   "Cells et_u",
+   "Geometry"
+  ],
+  [
+   "Face +Z",
+   "Mesh",
+   "Any Cap?",
+   "True"
+  ],
+  [
+   "Faces Down",
+   "Result",
+   "Face +Z",
+   "Selection"
+  ],
+  [
+   "Fill Ring",
+   "Mesh",
+   "Ring Material",
+   "Geometry"
+  ],
+  [
+   "Grid",
+   "Mesh",
+   "Grid to Cap",
+   "Geometry"
+  ],
+  [
+   "Grid to Cap",
+   "Geometry",
+   "Cells Material",
+   "Geometry"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_0",
+   "Cap Bounds",
+   "Geometry"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_0",
+   "Reroute.015",
+   "Input"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_1",
+   "Cell Margin",
+   "Value"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_1",
+   "Reroute.002",
+   "Input"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_2",
+   "Keep Out",
+   "Value_001"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_3",
+   "Reroute.045",
+   "Input"
+  ],
+  [
+   "Group Input (Join)",
+   "Socket_0",
+   "Any Cap?",
+   "False"
+  ],
+  [
+   "Group Input (Join)",
+   "Socket_0",
+   "Cap Size.001",
+   "Geometry"
+  ],
+  [
+   "Group Input (Outline)",
+   "Socket_0",
+   "Cap Outline",
+   "Mesh"
+  ],
+  [
+   "Group Input (Outline)",
+   "Socket_1",
+   "Segment Length Max",
+   "Value"
+  ],
+  [
+   "Group Input (Outline)",
+   "Socket_2",
+   "Segment Length Max",
+   "Value_001"
+  ],
+  [
+   "Group Input (Ring)",
+   "Socket_3",
+   "Ring Material",
+   "Material"
+  ],
+  [
+   "Index",
+   "Index",
+   "Next Point",
+   "Point Index"
+  ],
+  [
+   "Index",
+   "Index",
+   "Reroute.056",
+   "Input"
+  ],
+  [
+   "Index Share",
+   "Value",
+   "Letter + Index Share",
+   "Value_001"
+  ],
+  [
+   "Keep Inner Cells",
+   "Geometry",
+   "Drop Pinched Cells 1",
+   "Geometry"
+  ],
+  [
+   "Keep Out",
+   "Value",
+   "Clear of Outline",
+   "B"
+  ],
+  [
+   "Letter + Index Share",
+   "Value",
+   "Curves by Letter",
+   "Sort Weight"
+  ],
+  [
+   "Letter of Curve",
+   "Attribute",
+   "Letter + Index Share",
+   "Value"
+  ],
+  [
+   "Letter of Curve",
+   "Attribute",
+   "Reroute.027",
+   "Input"
+  ],
+  [
+   "Math",
+   "Value",
+   "Grid",
+   "Size X"
+  ],
+  [
+   "Math.001",
+   "Value",
+   "Grid",
+   "Size Y"
+  ],
+  [
+   "Min + Max",
+   "Vector",
+   "Centre",
+   "Vector"
+  ],
+  [
+   "Nearest Ring Point",
+   "Index",
+   "Point of Vertex",
+   "False"
+  ],
+  [
+   "Nearest et_bevel_limit",
+   "Value",
+   "Cells et_bevel_limit",
+   "Value"
+  ],
+  [
+   "Nearest et_char_index",
+   "Value",
+   "Cells et_char_index",
+   "Value"
+  ],
+  [
+   "Nearest et_letter_index",
+   "Value",
+   "Cells et_letter_index",
+   "Value"
+  ],
+  [
+   "Nearest et_line_index",
+   "Value",
+   "Cells et_line_index",
+   "Value"
+  ],
+  [
+   "Nearest et_loop_len",
+   "Value",
+   "Cells et_loop_len",
+   "Value"
+  ],
+  [
+   "Nearest et_pivot",
+   "Value",
+   "Cells et_pivot",
+   "Value"
+  ],
+  [
+   "Nearest et_u",
+   "Value",
+   "Cells et_u",
+   "Value"
+  ],
+  [
+   "Nearest et_word_index",
+   "Value",
+   "Cells et_word_index",
+   "Value"
+  ],
+  [
+   "Next Point",
+   "Point Index",
+   "Next Position",
+   "Index"
+  ],
+  [
+   "Next Position",
+   "Value",
+   "Segment Length",
+   "Vector_001"
+  ],
+  [
+   "Normal",
+   "Normal",
+   "Normal XYZ",
+   "Vector"
+  ],
+  [
+   "Normal XYZ",
+   "Z",
+   "Faces Down",
+   "A"
+  ],
+  [
+   "On Cap",
+   "Result",
+   "Corner Inside",
+   "Boolean"
+  ],
+  [
+   "On a Cell Vertex",
+   "Result",
+   "Weld Ring",
+   "Selection"
+  ],
+  [
+   "Outline + Inner",
+   "Geometry",
+   "Curve Count",
+   "Geometry"
+  ],
+  [
+   "Outline + Inner",
+   "Geometry",
+   "Reroute.025",
+   "Input"
+  ],
+  [
+   "Outline Edges",
+   "Mesh",
+   "Distance to Outline",
+   "Target"
+  ],
+  [
+   "Pinch (points) 1",
+   "Value",
+   "Pinched 1",
+   "A"
+  ],
+  [
+   "Pinch (points) 2",
+   "Value",
+   "Pinched 2",
+   "A"
+  ],
+  [
+   "Pinch Vertex 1",
+   "Boolean",
+   "1 at Pinch 1",
+   "Switch"
+  ],
+  [
+   "Pinch Vertex 2",
+   "Boolean",
+   "1 at Pinch 2",
+   "Switch"
+  ],
+  [
+   "Pinched 1",
+   "Result",
+   "Drop Pinched Cells 1",
+   "Selection"
+  ],
+  [
+   "Pinched 2",
+   "Result",
+   "Drop Pinched Cells 2",
+   "Selection"
+  ],
+  [
+   "Point at Index",
+   "Value",
+   "Vertex to Point",
+   "Vector_001"
+  ],
+  [
+   "Point of Vertex",
+   "Output",
+   "Reroute.030",
+   "Input"
+  ],
+  [
+   "Point of Vertex",
+   "Output",
+   "Ring et_u",
+   "Index"
+  ],
+  [
+   "Position",
+   "Position",
+   "Next Position",
+   "Value"
+  ],
+  [
+   "Position",
+   "Position",
+   "Reroute",
+   "Input"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Reroute.049",
+   "Input"
+  ],
+  [
+   "Reroute",
+   "Output",
+   "Segment Length",
+   "Vector"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Distance to Cap",
+   "Source Position"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Distance to Outline",
+   "Source Position"
+  ],
+  [
+   "Reroute.002",
+   "Output",
+   "Reroute.003",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Reroute.026",
+   "Input"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "X / Cell",
+   "Value_001"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Y / Cell",
+   "Value_001"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Cells + Ring",
+   "Geometry"
+  ],
+  [
+   "Reroute.004",
+   "Output",
+   "Distance to Cells",
+   "Target"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Reroute.006",
+   "Input"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Nearest et_loop_len",
+   "Mesh"
+  ],
+  [
+   "Reroute.006",
+   "Output",
+   "Reroute.007",
+   "Input"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Nearest et_bevel_limit",
+   "Mesh"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.008",
+   "Input"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Nearest et_char_index",
+   "Mesh"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.011",
+   "Input"
+  ],
+  [
+   "Reroute.009",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Grid",
+   "Vertices Y"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Nearest et_letter_index",
+   "Mesh"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Nearest et_loop_len",
+   "Sample Position"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.014",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Nearest et_word_index",
+   "Mesh"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Nearest et_bevel_limit",
+   "Sample Position"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Nearest et_char_index",
+   "Sample Position"
+  ],
+  [
+   "Reroute.014",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.016",
+   "Input"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Distance to Cap",
+   "Target"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.050",
+   "Input"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Nearest et_line_index",
+   "Mesh"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Reroute.019",
+   "Input"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Nearest et_letter_index",
+   "Sample Position"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Nearest et_word_index",
+   "Sample Position"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Reroute.019",
+   "Output",
+   "Nearest et_pivot",
+   "Mesh"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Nearest et_line_index",
+   "Sample Position"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Reroute.021",
+   "Input"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Nearest et_pivot",
+   "Sample Position"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Point at Index",
+   "Value"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Reroute.022",
+   "Input"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Reroute.023",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Reroute.024",
+   "Input"
+  ],
+  [
+   "Reroute.023",
+   "Output",
+   "Vertex to Point",
+   "Vector"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Distance to Cells",
+   "Source Position"
+  ],
+  [
+   "Reroute.024",
+   "Output",
+   "Nearest Ring Point",
+   "Sample Position"
+  ],
+  [
+   "Reroute.025",
+   "Output",
+   "Curves by Letter",
+   "Geometry"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Math",
+   "Value_001"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Math.001",
+   "Value_001"
+  ],
+  [
+   "Reroute.027",
+   "Output",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Reroute.028",
+   "Output",
+   "Fill Ring",
+   "Group ID"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "Reroute.031",
+   "Input"
+  ],
+  [
+   "Reroute.029",
+   "Output",
+   "Ring et_loop_len",
+   "Geometry"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Reroute.032",
+   "Input"
+  ],
+  [
+   "Reroute.030",
+   "Output",
+   "Ring et_loop_len",
+   "Index"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Reroute.033",
+   "Input"
+  ],
+  [
+   "Reroute.031",
+   "Output",
+   "Ring et_bevel_limit",
+   "Geometry"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Reroute.032",
+   "Output",
+   "Ring et_bevel_limit",
+   "Index"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Ring et_char_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.033",
+   "Output",
+   "Ring et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Reroute.036",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Ring et_char_index",
+   "Index"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Reroute.037",
+   "Input"
+  ],
+  [
+   "Reroute.035",
+   "Output",
+   "Ring et_word_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Reroute.038",
+   "Input"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Ring et_letter_index",
+   "Index"
+  ],
+  [
+   "Reroute.036",
+   "Output",
+   "Ring et_word_index",
+   "Index"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Reroute.039",
+   "Input"
+  ],
+  [
+   "Reroute.037",
+   "Output",
+   "Ring et_line_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Ring et_line_index",
+   "Index"
+  ],
+  [
+   "Reroute.038",
+   "Output",
+   "Ring et_pivot",
+   "Index"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Ring et_pivot",
+   "Geometry"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Grid to Cap",
+   "Translation"
+  ],
+  [
+   "Reroute.041",
+   "Output",
+   "Reroute.042",
+   "Input"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "Reroute.029",
+   "Input"
+  ],
+  [
+   "Reroute.042",
+   "Output",
+   "Ring et_u",
+   "Geometry"
+  ],
+  [
+   "Reroute.043",
+   "Output",
+   "Reroute.044",
+   "Input"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Outline + Inner",
+   "Geometry"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Reroute.046",
+   "Output",
+   "Cells Material",
+   "New"
+  ],
+  [
+   "Reroute.047",
+   "Output",
+   "Reroute.048",
+   "Input"
+  ],
+  [
+   "Reroute.048",
+   "Output",
+   "Point of Vertex",
+   "True"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Reroute.001",
+   "Input"
+  ],
+  [
+   "Reroute.049",
+   "Output",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "Reroute.050",
+   "Output",
+   "Nearest et_u",
+   "Mesh"
+  ],
+  [
+   "Reroute.050",
+   "Output",
+   "Reroute.005",
+   "Input"
+  ],
+  [
+   "Reroute.051",
+   "Output",
+   "Reroute.052",
+   "Input"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Index Share",
+   "Value"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Point at Index",
+   "Index"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Reroute.047",
+   "Input"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Nearest et_u",
+   "Sample Position"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Reroute.012",
+   "Input"
+  ],
+  [
+   "Reroute.054",
+   "Output",
+   "Reroute.055",
+   "Input"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Reroute.043",
+   "Input"
+  ],
+  [
+   "Reroute.056",
+   "Output",
+   "Reroute.057",
+   "Input"
+  ],
+  [
+   "Reroute.057",
+   "Output",
+   "Reroute.051",
+   "Input"
+  ],
+  [
+   "Reroute.058",
+   "Output",
+   "Reroute.004",
+   "Input"
+  ],
+  [
+   "Ring Material",
+   "Geometry",
+   "Ring et_u Store",
+   "Geometry"
+  ],
+  [
+   "Ring Points",
+   "Points",
+   "Nearest Ring Point",
+   "Geometry"
+  ],
+  [
+   "Ring Points",
+   "Points",
+   "Point at Index",
+   "Geometry"
+  ],
+  [
+   "Ring Points",
+   "Points",
+   "Reroute.041",
+   "Input"
+  ],
+  [
+   "Ring et_bevel_limit",
+   "Value",
+   "Ring et_bevel_limit Store",
+   "Value"
+  ],
+  [
+   "Ring et_bevel_limit Store",
+   "Geometry",
+   "Ring et_char_index Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_char_index",
+   "Value",
+   "Ring et_char_index Store",
+   "Value"
+  ],
+  [
+   "Ring et_char_index Store",
+   "Geometry",
+   "Ring et_letter_index Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_letter_index",
+   "Value",
+   "Ring et_letter_index Store",
+   "Value"
+  ],
+  [
+   "Ring et_letter_index Store",
+   "Geometry",
+   "Ring et_word_index Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_line_index",
+   "Value",
+   "Ring et_line_index Store",
+   "Value"
+  ],
+  [
+   "Ring et_line_index Store",
+   "Geometry",
+   "Ring et_pivot Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_loop_len",
+   "Value",
+   "Ring et_loop_len Store",
+   "Value"
+  ],
+  [
+   "Ring et_loop_len Store",
+   "Geometry",
+   "Ring et_bevel_limit Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_pivot",
+   "Value",
+   "Ring et_pivot Store",
+   "Value"
+  ],
+  [
+   "Ring et_pivot Store",
+   "Geometry",
+   "Cells + Ring",
+   "Geometry"
+  ],
+  [
+   "Ring et_u",
+   "Value",
+   "Ring et_u Store",
+   "Value"
+  ],
+  [
+   "Ring et_u Store",
+   "Geometry",
+   "Ring et_loop_len Store",
+   "Geometry"
+  ],
+  [
+   "Ring et_word_index",
+   "Value",
+   "Ring et_word_index Store",
+   "Value"
+  ],
+  [
+   "Ring et_word_index Store",
+   "Geometry",
+   "Ring et_line_index Store",
+   "Geometry"
+  ],
+  [
+   "Same Place?",
+   "Result",
+   "Point of Vertex",
+   "Switch"
+  ],
+  [
+   "Segment Length",
+   "Value",
+   "Segments per Max",
+   "Value"
+  ],
+  [
+   "Segment Length Max",
+   "Value",
+   "Segments per Max",
+   "Value_001"
+  ],
+  [
+   "Segments per Max",
+   "Value",
+   "- 1",
+   "Value"
+  ],
+  [
+   "Size XYZ",
+   "X",
+   "X / Cell",
+   "Value"
+  ],
+  [
+   "Size XYZ",
+   "Y",
+   "Y / Cell",
+   "Value"
+  ],
+  [
+   "Subdivide Outline",
+   "Curve",
+   "Reroute.054",
+   "Input"
+  ],
+  [
+   "Vertex Neighbours 1",
+   "Face Count",
+   "2 Faces 1",
+   "A"
+  ],
+  [
+   "Vertex Neighbours 1",
+   "Vertex Count",
+   "4 Edges 1",
+   "A"
+  ],
+  [
+   "Vertex Neighbours 2",
+   "Face Count",
+   "2 Faces 2",
+   "A"
+  ],
+  [
+   "Vertex Neighbours 2",
+   "Vertex Count",
+   "4 Edges 2",
+   "A"
+  ],
+  [
+   "Vertex to Point",
+   "Value",
+   "Same Place?",
+   "A"
+  ],
+  [
+   "Vertices X",
+   "Value",
+   "Cells X (int)",
+   "Value"
+  ],
+  [
+   "Vertices X",
+   "Value",
+   "Grid",
+   "Vertices X"
+  ],
+  [
+   "Vertices Y",
+   "Value",
+   "Cells Y (int)",
+   "Value"
+  ],
+  [
+   "Vertices Y",
+   "Value",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Weld Ring",
+   "Geometry",
+   "Face +Z",
+   "Mesh"
+  ],
+  [
+   "X / Cell",
+   "Value",
+   "Cells X",
+   "Float"
+  ],
+  [
+   "Y / Cell",
+   "Value",
+   "Cells Y",
+   "Float"
+  ],
+  [
+   "et_bevel_limit (cap)",
+   "Attribute",
+   "Nearest et_bevel_limit",
+   "Value"
+  ],
+  [
+   "et_bevel_limit (points)",
+   "Attribute",
+   "Ring et_bevel_limit",
+   "Value"
+  ],
+  [
+   "et_char_index (cap)",
+   "Attribute",
+   "Nearest et_char_index",
+   "Value"
+  ],
+  [
+   "et_char_index (points)",
+   "Attribute",
+   "Ring et_char_index",
+   "Value"
+  ],
+  [
+   "et_letter_index (cap)",
+   "Attribute",
+   "Nearest et_letter_index",
+   "Value"
+  ],
+  [
+   "et_letter_index (points)",
+   "Attribute",
+   "Ring et_letter_index",
+   "Value"
+  ],
+  [
+   "et_line_index (cap)",
+   "Attribute",
+   "Nearest et_line_index",
+   "Value"
+  ],
+  [
+   "et_line_index (points)",
+   "Attribute",
+   "Ring et_line_index",
+   "Value"
+  ],
+  [
+   "et_loop_len (cap)",
+   "Attribute",
+   "Nearest et_loop_len",
+   "Value"
+  ],
+  [
+   "et_loop_len (points)",
+   "Attribute",
+   "Ring et_loop_len",
+   "Value"
+  ],
+  [
+   "et_pivot (cap)",
+   "Attribute",
+   "Nearest et_pivot",
+   "Value"
+  ],
+  [
+   "et_pivot (points)",
+   "Attribute",
+   "Ring et_pivot",
+   "Value"
+  ],
+  [
+   "et_u (cap)",
+   "Attribute",
+   "Nearest et_u",
+   "Value"
+  ],
+  [
+   "et_u (points)",
+   "Attribute",
+   "Ring et_u",
+   "Value"
+  ],
+  [
+   "et_word_index (cap)",
+   "Attribute",
+   "Nearest et_word_index",
+   "Value"
+  ],
+  [
+   "et_word_index (points)",
+   "Attribute",
+   "Ring et_word_index",
+   "Value"
+  ],
+  [
+   "≥ 0",
+   "Value",
+   "Cuts",
+   "Float"
+  ]
+ ],
+ "name": ".ET Dense Fill",
+ "nodes": [
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "- 1",
+   "location": [
+    -4920,
+    -940
+   ],
+   "mute": false,
+   "name": "- 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "1 at Pinch 1",
+   "location": [
+    -2260,
+    460
+   ],
+   "mute": false,
+   "name": "1 at Pinch 1",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "1 at Pinch 2",
+   "location": [
+    -2040,
+    320
+   ],
+   "mute": false,
+   "name": "1 at Pinch 2",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "name": "False",
+     "value": 0.0
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "name": "True",
+     "value": 1.0
+    }
+   },
+   "label": "1 if Inside",
+   "location": [
+    -2460,
+    800
+   ],
+   "mute": false,
+   "name": "1 if Inside",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "input_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2
+    }
+   },
+   "label": "2 Faces 1",
+   "location": [
+    -2660,
+    340
+   ],
+   "mute": false,
+   "name": "2 Faces 1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 2
+    }
+   },
+   "label": "2 Faces 2",
+   "location": [
+    -2440,
+    100
+   ],
+   "mute": false,
+   "name": "2 Faces 2",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 4
+    }
+   },
+   "label": "4 Edges 1",
+   "location": [
+    -2660,
+    400
+   ],
+   "mute": false,
+   "name": "4 Edges 1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 4
+    }
+   },
+   "label": "4 Edges 2",
+   "location": [
+    -2440,
+    240
+   ],
+   "mute": false,
+   "name": "4 Edges 2",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Any Cap?",
+   "location": [
+    6000,
+    -620
+   ],
+   "mute": false,
+   "name": "Any Cap?",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "input_type": "GEOMETRY"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1
+    }
+   },
+   "label": "Cap Boundary Edge",
+   "location": [
+    -4940,
+    -660
+   ],
+   "mute": false,
+   "name": "Cap Boundary Edge",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 151.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeBoundBox",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Use Radius": {
+     "name": "Use Radius",
+     "value": true
+    }
+   },
+   "label": "Cap Bounds",
+   "location": [
+    -3960,
+    1140
+   ],
+   "mute": false,
+   "name": "Cap Bounds",
+   "outputs": [
+    "Bounding Box",
+    "Min",
+    "Max"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputMeshEdgeNeighbors",
+   "inputs": {},
+   "label": "Cap Edge Faces",
+   "location": [
+    -5160,
+    -660
+   ],
+   "mute": false,
+   "name": "Cap Edge Faces",
+   "outputs": [
+    "Face Count"
+   ],
+   "parent": "[Outline]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0
+    }
+   },
+   "label": "Cap Has Faces",
+   "location": [
+    5820,
+    -600
+   ],
+   "mute": false,
+   "name": "Cap Has Faces",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 124.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshToCurve",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Cap Outline",
+   "location": [
+    -4760,
+    -540
+   ],
+   "mute": false,
+   "name": "Cap Outline",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "mode": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Cap Size",
+   "location": [
+    -3760,
+    1120
+   ],
+   "mute": false,
+   "name": "Cap Size",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeDomainSize",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Cap Size",
+   "location": [
+    5620,
+    -520
+   ],
+   "mute": false,
+   "name": "Cap Size.001",
+   "outputs": [
+    "Point Count",
+    "Edge Count",
+    "Face Count",
+    "Face Corner Count"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "component": "MESH"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.75
+    }
+   },
+   "label": "Cell Margin",
+   "location": [
+    -3960,
+    -60
+   ],
+   "mute": false,
+   "name": "Cell Margin",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 106.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.999
+    }
+   },
+   "label": "Cell Touches Outline",
+   "location": [
+    -2040,
+    1080
+   ],
+   "mute": false,
+   "name": "Cell Touches Outline",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 156.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Cells + Ring",
+   "location": [
+    5440,
+    -820
+   ],
+   "mute": false,
+   "name": "Cells + Ring",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1
+    }
+   },
+   "label": "Cells Boundary Edge",
+   "location": [
+    920,
+    200
+   ],
+   "mute": false,
+   "name": "Cells Boundary Edge",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT",
+    "mode": "ELEMENT",
+    "operation": "EQUAL"
+   },
+   "width": 156.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputMeshEdgeNeighbors",
+   "inputs": {},
+   "label": "Cells Edge Faces",
+   "location": [
+    740,
+    200
+   ],
+   "mute": false,
+   "name": "Cells Edge Faces",
+   "outputs": [
+    "Face Count"
+   ],
+   "parent": "[Ring]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeReplaceMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "New": {
+     "linked": true,
+     "name": "New"
+    },
+    "Old": {
+     "name": "Old",
+     "value": null
+    }
+   },
+   "label": "Cells Material",
+   "location": [
+    -2040,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells Material",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshToCurve",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Cells Outline",
+   "location": [
+    1140,
+    300
+   ],
+   "mute": false,
+   "name": "Cells Outline",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "mode": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "Cells X",
+   "location": [
+    -3320,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells X",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "rounding_mode": "CEILING"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1
+    }
+   },
+   "label": "Cells X (int)",
+   "location": [
+    -2860,
+    1280
+   ],
+   "mute": false,
+   "name": "Cells X (int)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 108.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "Cells Y",
+   "location": [
+    -3320,
+    1060
+   ],
+   "mute": false,
+   "name": "Cells Y",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "rounding_mode": "CEILING"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1
+    }
+   },
+   "label": "Cells Y (int)",
+   "location": [
+    -2860,
+    1020
+   ],
+   "mute": false,
+   "name": "Cells Y (int)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "SUBTRACT"
+   },
+   "width": 107.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_bevel_limit",
+   "location": [
+    -740,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_bevel_limit",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_char_index",
+   "location": [
+    -520,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_char_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_letter_index",
+   "location": [
+    -280,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_letter_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_line_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_line_index",
+   "location": [
+    180,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_line_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_loop_len"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_loop_len",
+   "location": [
+    -980,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_loop_len",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_pivot"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_pivot",
+   "location": [
+    380,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_pivot",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_u"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_u",
+   "location": [
+    -1200,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_u",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_word_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Cells et_word_index",
+   "location": [
+    -60,
+    1200
+   ],
+   "mute": false,
+   "name": "Cells et_word_index",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Scale": {
+     "name": "Scale",
+     "value": 0.5
+    },
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Centre",
+   "location": [
+    -3760,
+    900
+   ],
+   "mute": false,
+   "name": "Centre",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "SCALE"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "linked": true,
+     "name": "B"
+    }
+   },
+   "label": "Clear of Outline",
+   "location": [
+    -2880,
+    480
+   ],
+   "mute": false,
+   "name": "Clear of Outline",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 128.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Corner Inside",
+   "location": [
+    -2660,
+    720
+   ],
+   "mute": false,
+   "name": "Corner Inside",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 119.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldOnDomain",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Corner Inside (points)",
+   "location": [
+    -2260,
+    800
+   ],
+   "mute": false,
+   "name": "Corner Inside (points)",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeDomainSize",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Curve Count",
+   "location": [
+    1500,
+    340
+   ],
+   "mute": false,
+   "name": "Curve Count",
+   "outputs": [
+    "Point Count",
+    "Spline Count"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "component": "CURVE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1.0
+    }
+   },
+   "label": "Curves + 1",
+   "location": [
+    1720,
+    260
+   ],
+   "mute": false,
+   "name": "Curves + 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSortElements",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Sort Weight": {
+     "linked": true,
+     "name": "Sort Weight"
+    }
+   },
+   "label": "Curves by Letter",
+   "location": [
+    1900,
+    540
+   ],
+   "mute": false,
+   "name": "Curves by Letter",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "domain": "CURVE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "FunctionNodeFloatToInt",
+   "inputs": {
+    "Float": {
+     "linked": true,
+     "name": "Float"
+    }
+   },
+   "label": "Cuts",
+   "location": [
+    -4760,
+    -920
+   ],
+   "mute": false,
+   "name": "Cuts",
+   "outputs": [
+    "Integer"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "rounding_mode": "CEILING"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeProximity",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Target": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Distance to Cap",
+   "location": [
+    -3100,
+    780
+   ],
+   "mute": false,
+   "name": "Distance to Cap",
+   "outputs": [
+    "Position",
+    "Distance",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "target_element": "FACES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeProximity",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Target": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Distance to Cells",
+   "location": [
+    5260,
+    -860
+   ],
+   "mute": false,
+   "name": "Distance to Cells",
+   "outputs": [
+    "Position",
+    "Distance",
+    "Is Valid"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "target_element": "POINTS"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeProximity",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Source Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Target": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Distance to Outline",
+   "location": [
+    -3100,
+    380
+   ],
+   "mute": false,
+   "name": "Distance to Outline",
+   "outputs": [
+    "Position",
+    "Distance",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "target_element": "EDGES"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeDeleteGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Drop Pinched Cells 1",
+   "location": [
+    -1660,
+    1200
+   ],
+   "mute": false,
+   "name": "Drop Pinched Cells 1",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "domain": "FACE",
+    "mode": "ALL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeDeleteGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Drop Pinched Cells 2",
+   "location": [
+    -1420,
+    1200
+   ],
+   "mute": false,
+   "name": "Drop Pinched Cells 2",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "domain": "FACE",
+    "mode": "ALL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFlipFaces",
+   "inputs": {
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Face +Z",
+   "location": [
+    5820,
+    -760
+   ],
+   "mute": false,
+   "name": "Face +Z",
+   "outputs": [
+    "Mesh"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Faces Down",
+   "location": [
+    5640,
+    -1120
+   ],
+   "mute": false,
+   "name": "Faces Down",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 111.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFillCurve",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Fill Rule": {
+     "name": "Fill Rule",
+     "value": "Even-Odd"
+    },
+    "Group ID": {
+     "linked": true,
+     "name": "Group ID"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Triangles"
+    }
+   },
+   "label": "Fill Ring",
+   "location": [
+    2860,
+    540
+   ],
+   "mute": false,
+   "name": "Fill Ring",
+   "outputs": [
+    "Mesh"
+   ],
+   "parent": "[Ring]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMeshGrid",
+   "inputs": {
+    "Size X": {
+     "linked": true,
+     "name": "Size X"
+    },
+    "Size Y": {
+     "linked": true,
+     "name": "Size Y"
+    },
+    "Vertices X": {
+     "linked": true,
+     "name": "Vertices X"
+    },
+    "Vertices Y": {
+     "linked": true,
+     "name": "Vertices Y"
+    }
+   },
+   "label": "",
+   "location": [
+    -2460,
+    1200
+   ],
+   "mute": false,
+   "name": "Grid",
+   "outputs": [
+    "Mesh",
+    "UV Map"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTransform",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Components"
+    },
+    "Rotation": {
+     "name": "Rotation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "Transform": {
+     "name": "Transform"
+    },
+    "Translation": {
+     "linked": true,
+     "name": "Translation"
+    }
+   },
+   "label": "Grid to Cap",
+   "location": [
+    -2260,
+    1200
+   ],
+   "mute": false,
+   "name": "Grid to Cap",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -4200,
+    1140
+   ],
+   "mute": false,
+   "name": "Group Input (Cells)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "__extend__"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    5440,
+    -660
+   ],
+   "mute": false,
+   "name": "Group Input (Join)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "__extend__"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -5360,
+    -580
+   ],
+   "mute": false,
+   "name": "Group Input (Outline)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "__extend__"
+   ],
+   "parent": "[Outline]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupInput",
+   "inputs": {},
+   "label": "",
+   "location": [
+    2860,
+    360
+   ],
+   "mute": false,
+   "name": "Group Input (Ring)",
+   "outputs": [
+    "Socket_0",
+    "Socket_1",
+    "Socket_2",
+    "Socket_3",
+    "__extend__"
+   ],
+   "parent": "[Ring]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeGroupOutput",
+   "inputs": {
+    "Socket_4": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "__extend__": {
+     "name": ""
+    }
+   },
+   "label": "",
+   "location": [
+    6200,
+    -620
+   ],
+   "mute": false,
+   "name": "Group Output",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "is_active_output": true
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputIndex",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -5600,
+    -1100
+   ],
+   "mute": false,
+   "name": "Index",
+   "outputs": [
+    "Index"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Index Share",
+   "location": [
+    1720,
+    220
+   ],
+   "mute": false,
+   "name": "Index Share",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 110.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeDeleteGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Keep Inner Cells",
+   "location": [
+    -1860,
+    1200
+   ],
+   "mute": false,
+   "name": "Keep Inner Cells",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "domain": "FACE",
+    "mode": "ALL"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Keep Out",
+   "location": [
+    -3940,
+    -120
+   ],
+   "mute": false,
+   "name": "Keep Out",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Letter + Index Share",
+   "location": [
+    1700,
+    180
+   ],
+   "mute": false,
+   "name": "Letter + Index Share",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "operation": "ADD",
+    "use_clamp": false
+   },
+   "width": 153.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "Letter of Curve",
+   "location": [
+    1500,
+    180
+   ],
+   "mute": false,
+   "name": "Letter of Curve",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2660,
+    1280
+   ],
+   "mute": false,
+   "name": "Math",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "",
+   "location": [
+    -2660,
+    1020
+   ],
+   "mute": false,
+   "name": "Math.001",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   },
+   "width": 103.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Min + Max",
+   "location": [
+    -3760,
+    960
+   ],
+   "mute": false,
+   "name": "Min + Max",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 101.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearest",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    }
+   },
+   "label": "Nearest Ring Point",
+   "location": [
+    2660,
+    -820
+   ],
+   "mute": false,
+   "name": "Nearest Ring Point",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_bevel_limit",
+   "location": [
+    -980,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_bevel_limit",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_char_index",
+   "location": [
+    -740,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_char_index",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_letter_index",
+   "location": [
+    -520,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_letter_index",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_line_index",
+   "location": [
+    -60,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_line_index",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_loop_len",
+   "location": [
+    -1200,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_loop_len",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_pivot",
+   "location": [
+    180,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_pivot",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_u",
+   "location": [
+    -1440,
+    1040
+   ],
+   "mute": false,
+   "name": "Nearest et_u",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearestSurface",
+   "inputs": {
+    "Group ID": {
+     "name": "Group ID",
+     "value": 0
+    },
+    "Mesh": {
+     "linked": true,
+     "name": "Mesh"
+    },
+    "Sample Group ID": {
+     "name": "Sample Group ID",
+     "value": 0
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Nearest et_word_index",
+   "location": [
+    -280,
+    1000
+   ],
+   "mute": false,
+   "name": "Nearest et_word_index",
+   "outputs": [
+    "Value",
+    "Is Valid"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeOffsetPointInCurve",
+   "inputs": {
+    "Offset": {
+     "name": "Offset",
+     "value": 1
+    },
+    "Point Index": {
+     "linked": true,
+     "name": "Point Index"
+    }
+   },
+   "label": "Next Point",
+   "location": [
+    -5380,
+    -800
+   ],
+   "mute": false,
+   "name": "Next Point",
+   "outputs": [
+    "Is Valid Offset",
+    "Point Index"
+   ],
+   "parent": "[Outline]",
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldAtIndex",
+   "inputs": {
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Next Position",
+   "location": [
+    -5160,
+    -800
+   ],
+   "mute": false,
+   "name": "Next Position",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNormal",
+   "inputs": {},
+   "label": "",
+   "location": [
+    5260,
+    -1100
+   ],
+   "mute": false,
+   "name": "Normal",
+   "outputs": [
+    "Normal",
+    "True Normal"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "legacy_corner_normals": false
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Normal XYZ",
+   "location": [
+    5460,
+    -1120
+   ],
+   "mute": false,
+   "name": "Normal XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Join]",
+   "width": 109.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 1e-05
+    }
+   },
+   "label": "On Cap",
+   "location": [
+    -2860,
+    720
+   ],
+   "mute": false,
+   "name": "On Cap",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "On a Cell Vertex",
+   "location": [
+    5460,
+    -900
+   ],
+   "mute": false,
+   "name": "On a Cell Vertex",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 130.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeJoinGeometry",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    }
+   },
+   "label": "Outline + Inner",
+   "location": [
+    1320,
+    340
+   ],
+   "mute": false,
+   "name": "Outline + Inner",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveToMesh",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Fill Caps": {
+     "name": "Fill Caps",
+     "value": false
+    },
+    "Miter Scale": {
+     "name": "Miter Scale",
+     "value": false
+    },
+    "Miter Scale Limit": {
+     "name": "Miter Scale Limit",
+     "value": 2.35619
+    },
+    "Profile Curve": {
+     "name": "Profile Curve"
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": 1.0
+    }
+   },
+   "label": "Outline Edges",
+   "location": [
+    -4560,
+    -440
+   ],
+   "mute": false,
+   "name": "Outline Edges",
+   "outputs": [
+    "Mesh"
+   ],
+   "parent": "[Outline]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldOnDomain",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Pinch (points) 1",
+   "location": [
+    -2040,
+    460
+   ],
+   "mute": false,
+   "name": "Pinch (points) 1",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeFieldOnDomain",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Pinch (points) 2",
+   "location": [
+    -1860,
+    320
+   ],
+   "mute": false,
+   "name": "Pinch (points) 2",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Pinch Vertex 1",
+   "location": [
+    -2460,
+    400
+   ],
+   "mute": false,
+   "name": "Pinch Vertex 1",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 123.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeBooleanMath",
+   "inputs": {
+    "Boolean": {
+     "linked": true,
+     "name": "Boolean"
+    },
+    "Boolean_001": {
+     "linked": true,
+     "name": "Boolean"
+    }
+   },
+   "label": "Pinch Vertex 2",
+   "location": [
+    -2240,
+    240
+   ],
+   "mute": false,
+   "name": "Pinch Vertex 2",
+   "outputs": [
+    "Boolean"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "AND"
+   },
+   "width": 123.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.001
+    }
+   },
+   "label": "Pinched 1",
+   "location": [
+    -1840,
+    380
+   ],
+   "mute": false,
+   "name": "Pinched 1",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.001
+    }
+   },
+   "label": "Pinched 2",
+   "location": [
+    -1640,
+    240
+   ],
+   "mute": false,
+   "name": "Pinched 2",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "GREATER_THAN"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Point at Index",
+   "location": [
+    2280,
+    -960
+   ],
+   "mute": false,
+   "name": "Point at Index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSwitch",
+   "inputs": {
+    "False": {
+     "linked": true,
+     "name": "False"
+    },
+    "Switch": {
+     "linked": true,
+     "name": "Switch"
+    },
+    "True": {
+     "linked": true,
+     "name": "True"
+    }
+   },
+   "label": "Point of Vertex",
+   "location": [
+    2860,
+    -900
+   ],
+   "mute": false,
+   "name": "Point of Vertex",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "input_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -5360,
+    -1120
+   ],
+   "mute": false,
+   "name": "Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": null,
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -5006,
+    -1162
+   ],
+   "mute": false,
+   "name": "Reroute",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3169,
+    -1160
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3960,
+    1231
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3520,
+    1231
+   ],
+   "mute": false,
+   "name": "Reroute.003",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5202,
+    -793
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1440,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1270,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1050,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -810,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2876,
+    926
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2538,
+    926
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -580,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1270,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -360,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1050,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3977,
+    21
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3180,
+    11
+   ],
+   "mute": false,
+   "name": "Reroute.016",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -120,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -590,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    110,
+    -934
+   ],
+   "mute": false,
+   "name": "Reroute.019",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -120,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.020",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    110,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.021",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2280,
+    -1217
+   ],
+   "mute": false,
+   "name": "Reroute.022",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2420,
+    -1217
+   ],
+   "mute": false,
+   "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2605,
+    -1217
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1510,
+    481
+   ],
+   "mute": false,
+   "name": "Reroute.025",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2736,
+    1231
+   ],
+   "mute": false,
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1700,
+    110
+   ],
+   "mute": false,
+   "name": "Reroute.027",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2790,
+    103
+   ],
+   "mute": false,
+   "name": "Reroute.028",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3200,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.029",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3200,
+    -935
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3440,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3440,
+    -935
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3680,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3670,
+    -935
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4140,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3900,
+    -935
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4370,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4360,
+    -935
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4590,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.039",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2320,
+    899
+   ],
+   "mute": false,
+   "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2660,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.041",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3000,
+    -742
+   ],
+   "mute": false,
+   "name": "Reroute.042",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    740,
+    338
+   ],
+   "mute": false,
+   "name": "Reroute.043",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1280,
+    338
+   ],
+   "mute": false,
+   "name": "Reroute.044",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3960,
+    833
+   ],
+   "mute": false,
+   "name": "Reroute.045",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2110,
+    833
+   ],
+   "mute": false,
+   "name": "Reroute.046",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2280,
+    -1177
+   ],
+   "mute": false,
+   "name": "Reroute.047",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2806,
+    -1177
+   ],
+   "mute": false,
+   "name": "Reroute.048",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3309,
+    -1160
+   ],
+   "mute": false,
+   "name": "Reroute.049",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1520,
+    11
+   ],
+   "mute": false,
+   "name": "Reroute.050",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    746,
+    -1133
+   ],
+   "mute": false,
+   "name": "Reroute.051",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1637,
+    -1133
+   ],
+   "mute": false,
+   "name": "Reroute.052",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1520,
+    -1158
+   ],
+   "mute": false,
+   "name": "Reroute.053",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4330,
+    -1176
+   ],
+   "mute": false,
+   "name": "Reroute.054",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    658,
+    -1176
+   ],
+   "mute": false,
+   "name": "Reroute.055",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -5370,
+    -1198
+   ],
+   "mute": false,
+   "name": "Reroute.056",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    658,
+    -1198
+   ],
+   "mute": false,
+   "name": "Reroute.057",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    5100,
+    1117
+   ],
+   "mute": false,
+   "name": "Reroute.058",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSetMaterial",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Material": {
+     "linked": true,
+     "name": "Material"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Ring Material",
+   "location": [
+    3060,
+    440
+   ],
+   "mute": false,
+   "name": "Ring Material",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeCurveToPoints",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    }
+   },
+   "label": "Ring Points",
+   "location": [
+    2080,
+    -40
+   ],
+   "mute": false,
+   "name": "Ring Points",
+   "outputs": [
+    "Points",
+    "Tangent",
+    "Normal",
+    "Rotation"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "mode": "EVALUATED"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_bevel_limit",
+   "location": [
+    3520,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_bevel_limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_bevel_limit Store",
+   "location": [
+    3740,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_bevel_limit Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_char_index",
+   "location": [
+    3760,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_char_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_char_index Store",
+   "location": [
+    3980,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_char_index Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_letter_index",
+   "location": [
+    3980,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_letter_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_letter_index Store",
+   "location": [
+    4200,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_letter_index Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_line_index",
+   "location": [
+    4440,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_line_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_line_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_line_index Store",
+   "location": [
+    4660,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_line_index Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_loop_len",
+   "location": [
+    3300,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_loop_len",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_loop_len"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_loop_len Store",
+   "location": [
+    3520,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_loop_len Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_pivot",
+   "location": [
+    4680,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_pivot",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_pivot"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_pivot Store",
+   "location": [
+    4860,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_pivot Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT_VECTOR",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_u",
+   "location": [
+    3060,
+    320
+   ],
+   "mute": false,
+   "name": "Ring et_u",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_u"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_u Store",
+   "location": [
+    3280,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_u Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_word_index",
+   "location": [
+    4220,
+    380
+   ],
+   "mute": false,
+   "name": "Ring et_word_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeStoreNamedAttribute",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Name": {
+     "name": "Name",
+     "value": "et_word_index"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Ring et_word_index Store",
+   "location": [
+    4440,
+    580
+   ],
+   "mute": false,
+   "name": "Ring et_word_index Store",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT",
+    "domain": "POINT"
+   },
+   "width": 160.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeCompare",
+   "inputs": {
+    "A": {
+     "linked": true,
+     "name": "A"
+    },
+    "B": {
+     "name": "B",
+     "value": 0.0
+    }
+   },
+   "label": "Same Place?",
+   "location": [
+    2680,
+    -980
+   ],
+   "mute": false,
+   "name": "Same Place?",
+   "outputs": [
+    "Result"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT",
+    "mode": "ELEMENT",
+    "operation": "LESS_THAN"
+   },
+   "width": 112.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Segment Length",
+   "location": [
+    -4940,
+    -860
+   ],
+   "mute": false,
+   "name": "Segment Length",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "operation": "DISTANCE"
+   },
+   "width": 133.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Segment Length Max",
+   "location": [
+    -5160,
+    -740
+   ],
+   "mute": false,
+   "name": "Segment Length Max",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 158.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Segments per Max",
+   "location": [
+    -4940,
+    -900
+   ],
+   "mute": false,
+   "name": "Segments per Max",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 144.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Size XYZ",
+   "location": [
+    -3620,
+    1120
+   ],
+   "mute": false,
+   "name": "Size XYZ",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Cells]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSubdivideCurve",
+   "inputs": {
+    "Curve": {
+     "linked": true,
+     "name": "Curve"
+    },
+    "Cuts": {
+     "linked": true,
+     "name": "Cuts"
+    }
+   },
+   "label": "Subdivide Outline",
+   "location": [
+    -4560,
+    -720
+   ],
+   "mute": false,
+   "name": "Subdivide Outline",
+   "outputs": [
+    "Curve"
+   ],
+   "parent": "[Outline]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputMeshVertexNeighbors",
+   "inputs": {},
+   "label": "Vertex Neighbours 1",
+   "location": [
+    -2880,
+    420
+   ],
+   "mute": false,
+   "name": "Vertex Neighbours 1",
+   "outputs": [
+    "Vertex Count",
+    "Face Count"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputMeshVertexNeighbors",
+   "inputs": {},
+   "label": "Vertex Neighbours 2",
+   "location": [
+    -2680,
+    280
+   ],
+   "mute": false,
+   "name": "Vertex Neighbours 2",
+   "outputs": [
+    "Vertex Count",
+    "Face Count"
+   ],
+   "parent": "[Cells]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeVectorMath",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    },
+    "Vector_001": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Vertex to Point",
+   "location": [
+    2480,
+    -980
+   ],
+   "mute": false,
+   "name": "Vertex to Point",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "operation": "DISTANCE"
+   },
+   "width": 125.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1
+    }
+   },
+   "label": "Vertices X",
+   "location": [
+    -3080,
+    1160
+   ],
+   "mute": false,
+   "name": "Vertices X",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "FunctionNodeIntegerMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 1
+    }
+   },
+   "label": "Vertices Y",
+   "location": [
+    -3080,
+    1020
+   ],
+   "mute": false,
+   "name": "Vertices Y",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "ADD"
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeMergeByDistance",
+   "inputs": {
+    "Distance": {
+     "name": "Distance",
+     "value": 1e-05
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "All"
+    },
+    "Selection": {
+     "linked": true,
+     "name": "Selection"
+    }
+   },
+   "label": "Weld Ring",
+   "location": [
+    5620,
+    -760
+   ],
+   "mute": false,
+   "name": "Weld Ring",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "X / Cell",
+   "location": [
+    -3460,
+    1120
+   ],
+   "mute": false,
+   "name": "X / Cell",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Y / Cell",
+   "location": [
+    -3460,
+    980
+   ],
+   "mute": false,
+   "name": "Y / Cell",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "operation": "DIVIDE",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Cells",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Cells]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Join",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Join]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Outline",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Outline]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeFrame",
+   "inputs": {},
+   "label": "Ring",
+   "location": [
+    0,
+    0
+   ],
+   "mute": false,
+   "name": "[Ring]",
+   "outputs": [],
+   "parent": null,
+   "props": {
+    "label_size": 20,
+    "shrink": true
+   },
+   "width": 160.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    }
+   },
+   "label": "et_bevel_limit (cap)",
+   "location": [
+    -1200,
+    -120
+   ],
+   "mute": false,
+   "name": "et_bevel_limit (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_bevel_limit"
+    }
+   },
+   "label": "et_bevel_limit (points)",
+   "location": [
+    3300,
+    -40
+   ],
+   "mute": false,
+   "name": "et_bevel_limit (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "et_char_index (cap)",
+   "location": [
+    -960,
+    -260
+   ],
+   "mute": false,
+   "name": "et_char_index (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_char_index"
+    }
+   },
+   "label": "et_char_index (points)",
+   "location": [
+    3520,
+    -160
+   ],
+   "mute": false,
+   "name": "et_char_index (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    }
+   },
+   "label": "et_letter_index (cap)",
+   "location": [
+    -740,
+    -400
+   ],
+   "mute": false,
+   "name": "et_letter_index (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_letter_index"
+    }
+   },
+   "label": "et_letter_index (points)",
+   "location": [
+    3760,
+    -280
+   ],
+   "mute": false,
+   "name": "et_letter_index (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_line_index"
+    }
+   },
+   "label": "et_line_index (cap)",
+   "location": [
+    -280,
+    -700
+   ],
+   "mute": false,
+   "name": "et_line_index (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_line_index"
+    }
+   },
+   "label": "et_line_index (points)",
+   "location": [
+    4220,
+    -540
+   ],
+   "mute": false,
+   "name": "et_line_index (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_loop_len"
+    }
+   },
+   "label": "et_loop_len (cap)",
+   "location": [
+    -1420,
+    40
+   ],
+   "mute": false,
+   "name": "et_loop_len (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_loop_len"
+    }
+   },
+   "label": "et_loop_len (points)",
+   "location": [
+    3060,
+    100
+   ],
+   "mute": false,
+   "name": "et_loop_len (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_pivot"
+    }
+   },
+   "label": "et_pivot (cap)",
+   "location": [
+    -40,
+    -980
+   ],
+   "mute": false,
+   "name": "et_pivot (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_pivot"
+    }
+   },
+   "label": "et_pivot (points)",
+   "location": [
+    4440,
+    -780
+   ],
+   "mute": false,
+   "name": "et_pivot (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT_VECTOR"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_u"
+    }
+   },
+   "label": "et_u (cap)",
+   "location": [
+    -1660,
+    180
+   ],
+   "mute": false,
+   "name": "et_u (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_u"
+    }
+   },
+   "label": "et_u (points)",
+   "location": [
+    2860,
+    280
+   ],
+   "mute": false,
+   "name": "et_u (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "FLOAT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_word_index"
+    }
+   },
+   "label": "et_word_index (cap)",
+   "location": [
+    -500,
+    -560
+   ],
+   "mute": false,
+   "name": "et_word_index (cap)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputNamedAttribute",
+   "inputs": {
+    "Name": {
+     "name": "Name",
+     "value": "et_word_index"
+    }
+   },
+   "label": "et_word_index (points)",
+   "location": [
+    3980,
+    -420
+   ],
+   "mute": false,
+   "name": "et_word_index (points)",
+   "outputs": [
+    "Attribute",
+    "Exists"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "data_type": "INT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "name": "Value",
+     "value": 0.0
+    }
+   },
+   "label": "≥ 0",
+   "location": [
+    -4920,
+    -1000
+   ],
+   "mute": false,
+   "name": "≥ 0",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Outline]",
+   "props": {
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   },
+   "width": 100.0
+  }
+ ],
+ "tree_type": "GeometryNodeTree"
+}

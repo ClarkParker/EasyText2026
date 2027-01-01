@@ -33,6 +33,8 @@ jobs:
         run: python -m easytext_build.smoke
       - name: Mesh quality
         run: python -m easytext_build.verify
+      - name: Prototype of the effect stage (order 25)
+        run: python -m easytext_build.proto_check
       - name: Update path of the add-on
         # Against the build itself and against the asset files of the released versions (their inputs differ).
         run: |

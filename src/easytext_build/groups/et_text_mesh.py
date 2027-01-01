@@ -101,8 +101,20 @@ def build():
             max=10.0,
             description="Remove points whose direction changes less than this angle (degrees). 0 = off.",
         )
-        g.input("Fill Mode", "menu", description="N-gons or triangles on the caps.")
+        g.input(
+            "Fill Mode",
+            "menu",
+            description="Caps as n-gons, triangles or Grid: even small quads that deformers and displacement can bend.",
+        )
         g.input("Fill Rule", "menu", description="Even-Odd or Non-Zero for overlapping outlines.")
+        g.input(
+            "Grid Cells",
+            "int",
+            48,
+            min=2,
+            max=200,
+            description="Grid fill: cells over the height of a line (at most 300 across the text).",
+        )
     with g.panel("Output", default_closed=True):
         g.input(
             "Keep Helper Attributes",
