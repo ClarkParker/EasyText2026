@@ -14,7 +14,7 @@ et_pivot (the typographic pivot of each glyph), carried through .ET Solid.
 
 Sources (Blender v5.2.0, see docs/03): Menu Switch (one per group menu socket), Float Curve `ShaderNodeFloatCurve`
 with `mapping.curves[0].points`. Easing constants after Penner (easings.net source, maths only). The falloff is
-.ET Falloff (et_functions).
+.ET Falloff, the shapes are .ET Range Shape (et_functions).
 """
 
 import math
@@ -290,7 +290,7 @@ def build():
     with g.frame("Origin"):
         gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Seed", label="Origin")
         origin = g.group(
-            et_functions.NAME,
+            et_functions.FALLOFF,
             inputs={
                 "Falloff": gi["Falloff"],
                 "Pivot": glyph_pivot,
@@ -538,70 +538,10 @@ def build():
         gi = g.inputs("Selector", "Range Start", "Range End", "Range Offset", "Shape", "Amount", label="Selector")
         s = g.math("ADD", gi["Range Start"], gi["Range Offset"], name="Range Start + Offset")[0]
         e = g.math("ADD", gi["Range End"], gi["Range Offset"], name="Range End + Offset")[0]
-        width = g.math("MAXIMUM", g.math("SUBTRACT", e, s, name="End - Start")[0], 1e-4, name="Range Width")[0]
-        mid = g.math("MULTIPLY", g.math("ADD", s, e, name="Start + End")[0], 0.5, name="Range Middle")[0]
-        half_w = g.math("MULTIPLY", width, 0.5, name="Half Width")[0]
-        u = position_in_order
-        ramp = g.math("DIVIDE", g.math("SUBTRACT", u, s, name="u - Start")[0], width, name="Ramp Up", clamp=True)[0]
-        ramp_down = g.math("SUBTRACT", 1.0, ramp, name="Ramp Down")[0]
-        inside = g.math(
-            "MULTIPLY",
-            g.compare("GREATER_EQUAL", u, s, name="u ≥ Start")[0],
-            g.compare("LESS_EQUAL", u, e, name="u ≤ End")[0],
-            name="Square",
-        )[0]
-        off_mid = g.math(
-            "DIVIDE",
-            g.math("ABSOLUTE", g.math("SUBTRACT", u, mid, name="u - Middle")[0], name="|u - Middle|")[0],
-            half_w,
-            name="From Middle 0..1",
-        )[0]
-        triangle = g.math("SUBTRACT", 1.0, off_mid, name="Triangle", clamp=True)[0]
-        round_shape = g.math(
-            "SQRT",
-            g.math(
-                "MAXIMUM",
-                g.math("SUBTRACT", 1.0, g.math("MULTIPLY", off_mid, off_mid, name="(from middle)²")[0], name="1 - x²")[
-                    0
-                ],
-                0.0,
-                name="≥ 0",
-            )[0],
-            name="Round",
-        )[0]
-        # Smooth is the raised cosine over the range, measured from the middle like Triangle and Round (order 8):
-        # 0.5 + 0.5·cos(π·min(|u - mid| / half width, 1)) is the same curve as 0.5 - 0.5·cos(2π·ramp) for every
-        # width above the clamp, and at zero width it gives 1 to the letter at Start and 0 to every other (the
-        # ramp form gave 0 to all, its bump being 1e-4 wide).
-        smooth = g.math(
-            "MULTIPLY_ADD",
-            g.math(
-                "COSINE",
-                g.math(
-                    "MULTIPLY",
-                    g.math("MINIMUM", off_mid, 1.0, name="From Middle ≤ 1")[0],
-                    math.pi,
-                    name="π·from middle",
-                )[0],
-                name="cos from middle",
-            )[0],
-            0.5,
-            0.5,
-            name="Smooth",
-        )[0]
-        shape = g.menu(
-            "Shape",
-            {
-                "Square": inside,
-                "Ramp Up": ramp,
-                "Ramp Down": ramp_down,
-                "Triangle": triangle,
-                "Round": round_shape,
-                "Smooth": smooth,
-            },
-            type="FLOAT",
-            select=gi["Shape"],
-        )[0]
+        shape = g.group(
+            et_functions.RANGE_SHAPE,
+            inputs={"Shape": gi["Shape"], "Position": position_in_order, "Start": s, "End": e},
+        )["Weight"]
         selector = g.switch(
             "FLOAT",
             gi["Selector"],
