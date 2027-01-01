@@ -11,6 +11,7 @@ count is read from the geometry with Attribute Statistic; everything else is a p
 import math
 
 from ..core import GroupBuilder, heading, subheading
+from . import et_functions
 from .et_solid import FACE_BACK, FACE_BEVEL, FACE_FRONT, FACE_SIDE
 
 NAME = ".ET Select"
@@ -193,65 +194,18 @@ def build():
     with g.frame("Falloff"):
         gi = g.inputs("Falloff", "Origin", "Radius", "Feather", "Select Seed", label="Falloff")
         pivot = g.named("et_pivot", "FLOAT_VECTOR", name="Pivot")["Attribute"]
-        info = g.node(
-            "GeometryNodeObjectInfo",
-            "Origin Info",
-            props={"transform_space": "RELATIVE"},
-            inputs={"Object": gi["Origin"]},
-        )
-        rel = g.vmath("SUBTRACT", pivot, info["Location"], name="Pivot - Origin")[0]
-        axis = g.node(
-            "FunctionNodeTransformDirection",
-            "Origin X Axis",
-            inputs={"Direction": (1.0, 0.0, 0.0), "Transform": info["Transform"]},
-        )["Direction"]
-        d_sphere = g.vmath("LENGTH", rel, name="Distance")["Value"]
-        d_linear = g.vmath("DOT_PRODUCT", rel, g.vmath("NORMALIZE", axis, name="Axis")[0], name="Along Axis")["Value"]
-        xyz = g.separate_xyz(g.vmath("ABSOLUTE", rel, name="|Pivot - Origin|")[0], name="Box Axes")
-        d_box = g.math("MAXIMUM", g.math("MAXIMUM", xyz["X"], xyz["Y"], name="Max XY")[0], xyz["Z"], name="Box")[0]
-        inner = g.math("SUBTRACT", gi["Radius"], gi["Feather"], name="Radius - Feather")[0]
-        feathered = g.compare("GREATER_THAN", gi["Feather"], 0.0, name="Feathered?")[0]
-
-        def falloff(distance, label):
-            soft = g.node(
-                "ShaderNodeMapRange",
-                f"{label} Falloff",
-                props={"interpolation_type": "SMOOTHSTEP", "clamp": True},
-                inputs={"Value": distance, "From Min": inner, "From Max": gi["Radius"], "To Min": 1.0, "To Max": 0.0},
-            )["Result"]
-            hard = g.switch(
-                "FLOAT", g.compare("LESS_EQUAL", distance, gi["Radius"], name=f"{label} ≤ Radius")[0], 0.0, 1.0
-            )[0]
-            return g.switch("FLOAT", feathered, hard, soft, name=f"{label} Weight")[0]
-
-        noise = g.node(
-            "ShaderNodeTexNoise",
-            "Noise Falloff",
-            props={"noise_dimensions": "4D"},
+        fw = g.group(
+            et_functions.NAME,
             inputs={
-                "Vector": g.vmath(
-                    "SCALE",
-                    rel,
-                    scale=g.math("DIVIDE", 1.0, g.math("MAXIMUM", gi["Radius"], 1e-4, name="Radius (min)")[0])[0],
-                    name="Pivot / Radius",
-                )[0],
-                "W": gi["Select Seed"],
-                "Scale": 1.0,
-                "Detail": 2.0,
+                "Falloff": gi["Falloff"],
+                "Pivot": pivot,
+                "Origin": gi["Origin"],
+                "Radius": gi["Radius"],
+                "Feather": gi["Feather"],
+                "Seed": gi["Select Seed"],
+                "None Weight": 1.0,
             },
-        )["Fac"]
-        fw = g.menu(
-            "Falloff",
-            {
-                "None": 1.0,
-                "Linear": falloff(d_linear, "Linear"),
-                "Sphere": falloff(d_sphere, "Sphere"),
-                "Box": falloff(d_box, "Box"),
-                "Noise": noise,
-            },
-            type="FLOAT",
-            select=gi["Falloff"],
-        )[0]
+        )["Weight"]
 
     with g.frame("Face Side"):
         gi = g.inputs("Face Side", "Invert", label="Face Side")
