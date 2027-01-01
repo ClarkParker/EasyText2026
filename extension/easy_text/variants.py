@@ -26,6 +26,8 @@ COLUMN_STEP, ROW_STEP = 1.15, 1.3  # from text to text, as a share of the origin
 DEPTH_RANGE = (0.6, 1.5)
 BEVEL_RANGE = (0.5, 1.5)
 LOOKS = dict(ops.PRESET_GROUPS)["Look"]
+# What a look preset may set but a variant keeps from its original: the size and the whole motion.
+KEPT = ("Size", *(name for name in ops._MOTION_BASE if name != "Plate"))
 
 
 # ---------------------------------------------------------------------------------------------- the copy
@@ -69,13 +71,13 @@ def _own_actions(*items: bpy.types.ID) -> None:
             holder.action_slot = copies[action].slots[identifier] if identifier is not None else None
 
 
-def _location_animated(ob: bpy.types.Object) -> bool:
-    """True when keyframes or a driver write the object's location."""
-    curves = list(ob.animation_data.drivers) if ob.animation_data is not None else []
-    for holder in _animated(ob):
+def _animated_paths(item: bpy.types.ID) -> set[str]:
+    """The data paths that keyframes (also in NLA strips) or drivers write on a data-block."""
+    curves = list(item.animation_data.drivers) if item.animation_data is not None else []
+    for holder in _animated(item):
         bag = action_get_channelbag_for_slot(holder.action, holder.action_slot)
         curves += bag.fcurves if bag is not None else ()
-    return any(curve.data_path == "location" for curve in curves)
+    return {curve.data_path for curve in curves}
 
 
 def _original(context, ob: bpy.types.Object) -> bpy.types.Object:
@@ -116,36 +118,47 @@ def _copy(context, source: bpy.types.Object, original: bpy.types.Object) -> bpy.
 
 
 # ---------------------------------------------------------------------------------------------- the place
-def _steps(context, original: bpy.types.Object) -> tuple[Vector, Vector]:
-    """World vectors from text to text: one column along the original's local X, one row along its minus Y.
+def _axes(original: bpy.types.Object) -> tuple[Vector, Vector]:
+    """The original's local X and Y as directions in the world: where its columns go, and its rows, downwards."""
+    return tuple(original.matrix_world.col[axis].xyz.normalized() for axis in (0, 1))
+
+
+def _extents(original: bpy.types.Object, objects: list[bpy.types.Object]) -> list[list[tuple[float, float]]]:
+    """Of every object its (lowest, highest) place along the original's local X and along its local Y.
 
     Measured with the animation off: letters that have not appeared yet count, whatever the frame is."""
-    mod = assets.text_modifier(original)
+    paused = []
+    for mod in filter(None, map(assets.text_modifier, objects)):
+        try:
+            if rigs.get_modifier_input(mod, "Animate"):
+                rigs.set_modifier_input(mod, "Animate", False)
+                paused.append(mod)
+        except KeyError:
+            continue
     try:
-        animate = bool(rigs.get_modifier_input(mod, "Animate"))
-    except KeyError:
-        animate = False
-    if animate:
-        rigs.set_modifier_input(mod, "Animate", False)
-    try:
-        corners = rigs.world_corners(original)
+        corners = [rigs.world_corners(ob) for ob in objects]
     finally:
-        if animate:
+        for mod in paused:
             rigs.set_modifier_input(mod, "Animate", True)
     found = []
-    for axis, share in ((0, COLUMN_STEP), (1, ROW_STEP)):
-        direction = original.matrix_world.col[axis].xyz.normalized()
-        along = [corner.dot(direction) for corner in corners]
-        # a text without letters has no width: its Size keeps its variants apart
-        found.append(direction * ((max(along) - min(along)) or levels.size(mod)) * share)
-    return found[0], -found[1]
+    for ob, points in zip(objects, corners, strict=True):
+        mod = assets.text_modifier(ob)
+        sides = []
+        for axis in _axes(original):
+            along = [point.dot(axis) for point in points]
+            low, high = min(along), max(along)
+            if high == low and mod is not None:  # without letters: its Size keeps the others away
+                high += levels.size(mod)
+            sides.append((low, high))
+        found.append(sides)
+    return found
 
 
 def _place(variant: bpy.types.Object, source: bpy.types.Object, spot: Vector) -> None:
     """Move a fresh copy of `source` to `spot`, a point in the world. Rotation, scale and parent stay."""
     parent = (source.matrix_world @ source.matrix_basis.inverted_safe()).to_3x3()
     shift = parent.inverted_safe() @ (spot - source.matrix_world.translation)
-    if _location_animated(variant):  # the animation writes the location; the delta adds to it
+    if "location" in _animated_paths(variant):  # the animation writes the location; the delta adds to it
         variant.delta_location += shift
     else:
         variant.location += shift
@@ -164,7 +177,8 @@ def make_variant(context, ob: bpy.types.Object) -> bpy.types.Object:
 
     The n-th variant stands n steps from the original, or further when that spot is taken (one was deleted)."""
     original = _original(context, ob)
-    column, _row = _steps(context, original)
+    ((low, high), _rows) = _extents(original, [original])[0]
+    column = _axes(original)[0] * (high - low) * COLUMN_STEP
     start = original.matrix_world.translation.copy()
     others = [other for other in context.scene.objects if ORIGINAL_KEY in other]
     number = 1 + sum(other[ORIGINAL_KEY] == original.name for other in others)
@@ -182,21 +196,35 @@ def make_variant(context, ob: bpy.types.Object) -> bpy.types.Object:
 
 
 def _vary(mod, draws: tuple, presets: bool, depth: bool, bevel: bool, fonts: list) -> None:
-    """Change the values of one variant. `draws` are four numbers from 0 to 1: preset, depth, bevel, font."""
+    """Change the values of one variant. `draws` are four numbers from 0 to 1: preset, depth, bevel, font.
+    An input with keyframes or a driver is left alone."""
     look, deep, wide, face = draws
+
+    def fixed(name: str) -> bool:
+        holder, attribute = rigs.value_holder(mod, name)
+        return holder.path_from_id(attribute) in _animated_paths(holder.id_data)
+
     original_depth = rigs.get_modifier_input(mod, "Depth")
     if presets:
-        size = rigs.get_modifier_input(mod, "Size")
-        ops.apply_preset(mod, LOOKS[int(look * len(LOOKS))])
-        rigs.set_modifier_input(mod, "Size", size)  # Headline sets it, and the size never varies
-    if depth:
+        key = LOOKS[int(look * len(LOOKS))]
+        before = {}
+        for name in {**dict.fromkeys(KEPT), **ops.PRESETS[key][2]}:
+            try:
+                if name in KEPT or fixed(name):
+                    before[name] = ops._own(rigs.get_modifier_input(mod, name))
+            except KeyError:  # an older text lacks this input
+                continue
+        ops.apply_preset(mod, key)
+        for name, value in before.items():
+            rigs.set_modifier_input(mod, name, value)
+    if depth and not fixed("Depth"):
         low, high = DEPTH_RANGE
         rigs.set_modifier_input(mod, "Depth", original_depth * (low + (high - low) * deep))
-    if bevel and rigs.get_modifier_input(mod, "Bevel"):
+    if bevel and rigs.get_modifier_input(mod, "Bevel") and not fixed("Bevel Width"):
         low, high = BEVEL_RANGE
         width = rigs.get_modifier_input(mod, "Bevel Width")
         rigs.set_modifier_input(mod, "Bevel Width", width * (low + (high - low) * wide))
-    if fonts:
+    if fonts and not fixed("Font"):
         rigs.set_modifier_input(mod, "Font", fonts[int(face * len(fonts))])
 
 
@@ -214,10 +242,11 @@ def variations(
 ) -> list[bpy.types.Object]:
     """A grid of `count` varied copies of the text `ob` beside its original; the same seed gives the same grid.
 
+    The steps are measured on the finished copies, so the largest of them has room. When the original has
+    variants already, the grid starts below the lowest of them.
     The copies are selected, so the grid can be moved; `ob` stays active, so the next grid starts from it."""
     original = _original(context, ob)
-    column, row = _steps(context, original)
-    start = original.matrix_world.translation.copy()
+    earlier = [other for other in context.scene.objects if other.get(ORIGINAL_KEY) == original.name]
     fonts = list(bpy.data.fonts) if vary_font else []
     generator = random.Random(seed)
     made = []
@@ -226,10 +255,19 @@ def variations(
         draws = tuple(generator.random() for _ in range(4))
         variant = _copy(context, ob, original)
         variant[SEED_KEY] = [seed, index]
-        _place(variant, ob, start + column * (index % columns + 1) + row * (index // columns))
         _vary(assets.text_modifier(variant), draws, vary_preset, vary_depth, vary_bevel, fonts)
         made.append(variant)
     _bake(context, made)
+    own, *rest = _extents(original, [original, *made, *earlier])
+    run, before = rest[:count], rest[count:]
+    column = max(high - low for (low, high), _rows in run) * COLUMN_STEP
+    row = max(high - low for _columns, (low, high) in run) * ROW_STEP
+    left = max(column, (own[0][1] - own[0][0]) * COLUMN_STEP)  # an original wider than its variants has room too
+    start = original.matrix_world.translation.copy()
+    right, up = _axes(original)
+    top = start.dot(up) - min(low for _columns, (low, _high) in before) + row if before else 0.0
+    for index, variant in enumerate(made):
+        _place(variant, ob, start + right * (left + index % columns * column) - up * (top + index // columns * row))
     for other in context.selected_objects:
         other.select_set(False)
     for variant in made:

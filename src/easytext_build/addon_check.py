@@ -514,7 +514,8 @@ def _values(mod) -> dict:
 def check_variants(errors: list[str]) -> None:
     """Variants on both kinds of text, through the registered operators: a variant has the original's values and
     mesh, lives in its own collection, stands beside the original, and nothing done to one reaches the other
-    (values, keys, baked levels); the generator makes a grid that its seed repeats."""
+    (values, keys, baked levels); the generator makes a grid that its seed repeats, without an overlap, and it
+    leaves the motion and every keyed input alone."""
     import math
 
     import bpy
@@ -534,6 +535,27 @@ def check_variants(errors: list[str]) -> None:
         bpy.context.view_layer.update()
         return tuple(round(v, 4) for v in ob.matrix_world.translation)
 
+    def overlaps(items) -> list[tuple[str, str]]:
+        """The pairs of objects whose bounds in the world overlap."""
+        boxes = []
+        for item in items:
+            centre, size = rigs.world_bounds(item)
+            boxes.append((item.name, centre - size / 2, centre + size / 2))
+        return [
+            (name, other)
+            for at, (name, low, high) in enumerate(boxes)
+            for other, low2, high2 in boxes[at + 1 :]
+            if all(low[i] < high2[i] - 1e-4 and low2[i] < high[i] - 1e-4 for i in range(3))
+        ]
+
+    def grid_of(ob, **settings) -> list:
+        """The variants of a new grid, in their order."""
+        bpy.context.view_layer.objects.active = ob
+        before = set(bpy.data.objects)
+        bpy.ops.easytext.variations(**settings)
+        made = [item for item in set(bpy.data.objects) - before if variants.SEED_KEY in item]
+        return sorted(made, key=lambda item: item[variants.SEED_KEY][1])
+
     def variant_of(ob):
         bpy.context.view_layer.objects.active = ob
         done = bpy.ops.easytext.make_variant()
@@ -541,13 +563,11 @@ def check_variants(errors: list[str]) -> None:
         return twin if done == {"FINISHED"} and twin != ob else None
 
     def grid(ob, **settings) -> list:
-        """The values and places of a grid; its objects are removed again."""
-        bpy.context.view_layer.objects.active = ob
-        before = set(bpy.data.objects)
-        bpy.ops.easytext.variations(**settings)
-        made = sorted(set(bpy.data.objects) - before, key=lambda item: item.get(variants.SEED_KEY, [0, 0])[1])
-        made = [item for item in made if variants.ORIGINAL_KEY in item]  # without the helpers of levels
-        found = [(values(assets.text_modifier(item)), spot(item), _shape(item)) for item in made]
+        """(values, place, mesh, size) of every variant in a grid; its objects are removed again."""
+        made = grid_of(ob, **settings)
+        found = [
+            (values(assets.text_modifier(item)), spot(item), _shape(item), rigs.world_bounds(item)[1]) for item in made
+        ]
         if any(list(item[variants.SEED_KEY]) != [settings["seed"], at] for at, item in enumerate(made)):
             errors.append(f"{where}: the variants of a grid do not carry their seed and index")
         bpy.data.batch_remove(made)
@@ -630,8 +650,9 @@ def check_variants(errors: list[str]) -> None:
         levels.clear(mod)
         # the generator: a grid, repeated by its seed
         first = grid(ob, count=6, columns=3, seed=1)
-        expected = [beside(at % 3 + 1, at // 3) for at in range(6)]
-        places = [place for _found, place, _mesh in first]
+        widest, highest = (max(size[axis] for *_rest, size in first) for axis in (0, 2))
+        expected = [beside(at % 3 + 1, at // 3, widest, highest) for at in range(6)]
+        places = [place for _found, place, *_rest in first]
         if len(first) != 6 or any(
             max(abs(a - b) for a, b in zip(place, want, strict=True)) > 1e-3
             for place, want in zip(places, expected, strict=False)
@@ -646,8 +667,64 @@ def check_variants(errors: list[str]) -> None:
             errors.append(f"{where}: the generator changes one of {fixed}")
         switches = dict.fromkeys(("vary_preset", "vary_depth", "vary_bevel", "vary_font"), False)
         same = grid(ob, count=6, columns=3, seed=1, **switches)
-        if len(same) != 6 or any(found != values(mod) or mesh != plain for found, _place, mesh in same):
+        if len(same) != 6 or any(found != values(mod) or mesh != plain for found, _place, mesh, _size in same):
             errors.append(f"{where}: with every switch off the variants differ from the original")
+        # no two bounds overlap: a grid with a plate in it, and two grids after a variant
+        rigs.set_modifier_input(mod, "Size", 1.0)
+        rigs.set_modifier_input(mod, "Bevel", False)
+        made = grid_of(ob, seed=1)
+        plates = [bool(rigs.get_modifier_input(assets.text_modifier(item), "Plate")) for item in made]
+        alone = overlaps([ob, *made])
+        bpy.data.batch_remove(made)
+        twin = variant_of(ob)
+        made = [twin, *grid_of(ob, seed=1), *grid_of(ob, seed=1)]
+        together = overlaps([ob, *made])
+        bpy.data.batch_remove(made)
+        if not any(plates) or alone or len(made) != 13 or together:
+            errors.append(f"{where}: plates {plates}; overlaps in one grid {alone}, in two after a variant {together}")
+        # the motion stays, also where a look preset switches it off
+        before = [rigs.get_modifier_input(mod, name) for name in ("Animate", "Duration")]
+        rigs.set_modifier_input(mod, "Animate", True)
+        rigs.set_modifier_input(mod, "Duration", 37)
+        made = grid_of(ob, seed=1)
+        moving = {
+            tuple(rigs.get_modifier_input(assets.text_modifier(item), name) for name in ("Animate", "Duration"))
+            for item in made
+        }
+        bpy.data.batch_remove(made)
+        if moving != {(True, 37)}:
+            errors.append(f"{where}: with Animate on and Duration 37 the variants have {moving}")
+        for name, value in zip(("Animate", "Duration"), before, strict=True):
+            rigs.set_modifier_input(mod, name, value)
+        # a keyed Depth is not varied: the keys and the values at both frames are the original's
+        holder, attribute = rigs.value_holder(mod, "Depth")
+        for frame, value in ((1, depth), (11, depth * 2.0)):
+            setattr(holder, attribute, value)
+            holder.keyframe_insert(attribute, frame=frame)
+        bpy.context.scene.frame_set(1)
+        made = grid_of(ob, seed=1, vary_depth=True)
+        # read before an evaluation: that writes the keys' value again and would hide a varied one
+        varied = assets.text_modifier(made[0])
+        for look in (0.0, 0.9):
+            variants._vary(varied, (look, 0.9, 0.9, 0.0), True, True, True, [])
+            if abs(rigs.get_modifier_input(varied, "Depth") - depth) > 1e-5:
+                errors.append(f"{where}: keyed Depth is set to {rigs.get_modifier_input(varied, 'Depth')}, not {depth}")
+        for frame, value in ((1, depth), (11, depth * 2.0)):
+            bpy.context.scene.frame_set(frame)
+            found = {round(rigs.get_modifier_input(assets.text_modifier(item), "Depth"), 4) for item in (ob, *made)}
+            if found != {round(value, 4)}:
+                errors.append(f"{where}: keyed Depth at frame {frame}: {found}, expected {value}")
+        for item in (ob, *made):
+            keyed = item if group == registry.MAIN else assets.text_modifier(item).node_group
+            curves = keyed.animation_data.action.layers[0].strips[0].channelbags[0].fcurves
+            points = [[round(v, 4) for v in point.co] for curve in curves for point in curve.keyframe_points]
+            if points != [[1.0, round(depth, 4)], [11.0, round(depth * 2.0, 4)]]:
+                errors.append(f"{where}: keyed Depth: {item.name} has the keys {points}")
+        bpy.data.batch_remove(made)
+        (ob if group == registry.MAIN else mod.node_group).animation_data_clear()
+        bpy.context.scene.frame_set(1)
+        rigs.set_modifier_input(mod, "Depth", depth)
+        width = rigs.world_bounds(ob)[1][0]
         # keys: the variant has its own, and a keyed location does not pull it back onto the original
         holder, attribute = rigs.value_holder(mod, "Depth")
         holder.keyframe_insert(attribute, frame=1)
@@ -666,11 +743,13 @@ def check_variants(errors: list[str]) -> None:
                     curve.update()
         bpy.context.scene.frame_set(1)
         depths = [round(_shape(item)[2][2] - _shape(item)[1][2], 3) for item in (ob, twin)]
-        if depths[0] >= depths[1] or off(twin, beside(1)):
-            errors.append(f"{where}: keyed: depths {depths}, the variant at {spot(twin)}, expected {beside(1)}")
+        if depths[0] >= depths[1] or off(twin, beside(1, 0, width)):
+            errors.append(
+                f"{where}: keyed: depths {depths}, the variant at {spot(twin)}, expected {beside(1, 0, width)}"
+            )
         print(
             f"[addon] {where}: copy, collection, place, both directions, layer, second, deleted, levels, grid, "
-            f"seeds, switches, keys"
+            f"seeds, switches, overlaps, motion, keyed input, keys"
         )
     for cls in variants.CLASSES:
         bpy.utils.unregister_class(cls)
