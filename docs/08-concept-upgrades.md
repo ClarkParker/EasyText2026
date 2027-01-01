@@ -870,6 +870,11 @@ and the colour mix (10) eight times each in `.ET Layers`, the falloffs once in `
 `.ET Select`, bounds maths in `.ET Plate` and `ET Light Rig`. "Which letters" is answered in four places:
 layers, animation, `.ET Select`, the FN modules.
 
+Corrected 2027-01-01, after the first piece of the library was built: the easing is no repeat. What the
+inventory saw as four equal graphs are four Float Curve nodes fed by one argument; it does not read curve
+points and counted the nodes before them four times, so the 585 is too high by that part. Built: one
+`.ET Falloff` for `.ET Animation` (240 to 212 own nodes) and `.ET Select` (83 to 55), results equal.
+
 **Time of one text** ("Easy Text", 8 letters; a credits block of 132 letters in 12 lines with 22 different
 glyphs):
 
