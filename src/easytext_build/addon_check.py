@@ -622,14 +622,14 @@ def check_variants(errors: list[str]) -> None:
             errors.append(f"{where}: a layer on the variant paints {painted[0]} faces there, {painted[1]} here")
         if assets.default_materials(other.node_group) != assets.default_materials(mod.node_group):
             errors.append(f"{where}: the variant's tree has other default materials")
-        # the next one, made from the active variant, counts for the same original; a free spot is not reused
+        # the next one, made from the active variant, counts for the same original; a freed spot is used again
         second = variant_of(twin)
         if off(second, beside(2)) or second[variants.ORIGINAL_KEY] != "text":
             errors.append(f"{where}: the second variant stands at {spot(second)}, expected {beside(2)}")
         bpy.data.objects.remove(twin)
         third = variant_of(ob)
-        if off(third, beside(3)):
-            errors.append(f"{where}: with the first deleted, the next stands at {spot(third)}, expected {beside(3)}")
+        if off(third, beside(1)):
+            errors.append(f"{where}: with the first deleted, the next stands at {spot(third)}, expected {beside(1)}")
         bpy.data.batch_remove([second, third])
         # levels: a helper and faces of its own; an offset on the variant leaves the original's outlines
         levels.add(mod)
@@ -682,6 +682,12 @@ def check_variants(errors: list[str]) -> None:
         bpy.data.batch_remove(made)
         if not any(plates) or alone or len(made) != 13 or together:
             errors.append(f"{where}: plates {plates}; overlaps in one grid {alone}, in two after a variant {together}")
+        made = grid_of(ob, count=8, columns=8, seed=1)
+        made += [variant_of(ob), variant_of(ob)]
+        after = overlaps([ob, *made])
+        bpy.data.batch_remove(made)
+        if len(made) != 10 or after:
+            errors.append(f"{where}: two variants after a row of 8: overlaps {after}")
         # the motion stays, also where a look preset switches it off
         before = [rigs.get_modifier_input(mod, name) for name in ("Animate", "Duration")]
         rigs.set_modifier_input(mod, "Animate", True)

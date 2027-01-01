@@ -10,6 +10,7 @@ more variant of the same original."""
 
 from __future__ import annotations
 
+import itertools
 import random
 
 import bpy
@@ -23,6 +24,7 @@ COLLECTION = "Easy Text Variants"
 ORIGINAL_KEY = "et_variant_of"  # on a variant: the name of the original
 SEED_KEY = "et_variant_seed"  # on a variant of the generator: [seed, index]
 COLUMN_STEP, ROW_STEP = 1.15, 1.3  # from text to text, as a share of the original's width and height
+GAP = 1e-4  # bounds that only touch, within rounding, do not overlap
 DEPTH_RANGE = (0.6, 1.5)
 BEVEL_RANGE = (0.5, 1.5)
 LOOKS = dict(ops.PRESET_GROUPS)["Look"]
@@ -118,13 +120,13 @@ def _copy(context, source: bpy.types.Object, original: bpy.types.Object) -> bpy.
 
 
 # ---------------------------------------------------------------------------------------------- the place
-def _axes(original: bpy.types.Object) -> tuple[Vector, Vector]:
-    """The original's local X and Y as directions in the world: where its columns go, and its rows, downwards."""
-    return tuple(original.matrix_world.col[axis].xyz.normalized() for axis in (0, 1))
+def _axes(original: bpy.types.Object) -> tuple[Vector, Vector, Vector]:
+    """The original's local axes as directions in the world: its columns go along X, its rows down along Y."""
+    return tuple(original.matrix_world.col[axis].xyz.normalized() for axis in (0, 1, 2))
 
 
 def _extents(original: bpy.types.Object, objects: list[bpy.types.Object]) -> list[list[tuple[float, float]]]:
-    """Of every object its (lowest, highest) place along the original's local X and along its local Y.
+    """Of every object its (lowest, highest) place along the original's local X, Y and Z.
 
     Measured with the animation off: letters that have not appeared yet count, whatever the frame is."""
     paused = []
@@ -175,19 +177,26 @@ def _bake(context, variants: list[bpy.types.Object]) -> None:
 def make_variant(context, ob: bpy.types.Object) -> bpy.types.Object:
     """An independent copy of the text `ob` beside its original; it becomes the active and only selected object.
 
-    The n-th variant stands n steps from the original, or further when that spot is taken (one was deleted)."""
+    It takes the first spot, in steps from the original, where it overlaps neither that text nor a variant."""
     original = _original(context, ob)
-    ((low, high), _rows) = _extents(original, [original])[0]
-    column = _axes(original)[0] * (high - low) * COLUMN_STEP
-    start = original.matrix_world.translation.copy()
     others = [other for other in context.scene.objects if ORIGINAL_KEY in other]
-    number = 1 + sum(other[ORIGINAL_KEY] == original.name for other in others)
-    places = [other.matrix_world.translation.copy() for other in others]
-    while any((place - start - column * number).length < column.length * 0.1 for place in places):
-        number += 1
     variant = _copy(context, ob, original)
-    _place(variant, ob, start + column * number)
     _bake(context, [variant])
+    own, fresh, *rest = _extents(original, [original, variant, *others])
+    start = original.matrix_world.translation.copy()
+    axes = _axes(original)
+    offset = [(start - ob.matrix_world.translation).dot(axis) for axis in axes]  # from the copy to the original
+    step = (own[0][1] - own[0][0]) * COLUMN_STEP
+
+    def free(number: int) -> bool:
+        moved = (offset[0] + step * number, *offset[1:])
+        there = [(low + by, high + by) for (low, high), by in zip(fresh, moved, strict=True)]
+        return not any(
+            all(low < end - GAP and begin < high - GAP for (low, high), (begin, end) in zip(there, taken, strict=True))
+            for taken in (own, *rest)
+        )
+
+    _place(variant, ob, start + axes[0] * step * next(filter(free, itertools.count(1))))
     for other in context.selected_objects:
         other.select_set(False)
     variant.select_set(True)
@@ -260,12 +269,12 @@ def variations(
     _bake(context, made)
     own, *rest = _extents(original, [original, *made, *earlier])
     run, before = rest[:count], rest[count:]
-    column = max(high - low for (low, high), _rows in run) * COLUMN_STEP
-    row = max(high - low for _columns, (low, high) in run) * ROW_STEP
+    column = max(high - low for (low, high), *_rest in run) * COLUMN_STEP
+    row = max(high - low for _columns, (low, high), _depth in run) * ROW_STEP
     left = max(column, (own[0][1] - own[0][0]) * COLUMN_STEP)  # an original wider than its variants has room too
     start = original.matrix_world.translation.copy()
-    right, up = _axes(original)
-    top = start.dot(up) - min(low for _columns, (low, _high) in before) + row if before else 0.0
+    right, up, _depth = _axes(original)
+    top = start.dot(up) - min(low for _columns, (low, _high), _depth in before) + row if before else 0.0
     for index, variant in enumerate(made):
         _place(variant, ob, start + right * (left + index % columns * column) - up * (top + index // columns * row))
     for other in context.selected_objects:
