@@ -17,6 +17,13 @@ blender_version_min = "5.3.0"
 license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2026 Clark Parker"]
 
+# Levels: polygon offset of the glyph outlines (pyclipper, MIT). Blender installs the wheel that fits the platform.
+wheels = [
+  "./wheels/pyclipper-1.4.0-cp313-cp313-win_amd64.whl",
+  "./wheels/pyclipper-1.4.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "./wheels/pyclipper-1.4.0-cp313-cp313-macosx_10_13_universal2.whl",
+]
+
 [permissions]
 files = "Load font files from the system font folders"
 

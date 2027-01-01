@@ -476,7 +476,9 @@ option to skip spaces can be ordered later.
 
 ### Order 20 (2027-01-01): Levels, first version
 
-For: the cloud session.
+For: the local session. Changed on 2027-01-01, 07:55, on the owner's word ("Ja, Levels bauen"): no branch
+`claude/cloud-levels` existed five and a half hours after the order, so the local session builds it on
+`claude/local-levels-3.0.20`. Cloud session: do not start this order; yours is order 21.
 
 The owner's wish of 2026-12-28 (ledger, "Levels"; docs/08 P4 and the research consequence "Levels become a baked
 add-on feature"): stacked copies of the text inside one object.
@@ -491,6 +493,23 @@ add-on feature"): stacked copies of the text inside one object.
   text) and the update check with the old assets. CI green.
 - With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
 - No version number. Branch `claude/cloud-levels`, cut from the main branch with 3.0.19 in it.
+
+### Order 21 (2027-01-01): more edge profiles
+
+For: the cloud session.
+
+The owner's wish of 2026-12-28 names "a large profile library" (ledger, Levels). `.ET Profile` has seven types
+(Round, Chamfer, Cove, Ogee, Step, Double Step, Custom).
+
+- Add at least twelve named profiles a sign maker or a title designer knows (for example Bullnose, Roman Ogee,
+  Reverse Ogee, Bead, Double Bead, Cavetto, Scotia, Triple Step, Stair Round, Fillet and Cove, Thumbnail, Flat
+  Chamfer with a land); each as a curve in the unit square as the file's head describes, with its facts.
+- Files: `src/easytext_build/groups/et_profile.py` and its cases in `verify`. Do not touch `et_text_mesh.py`,
+  `extension/easy_text/ui.py`, `layers.py` or the manifest: the local session changes them for Levels.
+- Checks: every new profile in the profile cases of `verify` (manifold, no self-cut at the default text); the
+  update check with the old assets; CI green.
+- With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
+- No version number. Branch `claude/cloud-profiles`, cut from the main branch with 3.0.19 in it.
 
 ## Announcements
 

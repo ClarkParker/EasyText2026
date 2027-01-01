@@ -179,7 +179,7 @@ written down, so another session carried it as open. From now on this table is t
 | Version rule: last number +1 every build, same number in three places (local chat, 12-28) | CLAUDE.md | rule, followed since 3.0.1 |
 | Sidebar looks cheap: main settings in a window with graphics and previews, sidebar only deep config, big button on top (cloud, 12-28) | docs/08 §3b, this file "UI split" | decided, not built (v3.1b) |
 | Branding: own colours, frames, textures on the Studio surface (cloud, 12-28) | docs/08 §3b branding | decided, not built (v3.1b) |
-| Levels: stacked copies, inset/outset, depth, scale from centre, own profile/material/image; profile library and editor (cloud, 12-28) | docs/08 P4, this file | decided (pyclipper), not built (v3.1 Look) |
+| Levels: stacked copies, inset/outset, depth, scale from centre, own profile/material/image; profile library and editor (cloud, 12-28) | docs/08 P4, this file | decided (pyclipper); first version in work by the local session since 2027-01-01 (owner: "Ja, Levels bauen", with the download of the three pyclipper 1.4.0 wheels from pypi.org): up to five levels with Offset, Shift, Depth, Scale, Material; own profile and image per level, the large profile library and the editor stay open |
 | Material layers like Blender's slots, assign materials individually (cloud, 12-28) | `.ET Layers`, docs/08 L1–L5 | built in 3.0.5; layer UI (L2) open |
 | Research by buckets, repeat until 10 good hits; distribute to agents and chats (cloud, 12-28) | this file header, docs/08 §3c, docs/reference/research-round2 | done for round 2; rule |
 | A to-do list so nothing gets lost (cloud, 12-28) | this file | done |
