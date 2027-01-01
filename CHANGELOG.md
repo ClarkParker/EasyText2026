@@ -3,6 +3,14 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.23 - 2027-01-01
+
+### Known limits
+
+- A level with the text's bevel costs about as much as the bevel of the text: on a text of 27 letters with
+  three levels one change of a level takes about half a second (3.0.21, flat levels: a quarter). Bevel off
+  while setting the levels up keeps it fast.
+
 ## 3.0.22 - 2027-01-01
 
 ### Added
