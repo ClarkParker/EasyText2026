@@ -104,8 +104,9 @@ wrong place.
 6d. **Effects** (order 26): open the Effects panel, **Add Effect**. Expected: a modifier "Effect" after the
    text, its kind None, the text unchanged; Effect → Deform, Twist, Amount 90: every letter twists about its
    own upright; Displace with Fill Mode Grid: the caps bulge (n-gons only at the rim); Scatter, Amount 300:
-   small spheres on the selected faces. The Selection panel of the effect narrows it (Every Nth, N 2: every
-   second letter). A second Add Effect stacks after the first; the arrows reorder, never before the text; X
+   small spheres on the selected faces; pick a cube object in **Object** (order 27): cubes instead of spheres,
+   standing on the surface with the cube's rotation and scale towards the text, wherever the cube itself is.
+   The Selection panel of the effect narrows it (Every Nth, N 2: every second letter). A second Add Effect stacks after the first; the arrows reorder, never before the text; X
    removes; the eye mutes. With the preset Reveal and **Follow Animation** on, the effect runs in with its
    letter. A level under an effect keeps working (its outline probe rides through). The mesh copy of Export
    carries the effect and no et_* attribute but et_color.

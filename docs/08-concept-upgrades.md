@@ -765,7 +765,7 @@ Box, Noise; Radius, Feather), Face Side (All, Caps, Front, Back, Sides, Bevel) a
 weight. It reads only the letter data the mesh carries (c), so layers, levels, the animation and the effects
 can share it; today the layers ask with 7 inputs each and the animation with 10 (§3h point 3).
 
-**(b) Effect: `ET Effect`** (102 nodes, 27 inputs), since order 26 **a modifier of its own** after the text
+**(b) Effect: `ET Effect`** (123 nodes, 28 inputs), since order 26 **a modifier of its own** after the text
 (way B) instead of slots inside `ET Text Mesh` (way A): any number of effects, in any order, on the object's
 modifier stack; mute, reorder and remove are Blender's own; not one input more in the text's panel. The
 sidebar's panel **Effects** adds one after the last, moves it (never before the text), removes it and draws its
@@ -776,7 +776,17 @@ because only the mesh meets the operator and instances, curves and points pass b
 Deform, Displace, Scatter, Custom), Strength, **Follow Animation** (× how far the letter has arrived, 1 −
 `et_weight`, so the effect appears with its letter, same stagger and easing; a text without animation counts
 as arrived: §4 item 18), the operator's own parameters (Deform Mode, Axis, Letter Frame, Amount, Scale, Seed,
-Source) and the 15 selection inputs. Every operator is a closure (Blender 5.3, docs/03 "Open-ended stack") of
+Object, Source) and the 15 selection inputs. **Object** (order 27 b): a modifier cannot take a geometry, so the
+Scatter effect places an object of the owner's: Object Info, Relative, As Instance, moved back by its location,
+so the object's rotation and scale towards the text are kept and its origin is what lands on the surface;
+empty, Source (as a node) or the small sphere. The sidebar shows Object for Scatter and Custom and never Source
+(`effects.shown`). What FN Scatter offers that the wrapper fixes: On (Faces, Edges, Volume: Faces), Method
+(Random, Poisson with Distance Min: Random), Align to Normal (on), Random Rotation (the module's default, a
+spin of up to 180° about the instance's Z), Scale Min/Max (both = Scale, no size variation), Realize (on, so
+a later effect sees a mesh) and the Points, Normal, Rotation and Scale outputs. Recommendation, the owner's
+call (§4 item 22): show **Align to Normal**, a **Size Variation** (0..1: Scale Min = Scale × (1 − it)) and a
+**Spin** (the random rotation about Z in degrees) in that order; leave On, Method, Distance Min and Realize
+fixed (Poisson trades density for spacing and costs more, Edges and Volume are other effects). Every operator is a closure (Blender 5.3, docs/03 "Open-ended stack") of
 one signature, the **operator contract**:
 
     Geometry, Weight (0..1 per element), Strength, Amount, Scale, Seed, Source  ->  Geometry
@@ -802,7 +812,7 @@ shape as they come; FN Curve Deform needs the axis turn of (c).
   `et_layer`, `et_color`. Only the helpers of the mesh build (`et_u`, `et_loop_len`, `et_bevel_limit`) leave
   with the output unless Keep Helper Attributes holds them; the export copy (sidebar, Export) strips every
   `et_*` but `et_color`, which ET Tint reads.
-- *Fill Mode Grid* (order 26 a; `.ET Solid` cuts, `.ET Dense Caps` with `.ET Dense Fill` fills, 242 nodes;
+- *Fill Mode Grid* (order 26 a; `.ET Solid` cuts, `.ET Dense Caps` with `.ET Dense Fill` fills, 286 nodes;
   input `Grid Cells`, default 48): the flat cap behind the bevel as even small quads with a ring of short
   triangles to its edge, whatever the Bevel Width. Cell = line height / Grid Cells alone, capped by 200,000
   cells for the whole text (`MAX_CELLS`, said in the input's description; at 200 cells a 30-letter line hits
@@ -810,8 +820,8 @@ shape as they come; FN Curve Deform needs the axis turn of (c).
   convex corner's reach (Bevel Width × |tan(turn / 2)| × 1.05, limited by `et_bevel_limit`), because Mesh
   Bevel does not clamp and folds the cap's edge back over a point inside that reach (the E's counters were
   covered at Bevel Width 0.03); the dense fill runs after the bevel on the front and the back cap it leaves
-  (per level too); a cell stays when nine samples (corners, edge midpoints, centre) lie on the cap and half a
-  cell from its edge; lone grid points inside strips too narrow for a cell go into Fill Curve as one-point
+  (per level too); a cell stays when five samples (corners and centre) lie on the cap and half a cell from its
+  edge (the edge midpoints added no coverage: order 27); lone grid points inside strips too narrow for a cell go into Fill Curve as one-point
   curves, so those strips get short triangles with points inside instead of long diagonals; the ring is
   lifted to the cap's plane (Fill Curve writes z = 0) and the cap's extent comes from the positions (Bound Box
   on curves adds the point radius). Numbers (bpy 5.3.1; front faces / quads / longest edge in cells / share of
@@ -831,7 +841,20 @@ shape as they come; FN Curve Deform needs the axis turn of (c).
   bevel, holes and touching letters (manifold, no doubles, no cutting bevel, no empty slot). Limits: at Bevel
   Width 0.03 the built-in font's strokes hold few whole cells (30 quads), so the cap is mostly short triangles
   with interior points; the ring stays triangles (quads there would need a quad remesh, which Geometry Nodes
-  lacks); a cell test of nine samples costs three Proximity reads per cell.
+  lacks).
+  **Speed (order 27 a).** The PC measured "Easy Text" at 8 ms with N-gons and 90 ms with Grid (Blender 5.3.1,
+  window, the modifier's `execution_time`). The stage times in the container (bpy 5.3.1, least of seven) said
+  where: the bevel stage cost 29 ms with N-gons and 115 ms with Grid, the dense caps 114 ms. The bevel: Mesh
+  Bevel's cost grows with the square of a bevelled face's corner count (docs/03, order 27 item 11), and the cut
+  makes a letter's cap a 100..300-gon. Fix: `.ET Solid` fills the Grid cap with triangles before the bevel
+  (`.ET Dense Caps` rebuilds it anyway): bevel stage 31 ms, the same as N-gons. The dense caps: only the front
+  cap is filled, the back cap is the front cap moved down and turned over (both insets are alike); five samples
+  per cell instead of nine (the edge-midpoint pass was a third of the Proximity reads); one Sample Nearest per
+  vertex for the letter data instead of eight Sample Nearest Surface; one weld in `.ET Dense Caps` instead of
+  three: 51 ms. Container totals, "Easy Text" Grid 48 Bevel Width 0.01: 264 ms → 142 ms, N-gons 76..98 ms
+  (the container's noise); the outline stage (String to Curves, 30 ms here, 3 on the PC) is the same in both
+  modes. The PC's numbers after the rebuild stand in docs/10 under order 27. What is left for Grid over N-gons
+  is the size: 14,500 faces against 3,500 through UV, Finish and the weld, and the cut itself (+9 ms here).
 - *Axes*: text space is X along the line, Y up, Z the depth, as Blender's text object has it. A module's Z-up is
   a choice of its Axis menu: the stage exposes FN Deform's Axis with default Y, so Twist turns about the
   letter's upright. Displacement along the normal and a scatter on faces have no axis. A module with a fixed Z
@@ -1069,3 +1092,6 @@ can replace own maths, ProRes output from Blender 5.3.
     tools and need whole-pixel speeds, the 3D title and its cards are where a 3D text tool is used.
 21. (from §3j) The form of the stack (C5): an entry as a modifier of its own or slots inside one tree. Open
     until the cloud's prototype (order 28 d); the owner decides on its result.
+22. (order 27 b; item 19 in the cloud's answer in docs/10) Which of FN Scatter's hidden inputs the Scatter
+    effect shows: the cloud session recommends Align to Normal, Size Variation and Spin (§3i b); the owner
+    decides after the look at 3.0.27.

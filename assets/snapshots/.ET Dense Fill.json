@@ -110,12 +110,6 @@
    "Value"
   ],
   [
-   "1 if Inside",
-   "Output",
-   "Inside (edge midpoints)",
-   "Value"
-  ],
-  [
    "2 Faces 1",
    "Result",
    "Pinch Vertex 1",
@@ -142,14 +136,8 @@
   [
    "All Corners Inside",
    "Result",
-   "Corners and Midpoints",
+   "Cell Inside",
    "Boolean"
-  ],
-  [
-   "All Midpoints Inside",
-   "Result",
-   "Corners and Midpoints",
-   "Boolean_001"
   ],
   [
    "Any Cap?",
@@ -214,7 +202,7 @@
   [
    "Cap Outline",
    "Curve",
-   "Reroute",
+   "Reroute.082",
    "Input"
   ],
   [
@@ -244,8 +232,8 @@
   [
    "Cells + Ring",
    "Geometry",
-   "Weld Ring",
-   "Geometry"
+   "Face +Z",
+   "Mesh"
   ],
   [
    "Cells Boundary Edge",
@@ -262,14 +250,14 @@
   [
    "Cells Material",
    "Geometry",
-   "Grid Vertices Inside",
-   "Mesh"
+   "Keep Inner Cells",
+   "Geometry"
   ],
   [
    "Cells Material",
    "Geometry",
-   "Keep Inner Cells",
-   "Geometry"
+   "Reroute.056",
+   "Input"
   ],
   [
    "Cells Outline",
@@ -334,14 +322,14 @@
   [
    "Cells et_pivot",
    "Geometry",
-   "Cells Outline",
-   "Mesh"
+   "Cells + Ring",
+   "Geometry"
   ],
   [
    "Cells et_pivot",
    "Geometry",
-   "Reroute.083",
-   "Input"
+   "Cells Outline",
+   "Mesh"
   ],
   [
    "Cells et_u",
@@ -358,13 +346,13 @@
   [
    "Centre",
    "Vector",
-   "Reroute.040",
+   "Reroute.009",
    "Input"
   ],
   [
    "Centre",
    "Vector",
-   "Reroute.079",
+   "Reroute.041",
    "Input"
   ],
   [
@@ -378,12 +366,6 @@
    "Result",
    "Sample Inside",
    "Boolean_001"
-  ],
-  [
-   "Corners and Midpoints",
-   "Boolean",
-   "Cell Inside",
-   "Boolean"
   ],
   [
    "Curve Count",
@@ -400,8 +382,8 @@
   [
    "Curves by Letter",
    "Geometry",
-   "Fill Ring",
-   "Curve"
+   "Reroute.065",
+   "Input"
   ],
   [
    "Curves by Letter",
@@ -419,12 +401,6 @@
    "Distance to Cell Vertices",
    "Distance",
    "On a Kept Cell",
-   "A"
-  ],
-  [
-   "Distance to Cells",
-   "Distance",
-   "On a Cell Vertex",
    "A"
   ],
   [
@@ -448,20 +424,86 @@
   [
    "Drop Pinched Cells 2",
    "Geometry",
-   "Distance to Cell Vertices",
-   "Target"
+   "Cells et_u",
+   "Geometry"
   ],
   [
    "Drop Pinched Cells 2",
    "Geometry",
-   "Reroute.065",
-   "Input"
+   "Distance to Cell Vertices",
+   "Target"
   ],
   [
    "Face +Z",
    "Mesh",
    "Any Cap?",
    "True"
+  ],
+  [
+   "Face et_bevel_limit",
+   "Value",
+   "Lone et_bevel_limit",
+   "Value"
+  ],
+  [
+   "Face et_bevel_limit",
+   "Value",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Face et_char_index",
+   "Value",
+   "Reroute.055",
+   "Input"
+  ],
+  [
+   "Face et_letter_index",
+   "Value",
+   "Reroute.060",
+   "Input"
+  ],
+  [
+   "Face et_line_index",
+   "Value",
+   "Reroute.028",
+   "Input"
+  ],
+  [
+   "Face et_loop_len",
+   "Value",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "Face et_pivot",
+   "Value",
+   "Lone et_pivot",
+   "Value"
+  ],
+  [
+   "Face et_pivot",
+   "Value",
+   "Reroute.035",
+   "Input"
+  ],
+  [
+   "Face et_u",
+   "Value",
+   "Cells et_u",
+   "Value"
+  ],
+  [
+   "Face et_u",
+   "Value",
+   "Lone et_u",
+   "Value"
+  ],
+  [
+   "Face et_word_index",
+   "Value",
+   "Reroute.068",
+   "Input"
   ],
   [
    "Faces Down",
@@ -508,32 +550,50 @@
   [
    "Group Input (Cells)",
    "Socket_0",
-   "Reroute.069",
+   "Reroute.062",
    "Input"
   ],
   [
    "Group Input (Cells)",
    "Socket_1",
-   "Reroute.002",
+   "Keep Out",
+   "Value"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_1",
+   "Reroute.003",
    "Input"
   ],
   [
    "Group Input (Cells)",
+   "Socket_1",
+   "X / Cell",
+   "Value_001"
+  ],
+  [
+   "Group Input (Cells)",
+   "Socket_1",
+   "Y / Cell",
+   "Value_001"
+  ],
+  [
+   "Group Input (Cells)",
    "Socket_2",
-   "Reroute.060",
+   "Reroute.070",
    "Input"
+  ],
+  [
+   "Group Input (Join)",
+   "Socket_0",
+   "Any Cap?",
+   "False"
   ],
   [
    "Group Input (Join)",
    "Socket_0",
    "Cap Size.001",
    "Geometry"
-  ],
-  [
-   "Group Input (Join)",
-   "Socket_0",
-   "Reroute.004",
-   "Input"
   ],
   [
    "Group Input (Outline)",
@@ -550,14 +610,26 @@
   [
    "Index",
    "Index",
+   "Index Share",
+   "Value"
+  ],
+  [
+   "Index",
+   "Index",
    "Lone Points as Curves",
    "Curve Group ID"
   ],
   [
    "Index",
    "Index",
-   "Reroute.049",
-   "Input"
+   "Point at Index",
+   "Index"
+  ],
+  [
+   "Index",
+   "Index",
+   "Point of Vertex",
+   "True"
   ],
   [
    "Index Share",
@@ -569,12 +641,6 @@
    "Inside (corners)",
    "Value",
    "All Corners Inside",
-   "A"
-  ],
-  [
-   "Inside (edge midpoints)",
-   "Value",
-   "All Midpoints Inside",
    "A"
   ],
   [
@@ -598,14 +664,14 @@
   [
    "Letter of Curve",
    "Attribute",
-   "Letter + Index Share",
-   "Value"
+   "Fill Ring",
+   "Group ID"
   ],
   [
    "Letter of Curve",
    "Attribute",
-   "Reroute.011",
-   "Input"
+   "Letter + Index Share",
+   "Value"
   ],
   [
    "Lone Points as Curves",
@@ -680,64 +746,22 @@
    "Vector"
   ],
   [
+   "Nearest Cap Face",
+   "Index",
+   "Face et_u",
+   "Index"
+  ],
+  [
+   "Nearest Cap Face",
+   "Index",
+   "Reroute.006",
+   "Input"
+  ],
+  [
    "Nearest Ring Point",
    "Index",
    "Point of Vertex",
    "False"
-  ],
-  [
-   "Nearest et_bevel_limit",
-   "Value",
-   "Reroute.056",
-   "Input"
-  ],
-  [
-   "Nearest et_char_index",
-   "Value",
-   "Reroute.020",
-   "Input"
-  ],
-  [
-   "Nearest et_letter_index",
-   "Value",
-   "Reroute.059",
-   "Input"
-  ],
-  [
-   "Nearest et_line_index",
-   "Value",
-   "Reroute.064",
-   "Input"
-  ],
-  [
-   "Nearest et_loop_len",
-   "Value",
-   "Reroute.055",
-   "Input"
-  ],
-  [
-   "Nearest et_pivot",
-   "Value",
-   "Lone et_pivot",
-   "Value"
-  ],
-  [
-   "Nearest et_pivot",
-   "Value",
-   "Reroute.033",
-   "Input"
-  ],
-  [
-   "Nearest et_u",
-   "Value",
-   "Reroute.046",
-   "Input"
-  ],
-  [
-   "Nearest et_word_index",
-   "Value",
-   "Reroute.062",
-   "Input"
   ],
   [
    "Normal",
@@ -758,12 +782,6 @@
    "Boolean"
   ],
   [
-   "On a Cell Vertex",
-   "Result",
-   "Weld Ring",
-   "Selection"
-  ],
-  [
    "On a Kept Cell",
    "Result",
    "Drop Cell Vertices",
@@ -778,14 +796,14 @@
   [
    "Outline + Inner + Lone",
    "Geometry",
-   "Reroute.039",
+   "Reroute.063",
    "Input"
   ],
   [
    "Outline Edges",
    "Mesh",
-   "Reroute.030",
-   "Input"
+   "Distance to Outline",
+   "Target"
   ],
   [
    "Pinch (points) 1",
@@ -832,7 +850,7 @@
   [
    "Point of Vertex",
    "Output",
-   "Reroute.044",
+   "Reroute.037",
    "Input"
   ],
   [
@@ -856,7 +874,7 @@
   [
    "Position",
    "Position",
-   "Reroute.066",
+   "Reroute.058",
    "Input"
   ],
   [
@@ -868,104 +886,104 @@
   [
    "Reroute.001",
    "Output",
-   "Reroute.081",
-   "Input"
+   "Math",
+   "Value_001"
+  ],
+  [
+   "Reroute.001",
+   "Output",
+   "Math.001",
+   "Value_001"
   ],
   [
    "Reroute.002",
    "Output",
+   "Grid",
+   "Vertices Y"
+  ],
+  [
    "Reroute.003",
+   "Output",
+   "Reroute.004",
    "Input"
-  ],
-  [
-   "Reroute.003",
-   "Output",
-   "Keep Out",
-   "Value"
-  ],
-  [
-   "Reroute.003",
-   "Output",
-   "Reroute.031",
-   "Input"
-  ],
-  [
-   "Reroute.003",
-   "Output",
-   "X / Cell",
-   "Value_001"
-  ],
-  [
-   "Reroute.003",
-   "Output",
-   "Y / Cell",
-   "Value_001"
   ],
   [
    "Reroute.004",
    "Output",
-   "Reroute.005",
+   "Reroute",
    "Input"
   ],
   [
    "Reroute.005",
    "Output",
-   "Any Cap?",
-   "False"
+   "Face et_u",
+   "Geometry"
+  ],
+  [
+   "Reroute.005",
+   "Output",
+   "Reroute.007",
+   "Input"
   ],
   [
    "Reroute.006",
    "Output",
-   "Cells et_u",
-   "Value"
+   "Face et_loop_len",
+   "Index"
   ],
   [
-   "Reroute.007",
+   "Reroute.006",
    "Output",
    "Reroute.008",
    "Input"
   ],
   [
+   "Reroute.007",
+   "Output",
+   "Face et_loop_len",
+   "Geometry"
+  ],
+  [
+   "Reroute.007",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
    "Reroute.008",
    "Output",
-   "Cells Material",
-   "New"
+   "Face et_bevel_limit",
+   "Index"
+  ],
+  [
+   "Reroute.008",
+   "Output",
+   "Reroute.013",
+   "Input"
   ],
   [
    "Reroute.009",
    "Output",
-   "Distance to Cell Vertices",
-   "Source Position"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Nearest et_bevel_limit",
-   "Sample Position"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Nearest et_char_index",
-   "Sample Position"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Nearest et_loop_len",
-   "Sample Position"
-  ],
-  [
-   "Reroute.009",
-   "Output",
-   "Reroute.014",
+   "Reroute.080",
    "Input"
   ],
   [
    "Reroute.010",
    "Output",
-   "Distance to Cells",
-   "Source Position"
+   "Face et_bevel_limit",
+   "Geometry"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Face et_char_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.010",
+   "Output",
+   "Reroute.014",
+   "Input"
   ],
   [
    "Reroute.011",
@@ -976,56 +994,50 @@
   [
    "Reroute.012",
    "Output",
-   "Fill Ring",
-   "Group ID"
+   "Grid",
+   "Vertices X"
   ],
   [
    "Reroute.013",
    "Output",
-   "Nearest et_bevel_limit",
-   "Mesh"
+   "Face et_char_index",
+   "Index"
   ],
   [
    "Reroute.013",
    "Output",
-   "Nearest et_char_index",
-   "Mesh"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "Nearest et_letter_index",
-   "Mesh"
-  ],
-  [
-   "Reroute.013",
-   "Output",
-   "Reroute.017",
+   "Reroute.016",
    "Input"
   ],
   [
    "Reroute.014",
    "Output",
-   "Nearest et_letter_index",
-   "Sample Position"
-  ],
-  [
-   "Reroute.014",
-   "Output",
-   "Reroute.021",
+   "Reroute.015",
    "Input"
   ],
   [
    "Reroute.015",
    "Output",
-   "Reroute.016",
+   "Face et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.015",
+   "Output",
+   "Reroute.019",
    "Input"
   ],
   [
    "Reroute.016",
    "Output",
-   "Grid",
-   "Vertices Y"
+   "Face et_letter_index",
+   "Index"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.020",
+   "Input"
   ],
   [
    "Reroute.017",
@@ -1036,91 +1048,109 @@
   [
    "Reroute.018",
    "Output",
-   "Nearest et_word_index",
-   "Mesh"
+   "Cells et_bevel_limit",
+   "Value"
   ],
   [
-   "Reroute.018",
+   "Reroute.019",
+   "Output",
+   "Face et_word_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.019",
    "Output",
    "Reroute.022",
-   "Input"
-  ],
-  [
-   "Reroute.019",
-   "Output",
-   "Distance to Cells",
-   "Target"
-  ],
-  [
-   "Reroute.019",
-   "Output",
-   "Reroute.052",
    "Input"
   ],
   [
    "Reroute.020",
    "Output",
-   "Reroute.037",
+   "Face et_word_index",
+   "Index"
+  ],
+  [
+   "Reroute.020",
+   "Output",
+   "Reroute.023",
    "Input"
   ],
   [
    "Reroute.021",
    "Output",
-   "Nearest et_word_index",
+   "Distance to Cell Vertices",
+   "Source Position"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Nearest Ring Point",
    "Sample Position"
   ],
   [
    "Reroute.021",
    "Output",
-   "Reroute.024",
-   "Input"
+   "Point at Index",
+   "Value"
+  ],
+  [
+   "Reroute.021",
+   "Output",
+   "Vertex to Point",
+   "Vector"
   ],
   [
    "Reroute.022",
    "Output",
-   "Reroute.023",
-   "Input"
+   "Face et_line_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.022",
+   "Output",
+   "Face et_pivot",
+   "Geometry"
   ],
   [
    "Reroute.023",
    "Output",
-   "Nearest et_line_index",
-   "Mesh"
+   "Face et_line_index",
+   "Index"
   ],
   [
    "Reroute.023",
    "Output",
-   "Reroute.067",
+   "Reroute.074",
    "Input"
   ],
   [
    "Reroute.024",
    "Output",
-   "Nearest et_line_index",
-   "Sample Position"
-  ],
-  [
-   "Reroute.024",
-   "Output",
-   "Reroute.068",
-   "Input"
+   "Cells et_char_index",
+   "Value"
   ],
   [
    "Reroute.025",
    "Output",
-   "Cells et_loop_len",
-   "Value"
+   "Reroute.026",
+   "Input"
   ],
   [
    "Reroute.026",
    "Output",
-   "Reroute.027",
-   "Input"
+   "Cell Inside",
+   "Boolean_001"
+  ],
+  [
+   "Reroute.026",
+   "Output",
+   "Grid Vertices Inside",
+   "Selection"
   ],
   [
    "Reroute.027",
    "Output",
-   "Cells et_bevel_limit",
+   "Cells et_letter_index",
    "Value"
   ],
   [
@@ -1132,56 +1162,44 @@
   [
    "Reroute.029",
    "Output",
-   "Cells et_char_index",
-   "Value"
+   "Reroute.031",
+   "Input"
   ],
   [
    "Reroute.030",
    "Output",
-   "Distance to Outline",
-   "Target"
+   "Cells et_word_index",
+   "Value"
   ],
   [
    "Reroute.031",
    "Output",
-   "Math",
-   "Value_001"
-  ],
-  [
-   "Reroute.031",
-   "Output",
-   "Math.001",
-   "Value_001"
-  ],
-  [
    "Reroute.032",
-   "Output",
-   "Reroute.034",
    "Input"
   ],
   [
    "Reroute.032",
    "Output",
-   "Vertex to Point",
-   "Vector"
+   "Reroute.033",
+   "Input"
   ],
   [
    "Reroute.033",
    "Output",
-   "Cells et_pivot",
+   "Reroute.034",
+   "Input"
+  ],
+  [
+   "Reroute.034",
+   "Output",
+   "Cells et_line_index",
    "Value"
   ],
   [
    "Reroute.034",
    "Output",
-   "Nearest Ring Point",
-   "Sample Position"
-  ],
-  [
-   "Reroute.034",
-   "Output",
-   "Reroute.078",
-   "Input"
+   "Lone et_line_index",
+   "Value"
   ],
   [
    "Reroute.035",
@@ -1192,38 +1210,50 @@
   [
    "Reroute.036",
    "Output",
-   "Point of Vertex",
-   "True"
+   "Cells et_pivot",
+   "Value"
   ],
   [
    "Reroute.037",
    "Output",
-   "Reroute.038",
+   "Reroute.040",
    "Input"
   ],
   [
-   "Reroute.038",
+   "Reroute.037",
    "Output",
-   "Lone et_char_index",
-   "Value"
+   "Ring et_loop_len",
+   "Index"
   ],
   [
    "Reroute.038",
    "Output",
-   "Reroute.028",
+   "Reroute.039",
    "Input"
   ],
   [
    "Reroute.039",
    "Output",
-   "Curves by Letter",
+   "Reroute.043",
+   "Input"
+  ],
+  [
+   "Reroute.039",
+   "Output",
+   "Ring et_loop_len",
    "Geometry"
   ],
   [
    "Reroute.040",
    "Output",
-   "Grid to Cap",
-   "Translation"
+   "Reroute.044",
+   "Input"
+  ],
+  [
+   "Reroute.040",
+   "Output",
+   "Ring et_bevel_limit",
+   "Index"
   ],
   [
    "Reroute.041",
@@ -1234,20 +1264,8 @@
   [
    "Reroute.042",
    "Output",
-   "Reroute.043",
-   "Input"
-  ],
-  [
-   "Reroute.042",
-   "Output",
-   "Ring et_bevel_limit",
-   "Geometry"
-  ],
-  [
-   "Reroute.042",
-   "Output",
-   "Ring et_loop_len",
-   "Geometry"
+   "Grid to Cap",
+   "Translation"
   ],
   [
    "Reroute.043",
@@ -1257,117 +1275,99 @@
   ],
   [
    "Reroute.043",
+   "Output",
+   "Ring et_bevel_limit",
+   "Geometry"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Reroute.046",
+   "Input"
+  ],
+  [
+   "Reroute.044",
+   "Output",
+   "Ring et_char_index",
+   "Index"
+  ],
+  [
+   "Reroute.045",
+   "Output",
+   "Reroute.047",
+   "Input"
+  ],
+  [
+   "Reroute.045",
    "Output",
    "Ring et_char_index",
    "Geometry"
   ],
   [
-   "Reroute.043",
-   "Output",
-   "Ring et_letter_index",
-   "Geometry"
-  ],
-  [
-   "Reroute.044",
-   "Output",
-   "Reroute.047",
-   "Input"
-  ],
-  [
-   "Reroute.044",
-   "Output",
-   "Ring et_bevel_limit",
-   "Index"
-  ],
-  [
-   "Reroute.044",
-   "Output",
-   "Ring et_loop_len",
-   "Index"
-  ],
-  [
-   "Reroute.045",
+   "Reroute.046",
    "Output",
    "Reroute.048",
    "Input"
   ],
   [
-   "Reroute.045",
-   "Output",
-   "Ring et_word_index",
-   "Geometry"
-  ],
-  [
    "Reroute.046",
    "Output",
-   "Lone et_u",
-   "Value"
+   "Ring et_letter_index",
+   "Index"
   ],
   [
-   "Reroute.046",
+   "Reroute.047",
    "Output",
-   "Reroute.006",
+   "Reroute.049",
    "Input"
   ],
   [
    "Reroute.047",
+   "Output",
+   "Ring et_letter_index",
+   "Geometry"
+  ],
+  [
+   "Reroute.048",
    "Output",
    "Reroute.050",
    "Input"
   ],
   [
-   "Reroute.047",
-   "Output",
-   "Ring et_char_index",
-   "Index"
-  ],
-  [
-   "Reroute.047",
-   "Output",
-   "Ring et_letter_index",
-   "Index"
-  ],
-  [
    "Reroute.048",
+   "Output",
+   "Ring et_word_index",
+   "Index"
+  ],
+  [
+   "Reroute.049",
    "Output",
    "Reroute.051",
    "Input"
   ],
   [
-   "Reroute.048",
+   "Reroute.049",
    "Output",
-   "Ring et_line_index",
+   "Ring et_word_index",
    "Geometry"
   ],
   [
-   "Reroute.049",
+   "Reroute.050",
    "Output",
-   "Index Share",
-   "Value"
-  ],
-  [
-   "Reroute.049",
-   "Output",
-   "Point at Index",
-   "Index"
-  ],
-  [
-   "Reroute.049",
-   "Output",
-   "Reroute.035",
+   "Reroute.052",
    "Input"
   ],
   [
    "Reroute.050",
    "Output",
-   "Reroute.053",
-   "Input"
+   "Ring et_line_index",
+   "Index"
   ],
   [
-   "Reroute.050",
+   "Reroute.051",
    "Output",
-   "Ring et_word_index",
-   "Index"
+   "Ring et_line_index",
+   "Geometry"
   ],
   [
    "Reroute.051",
@@ -1378,8 +1378,8 @@
   [
    "Reroute.052",
    "Output",
-   "Cells + Ring",
-   "Geometry"
+   "Ring et_pivot",
+   "Index"
   ],
   [
    "Reroute.053",
@@ -1388,19 +1388,13 @@
    "Input"
   ],
   [
-   "Reroute.053",
+   "Reroute.054",
    "Output",
-   "Ring et_line_index",
-   "Index"
+   "Cells et_loop_len",
+   "Value"
   ],
   [
    "Reroute.054",
-   "Output",
-   "Ring et_pivot",
-   "Index"
-  ],
-  [
-   "Reroute.055",
    "Output",
    "Lone et_loop_len",
    "Value"
@@ -1408,50 +1402,44 @@
   [
    "Reroute.055",
    "Output",
-   "Reroute.025",
+   "Lone et_char_index",
+   "Value"
+  ],
+  [
+   "Reroute.055",
+   "Output",
+   "Reroute.024",
    "Input"
   ],
   [
    "Reroute.056",
    "Output",
-   "Lone et_bevel_limit",
-   "Value"
-  ],
-  [
-   "Reroute.056",
-   "Output",
-   "Reroute.026",
+   "Reroute.057",
    "Input"
   ],
   [
    "Reroute.057",
    "Output",
+   "Grid Vertices Inside",
+   "Mesh"
+  ],
+  [
    "Reroute.058",
+   "Output",
+   "Reroute.059",
    "Input"
   ],
   [
-   "Reroute.058",
+   "Reroute.059",
    "Output",
-   "Cell Inside",
-   "Boolean_001"
-  ],
-  [
-   "Reroute.058",
-   "Output",
-   "Grid Vertices Inside",
-   "Selection"
+   "Nearest Cap Face",
+   "Sample Position"
   ],
   [
    "Reroute.059",
    "Output",
-   "Cells et_letter_index",
-   "Value"
-  ],
-  [
-   "Reroute.059",
-   "Output",
-   "Lone et_letter_index",
-   "Value"
+   "Reroute.021",
+   "Input"
   ],
   [
    "Reroute.060",
@@ -1462,128 +1450,116 @@
   [
    "Reroute.061",
    "Output",
-   "Reroute.007",
+   "Lone et_letter_index",
+   "Value"
+  ],
+  [
+   "Reroute.061",
+   "Output",
+   "Reroute.027",
    "Input"
   ],
   [
    "Reroute.062",
    "Output",
-   "Reroute.063",
+   "Nearest Cap Face",
+   "Geometry"
+  ],
+  [
+   "Reroute.062",
+   "Output",
+   "Reroute.005",
    "Input"
   ],
   [
    "Reroute.063",
    "Output",
-   "Cells et_word_index",
-   "Value"
-  ],
-  [
-   "Reroute.063",
-   "Output",
-   "Lone et_word_index",
-   "Value"
+   "Reroute.064",
+   "Input"
   ],
   [
    "Reroute.064",
    "Output",
-   "Cells et_line_index",
-   "Value"
-  ],
-  [
-   "Reroute.064",
-   "Output",
-   "Lone et_line_index",
-   "Value"
+   "Curves by Letter",
+   "Geometry"
   ],
   [
    "Reroute.065",
    "Output",
-   "Cells et_u",
-   "Geometry"
+   "Fill Ring",
+   "Curve"
   ],
   [
    "Reroute.066",
    "Output",
-   "Nearest et_u",
-   "Sample Position"
-  ],
-  [
-   "Reroute.066",
-   "Output",
-   "Reroute.009",
+   "Reroute.067",
    "Input"
   ],
   [
    "Reroute.067",
    "Output",
-   "Nearest et_pivot",
-   "Mesh"
+   "Nearest Ring Point",
+   "Geometry"
+  ],
+  [
+   "Reroute.067",
+   "Output",
+   "Reroute.069",
+   "Input"
   ],
   [
    "Reroute.068",
    "Output",
-   "Nearest et_pivot",
-   "Sample Position"
-  ],
-  [
-   "Reroute.068",
-   "Output",
-   "Point at Index",
+   "Lone et_word_index",
    "Value"
   ],
   [
    "Reroute.068",
    "Output",
-   "Reroute.032",
+   "Reroute.030",
    "Input"
   ],
   [
    "Reroute.069",
    "Output",
-   "Reroute.070",
+   "Reroute.038",
    "Input"
   ],
   [
-   "Reroute.070",
+   "Reroute.069",
    "Output",
-   "Nearest et_loop_len",
-   "Mesh"
+   "Ring et_u",
+   "Geometry"
   ],
   [
    "Reroute.070",
    "Output",
-   "Nearest et_u",
-   "Mesh"
-  ],
-  [
-   "Reroute.070",
-   "Output",
-   "Reroute.013",
+   "Reroute.071",
    "Input"
   ],
   [
    "Reroute.071",
    "Output",
-   "Reroute.072",
-   "Input"
+   "Cells Material",
+   "New"
   ],
   [
    "Reroute.072",
+   "Output",
+   "Reroute.073",
+   "Input"
+  ],
+  [
+   "Reroute.073",
    "Output",
    "Outline + Inner + Lone",
    "Geometry"
   ],
   [
-   "Reroute.073",
-   "Output",
-   "Reroute.074",
-   "Input"
-  ],
-  [
    "Reroute.074",
    "Output",
-   "Cells + Ring",
-   "Geometry"
+   "Face et_pivot",
+   "Index"
   ],
   [
    "Reroute.075",
@@ -1600,49 +1576,43 @@
   [
    "Reroute.077",
    "Output",
-   "Centre XYZ",
-   "Vector"
+   "Reroute.078",
+   "Input"
   ],
   [
    "Reroute.078",
    "Output",
-   "Reroute.010",
-   "Input"
+   "Cells + Ring",
+   "Geometry"
   ],
   [
    "Reroute.079",
    "Output",
-   "Reroute.080",
-   "Input"
+   "Centre XYZ",
+   "Vector"
   ],
   [
    "Reroute.080",
    "Output",
-   "Reroute.077",
+   "Reroute.081",
    "Input"
   ],
   [
    "Reroute.081",
    "Output",
-   "Reroute.082",
+   "Reroute.079",
    "Input"
   ],
   [
    "Reroute.082",
    "Output",
-   "Reroute.071",
+   "Reroute.083",
    "Input"
   ],
   [
    "Reroute.083",
    "Output",
-   "Reroute.084",
-   "Input"
-  ],
-  [
-   "Reroute.084",
-   "Output",
-   "Reroute.019",
+   "Reroute.072",
    "Input"
   ],
   [
@@ -1654,26 +1624,14 @@
   [
    "Ring Points",
    "Points",
-   "Nearest Ring Point",
-   "Geometry"
-  ],
-  [
-   "Ring Points",
-   "Points",
    "Point at Index",
    "Geometry"
   ],
   [
    "Ring Points",
    "Points",
-   "Reroute.041",
+   "Reroute.066",
    "Input"
-  ],
-  [
-   "Ring Points",
-   "Points",
-   "Ring et_u",
-   "Geometry"
   ],
   [
    "Ring et_bevel_limit",
@@ -1744,7 +1702,7 @@
   [
    "Ring et_pivot Store",
    "Geometry",
-   "Reroute.073",
+   "Reroute.077",
    "Input"
   ],
   [
@@ -1792,7 +1750,7 @@
   [
    "Sample Inside",
    "Boolean",
-   "Reroute.057",
+   "Reroute.025",
    "Input"
   ],
   [
@@ -1846,8 +1804,8 @@
   [
    "Vertices X",
    "Value",
-   "Grid",
-   "Vertices X"
+   "Reroute.011",
+   "Input"
   ],
   [
    "Vertices Y",
@@ -1858,14 +1816,8 @@
   [
    "Vertices Y",
    "Value",
-   "Reroute.015",
+   "Reroute.002",
    "Input"
-  ],
-  [
-   "Weld Ring",
-   "Geometry",
-   "Face +Z",
-   "Mesh"
   ],
   [
    "X / Cell",
@@ -1882,7 +1834,7 @@
   [
    "et_bevel_limit (cap)",
    "Attribute",
-   "Nearest et_bevel_limit",
+   "Face et_bevel_limit",
    "Value"
   ],
   [
@@ -1894,7 +1846,7 @@
   [
    "et_char_index (cap)",
    "Attribute",
-   "Nearest et_char_index",
+   "Face et_char_index",
    "Value"
   ],
   [
@@ -1906,7 +1858,7 @@
   [
    "et_letter_index (cap)",
    "Attribute",
-   "Nearest et_letter_index",
+   "Face et_letter_index",
    "Value"
   ],
   [
@@ -1918,7 +1870,7 @@
   [
    "et_line_index (cap)",
    "Attribute",
-   "Nearest et_line_index",
+   "Face et_line_index",
    "Value"
   ],
   [
@@ -1930,7 +1882,7 @@
   [
    "et_loop_len (cap)",
    "Attribute",
-   "Nearest et_loop_len",
+   "Face et_loop_len",
    "Value"
   ],
   [
@@ -1942,7 +1894,7 @@
   [
    "et_pivot (cap)",
    "Attribute",
-   "Nearest et_pivot",
+   "Face et_pivot",
    "Value"
   ],
   [
@@ -1954,7 +1906,7 @@
   [
    "et_u (cap)",
    "Attribute",
-   "Nearest et_u",
+   "Face et_u",
    "Value"
   ],
   [
@@ -1966,7 +1918,7 @@
   [
    "et_word_index (cap)",
    "Attribute",
-   "Nearest et_word_index",
+   "Face et_word_index",
    "Value"
   ],
   [
@@ -1997,8 +1949,8 @@
    },
    "label": "1 at Pinch 1",
    "location": [
-    -3080,
-    160
+    -2920,
+    420
    ],
    "mute": false,
    "name": "1 at Pinch 1",
@@ -2030,8 +1982,8 @@
    },
    "label": "1 at Pinch 2",
    "location": [
-    -2860,
-    -980
+    -2700,
+    -1720
    ],
    "mute": false,
    "name": "1 at Pinch 2",
@@ -2063,8 +2015,8 @@
    },
    "label": "1 if Inside",
    "location": [
-    -3960,
-    320
+    -3520,
+    -920
    ],
    "mute": false,
    "name": "1 if Inside",
@@ -2092,8 +2044,8 @@
    },
    "label": "2 Faces 1",
    "location": [
-    -3540,
-    -20
+    -3300,
+    300
    ],
    "mute": false,
    "name": "2 Faces 1",
@@ -2123,8 +2075,8 @@
    },
    "label": "2 Faces 2",
    "location": [
-    -3300,
-    -1460
+    -3100,
+    -1840
    ],
    "mute": false,
    "name": "2 Faces 2",
@@ -2154,8 +2106,8 @@
    },
    "label": "4 Edges 1",
    "location": [
-    -3540,
-    80
+    -3300,
+    360
    ],
    "mute": false,
    "name": "4 Edges 1",
@@ -2185,8 +2137,8 @@
    },
    "label": "4 Edges 2",
    "location": [
-    -3300,
-    -1400
+    -3100,
+    -1780
    ],
    "mute": false,
    "name": "4 Edges 2",
@@ -2216,8 +2168,8 @@
    },
    "label": "All Corners Inside",
    "location": [
-    -3560,
-    320
+    -3120,
+    -1000
    ],
    "mute": false,
    "name": "All Corners Inside",
@@ -2231,37 +2183,6 @@
     "operation": "GREATER_THAN"
    },
    "width": 142.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "name": "B",
-     "value": 0.999
-    }
-   },
-   "label": "All Midpoints Inside",
-   "location": [
-    -3560,
-    180
-   ],
-   "mute": false,
-   "name": "All Midpoints Inside",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "GREATER_THAN"
-   },
-   "width": 154.0
   },
   {
    "hide": false,
@@ -2282,8 +2203,8 @@
    },
    "label": "Any Cap?",
    "location": [
-    6320,
-    1100
+    6520,
+    1480
    ],
    "mute": false,
    "name": "Any Cap?",
@@ -2311,8 +2232,8 @@
    },
    "label": "Cap Boundary Edge",
    "location": [
-    -5960,
-    1080
+    -5660,
+    2120
    ],
    "mute": false,
    "name": "Cap Boundary Edge",
@@ -2342,8 +2263,8 @@
    },
    "label": "Cap Bounds",
    "location": [
-    -5000,
-    0
+    -4740,
+    -540
    ],
    "mute": false,
    "name": "Cap Bounds",
@@ -2361,8 +2282,8 @@
    "inputs": {},
    "label": "Cap Edge Faces",
    "location": [
-    -6140,
-    1080
+    -5840,
+    2120
    ],
    "mute": false,
    "name": "Cap Edge Faces",
@@ -2387,8 +2308,8 @@
    },
    "label": "Cap Has Faces",
    "location": [
-    6160,
-    1140
+    6360,
+    1520
    ],
    "mute": false,
    "name": "Cap Has Faces",
@@ -2422,8 +2343,8 @@
    },
    "label": "Cap Height",
    "location": [
-    3200,
-    520
+    3360,
+    -1000
    ],
    "mute": false,
    "name": "Cap Height",
@@ -2448,8 +2369,8 @@
    },
    "label": "Cap Outline",
    "location": [
-    -5760,
-    1200
+    -5460,
+    2240
    ],
    "mute": false,
    "name": "Cap Outline",
@@ -2477,8 +2398,8 @@
    },
    "label": "Cap Size",
    "location": [
-    -4780,
-    -60
+    -4520,
+    -600
    ],
    "mute": false,
    "name": "Cap Size",
@@ -2502,8 +2423,8 @@
    },
    "label": "Cap Size",
    "location": [
-    5960,
-    1200
+    6160,
+    1580
    ],
    "mute": false,
    "name": "Cap Size.001",
@@ -2534,8 +2455,8 @@
    },
    "label": "Cell Inside",
    "location": [
-    -3060,
-    320
+    -2900,
+    -1000
    ],
    "mute": false,
    "name": "Cell Inside",
@@ -2559,8 +2480,8 @@
    },
    "label": "Cell Touches Outline",
    "location": [
-    -2880,
-    320
+    -2720,
+    -1000
    ],
    "mute": false,
    "name": "Cell Touches Outline",
@@ -2584,8 +2505,8 @@
    },
    "label": "Cells + Ring",
    "location": [
-    5780,
-    900
+    6160,
+    1320
    ],
    "mute": false,
    "name": "Cells + Ring",
@@ -2610,8 +2531,8 @@
    },
    "label": "Cells Boundary Edge",
    "location": [
-    1180,
-    740
+    1360,
+    -620
    ],
    "mute": false,
    "name": "Cells Boundary Edge",
@@ -2632,8 +2553,8 @@
    "inputs": {},
    "label": "Cells Edge Faces",
    "location": [
-    1000,
-    760
+    1180,
+    -620
    ],
    "mute": false,
    "name": "Cells Edge Faces",
@@ -2662,8 +2583,8 @@
    },
    "label": "Cells Material",
    "location": [
-    -2860,
-    -620
+    -2700,
+    -480
    ],
    "mute": false,
    "name": "Cells Material",
@@ -2688,8 +2609,8 @@
    },
    "label": "Cells Outline",
    "location": [
-    1380,
-    840
+    1560,
+    -540
    ],
    "mute": false,
    "name": "Cells Outline",
@@ -2713,8 +2634,8 @@
    },
    "label": "Cells X",
    "location": [
-    -4160,
-    -700
+    -3900,
+    -520
    ],
    "mute": false,
    "name": "Cells X",
@@ -2742,8 +2663,8 @@
    },
    "label": "Cells X (int)",
    "location": [
-    -3740,
-    -600
+    -3500,
+    -560
    ],
    "mute": false,
    "name": "Cells X (int)",
@@ -2767,8 +2688,8 @@
    },
    "label": "Cells Y",
    "location": [
-    -4160,
-    -900
+    -3900,
+    -660
    ],
    "mute": false,
    "name": "Cells Y",
@@ -2796,8 +2717,8 @@
    },
    "label": "Cells Y (int)",
    "location": [
-    -3740,
-    -920
+    -3500,
+    -700
    ],
    "mute": false,
    "name": "Cells Y (int)",
@@ -2833,8 +2754,8 @@
    },
    "label": "Cells et_bevel_limit",
    "location": [
-    -540,
-    1360
+    -420,
+    1160
    ],
    "mute": false,
    "name": "Cells et_bevel_limit",
@@ -2871,8 +2792,8 @@
    },
    "label": "Cells et_char_index",
    "location": [
-    -320,
-    1360
+    -200,
+    1160
    ],
    "mute": false,
    "name": "Cells et_char_index",
@@ -2909,8 +2830,8 @@
    },
    "label": "Cells et_letter_index",
    "location": [
-    -100,
-    1360
+    40,
+    1660
    ],
    "mute": false,
    "name": "Cells et_letter_index",
@@ -2947,8 +2868,8 @@
    },
    "label": "Cells et_line_index",
    "location": [
-    380,
-    280
+    560,
+    500
    ],
    "mute": false,
    "name": "Cells et_line_index",
@@ -2985,8 +2906,8 @@
    },
    "label": "Cells et_loop_len",
    "location": [
-    -760,
-    1360
+    -660,
+    900
    ],
    "mute": false,
    "name": "Cells et_loop_len",
@@ -3023,8 +2944,8 @@
    },
    "label": "Cells et_pivot",
    "location": [
-    600,
-    1360
+    760,
+    500
    ],
    "mute": false,
    "name": "Cells et_pivot",
@@ -3061,8 +2982,8 @@
    },
    "label": "Cells et_u",
    "location": [
-    -1020,
-    1280
+    -920,
+    -420
    ],
    "mute": false,
    "name": "Cells et_u",
@@ -3099,8 +3020,8 @@
    },
    "label": "Cells et_word_index",
    "location": [
-    140,
-    1100
+    300,
+    -260
    ],
    "mute": false,
    "name": "Cells et_word_index",
@@ -3129,8 +3050,8 @@
    },
    "label": "Centre",
    "location": [
-    -4780,
-    -1260
+    -4520,
+    -900
    ],
    "mute": false,
    "name": "Centre",
@@ -3154,8 +3075,8 @@
    },
    "label": "Centre XYZ",
    "location": [
-    2980,
-    520
+    3160,
+    -1000
    ],
    "mute": false,
    "name": "Centre XYZ",
@@ -3182,8 +3103,8 @@
    },
    "label": "Clear of Outline",
    "location": [
-    -4340,
-    -1080
+    -3900,
+    -860
    ],
    "mute": false,
    "name": "Clear of Outline",
@@ -3199,35 +3120,6 @@
    "width": 128.0
   },
   {
-   "hide": true,
-   "idname": "FunctionNodeBooleanMath",
-   "inputs": {
-    "Boolean": {
-     "linked": true,
-     "name": "Boolean"
-    },
-    "Boolean_001": {
-     "linked": true,
-     "name": "Boolean"
-    }
-   },
-   "label": "Corners and Midpoints",
-   "location": [
-    -3340,
-    320
-   ],
-   "mute": false,
-   "name": "Corners and Midpoints",
-   "outputs": [
-    "Boolean"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "operation": "AND"
-   },
-   "width": 168.0
-  },
-  {
    "hide": false,
    "idname": "GeometryNodeAttributeDomainSize",
    "inputs": {
@@ -3238,8 +3130,8 @@
    },
    "label": "Curve Count",
    "location": [
-    1780,
-    720
+    1940,
+    -460
    ],
    "mute": false,
    "name": "Curve Count",
@@ -3268,8 +3160,8 @@
    },
    "label": "Curves + 1",
    "location": [
-    2000,
-    700
+    2160,
+    -520
    ],
    "mute": false,
    "name": "Curves + 1",
@@ -3306,8 +3198,8 @@
    },
    "label": "Curves by Letter",
    "location": [
-    2180,
-    1020
+    2340,
+    -500
    ],
    "mute": false,
    "name": "Curves by Letter",
@@ -3343,8 +3235,8 @@
    },
    "label": "Distance to Cap",
    "location": [
-    -4580,
-    180
+    -4120,
+    680
    ],
    "mute": false,
    "name": "Distance to Cap",
@@ -3382,8 +3274,8 @@
    },
    "label": "Distance to Cell Vertices",
    "location": [
-    -1980,
-    -1060
+    -1840,
+    -1440
    ],
    "mute": false,
    "name": "Distance to Cell Vertices",
@@ -3419,49 +3311,10 @@
      "name": "Geometry"
     }
    },
-   "label": "Distance to Cells",
-   "location": [
-    5600,
-    880
-   ],
-   "mute": false,
-   "name": "Distance to Cells",
-   "outputs": [
-    "Position",
-    "Distance",
-    "Is Valid"
-   ],
-   "parent": "[Join]",
-   "props": {
-    "target_element": "POINTS"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeProximity",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Source Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Target": {
-     "linked": true,
-     "name": "Geometry"
-    }
-   },
    "label": "Distance to Outline",
    "location": [
-    -4580,
-    -1040
+    -4120,
+    980
    ],
    "mute": false,
    "name": "Distance to Outline",
@@ -3491,8 +3344,8 @@
    },
    "label": "Drop Cell Vertices",
    "location": [
-    -1520,
-    -900
+    -1400,
+    -1280
    ],
    "mute": false,
    "name": "Drop Cell Vertices",
@@ -3521,8 +3374,8 @@
    },
    "label": "Drop Pinched Cells 1",
    "location": [
-    -2440,
-    -380
+    -2280,
+    -480
    ],
    "mute": false,
    "name": "Drop Pinched Cells 1",
@@ -3551,8 +3404,8 @@
    },
    "label": "Drop Pinched Cells 2",
    "location": [
-    -2220,
-    -380
+    -2060,
+    -1160
    ],
    "mute": false,
    "name": "Drop Pinched Cells 2",
@@ -3581,8 +3434,8 @@
    },
    "label": "Face +Z",
    "location": [
-    6140,
-    960
+    6340,
+    1340
    ],
    "mute": false,
    "name": "Face +Z",
@@ -3590,6 +3443,286 @@
     "Mesh"
    ],
    "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_bevel_limit",
+   "location": [
+    -1600,
+    780
+   ],
+   "mute": false,
+   "name": "Face et_bevel_limit",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_char_index",
+   "location": [
+    -1400,
+    1240
+   ],
+   "mute": false,
+   "name": "Face et_char_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_letter_index",
+   "location": [
+    -1160,
+    1500
+   ],
+   "mute": false,
+   "name": "Face et_letter_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_line_index",
+   "location": [
+    -640,
+    2000
+   ],
+   "mute": false,
+   "name": "Face et_line_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_loop_len",
+   "location": [
+    -1840,
+    520
+   ],
+   "mute": false,
+   "name": "Face et_loop_len",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_pivot",
+   "location": [
+    320,
+    2180
+   ],
+   "mute": false,
+   "name": "Face et_pivot",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT_VECTOR",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_u",
+   "location": [
+    -2060,
+    280
+   ],
+   "mute": false,
+   "name": "Face et_u",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "FLOAT",
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleIndex",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Index": {
+     "linked": true,
+     "name": "Index"
+    },
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Face et_word_index",
+   "location": [
+    -920,
+    1740
+   ],
+   "mute": false,
+   "name": "Face et_word_index",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "clamp": false,
+    "data_type": "INT",
+    "domain": "FACE"
+   },
    "width": 140.0
   },
   {
@@ -3607,8 +3740,8 @@
    },
    "label": "Faces Down",
    "location": [
-    5980,
-    620
+    6180,
+    1240
    ],
    "mute": false,
    "name": "Faces Down",
@@ -3646,8 +3779,8 @@
    },
    "label": "Fill Ring",
    "location": [
-    2980,
-    1140
+    3140,
+    -140
    ],
    "mute": false,
    "name": "Fill Ring",
@@ -3680,8 +3813,8 @@
    },
    "label": "",
    "location": [
-    -3320,
-    -620
+    -3120,
+    -480
    ],
    "mute": false,
    "name": "Grid",
@@ -3719,8 +3852,8 @@
    },
    "label": "Grid Vertices Inside",
    "location": [
-    -1740,
-    -900
+    -1600,
+    -1280
    ],
    "mute": false,
    "name": "Grid Vertices Inside",
@@ -3771,8 +3904,8 @@
    },
    "label": "Grid to Cap",
    "location": [
-    -3100,
-    -620
+    -2920,
+    -480
    ],
    "mute": false,
    "name": "Grid to Cap",
@@ -3788,8 +3921,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -5220,
-    140
+    -4940,
+    1060
    ],
    "mute": false,
    "name": "Group Input (Cells)",
@@ -3808,8 +3941,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    5780,
-    1100
+    5980,
+    1440
    ],
    "mute": false,
    "name": "Group Input (Join)",
@@ -3828,8 +3961,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -5940,
-    1200
+    -5660,
+    2240
    ],
    "mute": false,
    "name": "Group Input (Outline)",
@@ -3848,8 +3981,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    2980,
-    960
+    3140,
+    -320
    ],
    "mute": false,
    "name": "Group Input (Ring)",
@@ -3876,8 +4009,8 @@
    },
    "label": "",
    "location": [
-    6540,
-    1100
+    6740,
+    1480
    ],
    "mute": false,
    "name": "Group Output",
@@ -3894,8 +4027,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    380,
-    -1580
+    560,
+    -1960
    ],
    "mute": false,
    "name": "Index",
@@ -3920,8 +4053,8 @@
    },
    "label": "Index Share",
    "location": [
-    2000,
-    660
+    2160,
+    -560
    ],
    "mute": false,
    "name": "Index Share",
@@ -3946,8 +4079,8 @@
    },
    "label": "Inside (corners)",
    "location": [
-    -3760,
-    400
+    -3320,
+    -920
    ],
    "mute": false,
    "name": "Inside (corners)",
@@ -3958,32 +4091,6 @@
    "props": {
     "data_type": "FLOAT",
     "domain": "POINT"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeFieldOnDomain",
-   "inputs": {
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Inside (edge midpoints)",
-   "location": [
-    -3760,
-    260
-   ],
-   "mute": false,
-   "name": "Inside (edge midpoints)",
-   "outputs": [
-    "Value"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT",
-    "domain": "EDGE"
    },
    "width": 140.0
   },
@@ -4002,8 +4109,8 @@
    },
    "label": "Keep Inner Cells",
    "location": [
-    -2640,
-    -380
+    -2500,
+    -480
    ],
    "mute": false,
    "name": "Keep Inner Cells",
@@ -4032,8 +4139,8 @@
    },
    "label": "Keep Out",
    "location": [
-    -4560,
-    -980
+    -4100,
+    740
    ],
    "mute": false,
    "name": "Keep Out",
@@ -4062,8 +4169,8 @@
    },
    "label": "Letter + Index Share",
    "location": [
-    1980,
-    620
+    2140,
+    -600
    ],
    "mute": false,
    "name": "Letter + Index Share",
@@ -4088,8 +4195,8 @@
    },
    "label": "Letter of Curve",
    "location": [
-    1780,
-    880
+    1940,
+    -40
    ],
    "mute": false,
    "name": "Letter of Curve",
@@ -4122,8 +4229,8 @@
    },
    "label": "Lone Points as Curves",
    "location": [
-    620,
-    -900
+    780,
+    200
    ],
    "mute": false,
    "name": "Lone Points as Curves",
@@ -4156,8 +4263,8 @@
    },
    "label": "Lone et_bevel_limit",
    "location": [
-    -760,
-    -900
+    -660,
+    700
    ],
    "mute": false,
    "name": "Lone et_bevel_limit",
@@ -4194,8 +4301,8 @@
    },
    "label": "Lone et_char_index",
    "location": [
-    -540,
-    -900
+    -420,
+    700
    ],
    "mute": false,
    "name": "Lone et_char_index",
@@ -4232,8 +4339,8 @@
    },
    "label": "Lone et_letter_index",
    "location": [
-    -320,
-    -900
+    -200,
+    700
    ],
    "mute": false,
    "name": "Lone et_letter_index",
@@ -4270,8 +4377,8 @@
    },
    "label": "Lone et_line_index",
    "location": [
-    140,
-    -900
+    300,
+    1120
    ],
    "mute": false,
    "name": "Lone et_line_index",
@@ -4308,8 +4415,8 @@
    },
    "label": "Lone et_loop_len",
    "location": [
-    -1020,
-    -900
+    -920,
+    -660
    ],
    "mute": false,
    "name": "Lone et_loop_len",
@@ -4346,8 +4453,8 @@
    },
    "label": "Lone et_pivot",
    "location": [
-    380,
-    -900
+    560,
+    200
    ],
    "mute": false,
    "name": "Lone et_pivot",
@@ -4384,8 +4491,8 @@
    },
    "label": "Lone et_u",
    "location": [
-    -1280,
-    -900
+    -1180,
+    -660
    ],
    "mute": false,
    "name": "Lone et_u",
@@ -4422,8 +4529,8 @@
    },
    "label": "Lone et_word_index",
    "location": [
-    -100,
-    -900
+    40,
+    700
    ],
    "mute": false,
    "name": "Lone et_word_index",
@@ -4452,8 +4559,8 @@
    },
    "label": "",
    "location": [
-    -3540,
-    -600
+    -3300,
+    -560
    ],
    "mute": false,
    "name": "Math",
@@ -4482,8 +4589,8 @@
    },
    "label": "",
    "location": [
-    -3540,
-    -920
+    -3300,
+    -700
    ],
    "mute": false,
    "name": "Math.001",
@@ -4512,8 +4619,8 @@
    },
    "label": "Min + Max",
    "location": [
-    -4780,
-    -1220
+    -4540,
+    -860
    ],
    "mute": false,
    "name": "Min + Max",
@@ -4539,10 +4646,39 @@
      "name": "Sample Position"
     }
    },
+   "label": "Nearest Cap Face",
+   "location": [
+    -2280,
+    20
+   ],
+   "mute": false,
+   "name": "Nearest Cap Face",
+   "outputs": [
+    "Index"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "domain": "FACE"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeSampleNearest",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Sample Position": {
+     "linked": true,
+     "name": "Sample Position"
+    }
+   },
    "label": "Nearest Ring Point",
    "location": [
-    2980,
-    -1280
+    3140,
+    -1260
    ],
    "mute": false,
    "name": "Nearest Ring Point",
@@ -4557,348 +4693,12 @@
   },
   {
    "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_bevel_limit",
-   "location": [
-    -1760,
-    140
-   ],
-   "mute": false,
-   "name": "Nearest et_bevel_limit",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_char_index",
-   "location": [
-    -1540,
-    940
-   ],
-   "mute": false,
-   "name": "Nearest et_char_index",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "INT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_letter_index",
-   "location": [
-    -1280,
-    340
-   ],
-   "mute": false,
-   "name": "Nearest et_letter_index",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "INT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_line_index",
-   "location": [
-    -760,
-    940
-   ],
-   "mute": false,
-   "name": "Nearest et_line_index",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "INT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_loop_len",
-   "location": [
-    -1980,
-    1120
-   ],
-   "mute": false,
-   "name": "Nearest et_loop_len",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_pivot",
-   "location": [
-    140,
-    120
-   ],
-   "mute": false,
-   "name": "Nearest et_pivot",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT_VECTOR"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_u",
-   "location": [
-    -2240,
-    -100
-   ],
-   "mute": false,
-   "name": "Nearest et_u",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "FLOAT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeSampleNearestSurface",
-   "inputs": {
-    "Group ID": {
-     "name": "Group ID",
-     "value": 0
-    },
-    "Mesh": {
-     "linked": true,
-     "name": "Mesh"
-    },
-    "Sample Group ID": {
-     "name": "Sample Group ID",
-     "value": 0
-    },
-    "Sample Position": {
-     "linked": true,
-     "name": "Sample Position"
-    },
-    "Value": {
-     "linked": true,
-     "name": "Value"
-    }
-   },
-   "label": "Nearest et_word_index",
-   "location": [
-    -1020,
-    620
-   ],
-   "mute": false,
-   "name": "Nearest et_word_index",
-   "outputs": [
-    "Value",
-    "Is Valid"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "data_type": "INT"
-   },
-   "width": 160.0
-  },
-  {
-   "hide": false,
    "idname": "GeometryNodeInputNormal",
    "inputs": {},
    "label": "",
    "location": [
-    5600,
-    640
+    5800,
+    1260
    ],
    "mute": false,
    "name": "Normal",
@@ -4923,8 +4723,8 @@
    },
    "label": "Normal XYZ",
    "location": [
-    5800,
-    600
+    6000,
+    1240
    ],
    "mute": false,
    "name": "Normal XYZ",
@@ -4951,8 +4751,8 @@
    },
    "label": "On Cap",
    "location": [
-    -4340,
-    -780
+    -3880,
+    -800
    ],
    "mute": false,
    "name": "On Cap",
@@ -4980,41 +4780,10 @@
      "value": 0.0
     }
    },
-   "label": "On a Cell Vertex",
-   "location": [
-    5780,
-    820
-   ],
-   "mute": false,
-   "name": "On a Cell Vertex",
-   "outputs": [
-    "Result"
-   ],
-   "parent": "[Join]",
-   "props": {
-    "data_type": "FLOAT",
-    "mode": "ELEMENT",
-    "operation": "LESS_THAN"
-   },
-   "width": 130.0
-  },
-  {
-   "hide": true,
-   "idname": "FunctionNodeCompare",
-   "inputs": {
-    "A": {
-     "linked": true,
-     "name": "A"
-    },
-    "B": {
-     "name": "B",
-     "value": 0.0
-    }
-   },
    "label": "On a Kept Cell",
    "location": [
-    -1740,
-    -1100
+    -1580,
+    -1480
    ],
    "mute": false,
    "name": "On a Kept Cell",
@@ -5040,8 +4809,8 @@
    },
    "label": "Outline + Inner + Lone",
    "location": [
-    1580,
-    840
+    1760,
+    -540
    ],
    "mute": false,
    "name": "Outline + Inner + Lone",
@@ -5081,8 +4850,8 @@
    },
    "label": "Outline Edges",
    "location": [
-    -5580,
-    1140
+    -5280,
+    2200
    ],
    "mute": false,
    "name": "Outline Edges",
@@ -5103,8 +4872,8 @@
    },
    "label": "Pinch (points) 1",
    "location": [
-    -2860,
-    160
+    -2700,
+    420
    ],
    "mute": false,
    "name": "Pinch (points) 1",
@@ -5129,8 +4898,8 @@
    },
    "label": "Pinch (points) 2",
    "location": [
-    -2640,
-    -840
+    -2500,
+    -1720
    ],
    "mute": false,
    "name": "Pinch (points) 2",
@@ -5159,8 +4928,8 @@
    },
    "label": "Pinch Vertex 1",
    "location": [
-    -3320,
-    80
+    -3100,
+    360
    ],
    "mute": false,
    "name": "Pinch Vertex 1",
@@ -5188,8 +4957,8 @@
    },
    "label": "Pinch Vertex 2",
    "location": [
-    -3080,
-    -1400
+    -2900,
+    -1780
    ],
    "mute": false,
    "name": "Pinch Vertex 2",
@@ -5217,8 +4986,8 @@
    },
    "label": "Pinched 1",
    "location": [
-    -2620,
-    -620
+    -2480,
+    340
    ],
    "mute": false,
    "name": "Pinched 1",
@@ -5248,8 +5017,8 @@
    },
    "label": "Pinched 2",
    "location": [
-    -2420,
-    -920
+    -2260,
+    -1800
    ],
    "mute": false,
    "name": "Pinched 2",
@@ -5283,8 +5052,8 @@
    },
    "label": "Point at Index",
    "location": [
-    2600,
-    -1420
+    2760,
+    -540
    ],
    "mute": false,
    "name": "Point at Index",
@@ -5318,8 +5087,8 @@
    },
    "label": "Point of Vertex",
    "location": [
-    3180,
-    -1380
+    3340,
+    -1340
    ],
    "mute": false,
    "name": "Point of Vertex",
@@ -5338,8 +5107,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -4800,
-    -1660
+    -4380,
+    -1960
    ],
    "mute": false,
    "name": "Position",
@@ -5360,61 +5129,11 @@
    },
    "label": "",
    "location": [
-    -5580,
-    1171
+    -3520,
+    -882
    ],
    "mute": false,
    "name": "Reroute",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Outline]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -5440,
-    1171
-   ],
-   "mute": false,
-   "name": "Reroute.001",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -5000,
-    -659
-   ],
-   "mute": false,
-   "name": "Reroute.002",
    "outputs": [
     "Output"
    ],
@@ -5435,8 +5154,58 @@
    },
    "label": "",
    "location": [
-    -4670,
-    -659
+    -3380,
+    -882
+   ],
+   "mute": false,
+   "name": "Reroute.001",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketFloatDistance"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3516,
+    -624
+   ],
+   "mute": false,
+   "name": "Reroute.002",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4116,
+    -1310
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -5460,17 +5229,17 @@
    },
    "label": "",
    "location": [
-    5960,
-    1006
+    -3610,
+    -1310
    ],
    "mute": false,
    "name": "Reroute.004",
    "outputs": [
     "Output"
    ],
-   "parent": "[Join]",
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloatDistance"
    },
    "width": 140.0
   },
@@ -5485,15 +5254,15 @@
    },
    "label": "",
    "location": [
-    6280,
-    1006
+    -2150,
+    1022
    ],
    "mute": false,
    "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
-   "parent": "[Join]",
+   "parent": "[Cells]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -5510,8 +5279,8 @@
    },
    "label": "",
    "location": [
-    -1270,
-    1131
+    -1920,
+    -15
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -5520,7 +5289,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -5535,161 +5304,11 @@
    },
    "label": "",
    "location": [
-    -3088,
-    -1074
+    -1930,
+    1022
    ],
    "mute": false,
    "name": "Reroute.007",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketMaterial"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2928,
-    -1074
-   ],
-   "mute": false,
-   "name": "Reroute.008",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketMaterial"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2080,
-    -1695
-   ],
-   "mute": false,
-   "name": "Reroute.009",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    5542,
-    712
-   ],
-   "mute": false,
-   "name": "Reroute.010",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Join]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1990,
-    1055
-   ],
-   "mute": false,
-   "name": "Reroute.011",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Ring]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2795,
-    1055
-   ],
-   "mute": false,
-   "name": "Reroute.012",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Ring]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1820,
-    518
-   ],
-   "mute": false,
-   "name": "Reroute.013",
    "outputs": [
     "Output"
    ],
@@ -5710,36 +5329,11 @@
    },
    "label": "",
    "location": [
-    -1380,
-    -1695
+    -1690,
+    -15
    ],
    "mute": false,
-   "name": "Reroute.014",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -3756,
-    -1157
-   ],
-   "mute": false,
-   "name": "Reroute.015",
+   "name": "Reroute.008",
    "outputs": [
     "Output"
    ],
@@ -5760,8 +5354,183 @@
    },
    "label": "",
    "location": [
-    -3412,
-    -1157
+    -3598,
+    -921
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1700,
+    1022
+   ],
+   "mute": false,
+   "name": "Reroute.010",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3520,
+    423
+   ],
+   "mute": false,
+   "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -3180,
+    423
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1460,
+    -15
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1390,
+    2051
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1250,
+    2051
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1250,
+    -15
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -5785,8 +5554,8 @@
    },
    "label": "",
    "location": [
-    -1270,
-    735
+    -660,
+    932
    ],
    "mute": false,
    "name": "Reroute.017",
@@ -5795,7 +5564,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -5810,11 +5579,36 @@
    },
    "label": "",
    "location": [
-    -1120,
-    735
+    -500,
+    932
    ],
    "mute": false,
    "name": "Reroute.018",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1020,
+    2051
+   ],
+   "mute": false,
+   "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
@@ -5835,33 +5629,8 @@
    },
    "label": "",
    "location": [
-    5542,
-    931
-   ],
-   "mute": false,
-   "name": "Reroute.019",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Join]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1120,
-    905
+    -1010,
+    -15
    ],
    "mute": false,
    "name": "Reroute.020",
@@ -5885,8 +5654,8 @@
    },
    "label": "",
    "location": [
-    -1120,
-    -1695
+    -1920,
+    -2042
    ],
    "mute": false,
    "name": "Reroute.021",
@@ -5910,8 +5679,8 @@
    },
    "label": "",
    "location": [
-    -1030,
-    978
+    -770,
+    2051
    ],
    "mute": false,
    "name": "Reroute.022",
@@ -5935,8 +5704,8 @@
    },
    "label": "",
    "location": [
-    -870,
-    978
+    -760,
+    -15
    ],
    "mute": false,
    "name": "Reroute.023",
@@ -5945,7 +5714,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -5960,17 +5729,17 @@
    },
    "label": "",
    "location": [
-    -860,
-    -1695
+    -260,
+    1205
    ],
    "mute": false,
    "name": "Reroute.024",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketVector"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -5985,8 +5754,8 @@
    },
    "label": "",
    "location": [
-    -860,
-    1085
+    -3520,
+    -1102
    ],
    "mute": false,
    "name": "Reroute.025",
@@ -5995,7 +5764,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -6010,8 +5779,8 @@
    },
    "label": "",
    "location": [
-    -760,
-    1158
+    -2978,
+    -1102
    ],
    "mute": false,
    "name": "Reroute.026",
@@ -6020,7 +5789,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -6035,8 +5804,8 @@
    },
    "label": "",
    "location": [
-    -600,
-    1158
+    -40,
+    950
    ],
    "mute": false,
    "name": "Reroute.027",
@@ -6045,7 +5814,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -6060,8 +5829,8 @@
    },
    "label": "",
    "location": [
-    -540,
-    1158
+    -420,
+    968
    ],
    "mute": false,
    "name": "Reroute.028",
@@ -6085,8 +5854,8 @@
    },
    "label": "",
    "location": [
-    -380,
-    1158
+    -260,
+    968
    ],
    "mute": false,
    "name": "Reroute.029",
@@ -6110,15 +5879,215 @@
    },
    "label": "",
    "location": [
-    -5346,
-    -1166
+    200,
+    1705
    ],
    "mute": false,
    "name": "Reroute.030",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -200,
+    832
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -30,
+    832
+   ],
+   "mute": false,
+   "name": "Reroute.032",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    40,
+    -451
+   ],
+   "mute": false,
+   "name": "Reroute.033",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    200,
+    -451
+   ],
+   "mute": false,
+   "name": "Reroute.034",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    560,
+    308
+   ],
+   "mute": false,
+   "name": "Reroute.035",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    720,
+    308
+   ],
+   "mute": false,
+   "name": "Reroute.036",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketVector"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3710,
+    -1375
+   ],
+   "mute": false,
+   "name": "Reroute.037",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3570,
+    931
+   ],
+   "mute": false,
+   "name": "Reroute.038",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -6135,208 +6104,8 @@
    },
    "label": "",
    "location": [
-    -3616,
-    -659
-   ],
-   "mute": false,
-   "name": "Reroute.031",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketFloatDistance"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2740,
-    -1695
-   ],
-   "mute": false,
-   "name": "Reroute.032",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    540,
-    85
-   ],
-   "mute": false,
-   "name": "Reroute.033",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2905,
-    -1695
-   ],
-   "mute": false,
-   "name": "Reroute.034",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2600,
-    -1649
-   ],
-   "mute": false,
-   "name": "Reroute.035",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Ring]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3106,
-    -1649
-   ],
-   "mute": false,
-   "name": "Reroute.036",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Ring]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1030,
-    662
-   ],
-   "mute": false,
-   "name": "Reroute.037",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -600,
-    662
-   ],
-   "mute": false,
-   "name": "Reroute.038",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1780,
-    961
+    3710,
+    931
    ],
    "mute": false,
    "name": "Reroute.039",
@@ -6360,11 +6129,36 @@
    },
    "label": "",
    "location": [
-    -3166,
-    -1271
+    3970,
+    -1375
    ],
    "mute": false,
    "name": "Reroute.040",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4380,
+    442
+   ],
+   "mute": false,
+   "name": "Reroute.041",
    "outputs": [
     "Output"
    ],
@@ -6385,42 +6179,17 @@
    },
    "label": "",
    "location": [
-    3390,
-    -1214
-   ],
-   "mute": false,
-   "name": "Reroute.041",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Ring]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3530,
-    -1214
+    -2968,
+    442
    ],
    "mute": false,
    "name": "Reroute.042",
    "outputs": [
     "Output"
    ],
-   "parent": "[Ring]",
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -6435,8 +6204,8 @@
    },
    "label": "",
    "location": [
-    4020,
-    -1214
+    3960,
+    931
    ],
    "mute": false,
    "name": "Reroute.043",
@@ -6460,8 +6229,8 @@
    },
    "label": "",
    "location": [
-    3530,
-    -1415
+    4200,
+    -1375
    ],
    "mute": false,
    "name": "Reroute.044",
@@ -6485,8 +6254,8 @@
    },
    "label": "",
    "location": [
-    4480,
-    -1214
+    4190,
+    931
    ],
    "mute": false,
    "name": "Reroute.045",
@@ -6510,36 +6279,11 @@
    },
    "label": "",
    "location": [
-    -1370,
-    -135
+    4440,
+    -1375
    ],
    "mute": false,
    "name": "Reroute.046",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    4010,
-    -1415
-   ],
-   "mute": false,
-   "name": "Reroute.047",
    "outputs": [
     "Output"
    ],
@@ -6560,11 +6304,11 @@
    },
    "label": "",
    "location": [
-    4700,
-    -1214
+    4430,
+    931
    ],
    "mute": false,
-   "name": "Reroute.048",
+   "name": "Reroute.047",
    "outputs": [
     "Output"
    ],
@@ -6585,11 +6329,11 @@
    },
    "label": "",
    "location": [
-    1917,
-    -1615
+    4680,
+    -1375
    ],
    "mute": false,
-   "name": "Reroute.049",
+   "name": "Reroute.048",
    "outputs": [
     "Output"
    ],
@@ -6610,8 +6354,33 @@
    },
    "label": "",
    "location": [
-    4470,
-    -1415
+    4670,
+    931
+   ],
+   "mute": false,
+   "name": "Reroute.049",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    4920,
+    -1375
    ],
    "mute": false,
    "name": "Reroute.050",
@@ -6635,8 +6404,8 @@
    },
    "label": "",
    "location": [
-    4930,
-    -1214
+    4910,
+    931
    ],
    "mute": false,
    "name": "Reroute.051",
@@ -6660,17 +6429,17 @@
    },
    "label": "",
    "location": [
-    5740,
-    931
+    5160,
+    -1375
    ],
    "mute": false,
    "name": "Reroute.052",
    "outputs": [
     "Output"
    ],
-   "parent": "[Join]",
+   "parent": "[Ring]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -6685,17 +6454,17 @@
    },
    "label": "",
    "location": [
-    4700,
-    -1415
+    -1600,
+    -614
    ],
    "mute": false,
    "name": "Reroute.053",
    "outputs": [
     "Output"
    ],
-   "parent": "[Ring]",
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -6710,17 +6479,17 @@
    },
    "label": "",
    "location": [
-    4930,
-    -1415
+    -1020,
+    -614
    ],
    "mute": false,
    "name": "Reroute.054",
    "outputs": [
     "Output"
    ],
-   "parent": "[Ring]",
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -6735,8 +6504,8 @@
    },
    "label": "",
    "location": [
-    -1110,
-    1085
+    -490,
+    1205
    ],
    "mute": false,
    "name": "Reroute.055",
@@ -6745,7 +6514,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -6760,8 +6529,8 @@
    },
    "label": "",
    "location": [
-    -870,
-    105
+    -2504,
+    -1120
    ],
    "mute": false,
    "name": "Reroute.056",
@@ -6770,7 +6539,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -6785,8 +6554,8 @@
    },
    "label": "",
    "location": [
-    -3962,
-    -1318
+    -1700,
+    -1120
    ],
    "mute": false,
    "name": "Reroute.057",
@@ -6795,7 +6564,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -6810,17 +6579,17 @@
    },
    "label": "",
    "location": [
-    -3166,
-    -1318
+    -4120,
+    -2042
    ],
    "mute": false,
    "name": "Reroute.058",
    "outputs": [
     "Output"
    ],
-   "parent": "[Cells]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -6835,17 +6604,17 @@
    },
    "label": "",
    "location": [
-    -390,
-    305
+    -2350,
+    -2042
    ],
    "mute": false,
    "name": "Reroute.059",
    "outputs": [
     "Output"
    ],
-   "parent": "[Cells]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -6860,8 +6629,8 @@
    },
    "label": "",
    "location": [
-    -5000,
-    -1335
+    -930,
+    950
    ],
    "mute": false,
    "name": "Reroute.060",
@@ -6870,7 +6639,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -6885,8 +6654,8 @@
    },
    "label": "",
    "location": [
-    -3166,
-    -1336
+    -260,
+    950
    ],
    "mute": false,
    "name": "Reroute.061",
@@ -6895,7 +6664,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -6910,8 +6679,8 @@
    },
    "label": "",
    "location": [
-    -770,
-    -240
+    -2360,
+    1022
    ],
    "mute": false,
    "name": "Reroute.062",
@@ -6920,7 +6689,7 @@
    ],
    "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketInt"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -6935,211 +6704,11 @@
    },
    "label": "",
    "location": [
-    -170,
-    -240
+    1940,
+    -9
    ],
    "mute": false,
    "name": "Reroute.063",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    50,
-    905
-   ],
-   "mute": false,
-   "name": "Reroute.064",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1980,
-    1197
-   ],
-   "mute": false,
-   "name": "Reroute.065",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2310,
-    -1695
-   ],
-   "mute": false,
-   "name": "Reroute.066",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    50,
-    978
-   ],
-   "mute": false,
-   "name": "Reroute.067",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    50,
-    -1695
-   ],
-   "mute": false,
-   "name": "Reroute.068",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketVector"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -4580,
-    518
-   ],
-   "mute": false,
-   "name": "Reroute.069",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2314,
-    518
-   ],
-   "mute": false,
-   "name": "Reroute.070",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Cells]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1000,
-    923
-   ],
-   "mute": false,
-   "name": "Reroute.071",
    "outputs": [
     "Output"
    ],
@@ -7160,8 +6729,208 @@
    },
    "label": "",
    "location": [
-    1520,
-    923
+    2293,
+    -9
+   ],
+   "mute": false,
+   "name": "Reroute.064",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2540,
+    -197
+   ],
+   "mute": false,
+   "name": "Reroute.065",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2760,
+    -400
+   ],
+   "mute": false,
+   "name": "Reroute.066",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3070,
+    -400
+   ],
+   "mute": false,
+   "name": "Reroute.067",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -40,
+    1705
+   ],
+   "mute": false,
+   "name": "Reroute.068",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketInt"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    3490,
+    -400
+   ],
+   "mute": false,
+   "name": "Reroute.069",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Ring]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -4731,
+    -1902
+   ],
+   "mute": false,
+   "name": "Reroute.070",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -2758,
+    -1902
+   ],
+   "mute": false,
+   "name": "Reroute.071",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Cells]",
+   "props": {
+    "socket_idname": "NodeSocketMaterial"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1180,
+    -494
    ],
    "mute": false,
    "name": "Reroute.072",
@@ -7185,15 +6954,15 @@
    },
    "label": "",
    "location": [
-    5440,
-    913
+    1700,
+    -494
    ],
    "mute": false,
    "name": "Reroute.073",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Ring]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -7210,17 +6979,17 @@
    },
    "label": "",
    "location": [
-    5740,
-    913
+    200,
+    -15
    ],
    "mute": false,
    "name": "Reroute.074",
    "outputs": [
     "Output"
    ],
-   "parent": "[Join]",
+   "parent": "[Cells]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketInt"
    },
    "width": 140.0
   },
@@ -7235,8 +7004,8 @@
    },
    "label": "",
    "location": [
-    864,
-    670
+    1024,
+    -703
    ],
    "mute": false,
    "name": "Reroute.075",
@@ -7260,8 +7029,8 @@
    },
    "label": "",
    "location": [
-    1520,
-    670
+    1700,
+    -703
    ],
    "mute": false,
    "name": "Reroute.076",
@@ -7285,8 +7054,8 @@
    },
    "label": "",
    "location": [
-    864,
-    510
+    5674,
+    1301
    ],
    "mute": false,
    "name": "Reroute.077",
@@ -7295,7 +7064,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketVector"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -7310,11 +7079,36 @@
    },
    "label": "",
    "location": [
-    5440,
-    -1695
+    6124,
+    1301
    ],
    "mute": false,
    "name": "Reroute.078",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1024,
+    -1010
+   ],
+   "mute": false,
+   "name": "Reroute.079",
    "outputs": [
     "Output"
    ],
@@ -7335,11 +7129,11 @@
    },
    "label": "",
    "location": [
-    -4570,
-    -1522
+    -3520,
+    -1675
    ],
    "mute": false,
-   "name": "Reroute.079",
+   "name": "Reroute.080",
    "outputs": [
     "Output"
    ],
@@ -7360,11 +7154,11 @@
    },
    "label": "",
    "location": [
-    760,
-    -1522
+    920,
+    -1675
    ],
    "mute": false,
-   "name": "Reroute.080",
+   "name": "Reroute.081",
    "outputs": [
     "Output"
    ],
@@ -7385,40 +7179,15 @@
    },
    "label": "",
    "location": [
-    -5350,
-    1418
-   ],
-   "mute": false,
-   "name": "Reroute.081",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    908,
-    1418
+    -5280,
+    2240
    ],
    "mute": false,
    "name": "Reroute.082",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Outline]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -7435,36 +7204,11 @@
    },
    "label": "",
    "location": [
-    1380,
-    1437
+    1078,
+    2240
    ],
    "mute": false,
    "name": "Reroute.083",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    5440,
-    1437
-   ],
-   "mute": false,
-   "name": "Reroute.084",
    "outputs": [
     "Output"
    ],
@@ -7493,8 +7237,8 @@
    },
    "label": "Ring Material",
    "location": [
-    3180,
-    1140
+    3340,
+    -140
    ],
    "mute": false,
    "name": "Ring Material",
@@ -7515,8 +7259,8 @@
    },
    "label": "Ring Points",
    "location": [
-    2380,
-    -480
+    2540,
+    -500
    ],
    "mute": false,
    "name": "Ring Points",
@@ -7551,8 +7295,8 @@
    },
    "label": "Ring et_bevel_limit",
    "location": [
-    3860,
-    940
+    4040,
+    -300
    ],
    "mute": false,
    "name": "Ring et_bevel_limit",
@@ -7590,8 +7334,8 @@
    },
    "label": "Ring et_bevel_limit Store",
    "location": [
-    4080,
-    1140
+    4280,
+    -520
    ],
    "mute": false,
    "name": "Ring et_bevel_limit Store",
@@ -7624,8 +7368,8 @@
    },
    "label": "Ring et_char_index",
    "location": [
-    4100,
-    940
+    4280,
+    -300
    ],
    "mute": false,
    "name": "Ring et_char_index",
@@ -7663,8 +7407,8 @@
    },
    "label": "Ring et_char_index Store",
    "location": [
-    4320,
-    1140
+    4520,
+    -520
    ],
    "mute": false,
    "name": "Ring et_char_index Store",
@@ -7697,8 +7441,8 @@
    },
    "label": "Ring et_letter_index",
    "location": [
-    4320,
-    940
+    4520,
+    -300
    ],
    "mute": false,
    "name": "Ring et_letter_index",
@@ -7736,8 +7480,8 @@
    },
    "label": "Ring et_letter_index Store",
    "location": [
-    4540,
-    1140
+    4760,
+    -520
    ],
    "mute": false,
    "name": "Ring et_letter_index Store",
@@ -7770,8 +7514,8 @@
    },
    "label": "Ring et_line_index",
    "location": [
-    4780,
-    940
+    5000,
+    -300
    ],
    "mute": false,
    "name": "Ring et_line_index",
@@ -7809,8 +7553,8 @@
    },
    "label": "Ring et_line_index Store",
    "location": [
-    5000,
-    1140
+    5240,
+    420
    ],
    "mute": false,
    "name": "Ring et_line_index Store",
@@ -7843,8 +7587,8 @@
    },
    "label": "Ring et_loop_len",
    "location": [
-    3640,
-    940
+    3820,
+    -720
    ],
    "mute": false,
    "name": "Ring et_loop_len",
@@ -7882,8 +7626,8 @@
    },
    "label": "Ring et_loop_len Store",
    "location": [
-    3860,
-    1140
+    4040,
+    -520
    ],
    "mute": false,
    "name": "Ring et_loop_len Store",
@@ -7916,8 +7660,8 @@
    },
    "label": "Ring et_pivot",
    "location": [
-    5020,
-    940
+    5260,
+    220
    ],
    "mute": false,
    "name": "Ring et_pivot",
@@ -7955,8 +7699,8 @@
    },
    "label": "Ring et_pivot Store",
    "location": [
-    5200,
-    1140
+    5440,
+    420
    ],
    "mute": false,
    "name": "Ring et_pivot Store",
@@ -7989,8 +7733,8 @@
    },
    "label": "Ring et_u",
    "location": [
-    3400,
-    440
+    3580,
+    -940
    ],
    "mute": false,
    "name": "Ring et_u",
@@ -8028,8 +7772,8 @@
    },
    "label": "Ring et_u Store",
    "location": [
-    3620,
-    1140
+    3800,
+    -520
    ],
    "mute": false,
    "name": "Ring et_u Store",
@@ -8062,8 +7806,8 @@
    },
    "label": "Ring et_word_index",
    "location": [
-    4560,
-    940
+    4760,
+    -300
    ],
    "mute": false,
    "name": "Ring et_word_index",
@@ -8101,8 +7845,8 @@
    },
    "label": "Ring et_word_index Store",
    "location": [
-    4780,
-    1140
+    5000,
+    -520
    ],
    "mute": false,
    "name": "Ring et_word_index Store",
@@ -8143,8 +7887,8 @@
    },
    "label": "Ring to Cap Plane",
    "location": [
-    3400,
-    600
+    3580,
+    -780
    ],
    "mute": false,
    "name": "Ring to Cap Plane",
@@ -8169,8 +7913,8 @@
    },
    "label": "Same Place?",
    "location": [
-    2980,
-    -1440
+    3160,
+    -1420
    ],
    "mute": false,
    "name": "Same Place?",
@@ -8200,8 +7944,8 @@
    },
    "label": "Sample Inside",
    "location": [
-    -4160,
-    -840
+    -3720,
+    -800
    ],
    "mute": false,
    "name": "Sample Inside",
@@ -8225,8 +7969,8 @@
    },
    "label": "Size XYZ",
    "location": [
-    -4560,
-    -60
+    -4360,
+    -600
    ],
    "mute": false,
    "name": "Size XYZ",
@@ -8244,8 +7988,8 @@
    "inputs": {},
    "label": "Vertex Neighbours 1",
    "location": [
-    -3760,
-    120
+    -3520,
+    380
    ],
    "mute": false,
    "name": "Vertex Neighbours 1",
@@ -8262,8 +8006,8 @@
    "inputs": {},
    "label": "Vertex Neighbours 2",
    "location": [
-    -3560,
-    -1380
+    -3320,
+    -1760
    ],
    "mute": false,
    "name": "Vertex Neighbours 2",
@@ -8289,8 +8033,8 @@
    },
    "label": "Vertex to Point",
    "location": [
-    2780,
-    -1440
+    2940,
+    -1420
    ],
    "mute": false,
    "name": "Vertex to Point",
@@ -8318,8 +8062,8 @@
    },
    "label": "Vertices X",
    "location": [
-    -3940,
-    -720
+    -3720,
+    -560
    ],
    "mute": false,
    "name": "Vertices X",
@@ -8347,8 +8091,8 @@
    },
    "label": "Vertices Y",
    "location": [
-    -3940,
-    -920
+    -3720,
+    -700
    ],
    "mute": false,
    "name": "Vertices Y",
@@ -8360,40 +8104,6 @@
     "operation": "ADD"
    },
    "width": 100.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeMergeByDistance",
-   "inputs": {
-    "Distance": {
-     "name": "Distance",
-     "value": 1e-05
-    },
-    "Geometry": {
-     "linked": true,
-     "name": "Geometry"
-    },
-    "Mode": {
-     "name": "Mode",
-     "value": "All"
-    },
-    "Selection": {
-     "linked": true,
-     "name": "Selection"
-    }
-   },
-   "label": "Weld Ring",
-   "location": [
-    5960,
-    960
-   ],
-   "mute": false,
-   "name": "Weld Ring",
-   "outputs": [
-    "Geometry"
-   ],
-   "parent": "[Join]",
-   "width": 140.0
   },
   {
    "hide": true,
@@ -8410,8 +8120,8 @@
    },
    "label": "X / Cell",
    "location": [
-    -4340,
-    -840
+    -4100,
+    -600
    ],
    "mute": false,
    "name": "X / Cell",
@@ -8440,8 +8150,8 @@
    },
    "label": "Y / Cell",
    "location": [
-    -4340,
-    -960
+    -4100,
+    -740
    ],
    "mute": false,
    "name": "Y / Cell",
@@ -8542,8 +8252,8 @@
    },
    "label": "et_bevel_limit (cap)",
    "location": [
-    -1980,
-    140
+    -1840,
+    780
    ],
    "mute": false,
    "name": "et_bevel_limit (cap)",
@@ -8568,8 +8278,8 @@
    },
    "label": "et_bevel_limit (points)",
    "location": [
-    3640,
-    -480
+    3820,
+    60
    ],
    "mute": false,
    "name": "et_bevel_limit (points)",
@@ -8594,8 +8304,8 @@
    },
    "label": "et_char_index (cap)",
    "location": [
-    -1740,
-    940
+    -1600,
+    1240
    ],
    "mute": false,
    "name": "et_char_index (cap)",
@@ -8620,8 +8330,8 @@
    },
    "label": "et_char_index (points)",
    "location": [
-    3860,
-    -600
+    4040,
+    240
    ],
    "mute": false,
    "name": "et_char_index (points)",
@@ -8646,8 +8356,8 @@
    },
    "label": "et_letter_index (cap)",
    "location": [
-    -1520,
-    -180
+    -1400,
+    1500
    ],
    "mute": false,
    "name": "et_letter_index (cap)",
@@ -8672,8 +8382,8 @@
    },
    "label": "et_letter_index (points)",
    "location": [
-    4100,
-    -740
+    4280,
+    400
    ],
    "mute": false,
    "name": "et_letter_index (points)",
@@ -8698,8 +8408,8 @@
    },
    "label": "et_line_index (cap)",
    "location": [
-    -1020,
-    860
+    -920,
+    1920
    ],
    "mute": false,
    "name": "et_line_index (cap)",
@@ -8724,8 +8434,8 @@
    },
    "label": "et_line_index (points)",
    "location": [
-    4560,
-    -980
+    4760,
+    720
    ],
    "mute": false,
    "name": "et_line_index (points)",
@@ -8750,8 +8460,8 @@
    },
    "label": "et_loop_len (cap)",
    "location": [
-    -2220,
-    1120
+    -2060,
+    520
    ],
    "mute": false,
    "name": "et_loop_len (cap)",
@@ -8776,8 +8486,8 @@
    },
    "label": "et_loop_len (points)",
    "location": [
-    3400,
-    -360
+    3580,
+    -200
    ],
    "mute": false,
    "name": "et_loop_len (points)",
@@ -8802,8 +8512,8 @@
    },
    "label": "et_pivot (cap)",
    "location": [
-    -100,
-    120
+    60,
+    960
    ],
    "mute": false,
    "name": "et_pivot (cap)",
@@ -8828,8 +8538,8 @@
    },
    "label": "et_pivot (points)",
    "location": [
-    4780,
-    -1260
+    5000,
+    900
    ],
    "mute": false,
    "name": "et_pivot (points)",
@@ -8854,8 +8564,8 @@
    },
    "label": "et_u (cap)",
    "location": [
-    -2440,
-    -100
+    -2280,
+    280
    ],
    "mute": false,
    "name": "et_u (cap)",
@@ -8880,8 +8590,8 @@
    },
    "label": "et_u (points)",
    "location": [
-    3180,
-    440
+    3340,
+    -1080
    ],
    "mute": false,
    "name": "et_u (points)",
@@ -8906,8 +8616,8 @@
    },
    "label": "et_word_index (cap)",
    "location": [
-    -1260,
-    620
+    -1160,
+    1740
    ],
    "mute": false,
    "name": "et_word_index (cap)",
@@ -8932,8 +8642,8 @@
    },
    "label": "et_word_index (points)",
    "location": [
-    4320,
-    -860
+    4520,
+    560
    ],
    "mute": false,
    "name": "et_word_index (points)",

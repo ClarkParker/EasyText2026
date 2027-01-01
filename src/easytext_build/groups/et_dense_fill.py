@@ -8,23 +8,30 @@ was subdivided in `.ET Solid`, so the side walls and the bevel strips share thos
 interior vertices:
 
   1. the boundary of the cap as curves, as it is: a new point on it would be a T-junction with the bevel;
-  2. a grid of Cell Size over the cap's bounds; a cell stays when nine sample points (corners, edge midpoints,
-     centre) lie on the cap and farther than 0.5 cells from the boundary: every point of a cell is within 0.36
-     cells of a sample, so the boundary cannot pass through such a cell; and no two kept cells touch at a corner
-     only (Mesh to Curve would split such a boundary there and the ring would not close);
+  2. a grid of Cell Size over the cap's bounds; a cell stays when five sample points (corners and centre) lie
+     on the cap and farther than 0.5 cells from the boundary: every point of a cell is within 0.36 cells of one
+     of the five (the edge midpoints add no coverage: the farthest point, a quarter in from a corner, is 0.354
+     from a corner and from the centre alike), so the boundary cannot pass through such a cell; and no two kept
+     cells touch at a corner only (Mesh to Curve would split such a boundary there and the ring would not close);
   3. the ring between the boundary and the kept cells, filled with Fill Curve (Triangles, Even-Odd) per letter;
      the grid vertices that pass the test but belong to no kept cell go in as one-point curves (Fill Curve keeps
      them as interior vertices, checked in 5.3.1), so a stroke too narrow for a cell still gets vertices inside,
      and the ring's triangles stay about a cell long instead of spanning the stroke;
-  4. cells and ring joined (the ring lifted to the cap's plane: Fill Curve writes at z = 0), and only the vertices
-     the ring shares with the cells welded: boundary vertices stay as the cap has them, so letters or strokes that
-     touch at one point keep a vertex each, as in the n-gon cap.
+  4. cells and ring joined (the ring lifted to the cap's plane: Fill Curve writes at z = 0), unwelded: the ring's
+     vertices on the cells and the cells' own vertices coincide, and `.ET Dense Caps` welds them with the cap's
+     edge onto the walls in one pass, letter by letter (order 27: one Merge by Distance for the whole mesh
+     instead of three).
 
 A cap without faces (no text) passes through unchanged.
 
 The letter data (et_char_index, et_pivot, et_u, ...) is taken from the cap: for the ring by point index, as
-.ET Solid does (Fill Curve keeps the order of its points), for the cells from the nearest face, which is
-unambiguous inside a letter. Holes and touching letters come out as the n-gon cap has them.
+.ET Solid does (Fill Curve keeps the order of its points), for the cells and the lone points from the nearest
+cap face (one Sample Nearest, then Sample Index on that face per attribute: the values are constant per letter,
+and the cap's face is inside one letter). Holes and touching letters come out as the n-gon cap has them.
+
+Cost (order 27): the proximity tests run once per grid corner and once per cell centre, two BVH queries each;
+the attribute transfer is one BVH query per vertex; nothing here welds. Measured in the container (bpy 5.3.1,
+"Easy Text", Grid 48, both caps): 114 ms before, see docs/10 order 27 for after.
 """
 
 from ..core import GroupBuilder
@@ -133,20 +140,9 @@ def build():
             props={"data_type": "FLOAT", "domain": "POINT"},
             inputs={"Value": inside_f},
         )["Value"]
-        at_edges = g.node(
-            "GeometryNodeFieldOnDomain",
-            "Inside (edge midpoints)",
-            props={"data_type": "FLOAT", "domain": "EDGE"},
-            inputs={"Value": inside_f},
-        )["Value"]
         cell_ok = g.boolean(
             "AND",
-            g.boolean(
-                "AND",
-                g.compare("GREATER_THAN", at_corners, 0.999, name="All Corners Inside")[0],
-                g.compare("GREATER_THAN", at_edges, 0.999, name="All Midpoints Inside")[0],
-                name="Corners and Midpoints",
-            )[0],
+            g.compare("GREATER_THAN", at_corners, 0.999, name="All Corners Inside")[0],
             inside,
             name="Cell Inside",
         )[0]
@@ -205,17 +201,22 @@ def build():
             props={"domain": "POINT", "mode": "ALL"},
             inputs={"Geometry": lone, "Selection": on_cell},
         )[0]
+        # one BVH query per vertex: the nearest cap face, then its letter data by index (constant per letter)
+        nearest_face = g.node(
+            "GeometryNodeSampleNearest",
+            "Nearest Cap Face",
+            inputs={"Geometry": gi["Cap"], "Sample Position": position},
+            props={"domain": "FACE"},
+        )["Index"]
         for attr, data_type in TRANSFER:
-            value = g.node(
-                "GeometryNodeSampleNearestSurface",
-                f"Nearest {attr}",
-                props={"data_type": data_type},
-                inputs={
-                    "Mesh": gi["Cap"],
-                    "Value": g.named(attr, data_type, name=f"{attr} (cap)")["Attribute"],
-                    "Sample Position": position,
-                },
-            )["Value"]
+            value = g.sample_index(
+                gi["Cap"],
+                g.named(attr, data_type, name=f"{attr} (cap)")["Attribute"],
+                nearest_face,
+                domain="FACE",
+                data_type=data_type,
+                name=f"Face {attr}",
+            )[0]
             cells = g.store(cells, attr, value, data_type=data_type, name=f"Cells {attr}")[0]
             lone = g.store(lone, attr, value, data_type=data_type, name=f"Lone {attr}")[0]
         lone_curves = g.node(
@@ -293,25 +294,8 @@ def build():
 
     with g.frame("Join"):
         gi = g.inputs("Cap", label="Join")
+        # unwelded: .ET Dense Caps welds ring, cells and walls in one pass, letter by letter
         dense = g.node("GeometryNodeJoinGeometry", "Cells + Ring", inputs={"Geometry": [cells, ring]})[0]
-        # weld only where the ring meets the cells (the cells' own vertices and the ring vertices on them); the
-        # outline vertices keep the cap's topology, a contour that touches itself included
-        at_cells = g.compare(
-            "LESS_THAN",
-            g.node(
-                "GeometryNodeProximity",
-                "Distance to Cells",
-                props={"target_element": "POINTS"},
-                inputs={"Target": cells, "Sample Position": position},
-            )["Distance"],
-            1e-6,
-            name="On a Cell Vertex",
-        )[0]
-        dense = g.node(
-            "GeometryNodeMergeByDistance",
-            "Weld Ring",
-            inputs={"Geometry": dense, "Selection": at_cells, "Distance": 1e-5},
-        )[0]
         normal_z = g.separate_xyz(g.node("GeometryNodeInputNormal", "Normal")["Normal"], name="Normal XYZ")["Z"]
         faces_down = g.compare("LESS_THAN", normal_z, 0.0, name="Faces Down")[0]
         dense = g.node("GeometryNodeFlipFaces", "Face +Z", inputs={"Mesh": dense, "Selection": faces_down})[0]

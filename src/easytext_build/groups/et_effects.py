@@ -21,7 +21,9 @@ Three wrappers stand for the three kinds the test of the modules found (§3h):
              letter is moved so its pivot sits at the origin, deformed about the origin and moved back, so
              identical letters deform identically; Letter Frame off deforms the whole text about its centre
   Displace   FN Displace, noise along the normal; shows on the Grid fill only (n-gons do not bend, K04)
-  Scatter    FN Scatter, Source (or a small sphere) on the selected faces, Amount per area, Scale the size
+  Scatter    FN Scatter, the Object (or Source, or a small sphere) on the selected faces, Amount per area,
+             Scale the size; the Object comes in as an instance in the text's space, rotation and scale kept,
+             its origin on the surface (order 27 b)
 Custom takes a closure from outside (the group input Operator) with the same signature.
 
 What a module needs to be wrapped: a geometry input and output, a boolean Selection field (gets Weight > 0) and
@@ -59,6 +61,7 @@ EFFECT_INPUTS = (
     "Amount",
     "Scale",
     "Seed",
+    "Object",
     "Source",
 )
 DEFAULT_SCATTER_RADIUS = 0.02
@@ -116,7 +119,17 @@ def build():
             description="Deform: factor (Taper, Stretch); Displace: noise scale; Scatter: instance size.",
         )
         g.input("Seed", "int", 0, min=0, max=10000, description="Displace and Scatter.")
-        g.input("Source", "geometry", description="Scatter: what to place; empty places a small sphere.")
+        g.input(
+            "Object",
+            "object",
+            description="Scatter: an object to place, with its rotation and scale, its origin on the surface "
+            "(Object Info, relative, as an instance); empty: Source, or a small sphere.",
+        )
+        g.input(
+            "Source",
+            "geometry",
+            description="Scatter, as a node: what to place when no Object is set; empty places a small sphere.",
+        )
     et_select.declare_inputs(g, decorated=False)
     g.output("Geometry", "geometry")
     g.menu_default("Effect", "None")
@@ -258,7 +271,37 @@ def build():
         closures["Scatter"] = zone_out["Closure"]
 
     with g.frame("Apply"):
-        gi = g.inputs("Effect", "Operator", "Strength", "Amount", "Scale", "Seed", "Source", label="Apply")
+        gi = g.inputs("Effect", "Operator", "Strength", "Amount", "Scale", "Seed", "Object", "Source", label="Apply")
+        # A modifier cannot take a geometry: the Object stands in for Source. Relative space keeps the object's
+        # rotation and scale towards the text; its location is taken out again, so the object's origin is what
+        # lands on the surface (the realize inside Scatter would bake the offset in otherwise).
+        info = g.node(
+            "GeometryNodeObjectInfo",
+            "Scatter Object",
+            props={"transform_space": "RELATIVE"},
+            inputs={"Object": gi["Object"], "As Instance": True},
+        )
+        at_origin = g.node(
+            "GeometryNodeTransform",
+            "Object at Its Origin",
+            inputs={
+                "Geometry": info["Geometry"],
+                "Translation": g.vmath("SCALE", info["Location"], scale=-1.0, name="Minus Location")[0],
+            },
+        )[0]
+        has_object = g.compare(
+            "GREATER_THAN",
+            g.node(
+                "GeometryNodeAttributeDomainSize",
+                "Object Given",
+                props={"component": "INSTANCES"},
+                inputs={"Geometry": info["Geometry"]},
+            )["Instance Count"],
+            0,
+            data_type="INT",
+            name="Has Object",
+        )[0]
+        source = g.switch("GEOMETRY", has_object, gi["Source"], at_origin, name="Object or Source")[0]
         closures["Custom"] = gi["Operator"]
         chosen = g.menu("Effect", {name: closures[name] for name in EFFECTS}, type="CLOSURE", select=gi["Effect"])[0]
         result = g.evaluate(
@@ -272,7 +315,7 @@ def build():
                 "Amount": gi["Amount"],
                 "Scale": gi["Scale"],
                 "Seed": gi["Seed"],
-                "Source": gi["Source"],
+                "Source": source,
             },
             name="Run Operator",
         )["Geometry"]

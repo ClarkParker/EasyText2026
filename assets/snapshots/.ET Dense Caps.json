@@ -117,32 +117,32 @@
   [
    "Back Cap",
    "Inverted",
-   "Reroute.010",
+   "Reroute.012",
    "Input"
   ],
   [
    "Back Cap",
    "Selection",
-   "Back Up",
-   "Mesh"
+   "Back Plane",
+   "Geometry"
   ],
   [
    "Back Down",
    "Mesh",
-   "Reroute.008",
-   "Input"
-  ],
-  [
-   "Back Up",
-   "Mesh",
-   "Dense Back",
-   "Socket_0"
-  ],
-  [
-   "Dense Back",
-   "Socket_3",
    "Group Back",
    "Geometry"
+  ],
+  [
+   "Back Plane",
+   "Mean",
+   "Drop",
+   "Value"
+  ],
+  [
+   "Back Z",
+   "Z",
+   "Back Plane",
+   "Attribute"
   ],
   [
    "Dense Front",
@@ -151,16 +151,28 @@
    "Geometry"
   ],
   [
+   "Down",
+   "Vector",
+   "Front to Back Plane",
+   "Translation"
+  ],
+  [
+   "Drop",
+   "Value",
+   "Down",
+   "Z"
+  ],
+  [
    "Face Group",
    "Attribute",
-   "Is Front",
+   "Is Back",
    "A"
   ],
   [
    "Face Group",
    "Attribute",
-   "Reroute.002",
-   "Input"
+   "Is Front",
+   "A"
   ],
   [
    "Front Cap",
@@ -171,13 +183,13 @@
   [
    "Front Cap",
    "Selection",
-   "Dense Front",
-   "Socket_0"
+   "Reroute.003",
+   "Input"
   ],
   [
    "Front Material Fallback",
    "Output",
-   "Reroute.004",
+   "Reroute.002",
    "Input"
   ],
   [
@@ -185,6 +197,24 @@
    "Result",
    "Front Material Fallback",
    "Switch"
+  ],
+  [
+   "Front Plane",
+   "Mean",
+   "Drop",
+   "Value_001"
+  ],
+  [
+   "Front Z",
+   "Z",
+   "Front Plane",
+   "Attribute"
+  ],
+  [
+   "Front to Back Plane",
+   "Geometry",
+   "Back Down",
+   "Mesh"
   ],
   [
    "Grid?",
@@ -195,20 +225,14 @@
   [
    "Group Back",
    "Geometry",
-   "Back Down",
-   "Mesh"
-  ],
-  [
-   "Group Front",
-   "Geometry",
    "Walls + Caps",
    "Geometry"
   ],
   [
-   "Group Input (Back)",
-   "Socket_2",
-   "Dense Back",
-   "Socket_1"
+   "Group Front",
+   "Geometry",
+   "Reroute.011",
+   "Input"
   ],
   [
    "Group Input (Caps)",
@@ -295,6 +319,18 @@
    "Geometry"
   ],
   [
+   "Position",
+   "Position",
+   "Back Z",
+   "Vector"
+  ],
+  [
+   "Position",
+   "Position",
+   "Front Z",
+   "Vector"
+  ],
+  [
    "Reroute",
    "Output",
    "Reroute.001",
@@ -309,14 +345,20 @@
   [
    "Reroute.002",
    "Output",
-   "Reroute.003",
-   "Input"
+   "Dense Front",
+   "Socket_2"
   ],
   [
    "Reroute.003",
    "Output",
-   "Is Back",
-   "A"
+   "Dense Front",
+   "Socket_0"
+  ],
+  [
+   "Reroute.003",
+   "Output",
+   "Front Plane",
+   "Geometry"
   ],
   [
    "Reroute.004",
@@ -327,14 +369,8 @@
   [
    "Reroute.005",
    "Output",
-   "Dense Back",
-   "Socket_2"
-  ],
-  [
-   "Reroute.005",
-   "Output",
-   "Dense Front",
-   "Socket_2"
+   "Reroute.006",
+   "Input"
   ],
   [
    "Reroute.006",
@@ -363,13 +399,31 @@
   [
    "Reroute.010",
    "Output",
-   "Reroute.011",
+   "Reroute.008",
    "Input"
   ],
   [
    "Reroute.011",
    "Output",
-   "Reroute.006",
+   "Front to Back Plane",
+   "Geometry"
+  ],
+  [
+   "Reroute.011",
+   "Output",
+   "Reroute.010",
+   "Input"
+  ],
+  [
+   "Reroute.012",
+   "Output",
+   "Reroute.013",
+   "Input"
+  ],
+  [
+   "Reroute.013",
+   "Output",
+   "Reroute.004",
    "Input"
   ],
   [
@@ -408,8 +462,8 @@
    },
    "label": "Back Cap",
    "location": [
-    -820,
-    80
+    -1700,
+    120
    ],
    "mute": false,
    "name": "Back Cap",
@@ -438,8 +492,8 @@
    },
    "label": "Back Down",
    "location": [
-    200,
-    -80
+    460,
+    160
    ],
    "mute": false,
    "name": "Back Down",
@@ -451,65 +505,68 @@
   },
   {
    "hide": false,
-   "idname": "GeometryNodeFlipFaces",
+   "idname": "GeometryNodeAttributeStatistic",
    "inputs": {
-    "Mesh": {
+    "Attribute": {
      "linked": true,
-     "name": "Mesh"
+     "name": "Attribute"
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
     },
     "Selection": {
      "name": "Selection",
      "value": true
     }
    },
-   "label": "Back Up",
+   "label": "Back Plane",
    "location": [
-    -460,
-    -120
+    -220,
+    140
    ],
    "mute": false,
-   "name": "Back Up",
+   "name": "Back Plane",
    "outputs": [
-    "Mesh"
-   ],
-   "parent": "[Back]",
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "GeometryNodeGroup",
-   "inputs": {
-    "Socket_0": {
-     "linked": true,
-     "name": "Cap"
-    },
-    "Socket_1": {
-     "linked": true,
-     "name": "Cell Size"
-    },
-    "Socket_2": {
-     "linked": true,
-     "name": "Material"
-    }
-   },
-   "label": "Dense Back",
-   "location": [
-    -260,
-    -80
-   ],
-   "mute": false,
-   "name": "Dense Back",
-   "outputs": [
-    "Socket_3"
+    "Mean",
+    "Median",
+    "Sum",
+    "Min",
+    "Max",
+    "Range",
+    "Standard Deviation",
+    "Variance"
    ],
    "parent": "[Back]",
    "props": {
-    "node_tree": {
-     "id": ".ET Dense Fill",
-     "type": "GeometryNodeTree"
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
     }
    },
-   "width": 200.0
+   "label": "Back Z",
+   "location": [
+    -360,
+    20
+   ],
+   "mute": false,
+   "name": "Back Z",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Back]",
+   "width": 100.0
   },
   {
    "hide": false,
@@ -530,8 +587,8 @@
    },
    "label": "Dense Front",
    "location": [
-    -260,
-    180
+    -1140,
+    -300
    ],
    "mute": false,
    "name": "Dense Front",
@@ -548,6 +605,66 @@
    "width": 200.0
   },
   {
+   "hide": true,
+   "idname": "ShaderNodeCombineXYZ",
+   "inputs": {
+    "X": {
+     "name": "X",
+     "value": 0.0
+    },
+    "Y": {
+     "name": "Y",
+     "value": 0.0
+    },
+    "Z": {
+     "linked": true,
+     "name": "Z"
+    }
+   },
+   "label": "Down",
+   "location": [
+    120,
+    100
+   ],
+   "mute": false,
+   "name": "Down",
+   "outputs": [
+    "Vector"
+   ],
+   "parent": "[Back]",
+   "width": 100.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeMath",
+   "inputs": {
+    "Value": {
+     "linked": true,
+     "name": "Value"
+    },
+    "Value_001": {
+     "linked": true,
+     "name": "Value"
+    }
+   },
+   "label": "Drop",
+   "location": [
+    -20,
+    100
+   ],
+   "mute": false,
+   "name": "Drop",
+   "outputs": [
+    "Value"
+   ],
+   "parent": "[Back]",
+   "props": {
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   },
+   "width": 100.0
+  },
+  {
    "hide": false,
    "idname": "GeometryNodeInputNamedAttribute",
    "inputs": {
@@ -558,8 +675,8 @@
    },
    "label": "Face Group",
    "location": [
-    -1420,
-    20
+    -2300,
+    60
    ],
    "mute": false,
    "name": "Face Group",
@@ -588,8 +705,8 @@
    },
    "label": "Front Cap",
    "location": [
-    -1020,
-    180
+    -1900,
+    220
    ],
    "mute": false,
    "name": "Front Cap",
@@ -625,8 +742,8 @@
    },
    "label": "Front Material Fallback",
    "location": [
-    -820,
-    -100
+    -1700,
+    -60
    ],
    "mute": false,
    "name": "Front Material Fallback",
@@ -654,8 +771,8 @@
    },
    "label": "Front Material Is None",
    "location": [
-    -1040,
-    -180
+    -1920,
+    -140
    ],
    "mute": false,
    "name": "Front Material Is None",
@@ -669,6 +786,120 @@
     "operation": "EQUAL"
    },
    "width": 165.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeAttributeStatistic",
+   "inputs": {
+    "Attribute": {
+     "linked": true,
+     "name": "Attribute"
+    },
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Selection": {
+     "name": "Selection",
+     "value": true
+    }
+   },
+   "label": "Front Plane",
+   "location": [
+    -220,
+    500
+   ],
+   "mute": false,
+   "name": "Front Plane",
+   "outputs": [
+    "Mean",
+    "Median",
+    "Sum",
+    "Min",
+    "Max",
+    "Range",
+    "Standard Deviation",
+    "Variance"
+   ],
+   "parent": "[Back]",
+   "props": {
+    "data_type": "FLOAT",
+    "domain": "POINT"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": true,
+   "idname": "ShaderNodeSeparateXYZ",
+   "inputs": {
+    "Vector": {
+     "linked": true,
+     "name": "Vector"
+    }
+   },
+   "label": "Front Z",
+   "location": [
+    -360,
+    100
+   ],
+   "mute": false,
+   "name": "Front Z",
+   "outputs": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "parent": "[Back]",
+   "width": 100.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeTransform",
+   "inputs": {
+    "Geometry": {
+     "linked": true,
+     "name": "Geometry"
+    },
+    "Mode": {
+     "name": "Mode",
+     "value": "Components"
+    },
+    "Rotation": {
+     "name": "Rotation",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Scale": {
+     "name": "Scale",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "Transform": {
+     "name": "Transform"
+    },
+    "Translation": {
+     "linked": true,
+     "name": "Translation"
+    }
+   },
+   "label": "Front to Back Plane",
+   "location": [
+    260,
+    160
+   ],
+   "mute": false,
+   "name": "Front to Back Plane",
+   "outputs": [
+    "Geometry"
+   ],
+   "parent": "[Back]",
+   "width": 160.0
   },
   {
    "hide": false,
@@ -689,8 +920,8 @@
    },
    "label": "Grid?",
    "location": [
-    1600,
-    160
+    2060,
+    200
    ],
    "mute": false,
    "name": "Grid?",
@@ -726,8 +957,8 @@
    },
    "label": "Group Back",
    "location": [
-    -20,
-    -80
+    640,
+    220
    ],
    "mute": false,
    "name": "Group Back",
@@ -764,8 +995,8 @@
    },
    "label": "Group Front",
    "location": [
-    -20,
-    180
+    -900,
+    -300
    ],
    "mute": false,
    "name": "Group Front",
@@ -785,29 +1016,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -460,
-    -220
-   ],
-   "mute": false,
-   "name": "Group Input (Back)",
-   "outputs": [
-    "Socket_0",
-    "Socket_1",
-    "Socket_2",
-    "Socket_3",
-    "__extend__"
-   ],
-   "parent": "[Back]",
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeGroupInput",
-   "inputs": {},
-   "label": "",
-   "location": [
-    -1240,
-    120
+    -2120,
+    160
    ],
    "mute": false,
    "name": "Group Input (Caps)",
@@ -827,8 +1037,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -460,
-    60
+    -1340,
+    -300
    ],
    "mute": false,
    "name": "Group Input (Front)",
@@ -848,8 +1058,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    1420,
-    160
+    1880,
+    200
    ],
    "mute": false,
    "name": "Group Input (Join)",
@@ -877,8 +1087,8 @@
    },
    "label": "",
    "location": [
-    1820,
-    160
+    2280,
+    200
    ],
    "mute": false,
    "name": "Group Output",
@@ -904,8 +1114,8 @@
    },
    "label": "Is Back",
    "location": [
-    -1000,
-    0
+    -1880,
+    40
    ],
    "mute": false,
    "name": "Is Back",
@@ -935,8 +1145,8 @@
    },
    "label": "Is Front",
    "location": [
-    -1220,
-    0
+    -2100,
+    60
    ],
    "mute": false,
    "name": "Is Front",
@@ -966,8 +1176,8 @@
    },
    "label": "Letter Lift",
    "location": [
-    740,
-    -140
+    1200,
+    -100
    ],
    "mute": false,
    "name": "Letter Lift",
@@ -992,8 +1202,8 @@
    },
    "label": "Letter of Point",
    "location": [
-    560,
-    -100
+    1020,
+    -60
    ],
    "mute": false,
    "name": "Letter of Point",
@@ -1026,8 +1236,8 @@
    },
    "label": "Lift",
    "location": [
-    900,
-    -140
+    1360,
+    -100
    ],
    "mute": false,
    "name": "Lift",
@@ -1052,8 +1262,8 @@
    },
    "label": "Lift Back",
    "location": [
-    1260,
-    -140
+    1720,
+    -100
    ],
    "mute": false,
    "name": "Lift Back",
@@ -1093,8 +1303,8 @@
    },
    "label": "Lift Letters",
    "location": [
-    1060,
-    20
+    1520,
+    60
    ],
    "mute": false,
    "name": "Lift Letters",
@@ -1102,6 +1312,23 @@
     "Geometry"
    ],
    "parent": "[Join]",
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "GeometryNodeInputPosition",
+   "inputs": {},
+   "label": "",
+   "location": [
+    -540,
+    80
+   ],
+   "mute": false,
+   "name": "Position",
+   "outputs": [
+    "Position"
+   ],
+   "parent": "[Back]",
    "width": 140.0
   },
   {
@@ -1115,8 +1342,8 @@
    },
    "label": "",
    "location": [
-    -1040,
-    -250
+    -1920,
+    -204
    ],
    "mute": false,
    "name": "Reroute",
@@ -1140,8 +1367,8 @@
    },
    "label": "",
    "location": [
-    -875,
-    -250
+    -1755,
+    -204
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -1165,61 +1392,11 @@
    },
    "label": "",
    "location": [
-    -1240,
-    -46
+    -1466,
+    -425
    ],
    "mute": false,
    "name": "Reroute.002",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Caps]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -1100,
-    -46
-   ],
-   "mute": false,
-   "name": "Reroute.003",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Caps]",
-   "props": {
-    "socket_idname": "NodeSocketInt"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -590,
-    -83
-   ],
-   "mute": false,
-   "name": "Reroute.004",
    "outputs": [
     "Output"
    ],
@@ -1240,17 +1417,17 @@
    },
    "label": "",
    "location": [
-    -320,
-    -83
+    -1194,
+    185
    ],
    "mute": false,
-   "name": "Reroute.005",
+   "name": "Reroute.003",
    "outputs": [
     "Output"
    ],
-   "parent": "[Back]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketMaterial"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -1265,8 +1442,58 @@
    },
    "label": "",
    "location": [
-    560,
-    88
+    1020,
+    28
+   ],
+   "mute": false,
+   "name": "Reroute.004",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1160,
+    28
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Join]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1200,
+    19
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -1290,8 +1517,8 @@
    },
    "label": "",
    "location": [
-    830,
-    88
+    1290,
+    19
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -1315,15 +1542,15 @@
    },
    "label": "",
    "location": [
-    410,
-    -28
+    1020,
+    1
    ],
    "mute": false,
    "name": "Reroute.008",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Join]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -1340,8 +1567,8 @@
    },
    "label": "",
    "location": [
-    840,
-    -28
+    1300,
+    1
    ],
    "mute": false,
    "name": "Reroute.009",
@@ -1365,8 +1592,8 @@
    },
    "label": "",
    "location": [
-    -590,
-    241
+    922,
+    -383
    ],
    "mute": false,
    "name": "Reroute.010",
@@ -1390,11 +1617,61 @@
    },
    "label": "",
    "location": [
-    458,
-    241
+    210,
+    -383
    ],
    "mute": false,
    "name": "Reroute.011",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1460,
+    -246
+   ],
+   "mute": false,
+   "name": "Reroute.012",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    922,
+    -246
+   ],
+   "mute": false,
+   "name": "Reroute.013",
    "outputs": [
     "Output"
    ],
@@ -1431,8 +1708,8 @@
    },
    "label": "Set Letters Back",
    "location": [
-    1420,
-    20
+    1880,
+    60
    ],
    "mute": false,
    "name": "Set Letters Back",
@@ -1453,8 +1730,8 @@
    },
    "label": "Walls + Caps",
    "location": [
-    880,
-    -60
+    1340,
+    0
    ],
    "mute": false,
    "name": "Walls + Caps",
@@ -1487,8 +1764,8 @@
    },
    "label": "Weld Caps",
    "location": [
-    1240,
-    20
+    1700,
+    60
    ],
    "mute": false,
    "name": "Weld Caps",

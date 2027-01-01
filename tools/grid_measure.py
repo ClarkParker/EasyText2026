@@ -1,5 +1,5 @@
-"""Measure the grid fill on the built asset (order 26): front faces, quads, longest edge in cells, share of the
-cap's area in faces with an edge over 2.5 cells, evaluation time.
+"""Measure the grid fill on the built asset (orders 26 and 27): front faces, quads, longest edge in cells, share
+of the cap's area in faces with an edge over 2.5 cells, and the text modifier's execution time (least of five).
 
     PYTHONPATH=src python tools/grid_measure.py        (after build; with the bpy wheel or Blender's Python)
 
@@ -7,7 +7,6 @@ The same numbers as `proto_check` prints for its three acceptance cases, plus th
 """
 
 import sys
-import time
 
 import bpy
 
@@ -26,13 +25,14 @@ def measure(settings, label):
     mod.node_group = bpy.data.node_groups[registry.MAIN]
     for name, value in settings.items():
         rigs.set_modifier_input(mod, name, value)
-    t0 = time.perf_counter()
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    ob.update_tag()
-    depsgraph.update()
+    times = []
+    for _ in range(5):
+        ob.update_tag()
+        depsgraph.update()
+        times.append(ob.evaluated_get(depsgraph).modifiers["Text"].execution_time * 1000.0)
     geo = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry alive while reading
     mesh = geo.mesh
-    dt = time.perf_counter() - t0
     groups = [d.value for d in mesh.attributes["et_face_group"].data]
     lines = max(d.value for d in mesh.attributes["et_line_index"].data) + 1
     ys = [v.co.y for v in mesh.vertices]
@@ -48,7 +48,7 @@ def measure(settings, label):
     long_area = sum(p.area for p in front if longest(p) > 2.5 * cell)
     print(
         f"[measure] {label}: cell {cell:.4f}, {len(mesh.polygons)} faces, front {len(front)}, quads {quads}, "
-        f"longest {lmax / cell:.2f} cells, long-face area {100 * long_area / area:.1f} %, eval {dt:.2f} s"
+        f"longest {lmax / cell:.2f} cells, long-face area {100 * long_area / area:.1f} %, text {min(times):.0f} ms"
     )
 
 
