@@ -3,6 +3,28 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.27 - 2027-01-01
+
+### Added
+
+- Effects: every effect is its own modifier `ET Effect` after the text, any number of them, in any order.
+  Deform (bend, twist, taper or stretch every letter about its own pivot), Displace (a noise on the surface)
+  and Scatter (small spheres on the surface) run the owner's modules FN Deform, FN Displace and FN Scatter. Every effect has its own selection (letters, words or lines: every Nth, a range with a ramp,
+  random, a falloff, a face side), a Strength, and Follow Animation, which lets the effect arrive with its
+  letter.
+- Sidebar panel Effects: Add Effect (Deform, Displace, Scatter) and, per effect, the eye, up, down, remove and
+  only the inputs that effect uses.
+- Fill Mode Grid: the caps as a grid of quads behind the bevel, at any Bevel Width and with the same cell on
+  long lines (Grid Cells per line height, at most 200,000 cells in the whole text). Displace needs it to move
+  the caps.
+
+### Changed
+
+- The text's output keeps its letter data as attributes (et_char_index, et_letter_index, et_word_index,
+  et_line_index, et_pivot, et_face_group, et_weight, et_color, et_layer) for the effects and for your own
+  nodes; et_pivot is where the letter is now. Keep Helper Attributes holds only the helpers of the mesh build.
+  The export copy keeps et_color alone.
+
 ## 3.0.26 - 2027-01-01
 
 ### Added

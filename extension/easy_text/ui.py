@@ -72,12 +72,22 @@ def _draw_socket(layout, resolve, item, *, text=None):
     layout.prop(owner, attribute, text=item.name if text is None else text)
 
 
-def _draw_items(layout, resolve, items, prefix: str) -> None:
+def _draw_items(layout, resolve, items, prefix: str, hide=frozenset(), labels=None, inline=frozenset()) -> None:
+    """`hide`: names of inputs left out; `labels`: input name -> the label shown instead; `inline`: names of
+    panels whose inputs are drawn without the panel's own title (all three for a caller that shows a group's
+    shared inputs under what they mean in its case, as the Effects panel does)."""
     for item in items:
         if item.item_type == "PANEL" and _plain(item.name) in OWN_PANELS:
             continue
+        if item.item_type == "SOCKET" and item.name in hide:
+            continue
         if item.item_type == "PANEL":
-            children = list(item.interface_items)
+            children = [c for c in item.interface_items if not (c.item_type == "SOCKET" and c.name in hide)]
+            if not children and hide:
+                continue  # every input of this panel is left out: no empty title
+            if _plain(item.name) in inline:
+                _draw_items(layout, resolve, children, f"{prefix}{item.name}/", hide, labels, inline)
+                continue
             gate = GATED.get(_plain(item.name))
             if gate is not None:
                 menu = next((c for c in children if c.item_type == "SOCKET" and c.name == gate[0]), None)
@@ -92,7 +102,13 @@ def _draw_items(layout, resolve, items, prefix: str) -> None:
                 header.label(text=_plain(item.name))
             if body is not None:
                 _draw_items(
-                    body.column(align=True), resolve, [c for c in children if c is not toggle], f"{prefix}{item.name}/"
+                    body.column(align=True),
+                    resolve,
+                    [c for c in children if c is not toggle],
+                    f"{prefix}{item.name}/",
+                    hide,
+                    labels,
+                    inline,
                 )
         elif item.in_out == "INPUT" and not item.hide_in_modifier and not item.is_panel_toggle:
             if item.socket_type == "NodeSocketMaterial" and resolve(item) is not None:
@@ -100,12 +116,14 @@ def _draw_items(layout, resolve, items, prefix: str) -> None:
                 _draw_socket(row, resolve, item)
                 materials.draw_button(row, item.name)
             else:
-                _draw_socket(layout, resolve, item)
+                _draw_socket(layout, resolve, item, text=(labels or {}).get(item.name))
 
 
-def draw_modifier_inputs(layout, mod: bpy.types.NodesModifier) -> None:
+def draw_modifier_inputs(
+    layout, mod: bpy.types.NodesModifier, hide=frozenset(), labels=None, inline=frozenset()
+) -> None:
     tree = mod.node_group
-    _draw_items(layout, _modifier_values(mod), _top_level(tree), f"easytext/{tree.name}/")
+    _draw_items(layout, _modifier_values(mod), _top_level(tree), f"easytext/{tree.name}/", hide, labels, inline)
 
 
 def draw_panel_inputs(layout, tree: bpy.types.NodeTree) -> None:

@@ -1269,12 +1269,51 @@ def check_effects(errors: list[str]) -> None:
         errors.append(f"{where}: the effect is not after the text: {[m.name for m in ob.modifiers]}")
     if _face_count(ob) != plain:
         errors.append(f"{where}: an effect at its defaults (None) changed the face count {plain} -> {_face_count(ob)}")
+    if effects._effect_name(first) != "Effect":
+        errors.append(f"{where}: a new effect without a kind is titled {effects._effect_name(first)!r}")
     rigs.set_modifier_input(first, "Effect", "Scatter")
     rigs.set_modifier_input(first, "Amount", 200.0)
+    if effects._effect_name(first) != "Scatter":
+        errors.append(f"{where}: the row title of a Scatter effect reads {effects._effect_name(first)!r}")
     scattered = _face_count(ob)
     if scattered <= plain:
         errors.append(f"{where}: Scatter gave {scattered} faces, no more than the text's {plain}")
-    second = effects.add(ob, mod)
+    second = effects.add(ob, mod, "Deform")
+    if rigs.get_modifier_input(second, "Effect") != "Deform" or effects._effect_name(second) != "Deform":
+        errors.append(f"{where}: add with the kind Deform gave {rigs.get_modifier_input(second, 'Effect')!r}")
+    for kind, _label, _tip in effects.KINDS:  # every kind the sidebar offers is an option of the group's menu
+        try:
+            rigs.set_modifier_input(second, "Effect", kind)
+        except (TypeError, ValueError, KeyError) as exc:
+            errors.append(f"{where}: the Effect menu of the group has no option {kind!r}: {exc}")
+    rigs.set_modifier_input(second, "Effect", "Deform")
+    # the sidebar's table of what each kind shows names inputs of the group, and leaves each kind its own
+    names = {item.name for item in second.node_group.interface.items_tree if item.item_type == "SOCKET"}
+    for kind, keeps in (("Deform", "Amount"), ("Displace", "Seed"), ("Scatter", "Seed")):
+        rigs.set_modifier_input(second, "Effect", kind)
+        hide, labels = effects.shown(second)
+        if (hide | set(labels)) - names or keeps in hide or "Strength" in hide:
+            errors.append(
+                f"{where}: {kind} hides {sorted(hide)} and relabels {sorted(labels)}; inputs: {sorted(names)}"
+            )
+    # the selection shows what its Rule and Falloff use
+    for rule, falloff, keeps, drops in (
+        ("Every Element", "None", "Face Side", "N"),
+        ("Every Nth", "None", "N", "Share"),
+        ("Range", "Sphere", "Radius", "N"),
+        ("Random", "Noise", "Select Seed", "Shape"),
+    ):
+        rigs.set_modifier_input(second, "Rule", rule)
+        rigs.set_modifier_input(second, "Falloff", falloff)
+        hide, labels = effects.shown(second)
+        if (hide | set(labels)) - names or keeps in hide or drops not in hide:
+            errors.append(f"{where}: selection {rule} / {falloff} hides {sorted(hide)}")
+    rigs.set_modifier_input(second, "Rule", "Every Element")
+    rigs.set_modifier_input(second, "Falloff", "None")
+    rigs.set_modifier_input(second, "Effect", "None")
+    if not {"Rule", "Strength", "Amount"} <= effects.shown(second)[0]:
+        errors.append(f"{where}: an effect without a kind shows more than its menu")
+    rigs.set_modifier_input(second, "Effect", "Deform")
     groups = sorted(g.name for g in bpy.data.node_groups if _COPY_SUFFIX.search(g.name))
     if groups:
         errors.append(f"{where}: the second effect brought numbered copies {groups}")

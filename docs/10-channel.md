@@ -944,10 +944,34 @@ Answer (cloud, 2027-01-01, `claude/cloud-effect-stage`, on top of db13f63 = fd7f
   (the et_* attributes except the mesh helpers)."
 - Open: §4 item 17 after the owner's look; the version number is yours at the merge.
 
+Local check of order 26 (PC, 2027-01-01; `claude/cloud-effect-stage` at 71ff704, rebuilt as 3.0.27 on
+`claude/local-effects-3.0.27`; nothing in the main branch yet):
+- Pass with Blender 5.3.1: build (snapshots equal yours), smoke, verify, proto_check (the acceptance as you
+  print it: 2996 / 521 / 2.28 cells / 0.0 %; 1979 / 29 / 3.27 / 1.2 %; 11701 / 1910 / 2.59 / 0.0 %),
+  update_check (24 old assets up to 3.0.26), addon_check, ruff, pytest. A copy of the owner's 3.0.26 file (7 texts at 10
+  frames): every mesh the same point for point after the update, the same materials.
+- In a window with the installed zip (21 pictures): the grid fills the cap behind the bevel; Displace,
+  Twist, Scatter, two effects in both orders and Follow Animation hold; no node warning.
+- Fixed here, in 3.0.27 (small fixes of the local session): `effects._effect_name` raised TypeError
+  (`interface.items_tree["Effect"]` is the panel Effect, its identifier an int), so the panel Effects stopped
+  drawing as soon as a text had an effect; it reads through `rigs` now. The eye of a row drew the icon after
+  the one given (`show_viewport` is an icon toggle: HIDE_ON is the base icon). Add Effect is a menu (Deform,
+  Displace, Scatter) and sets the kind. The sidebar shows each kind only the inputs it uses, under what they
+  mean for it (Angle, Factor, Height, Noise Scale, Density, Size), the selection only what its Rule and
+  Falloff use (`effects.shown`; `ui._draw_items` takes hide, labels, inline), and offers Fill Mode where
+  Displace sits on an n-gon text. `addon_check.check_effects` covers the title, the kinds and the table.
+- Seen, for a later order: Grid with the bevel costs 90 ms on "Easy Text" against 8 ms with
+  N-gons; Scatter as a modifier cannot take the owner's own object (Source is a geometry input).
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-effects-3.0.27`: version 3.0.27 = `claude/cloud-effect-stage` at 71ff704 (orders
+  25 and 26: ET Effect modifiers, Fill Mode Grid, the letter data on the text's output) plus the local fixes
+  of the Effects panel (check of order 26 above). Build, smoke, verify, proto_check, update_check, addon_check,
+  ruff and pytest on the PC with Blender 5.3.1; the owner's 3.0.26 file unchanged by the update. The owner
+  gets it as a test build first; the main branch follows the owner's look.
 - 2027-01-01, `claude/local-order-26`: no new version. This file only: the local check of order 25 and
   order 26. Docs only; ruff and pytest on the PC.
 - 2027-01-01, `claude/local-fn-modules`: no new version. The owner's ten module files in `assets/modules/`
