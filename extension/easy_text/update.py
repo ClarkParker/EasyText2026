@@ -99,11 +99,12 @@ def _plain(value):
 
 
 def _modifier_values(mod: bpy.types.NodesModifier) -> dict[str, tuple]:
-    """{input name: (value, attribute name)} of a modifier, by the logical names of its group."""
+    """{input name: (value, attribute name)} of a modifier, by the logical names of its group. Geometry and closure
+    inputs (ET Effect has them) are slots without a value: there is nothing to carry."""
     found = {}
     for name, identifier in (mod.node_group.get(rigs.SOCKET_MAP_KEY) or {}).items():
         slot = getattr(mod.properties.inputs, identifier, None)
-        if slot is not None:
+        if hasattr(slot, "value"):
             found[name] = (_plain(slot.value), getattr(slot, "attribute_name", None))
     return found
 

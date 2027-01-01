@@ -21,7 +21,7 @@ import tempfile
 
 from . import __version__, paths
 from .core import DIGEST_KEY, SOCKET_MAP_KEY, VERSION_KEY
-from .groups import registry
+from .groups import et_effects, registry
 
 LIGHT_RIG = "ET Light Rig"
 COPY_NAME = re.compile(r"\.\d{3}$")
@@ -42,6 +42,16 @@ VALUES = {  # input name: a value far from its default
     "Offset": (0.2, -0.4, 0.6),
     "Animate": True,
     "Stagger": 3.5,
+}
+EFFECT_VALUES = {  # the same for the inputs of an effect; its Origin gets an object
+    "Effect": "Scatter",
+    "Strength": 0.8,
+    "Amount": 300.0,
+    "Scale": 0.07,
+    "Seed": 5,
+    "Falloff": "Sphere",
+    "Radius": 0.4,
+    "Invert": True,
 }
 MOTION = {  # one letter four times: every letter weighs the same, whatever the mesh of a version looks like
     "Text": "IIII",
@@ -134,7 +144,7 @@ def _modifier_values(mod) -> dict:
     found = {}
     for name, identifier in dict(mod.node_group[SOCKET_MAP_KEY]).items():
         slot = getattr(mod.properties.inputs, identifier, None)
-        if slot is not None:
+        if hasattr(slot, "value"):  # a geometry or closure input has none
             found[name] = _norm(slot.value)
     return found
 
@@ -1238,6 +1248,69 @@ def check_picked_material(label: str, old: pathlib.Path, *, strip: bool, errors:
     print(f"[update] {where}: panel text {after[0]}, the other text {after[1]}")
 
 
+def check_effect(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """A text with an effect (ET Effect, a second modifier that also has inputs without a value: geometry and a
+    closure), through the operator: it finishes, both modifiers are on the new groups with every value, a keyed
+    and a driven input of the effect read as before, and the mesh is there."""
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    operator = importlib.import_module("easy_text.ops").EASYTEXT_OT_update_groups
+    where = f"{label}, effect"
+    with bpy.data.libraries.load(str(old), link=False) as (source, _target):
+        if et_effects.NAME not in source.node_groups:
+            print(f"[update] {where}: skipped, this version has no {et_effects.NAME}")
+            return
+    _start(old, [registry.MAIN, et_effects.NAME], strip=strip)
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    effect = ob.modifiers.new("Effect", "NODES")
+    effect.node_group = bpy.data.node_groups[et_effects.NAME]
+    origin = bpy.data.objects.new("origin", None)
+    bpy.context.scene.collection.objects.link(origin)
+    _set(rigs, mod, VALUES)
+    plain = _mesh(ob, mod)[0]
+    wanted = {**EFFECT_VALUES, "Origin": origin}
+    done = _set(rigs, effect, wanted)
+    if done != len(wanted) or _mesh(ob, effect)[0] <= plain:
+        errors.append(f"{where}: {done} of {len(wanted)} values set, the effect adds nothing to {plain} vertices")
+    _keys(rigs.input_slot(effect, "Strength"), "value", ((1, 0.4), (20, 0.9)))
+    rigs.input_slot(effect, "Scale").driver_add("value").driver.expression = "0.05 + frame / 1000"
+    moving, texts = ("Strength", "Scale"), {"effect": (ob, effect)}
+    readings = _readings(rigs, texts, moving, {})
+    before, mesh_before = [_modifier_values(m) for m in (mod, effect)], _mesh(ob, effect)
+
+    bpy.utils.register_class(operator)
+    try:
+        result = bpy.ops.easytext.update_groups()
+    except RuntimeError as exc:  # what the operator reports as an error
+        errors.append(f"{where}: {str(exc).strip()}")
+        return
+    finally:
+        bpy.utils.unregister_class(operator)
+    if result != {"FINISHED"}:
+        errors.append(f"{where}: the operator gave {result}")
+    for used, name, values in zip((mod, effect), (registry.MAIN, et_effects.NAME), before, strict=True):
+        if used.node_group.name != name or used.node_group.get(VERSION_KEY) != __version__:
+            errors.append(f"{where}: {used.name} uses {used.node_group.name}")
+        errors += [f"{where}: {used.name}: {line}" for line in _differences(values, _modifier_values(used))]
+    mesh_after = _mesh(ob, effect)
+    if mesh_after[0] == 0 or mesh_after[2] or (strip and mesh_after != mesh_before):
+        errors.append(f"{where}: mesh {mesh_before} became {mesh_after}")
+    after = _readings(rigs, texts, moving, {})
+    if not strip:  # another version may build another mesh: compare the two inputs alone
+        readings, after = ({what: [row[:2] for row in rows] for what, rows in r.items()} for r in (readings, after))
+    _same_readings(where, readings, after, errors)
+    # The update does not know the modules inside ET Effect as its own (no socket map): the new ones come in under
+    # a number, next to the old ones that nothing uses any more.
+    modules = set(et_effects.OPERATORS.values())
+    copies = tuple(tree.name for tree in bpy.data.node_groups if COPY_NAME.sub("", tree.name) in modules)
+    _file_state(errors, where, panel_copies=copies)
+    print(
+        f"[update] {where}: {result}, {len(before[0])} + {len(before[1])} inputs kept by name, "
+        f"Strength keyed and Scale driven as before, mesh {mesh_before[0]} -> {mesh_after[0]} vertices"
+    )
+
+
 def check_create(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
     """A new text in a file with older groups: the add-on does not mix versions. After the update the new text
     shares the groups of the file, without copies."""
@@ -1391,6 +1464,7 @@ def main() -> int:
             check_animation,
             check_stops,
             check_picked_material,
+            check_effect,
             check_create,
             check_motion,
         ):
