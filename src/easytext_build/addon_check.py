@@ -511,6 +511,156 @@ def _values(mod) -> dict:
     return found
 
 
+def check_user_presets(errors: list[str]) -> None:
+    """The user's presets on both kinds of text, in a folder of their own: a preset of everything brings every
+    stored value and the mesh back, a level included; the words, the font and an object input stay; Look and
+    Motion leave each other alone; what does not fit is skipped and counted; replace, two names with one file
+    name, a broken file, remove. The add-on is registered and every operator runs once."""
+    import json
+    import tempfile
+
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    addon = sys.modules["easy_text"]
+    levels = importlib.import_module("easy_text.levels")
+    presets = importlib.import_module("easy_text.user_presets")
+    run = bpy.ops.easytext
+    before, opener, opened = os.environ.get(presets.FOLDER_VARIABLE), presets.open_folder, []
+    presets.open_folder = opened.append  # no file browser on the computer that runs the check
+    addon.register()
+    try:
+        for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+            where = f"user presets, {kind}"
+            with tempfile.TemporaryDirectory() as folder:
+                os.environ[presets.FOLDER_VARIABLE] = folder
+                _start(paths.BLEND_FILE, [group], strip=False)
+                ob, mod = _text_object("text", bpy.data.node_groups[group])
+                bpy.context.view_layer.objects.active = ob
+                line = "Text" if group == registry.MAIN else "Line 1"
+
+                def put(values: dict, mod=mod) -> None:
+                    for name, value in values.items():
+                        rigs.set_modifier_input(mod, name, value)
+
+                def get(name: str, mod=mod):
+                    return _norm(rigs.get_modifier_input(mod, name))
+
+                def write(name: str, content: str, folder=folder) -> None:
+                    (pathlib.Path(folder) / f"{name}.json").write_text(content, encoding="utf-8")
+
+                mine, other = bpy.data.materials.new("Mine"), bpy.data.materials.new("Other")
+                state = {"Size": 1.3, "Bevel": True, "Profile Type": "Chamfer", "Front Material": mine, "Layer 1": True}
+                state |= {"Layer 1 Mode": "Color", "Layer 1 Color": (0.8, 0.1, 0.3, 1.0), "Animate": True}
+                state |= {"Easing": "Back", "Duration": 30, "Offset": (0.1, -0.7, 0.3), "Rotation": (0.4, 0.0, 0.2)}
+                put(state)
+                levels.add(mod)
+                levels.refresh(ob, bpy.context.evaluated_depsgraph_get())
+                bpy.context.scene.frame_set(12)
+                saved, shape = _values(mod), _shape(ob)
+
+                # everything: change every stored value, apply, compare
+                if run.user_preset_save("EXEC_DEFAULT", name="Neon Rim", scope="ALL") != {"FINISHED"}:
+                    errors.append(f"{where}: Save Preset did not finish")
+                stored = presets.read_values(mod, "ALL")
+                menus = {"Profile Type": "Round", "Easing": "Linear", "Layer 1 Mode": "Material"}
+                for name, value in stored.items():
+                    if isinstance(value, bool):
+                        put({name: not value})
+                    elif isinstance(value, int | float):
+                        put({name: value + 1})
+                    elif isinstance(value, list):
+                        put({name: [part + 0.25 for part in value]})
+                    elif isinstance(value, dict):
+                        put({name: other})
+                    elif name in menus:
+                        put({name: menus[name]})
+                levels.refresh(ob, bpy.context.evaluated_depsgraph_get())  # the operator has to bake them back
+                now = presets.read_values(mod, "ALL")
+                same = [n for n, v in stored.items() if now[n] == v and (n in menus or not isinstance(v, str))]
+                if same or _shape(ob) == shape:
+                    errors.append(f"{where}: the check could not change {same or 'the mesh'}")
+                if run.user_preset_apply("EXEC_DEFAULT", name="Neon Rim") != {"FINISHED"}:
+                    errors.append(f"{where}: Apply Preset did not finish")
+                after = _values(mod)
+                wrong = [name for name, value in saved.items() if after.get(name) != value]
+                if wrong:
+                    errors.append(f"{where}: not as saved after applying: {wrong}")
+                if _shape(ob) != shape:
+                    errors.append(f"{where}: the mesh is {_shape(ob)} after applying, {shape} when saved")
+
+                # the words, the font and an object stay
+                keep = {line: "Words", "Line 2": "stay", "Font": rigs.get_modifier_input(mod, "Font").copy()}
+                keep |= {"Origin": bpy.data.objects.new("Origin", None)}
+                put(keep)
+                done, skipped = presets.apply(mod, "Neon Rim")
+                if (done, skipped) != (len(stored), 0):
+                    errors.append(f"{where}: {done} set and {skipped} skipped of {len(stored)} stored values")
+                for name, value in keep.items():
+                    if name in stored or get(name) != _norm(value):
+                        errors.append(f"{where}: {name} is stored ({name in stored}) or changed to {get(name)}")
+
+                # Look and Motion leave each other alone
+                for scope, own, foreign in (("LOOK", "Size", "Duration"), ("MOTION", "Duration", "Size")):
+                    presets.save(mod, scope.title(), scope)
+                    want = get(own), get(foreign) + 3
+                    put({own: get(own) + 3, foreign: want[1]})
+                    _done, skipped = presets.apply(mod, scope.title())
+                    if (get(own), get(foreign)) != want or skipped:
+                        errors.append(
+                            f"{where}: {scope}: {own} {get(own)}, {foreign} {get(foreign)}, expected {want}, "
+                            f"{skipped} skipped"
+                        )
+                    put({foreign: want[1] - 3})
+
+                # what does not fit is skipped and counted
+                foreign = {"Size": 0.7, "No Such Input": 1, "Front Material": {"material": "Gone"}}
+                write("Foreign", json.dumps({"name": "Foreign", "values": foreign}))
+                wrong = {"Depth": "deep", "Bevel": 1, "Segments": 2.5, "Offset": [1, 2], "Easing": "Nope"}
+                wrong |= {"Duration": 10**12, line: "no", "Font": {"material": "Mine"}, "Origin": None}
+                write("Wrong", json.dumps({"name": "Wrong", "values": wrong}))
+                counts = presets.apply(mod, "Foreign")
+                if counts != (1, 2) or get("Size") != 0.7 or get("Front Material") != _norm(mine):
+                    errors.append(f"{where}: an unknown input and a missing material: set and skipped {counts}")
+                earlier, counts = _values(mod), presets.apply(mod, "Wrong")
+                if counts != (0, len(wrong)) or _values(mod) != earlier:
+                    errors.append(f"{where}: values of the wrong type: set and skipped {counts} of {len(wrong)}")
+
+                # the list: replace, two names with one file name, broken files, remove, the folder
+                names = [preset.name for preset in presets.listing()]
+                if names != ["Foreign", "Look", "Motion", "Neon Rim", "Wrong"]:
+                    errors.append(f"{where}: the list is {names}")
+                run.user_preset_save("EXEC_DEFAULT", name="Neon Rim", scope="LOOK")
+                replaced = presets.find("Neon Rim")
+                put({"Size": 2.0})
+                presets.apply(mod, "Neon Rim")
+                if len(presets.listing()) != len(names) or replaced.scope != "LOOK" or get("Size") != 0.7:
+                    errors.append(f"{where}: saving under a known name does not replace: {presets.listing()}")
+                if presets.save(mod, "A/B", "ALL") == presets.save(mod, "A:B", "ALL"):
+                    errors.append(f"{where}: A/B and A:B share a file")
+                write("Broken", "{")
+                write("No Values", json.dumps({"name": "No Values"}))
+                listed = {preset.name for preset in presets.listing()}
+                if listed != {*names, "A/B", "A:B"}:
+                    errors.append(f"{where}: with two broken files the list is {sorted(listed)}")
+                result = run.user_preset_remove("EXEC_DEFAULT", name="Neon Rim")
+                if result != {"FINISHED"} or replaced.path.exists() or presets.find("Neon Rim"):
+                    errors.append(f"{where}: Remove Preset leaves the preset ({result})")
+                run.user_preset_folder("EXEC_DEFAULT")
+                if opened[-1:] != [pathlib.Path(folder)]:
+                    errors.append(f"{where}: Open Presets Folder opens {opened[-1:]}")
+                print(
+                    f"[addon] {where}: {len(stored)} values saved, changed and applied, the mesh as saved, text and "
+                    "font kept, look and motion apart, skip, replace, broken file, remove, 4 operators"
+                )
+    finally:
+        addon.unregister()
+        presets.open_folder = opener
+        os.environ.pop(presets.FOLDER_VARIABLE, None)
+        if before is not None:
+            os.environ[presets.FOLDER_VARIABLE] = before
+
+
 def check_old_texts(errors: list[str]) -> None:
     import bpy
 
@@ -565,6 +715,7 @@ def main() -> int:
     check_layers(errors)
     check_levels(errors)
     check_material_library(errors)
+    check_user_presets(errors)
     check_old_texts(errors)
     if errors:
         print("[addon] FAILED:\n  " + "\n  ".join(errors))

@@ -6,9 +6,9 @@ the node assets never disagree."""
 
 import bpy
 
-from . import layers, levels, materials, ops, ui
+from . import layers, levels, materials, ops, ui, user_presets
 
-CLASSES = (*ops.CLASSES, *layers.CLASSES, *levels.CLASSES, *materials.CLASSES, *ui.CLASSES)
+CLASSES = (*ops.CLASSES, *layers.CLASSES, *levels.CLASSES, *materials.CLASSES, *user_presets.CLASSES, *ui.CLASSES)
 
 
 def register() -> None:

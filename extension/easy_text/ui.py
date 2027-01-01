@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, layers, levels, materials, ops, rigs, update
+from . import assets, layers, levels, materials, ops, rigs, update, user_presets
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -206,6 +206,7 @@ class EASYTEXT_PT_presets(bpy.types.Panel):
             col = body.column(align=True)
             for key in keys:
                 col.operator(ops.EASYTEXT_OT_preset.bl_idname, text=ops.PRESETS[key][0]).preset = key
+        user_presets.draw(self.layout, assets.text_modifier(context.active_object))
 
 
 class EASYTEXT_PT_scene(bpy.types.Panel):
