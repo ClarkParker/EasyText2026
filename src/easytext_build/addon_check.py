@@ -497,9 +497,41 @@ def check_levels(errors: list[str]) -> None:
         levels.clear(mod)
         if levels.count(mod) or _shape(ob) != plain or probe(ob):
             errors.append(f"{where}: after Remove All Levels the text is {_shape(ob)}, before {plain}")
+        # through the operators, as a click does: each bakes at once, must not raise and leaves no failed bake
+        steps = len(levels.PRESETS["STEPS"][2])
+        clicks = (
+            ("level_add", {}, 1),
+            ("level_add", {}, 2),
+            ("level_move", {"slot": 2, "step": -1}, 2),
+            ("level_remove", {"slot": 1}, 1),
+            ("level_preset", {"preset": "STEPS"}, steps),
+            ("level_refresh", {}, steps),
+            ("level_clear", {}, 0),
+        )
+        bpy.context.view_layer.objects.active = ob
+        fresh = [cls for cls in levels.CLASSES if not cls.is_registered]
+        for cls in fresh:
+            bpy.utils.register_class(cls)
+        try:
+            for name, arguments, expected in clicks:
+                try:
+                    result = getattr(bpy.ops.easytext, name)(**arguments)
+                except RuntimeError as exc:
+                    errors.append(f"{where}: the operator {name} raised: {str(exc).strip().splitlines()[-2][:160]}")
+                    break
+                if result != {"FINISHED"} or levels.count(mod) != expected or ob.name in levels._failed:
+                    errors.append(
+                        f"{where}: the operator {name} gave {sorted(result)}, {levels.count(mod)} levels instead "
+                        f"of {expected}, failed bakes {sorted(levels._failed)}"
+                    )
+        finally:
+            for cls in reversed(fresh):
+                bpy.utils.unregister_class(cls)
+        if _shape(ob) != plain:
+            errors.append(f"{where}: after the operators the text is {_shape(ob)}, before {plain}")
         print(
             f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, toggle, layer, bevel and "
-            f"UV, depth, move, save, copy, remove, clear, {len(levels.PRESETS)} presets"
+            f"UV, depth, move, save, copy, remove, clear, {len(levels.PRESETS)} presets, {len(clicks)} clicks"
         )
 
 

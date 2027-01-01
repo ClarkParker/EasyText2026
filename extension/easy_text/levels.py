@@ -490,6 +490,7 @@ def _note_probe(ob, depsgraph) -> None:
     if mod is None or not count(mod) or not ob.visible_get():
         _blind.discard(ob.name)
         return
+    depsgraph.update()  # a bake has just changed the helper: the probe is read from the state after it
     if outline(ob, depsgraph) is None and _later_modifiers(ob, mod):
         _blind.add(ob.name)
     else:
@@ -784,7 +785,8 @@ def draw(layout, mod) -> None:
             note.active = False
             note.label(text=_summary(float(get(mod, slot, "Offset"))))
         buttons = header.row(align=True)
-        for icon, step in (("TRIA_UP", -1), ("TRIA_DOWN", 1)):  # up = towards the text (slot 1 is drawn first)
+        # up = towards the text (slot 1 is drawn first); a narrow sidebar keeps the names and leaves the arrows out
+        for icon, step in (("TRIA_UP", -1), ("TRIA_DOWN", 1)) if roomy else ():
             cell = buttons.row(align=True)
             cell.enabled = 1 <= slot + step <= last
             op = cell.operator(EASYTEXT_OT_level_move.bl_idname, text="", icon=icon, emboss=False)
