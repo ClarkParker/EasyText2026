@@ -396,6 +396,30 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
   w (`ZONE_EPSILON`; Mesh Bevel's rings sit off the plane by up to 1e-4 w). The side faces are one quad strip
   between the two rings, so no side-only vertex is near a plane and the round profile's value there is the same.
 
+### Number text (found while building the Number source, order 23, 2027-01-01; source tag v5.3.1)
+
+- `.ET Text Source` carries the Source menu (Text, Number) and the number inputs as a closed panel at the end of
+  its interface; `ET Text Mesh` declares the same panel after Levels. Appended last in both, so the identifiers
+  (modifier) and the input indices (control panel node) of every older input stay and the update keeps every
+  value; a text of an old version gets Source = Text, the menu's default.
+- Menu Switch with strings: the node's data type list is the tree's valid socket types (`node_geo_menu_switch.cc`,
+  the `data_type` enum filter) and a geometry tree takes SOCK_STRING (`node_geometry_tree.cc`,
+  `geometry_node_tree_socket_type_valid`). Two string switches: Format and Source.
+- Scene Time: `Seconds = frame / (frs_sec / frs_sec_base)` (`node_geo_input_scene_time.cc`); Frame / Seconds is
+  the scene's frame rate (0 at frame 0, where the Math node's divide is safe), so the frame part of the timecode
+  follows the scene without an input of its own.
+- Map Range (FLOAT, Linear, Clamp) holds the value at From before Start Frame and at To after Start Frame +
+  Duration; Duration has a minimum of 1.
+- Value to String: FLOAT writes `std::fixed` with Decimals places; INT pads with zeros to Padding characters
+  (`node_fn_value_to_string.cc`). Integer Math DIVIDE_FLOOR and MODULO split the whole seconds; Float to Integer
+  FLOOR takes the whole seconds and the frame part, the latter with 0.001 frame of slack (`fraction * fps +
+  0.001`), so a value that is a whole number of frames does not fall to the frame before in float32.
+- The sidebar shows the number inputs only with Source = Number (`GATED` in ui.py); the modifier's own panel
+  greys them by itself through socket usage inference (`MOD_nodes.cc`, `infer_group_interface_usage`).
+- Checks: `smoke` compares the glyph mesh of Source = Number at a frame with Source = Text and the expected
+  string typed (16 strings over the four formats, values exact in float32); `addon_check` applies Count Up and
+  Countdown on both kinds of text (one digit grows to three, three shrink to one, Source Text restores).
+
 ### Demo file: window layout and screenshots
 
 `build` writes the demo scene headless. The window layout (workspace "Easy Text", camera view on top, node editor

@@ -1,5 +1,9 @@
 """Text source ("Text Settings" on the control panel): String to Curves with every option exposed in panels,
-the character index stored per glyph, glyphs realized. Takes the already joined text (see .ET Lines Join)."""
+the character index stored per glyph, glyphs realized. Takes the already joined text (see .ET Lines Join), or
+makes the text itself: with Source = Number the string is a value that runs from From to To over Duration
+frames from Start Frame (Scene Time, Map Range clamped), written as a number with Decimals, a percent, or a
+timecode (mm:ss, or hh:mm:ss:ff with the frame part from the scene's frame rate), between Prefix and Suffix
+(order 23)."""
 
 from ..core import GroupBuilder, builtin_font, heading
 
@@ -17,6 +21,30 @@ TYPOGRAPHY_INPUTS = (
     "Box Height",
     "Overflow",
 )
+NUMBER_INPUTS = ("Source", "From", "To", "Start Frame", "Duration", "Decimals", "Format", "Prefix", "Suffix")
+SOURCE_DESCRIPTION = "Text: the typed lines. Number: a value that runs from From to To over Duration frames."
+FORMAT_DESCRIPTION = (
+    "Number or Percent with Decimals; Timecode mm:ss or hh:mm:ss:ff takes the value as seconds "
+    "(ff = frames at the scene's frame rate)."
+)
+
+
+def declare_number_inputs(g: GroupBuilder, *, decorated: bool = True) -> None:
+    """The number inputs as a closed panel; shared by this group (decorated) and ET Text Mesh. Appended last in
+    both interfaces, so the identifiers and indices of the older inputs stay and the update keeps every value."""
+    h = heading if decorated else (lambda name: name)
+    with g.panel(
+        h("Number"), description="A number that runs by itself: counter, countdown, timecode.", default_closed=True
+    ):
+        g.input("Source", "menu", description=SOURCE_DESCRIPTION)
+        g.input("From", "float", 0.0, min=-1000000.0, max=1000000.0, description="Value at Start Frame.")
+        g.input("To", "float", 100.0, min=-1000000.0, max=1000000.0, description="Value at Start Frame + Duration.")
+        g.input("Start Frame", "int", 1, min=-1000000, max=1000000, description="Frame where the number starts to run.")
+        g.input("Duration", "int", 100, min=1, max=1000000, description="Frames from From to To.")
+        g.input("Decimals", "int", 0, min=0, max=6, description="Decimal places of Number and Percent.")
+        g.input("Format", "menu", description=FORMAT_DESCRIPTION)
+        g.input("Prefix", "string", "", description="Text before the number.")
+        g.input("Suffix", "string", "", description="Text after the number.")
 
 
 def build():
@@ -42,14 +70,114 @@ def build():
         g.input("Box Width", "float", 0.0, min=0.0, max=1000.0, subtype="DISTANCE", description="0 = no wrapping.")
         g.input("Box Height", "float", 0.0, min=0.0, max=1000.0, subtype="DISTANCE", description="0 = unlimited.")
         g.input("Overflow", "menu", description="What happens when the text does not fit the box.")
+    declare_number_inputs(g)
     g.output("Curves", "geometry")
     g.output("Character Count", "int", description="Number of characters in the text.")
-    for name, value in (("Align X", "Center"), ("Align Y", "Middle"), ("Pivot", "Midpoint"), ("Overflow", "Overflow")):
+    for name, value in (
+        ("Align X", "Center"),
+        ("Align Y", "Middle"),
+        ("Pivot", "Midpoint"),
+        ("Overflow", "Overflow"),
+        ("Source", "Text"),
+        ("Format", "Number"),
+    ):
         g.menu_default(name, value)
 
     with g.frame("Text"):
         gi = g.inputs("Text")
-        text = gi["Text"]
+        typed = gi["Text"]
+
+    with g.frame("Number"):
+        # The value runs from From to To between Start Frame and Start Frame + Duration, held outside (Map
+        # Range, clamped; a Duration of 0 is kept out by the input's minimum). Scene Time gives the frame and the
+        # seconds of the scene; their ratio is the scene's frame rate (node_geo_input_scene_time.cc, v5.3.1:
+        # Seconds = frame / (frs_sec / frs_sec_base)), 0 at frame 0 where the Math node's divide is safe.
+        gn = g.inputs(*NUMBER_INPUTS, label="Number")
+        time = g.node("GeometryNodeInputSceneTime", "Scene Time")
+        end_frame = g.math("ADD", gn["Start Frame"], gn["Duration"], name="End Frame")[0]
+        value = g.node(
+            "ShaderNodeMapRange",
+            "Run",
+            props={"data_type": "FLOAT", "interpolation_type": "LINEAR", "clamp": True},
+            inputs={
+                "Value": time["Frame"],
+                "From Min": gn["Start Frame"],
+                "From Max": end_frame,
+                "To Min": gn["From"],
+                "To Max": gn["To"],
+            },
+        )["Result"]
+        # Number and Percent: Value to String writes the float with std::fixed and Decimals places
+        # (node_fn_value_to_string.cc, v5.3.1).
+        plain = g.node(
+            "FunctionNodeValueToString",
+            "Number",
+            props={"data_type": "FLOAT"},
+            inputs={"Value": value, "Decimals": gn["Decimals"]},
+        )["String"]
+        percent_sign = g.node("FunctionNodeInputString", "Percent Sign", props={"string": "%"})["String"]
+        percent = g.node(
+            "GeometryNodeStringJoin", "Percent", inputs={"Delimiter": "", "Strings": [plain, percent_sign]}
+        )["String"]
+        # Timecode: the value is seconds, never below 0. Whole seconds split into hours, minutes, seconds with
+        # Integer Math; the frame part is the fraction times the frame rate, floored with a thousandth of a frame
+        # of slack so a value that is a whole number of frames does not fall to the frame before.
+        seconds = g.math("MAXIMUM", value, 0.0, name="Seconds")[0]
+        whole = g.node(
+            "FunctionNodeFloatToInt", "Whole Seconds", props={"rounding_mode": "FLOOR"}, inputs={"Float": seconds}
+        )["Integer"]
+        fraction = g.math("SUBTRACT", seconds, whole, name="Fraction")[0]
+        frame_rate = g.math("DIVIDE", time["Frame"], time["Seconds"], name="Frame Rate")[0]
+        frame_part = g.node(
+            "FunctionNodeFloatToInt",
+            "Frames",
+            props={"rounding_mode": "FLOOR"},
+            inputs={"Float": g.math("MULTIPLY_ADD", fraction, frame_rate, 0.001, name="Fraction in Frames")[0]},
+        )["Integer"]
+        minutes = g.int_math("DIVIDE_FLOOR", whole, 60, name="Minutes")[0]
+        second_of_minute = g.int_math("MODULO", whole, 60, name="Second of Minute")[0]
+        minute_of_hour = g.int_math("MODULO", minutes, 60, name="Minute of Hour")[0]
+        hours = g.int_math("DIVIDE_FLOOR", minutes, 60, name="Hours")[0]
+
+        def two_digits(socket, name):
+            # Value to String (INT) with Padding 2 zero-pads to two characters; a larger value keeps its digits
+            return g.node(
+                "FunctionNodeValueToString", name, props={"data_type": "INT"}, inputs={"Value": socket, "Padding": 2}
+            )["String"]
+
+        mm_ss = g.node(
+            "GeometryNodeStringJoin",
+            "mm:ss",
+            inputs={
+                "Delimiter": ":",
+                "Strings": [two_digits(minutes, "Minutes Text"), two_digits(second_of_minute, "Seconds Text")],
+            },
+        )["String"]
+        hh_mm_ss_ff = g.node(
+            "GeometryNodeStringJoin",
+            "hh:mm:ss:ff",
+            inputs={
+                "Delimiter": ":",
+                "Strings": [
+                    two_digits(hours, "Hours Text"),
+                    two_digits(minute_of_hour, "Minutes of Hour Text"),
+                    two_digits(second_of_minute, "Seconds of Minute Text"),
+                    two_digits(frame_part, "Frames Text"),
+                ],
+            },
+        )["String"]
+        formatted = g.menu(
+            "Format",
+            {"Number": plain, "Percent": percent, "Timecode mm:ss": mm_ss, "Timecode hh:mm:ss:ff": hh_mm_ss_ff},
+            type="STRING",
+            select=gn["Format"],
+        )[0]
+        number_text = g.node(
+            "GeometryNodeStringJoin",
+            "Prefix + Number + Suffix",
+            inputs={"Delimiter": "", "Strings": [gn["Prefix"], formatted, gn["Suffix"]]},
+        )["String"]
+        text = g.menu("Source", {"Text": typed, "Number": number_text}, type="STRING", select=gn["Source"])[0]
         char_count = g.node("FunctionNodeStringLength", "Character Count", inputs={"String": text})["Length"]
 
     with g.frame("Font"):

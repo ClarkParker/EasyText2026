@@ -61,11 +61,17 @@ wrong place.
 2. **Create Text**. Expected: an upright text at the cursor, the panel fills with Text, Typography, Shape,
    Material, UV, Plate, Animate, Outline, Output. Menus are dropdowns, materials and fonts are pickers.
 3. **System Font** → search popup lists your installed fonts; pick one. **Load Font File** for a file.
-4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce, Drop, Pop, In and Out. Play after Reveal,
+4. **Presets**: Headline, Sign, Reveal, Typewriter, Bounce, Drop, Pop, In and Out, and the group Number with
+   Count Up and Countdown. Play after Reveal,
    Typewriter, Drop (letters fall from the middle outwards and bounce), Pop (letters grow with an overshoot)
    and In and Out (words rise in, hold, sink out from frame 72). Expected: only Sign has the plate; choose any
    other preset after Sign and the plate is gone. The animation presets keep the depth and the bevel the
    letters have.
+4a. **Number text**: preset Count Up, play. Expected: the text counts 0 to 100 over frames 1 to 101 and then
+   holds; the fields From, To, Start Frame, Duration, Decimals, Format, Prefix, Suffix appear in the main panel
+   only while Source is Number (panel Number, folded, at the end). Format Timecode mm:ss with From 90, To 0,
+   Duration 2160 is a 90-second countdown at 24 fps; hh:mm:ss:ff adds the frame part; Prefix and Suffix frame
+   the number. Source back to Text shows the typed lines again.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.
 6a. **Layers**: Add Layer, set its Mode to Gradient. Expected: the letters run from red to blue in Material

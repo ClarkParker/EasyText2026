@@ -733,6 +733,27 @@ For: the cloud session. After order 21. Branch `claude/cloud-number-text`, cut f
 - Done: a case in `smoke` (the string per frame for each format), one in `addon_check`; build, verify and the
   update check with the old assets. A few lines of answer; no version number.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-number-text`, cut from a09b558 (3.0.24).
+- Done: Source menu (Text, Number) with From, To, Start Frame, Duration, Decimals, Format (Number, Percent,
+  Timecode mm:ss, Timecode hh:mm:ss:ff), Prefix and Suffix as a closed panel "Number" at the end of
+  `.ET Text Source` and of `ET Text Mesh` (after Levels). Built from Scene Time: Map Range clamped, Value to
+  String, Integer Math for the timecode, the frame part from Frame / Seconds (the scene's rate, docs/03). An old
+  text reads as Text, the menu's default. Sidebar: the number fields show only with Source = Number (`GATED` in
+  ui.py). Presets Count Up (0 to 100 over 100 frames) and Countdown (10 to 0, one step a second at 24 fps) in a
+  third preset group "Number"; both switch the letter animation off so the digits stand still while they count.
+- Checks (bpy 5.3.1, container): build, smoke (new case: 16 strings over the four formats, Source Number against
+  the same text typed by hand), verify, addon_check (new case on both kinds of text: Count Up grows from one
+  digit to three, Countdown shrinks, Source Text restores the typed text), update_check with 3.0.4, 3.0.6,
+  3.0.16, 3.0.19, 3.0.20, 3.0.22 (and the 3.0.24 asset), pytest, ruff. Snapshots of `.ET Text Source`,
+  `ET Text Mesh` and `Easy Text` regenerated; docs/03 (facts with paths, v5.3.1), docs/06 step 4a, the ledger.
+- Changelog, Added: "Number text: with Source = Number the text counts from From to To over Duration frames as
+  a number, a percent or a timecode (mm:ss, hh:mm:ss:ff), between Prefix and Suffix; presets Count Up and
+  Countdown."
+- Open: nothing from my side. For the local session: a look at the folded Number panel on the Text Settings
+  node (the card has room) and in the sidebar, and the version number at the merge.
+
 ### Order 24 (2027-01-01): a level as one rim around the word (your note 2 of order 22)
 
 For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut from the main branch then.

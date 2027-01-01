@@ -535,6 +535,44 @@ def check_levels(errors: list[str]) -> None:
         )
 
 
+def _faces_at(ob, frame: int) -> int:
+    import bpy
+
+    bpy.context.scene.frame_set(frame)
+    return _face_count(ob)
+
+
+def check_number_text(errors: list[str]) -> None:
+    """Order 23: Count Up and Countdown make the text a number that changes with the frame, on both kinds of
+    text (one digit at the start of Count Up, three at its end; Countdown the other way round); Source back to
+    Text gives the typed text again, which does not change with the frame."""
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    ops = importlib.import_module("easy_text.ops")
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"number text, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        still = [_faces_at(ob, frame) for frame in (1, 101)]
+        if len(set(still)) != 1 or not still[0]:
+            errors.append(f"{where}: the typed text changes with the frame or is empty ({still})")
+        for key, frames, grows in (("COUNT_UP", (1, 101), True), ("COUNTDOWN", (1, 241), False)):
+            unknown = ops.apply_preset(mod, key)
+            if unknown or rigs.get_modifier_input(mod, "Source") != "Number":
+                errors.append(f"{where}: {key} does not switch Source to Number (refused {unknown})")
+                continue
+            faces = [_faces_at(ob, frame) for frame in frames]
+            if not all(faces) or (faces[1] > faces[0]) != grows:
+                errors.append(f"{where}: {key} at frames {frames} gives {faces} faces")
+        rigs.set_modifier_input(mod, "Source", "Text")
+        back = [_faces_at(ob, frame) for frame in (1, 101)]
+        if back != still:
+            errors.append(f"{where}: Source Text does not give the typed text back ({back}, was {still})")
+        bpy.context.scene.frame_set(1)
+        print(f"[addon] {where}: Count Up grows, Countdown shrinks, Source Text gives the typed text back")
+
+
 def check_material_library(errors: list[str]) -> None:
     """The bundled material library on both kinds of text: every material appends once, complete and without a
     library entry, and the menu's operator puts it on a layer and on a base material input."""
@@ -1116,6 +1154,7 @@ def main() -> int:
     check_presets(errors)
     check_layers(errors)
     check_levels(errors)
+    check_number_text(errors)
     check_material_library(errors)
     check_user_presets(errors)
     check_variants(errors)

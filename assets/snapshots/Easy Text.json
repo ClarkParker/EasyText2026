@@ -49,7 +49,7 @@
   ],
   [
    "Text Settings",
-   "Socket_16",
+   "Socket_26",
    "glyphs 1",
    "Input"
   ],
@@ -1342,12 +1342,48 @@
      "name": "Overflow",
      "value": "Overflow"
     },
+    "Socket_17": {
+     "name": "Source",
+     "value": "Text"
+    },
+    "Socket_18": {
+     "name": "From",
+     "value": 0.0
+    },
+    "Socket_19": {
+     "name": "To",
+     "value": 100.0
+    },
     "Socket_2": {
      "name": "Font",
      "value": {
       "id": "Bfont Regular",
       "type": "VectorFont"
      }
+    },
+    "Socket_20": {
+     "name": "Start Frame",
+     "value": 1
+    },
+    "Socket_21": {
+     "name": "Duration",
+     "value": 100
+    },
+    "Socket_22": {
+     "name": "Decimals",
+     "value": 0
+    },
+    "Socket_23": {
+     "name": "Format",
+     "value": "Number"
+    },
+    "Socket_24": {
+     "name": "Prefix",
+     "value": ""
+    },
+    "Socket_25": {
+     "name": "Suffix",
+     "value": ""
     },
     "Socket_3": {
      "name": "Size",
@@ -1378,8 +1414,8 @@
    "mute": false,
    "name": "Text Settings",
    "outputs": [
-    "Socket_16",
-    "Socket_17"
+    "Socket_26",
+    "Socket_27"
    ],
    "parent": "[-=| 2. Font Settings |=-]",
    "props": {
