@@ -178,7 +178,7 @@
   [
    "Adjusted Segments",
    "Value",
-   "Reroute.024",
+   "Reroute.021",
    "Input"
   ],
   [
@@ -202,7 +202,7 @@
   [
    "Components",
    "Curve",
-   "Reroute.009",
+   "Reroute.004",
    "Input"
   ],
   [
@@ -232,14 +232,14 @@
   [
    "Custom Bounds",
    "Min",
-   "-Min",
+   "Custom Min",
    "Vector"
   ],
   [
    "Custom Bounds",
    "Min",
-   "Custom Min",
-   "Vector"
+   "Reroute",
+   "Input"
   ],
   [
    "Custom Curve",
@@ -304,7 +304,7 @@
   [
    "Custom or Missing",
    "Output",
-   "Reroute.015",
+   "Reroute.012",
    "Input"
   ],
   [
@@ -364,8 +364,8 @@
   [
    "Double Step X",
    "Value",
-   "Reroute.006",
-   "Input"
+   "Double Step Point",
+   "X"
   ],
   [
    "Double Step Y",
@@ -394,7 +394,7 @@
   [
    "Drop Radius",
    "Curve",
-   "Reroute.011",
+   "Reroute.010",
    "Input"
   ],
   [
@@ -412,7 +412,7 @@
   [
    "Empty",
    "Geometry",
-   "Reroute.019",
+   "Reroute.016",
    "Input"
   ],
   [
@@ -436,7 +436,7 @@
   [
    "Facts XYZ",
    "X",
-   "Reroute.026",
+   "Reroute.023",
    "Input"
   ],
   [
@@ -460,14 +460,14 @@
   [
    "Group Input (Profile Curve)",
    "Socket_1",
-   "No Profile Curve",
-   "A"
+   "Profile Object",
+   "Object"
   ],
   [
    "Group Input (Profile Curve)",
    "Socket_1",
-   "Profile Object",
-   "Object"
+   "Reroute.018",
+   "Input"
   ],
   [
    "Group Input (Select)",
@@ -490,7 +490,7 @@
   [
    "Is Round",
    "Result",
-   "Reroute.012",
+   "Reroute.008",
    "Input"
   ],
   [
@@ -532,8 +532,8 @@
   [
    "No Profile Curve",
    "Result",
-   "Reroute.023",
-   "Input"
+   "Custom or Missing",
+   "Switch"
   ],
   [
    "Ogee",
@@ -616,8 +616,8 @@
   [
    "Ogee X1",
    "Value",
-   "Ogee Point 1",
-   "X"
+   "Reroute.001",
+   "Input"
   ],
   [
    "Ogee X2",
@@ -634,8 +634,8 @@
   [
    "Ogee Y1",
    "Value",
-   "Reroute",
-   "Input"
+   "Ogee Point 1",
+   "Y"
   ],
   [
    "Ogee Y1 arc",
@@ -694,7 +694,7 @@
   [
    "Ogee t",
    "Value",
-   "Reroute.008",
+   "Reroute.003",
    "Input"
   ],
   [
@@ -736,7 +736,7 @@
   [
    "Profile Type",
    "Output",
-   "Reroute.017",
+   "Reroute.014",
    "Input"
   ],
   [
@@ -766,26 +766,26 @@
   [
    "Reroute",
    "Output",
-   "Reroute.001",
-   "Input"
+   "-Min",
+   "Vector"
   ],
   [
    "Reroute.001",
    "Output",
    "Ogee Point 1",
-   "Y"
+   "X"
   ],
   [
    "Reroute.002",
    "Output",
-   "Reroute.003",
-   "Input"
+   "Ogee Point 2",
+   "X"
   ],
   [
    "Reroute.003",
    "Output",
-   "Ogee Point 2",
-   "X"
+   "Ogee First Arc",
+   "A"
   ],
   [
    "Reroute.004",
@@ -796,38 +796,38 @@
   [
    "Reroute.005",
    "Output",
-   "Step Point",
-   "X"
+   "Custom Curve",
+   "Geometry"
   ],
   [
    "Reroute.006",
    "Output",
-   "Reroute.007",
-   "Input"
+   "Tag Custom",
+   "Geometry"
   ],
   [
    "Reroute.007",
    "Output",
-   "Double Step Point",
-   "X"
+   "Profile Type",
+   "Item_7"
   ],
   [
    "Reroute.008",
    "Output",
-   "Ogee First Arc",
-   "A"
+   "Reroute.009",
+   "Input"
   ],
   [
    "Reroute.009",
    "Output",
-   "Reroute.010",
+   "Reroute.019",
    "Input"
   ],
   [
    "Reroute.010",
    "Output",
-   "Custom Curve",
-   "Geometry"
+   "Reroute.011",
+   "Input"
   ],
   [
    "Reroute.011",
@@ -844,44 +844,44 @@
   [
    "Reroute.013",
    "Output",
-   "Reroute.021",
-   "Input"
-  ],
-  [
-   "Reroute.014",
-   "Output",
-   "Profile Type",
-   "Item_7"
-  ],
-  [
-   "Reroute.015",
-   "Output",
-   "Reroute.016",
-   "Input"
-  ],
-  [
-   "Reroute.016",
-   "Output",
    "Profile Type",
    "Item_8"
   ],
   [
-   "Reroute.017",
+   "Reroute.014",
    "Output",
-   "Reroute.018",
+   "Reroute.015",
    "Input"
   ],
   [
-   "Reroute.018",
+   "Reroute.015",
    "Output",
    "Profile or Empty",
    "False"
   ],
   [
-   "Reroute.018",
+   "Reroute.015",
    "Output",
    "Swap Axes",
    "Geometry"
+  ],
+  [
+   "Reroute.016",
+   "Output",
+   "Reroute.017",
+   "Input"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Mirrored or Empty",
+   "True"
+  ],
+  [
+   "Reroute.018",
+   "Output",
+   "No Profile Curve",
+   "A"
   ],
   [
    "Reroute.019",
@@ -893,7 +893,7 @@
    "Reroute.020",
    "Output",
    "Mirrored or Empty",
-   "True"
+   "Switch"
   ],
   [
    "Reroute.021",
@@ -904,35 +904,17 @@
   [
    "Reroute.022",
    "Output",
-   "Mirrored or Empty",
-   "Switch"
-  ],
-  [
-   "Reroute.023",
-   "Output",
-   "Custom or Missing",
-   "Switch"
-  ],
-  [
-   "Reroute.024",
-   "Output",
-   "Reroute.025",
-   "Input"
-  ],
-  [
-   "Reroute.025",
-   "Output",
    "Group Output",
    "Socket_5"
   ],
   [
-   "Reroute.026",
+   "Reroute.023",
    "Output",
-   "Reroute.027",
+   "Reroute.024",
    "Input"
   ],
   [
-   "Reroute.027",
+   "Reroute.024",
    "Output",
    "Group Output",
    "Socket_6"
@@ -1024,8 +1006,8 @@
   [
    "Step X",
    "Value",
-   "Reroute.004",
-   "Input"
+   "Step Point",
+   "X"
   ],
   [
    "Step Y",
@@ -1078,7 +1060,7 @@
   [
    "Tag Double Step",
    "Geometry",
-   "Reroute.014",
+   "Reroute.007",
    "Input"
   ],
   [
@@ -1120,8 +1102,8 @@
   [
    "To Unit Square",
    "Geometry",
-   "Tag Custom",
-   "Geometry"
+   "Reroute.006",
+   "Input"
   ],
   [
    "Unit Scale",
@@ -1153,8 +1135,8 @@
    },
    "label": "-Min",
    "location": [
-    -1180,
-    -900
+    -1060,
+    -740
    ],
    "mute": false,
    "name": "-Min",
@@ -1182,8 +1164,8 @@
    },
    "label": "1 / Extent X",
    "location": [
-    -940,
-    -1080
+    -1060,
+    -1140
    ],
    "mute": false,
    "name": "1 / Extent X",
@@ -1212,8 +1194,8 @@
    },
    "label": "1 / Extent Y",
    "location": [
-    -940,
-    -1240
+    -1060,
+    -1300
    ],
    "mute": false,
    "name": "1 / Extent Y",
@@ -1242,8 +1224,8 @@
    },
    "label": "Adjusted Segments",
    "location": [
-    1620,
-    60
+    1640,
+    20
    ],
    "mute": false,
    "name": "Adjusted Segments",
@@ -1268,8 +1250,8 @@
    },
    "label": "Ceil",
    "location": [
-    1460,
-    20
+    1480,
+    -40
    ],
    "mute": false,
    "name": "Ceil",
@@ -1306,8 +1288,8 @@
    },
    "label": "Chamfer",
    "location": [
-    20,
-    1340
+    60,
+    1480
    ],
    "mute": false,
    "name": "Chamfer",
@@ -1339,8 +1321,8 @@
    },
    "label": "Chamfer Facts",
    "location": [
-    20,
-    1040
+    80,
+    1180
    ],
    "mute": false,
    "name": "Chamfer Facts",
@@ -1361,8 +1343,8 @@
    },
    "label": "Components",
    "location": [
-    -2340,
-    -960
+    -2440,
+    -980
    ],
    "mute": false,
    "name": "Components",
@@ -1424,8 +1406,8 @@
    },
    "label": "Cove",
    "location": [
-    20,
-    980
+    60,
+    1120
    ],
    "mute": false,
    "name": "Cove",
@@ -1460,8 +1442,8 @@
    },
    "label": "Cove Facts",
    "location": [
-    40,
-    440
+    80,
+    580
    ],
    "mute": false,
    "name": "Cove Facts",
@@ -1486,8 +1468,8 @@
    },
    "label": "Custom Bounds",
    "location": [
-    -1380,
-    -960
+    -1480,
+    -980
    ],
    "mute": false,
    "name": "Custom Bounds",
@@ -1510,8 +1492,8 @@
    },
    "label": "Custom Curve",
    "location": [
-    -1960,
-    -960
+    -2060,
+    -980
    ],
    "mute": false,
    "name": "Custom Curve",
@@ -1536,8 +1518,8 @@
    },
    "label": "Custom Extent X",
    "location": [
-    -960,
-    -1000
+    -1060,
+    -1060
    ],
    "mute": false,
    "name": "Custom Extent X",
@@ -1566,8 +1548,8 @@
    },
    "label": "Custom Extent Y",
    "location": [
-    -960,
-    -1160
+    -1060,
+    -1220
    ],
    "mute": false,
    "name": "Custom Extent Y",
@@ -1600,8 +1582,8 @@
    },
    "label": "Custom Facts",
    "location": [
-    -180,
-    -740
+    -120,
+    -700
    ],
    "mute": false,
    "name": "Custom Facts",
@@ -1622,8 +1604,8 @@
    },
    "label": "Custom Length",
    "location": [
-    -360,
-    -720
+    -320,
+    -660
    ],
    "mute": false,
    "name": "Custom Length",
@@ -1644,7 +1626,7 @@
    },
    "label": "Custom Max",
    "location": [
-    -1180,
+    -1280,
     -1000
    ],
    "mute": false,
@@ -1668,8 +1650,8 @@
    },
    "label": "Custom Min",
    "location": [
-    -1180,
-    -1160
+    -1280,
+    -1080
    ],
    "mute": false,
    "name": "Custom Min",
@@ -1696,8 +1678,8 @@
    },
    "label": "Custom Missing",
    "location": [
-    1840,
-    640
+    1860,
+    600
    ],
    "mute": false,
    "name": "Custom Missing",
@@ -1731,8 +1713,8 @@
    },
    "label": "Custom or Missing",
    "location": [
-    260,
-    -580
+    300,
+    -540
    ],
    "mute": false,
    "name": "Custom or Missing",
@@ -1764,8 +1746,8 @@
    },
    "label": "Double Step",
    "location": [
-    20,
-    -220
+    60,
+    -160
    ],
    "mute": false,
    "name": "Double Step",
@@ -1786,8 +1768,8 @@
    },
    "label": "Double Step Ceil",
    "location": [
-    -780,
-    -240
+    -840,
+    -180
    ],
    "mute": false,
    "name": "Double Step Ceil",
@@ -1816,8 +1798,8 @@
    },
    "label": "Double Step Drop",
    "location": [
-    -580,
-    -300
+    -560,
+    -320
    ],
    "mute": false,
    "name": "Double Step Drop",
@@ -1850,8 +1832,8 @@
    },
    "label": "Double Step Facts",
    "location": [
-    20,
-    -380
+    60,
+    -320
    ],
    "mute": false,
    "name": "Double Step Facts",
@@ -1872,8 +1854,8 @@
    },
    "label": "Double Step Floor",
    "location": [
-    -580,
-    -260
+    -560,
+    -280
    ],
    "mute": false,
    "name": "Double Step Floor",
@@ -1893,8 +1875,8 @@
    "inputs": {},
    "label": "Double Step Index",
    "location": [
-    -960,
-    -160
+    -1080,
+    -100
    ],
    "mute": false,
    "name": "Double Step Index",
@@ -1910,8 +1892,8 @@
    "inputs": {},
    "label": "Double Step Order",
    "location": [
-    -180,
-    -380
+    -140,
+    -320
    ],
    "mute": false,
    "name": "Double Step Order",
@@ -1940,8 +1922,8 @@
    },
    "label": "Double Step Point",
    "location": [
-    -360,
-    -280
+    -320,
+    -220
    ],
    "mute": false,
    "name": "Double Step Point",
@@ -1970,8 +1952,8 @@
    },
    "label": "Double Step Points",
    "location": [
-    -180,
-    -220
+    -140,
+    -160
    ],
    "mute": false,
    "name": "Double Step Points",
@@ -1996,8 +1978,8 @@
    },
    "label": "Double Step X",
    "location": [
-    -760,
-    -280
+    -840,
+    -220
    ],
    "mute": false,
    "name": "Double Step X",
@@ -2027,7 +2009,7 @@
    "label": "Double Step Y",
    "location": [
     -560,
-    -340
+    -360
    ],
    "mute": false,
    "name": "Double Step Y",
@@ -2056,8 +2038,8 @@
    },
    "label": "Double Step k/2",
    "location": [
-    -760,
-    -200
+    -840,
+    -140
    ],
    "mute": false,
    "name": "Double Step k/2",
@@ -2090,8 +2072,8 @@
    },
    "label": "Drop Radius",
    "location": [
-    -1600,
-    -940
+    -1700,
+    -960
    ],
    "mute": false,
    "name": "Drop Radius",
@@ -2116,8 +2098,8 @@
    },
    "label": "Edges to Curve",
    "location": [
-    -2140,
-    -960
+    -2240,
+    -980
    ],
    "mute": false,
    "name": "Edges to Curve",
@@ -2140,8 +2122,8 @@
    },
    "label": "Empty",
    "location": [
-    1620,
-    140
+    1660,
+    100
    ],
    "mute": false,
    "name": "Empty",
@@ -2166,8 +2148,8 @@
    },
    "label": "Extent X Safe",
    "location": [
-    -940,
-    -1040
+    -1060,
+    -1100
    ],
    "mute": false,
    "name": "Extent X Safe",
@@ -2196,8 +2178,8 @@
    },
    "label": "Extent Y Safe",
    "location": [
-    -940,
-    -1200
+    -1060,
+    -1260
    ],
    "mute": false,
    "name": "Extent Y Safe",
@@ -2222,8 +2204,8 @@
    },
    "label": "Facts",
    "location": [
-    900,
-    660
+    920,
+    640
    ],
    "mute": false,
    "name": "Facts",
@@ -2248,8 +2230,8 @@
    },
    "label": "Facts XYZ",
    "location": [
-    1280,
-    560
+    1300,
+    520
    ],
    "mute": false,
    "name": "Facts XYZ",
@@ -2267,7 +2249,7 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2720,
+    -2820,
     -960
    ],
    "mute": false,
@@ -2287,8 +2269,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    700,
-    100
+    720,
+    80
    ],
    "mute": false,
    "name": "Group Input (Select)",
@@ -2327,8 +2309,8 @@
    },
    "label": "",
    "location": [
-    3320,
-    600
+    3340,
+    560
    ],
    "mute": false,
    "name": "Group Output",
@@ -2354,8 +2336,8 @@
    },
    "label": "Is Round",
    "location": [
-    1640,
-    520
+    1680,
+    480
    ],
    "mute": false,
    "name": "Is Round",
@@ -2385,8 +2367,8 @@
    },
    "label": "Mirrored Profile",
    "location": [
-    2880,
-    300
+    2920,
+    260
    ],
    "mute": false,
    "name": "Mirrored Profile",
@@ -2415,8 +2397,8 @@
    },
    "label": "Mirrored or Empty",
    "location": [
-    3080,
-    360
+    3100,
+    320
    ],
    "mute": false,
    "name": "Mirrored or Empty",
@@ -2476,8 +2458,8 @@
    },
    "label": "Missing",
    "location": [
-    -180,
-    -820
+    -140,
+    -780
    ],
    "mute": false,
    "name": "Missing",
@@ -2512,8 +2494,8 @@
    },
    "label": "Missing Facts",
    "location": [
-    -180,
-    -1340
+    -120,
+    -1300
    ],
    "mute": false,
    "name": "Missing Facts",
@@ -2538,8 +2520,8 @@
    },
    "label": "Multiple (min 1)",
    "location": [
-    1440,
-    100
+    1460,
+    60
    ],
    "mute": false,
    "name": "Multiple (min 1)",
@@ -2568,8 +2550,8 @@
    },
    "label": "No Profile Curve",
    "location": [
-    -2520,
-    -540
+    60,
+    -500
    ],
    "mute": false,
    "name": "No Profile Curve",
@@ -2603,8 +2585,8 @@
    },
    "label": "Ogee",
    "location": [
-    20,
-    380
+    60,
+    520
    ],
    "mute": false,
    "name": "Ogee",
@@ -2629,8 +2611,8 @@
    },
    "label": "Ogee Angle 1",
    "location": [
-    -1180,
-    360
+    -1280,
+    460
    ],
    "mute": false,
    "name": "Ogee Angle 1",
@@ -2659,8 +2641,8 @@
    },
    "label": "Ogee Angle 2",
    "location": [
-    -940,
-    480
+    -1060,
+    580
    ],
    "mute": false,
    "name": "Ogee Angle 2",
@@ -2693,8 +2675,8 @@
    },
    "label": "Ogee Facts",
    "location": [
-    40,
-    200
+    80,
+    340
    ],
    "mute": false,
    "name": "Ogee Facts",
@@ -2720,7 +2702,7 @@
    "label": "Ogee First Arc",
    "location": [
     -560,
-    660
+    680
    ],
    "mute": false,
    "name": "Ogee First Arc",
@@ -2741,8 +2723,8 @@
    "inputs": {},
    "label": "Ogee Index",
    "location": [
-    -1380,
-    440
+    -1480,
+    540
    ],
    "mute": false,
    "name": "Ogee Index",
@@ -2758,8 +2740,8 @@
    "inputs": {},
    "label": "Ogee Order",
    "location": [
-    -180,
-    220
+    -140,
+    360
    ],
    "mute": false,
    "name": "Ogee Order",
@@ -2788,8 +2770,8 @@
    },
    "label": "Ogee Point",
    "location": [
-    -360,
-    380
+    -320,
+    520
    ],
    "mute": false,
    "name": "Ogee Point",
@@ -2821,8 +2803,8 @@
    },
    "label": "Ogee Point 1",
    "location": [
-    -760,
-    140
+    -540,
+    620
    ],
    "mute": false,
    "name": "Ogee Point 1",
@@ -2851,8 +2833,8 @@
    },
    "label": "Ogee Point 2",
    "location": [
-    -560,
-    380
+    -540,
+    140
    ],
    "mute": false,
    "name": "Ogee Point 2",
@@ -2881,8 +2863,8 @@
    },
    "label": "Ogee Points",
    "location": [
-    -180,
-    380
+    -140,
+    520
    ],
    "mute": false,
    "name": "Ogee Points",
@@ -2907,8 +2889,8 @@
    },
    "label": "Ogee X1",
    "location": [
-    -940,
-    200
+    -1060,
+    260
    ],
    "mute": false,
    "name": "Ogee X1",
@@ -2937,8 +2919,8 @@
    },
    "label": "Ogee X2",
    "location": [
-    -940,
-    360
+    -1060,
+    460
    ],
    "mute": false,
    "name": "Ogee X2",
@@ -2967,8 +2949,8 @@
    },
    "label": "Ogee X2 arc",
    "location": [
-    -940,
-    400
+    -1060,
+    500
    ],
    "mute": false,
    "name": "Ogee X2 arc",
@@ -2997,8 +2979,8 @@
    },
    "label": "Ogee Y1",
    "location": [
-    -1180,
-    240
+    -1280,
+    320
    ],
    "mute": false,
    "name": "Ogee Y1",
@@ -3027,8 +3009,8 @@
    },
    "label": "Ogee Y1 arc",
    "location": [
-    -1180,
-    280
+    -1280,
+    360
    ],
    "mute": false,
    "name": "Ogee Y1 arc",
@@ -3057,7 +3039,7 @@
    },
    "label": "Ogee Y2",
    "location": [
-    -760,
+    -820,
     320
    ],
    "mute": false,
@@ -3087,7 +3069,7 @@
    },
    "label": "Ogee Y2 arc",
    "location": [
-    -760,
+    -820,
     360
    ],
    "mute": false,
@@ -3113,8 +3095,8 @@
    },
    "label": "Ogee cos 1",
    "location": [
-    -1180,
-    320
+    -1280,
+    420
    ],
    "mute": false,
    "name": "Ogee cos 1",
@@ -3139,8 +3121,8 @@
    },
    "label": "Ogee cos 2",
    "location": [
-    -940,
-    440
+    -1060,
+    540
    ],
    "mute": false,
    "name": "Ogee cos 2",
@@ -3165,8 +3147,8 @@
    },
    "label": "Ogee sin 1",
    "location": [
-    -940,
-    240
+    -1060,
+    300
    ],
    "mute": false,
    "name": "Ogee sin 1",
@@ -3191,7 +3173,7 @@
    },
    "label": "Ogee sin 2",
    "location": [
-    -760,
+    -820,
     400
    ],
    "mute": false,
@@ -3221,8 +3203,8 @@
    },
    "label": "Ogee t",
    "location": [
-    -1180,
-    400
+    -1280,
+    500
    ],
    "mute": false,
    "name": "Ogee t",
@@ -3251,8 +3233,8 @@
    },
    "label": "Ogee t - 1",
    "location": [
-    -940,
-    540
+    -1060,
+    620
    ],
    "mute": false,
    "name": "Ogee t - 1",
@@ -3285,8 +3267,8 @@
    },
    "label": "Profile",
    "location": [
-    2360,
-    600
+    2380,
+    560
    ],
    "mute": false,
    "name": "Profile",
@@ -3318,8 +3300,8 @@
    },
    "label": "Profile Facts",
    "location": [
-    1100,
-    660
+    1120,
+    640
    ],
    "mute": false,
    "name": "Profile Facts",
@@ -3355,8 +3337,8 @@
    },
    "label": "Profile Object",
    "location": [
-    -2520,
-    -960
+    -2620,
+    -980
    ],
    "mute": false,
    "name": "Profile Object",
@@ -3379,8 +3361,8 @@
    "inputs": {},
    "label": "Profile Position",
    "location": [
-    2180,
-    180
+    2200,
+    140
    ],
    "mute": false,
    "name": "Profile Position",
@@ -3432,8 +3414,8 @@
    },
    "label": "Profile Type",
    "location": [
-    900,
-    460
+    920,
+    420
    ],
    "mute": false,
    "name": "Profile Type",
@@ -3469,8 +3451,8 @@
    },
    "label": "Profile XYZ",
    "location": [
-    2380,
-    180
+    2400,
+    140
    ],
    "mute": false,
    "name": "Profile XYZ",
@@ -3501,8 +3483,8 @@
    },
    "label": "Profile or Empty",
    "location": [
-    1840,
-    520
+    1860,
+    480
    ],
    "mute": false,
    "name": "Profile or Empty",
@@ -3526,17 +3508,17 @@
    },
    "label": "",
    "location": [
-    -970,
-    113
+    -1282,
+    -745
    ],
    "mute": false,
    "name": "Reroute",
    "outputs": [
     "Output"
    ],
-   "parent": "[Presets]",
+   "parent": "[Custom]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketVector"
    },
    "width": 140.0
   },
@@ -3551,8 +3533,8 @@
    },
    "label": "",
    "location": [
-    -810,
-    113
+    -690,
+    250
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -3576,7 +3558,7 @@
    },
    "label": "",
    "location": [
-    -776,
+    -689,
     444
    ],
    "mute": false,
@@ -3601,8 +3583,8 @@
    },
    "label": "",
    "location": [
-    -642,
-    444
+    -1080,
+    666
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -3626,136 +3608,11 @@
    },
    "label": "",
    "location": [
-    -590,
-    24
+    -2240,
+    -906
    ],
    "mute": false,
    "name": "Reroute.004",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -430,
-    24
-   ],
-   "mute": false,
-   "name": "Reroute.005",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -589,
-    -216
-   ],
-   "mute": false,
-   "name": "Reroute.006",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -429,
-    -216
-   ],
-   "mute": false,
-   "name": "Reroute.007",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -970,
-    667
-   ],
-   "mute": false,
-   "name": "Reroute.008",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Presets]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -2140,
-    -898
-   ],
-   "mute": false,
-   "name": "Reroute.009",
    "outputs": [
     "Output"
    ],
@@ -3776,8 +3633,133 @@
    },
    "label": "",
    "location": [
-    -2000,
-    -898
+    -2100,
+    -906
+   ],
+   "mute": false,
+   "name": "Reroute.005",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -321,
+    -623
+   ],
+   "mute": false,
+   "name": "Reroute.006",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Custom]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    594,
+    208
+   ],
+   "mute": false,
+   "name": "Reroute.007",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1856,
+    540
+   ],
+   "mute": false,
+   "name": "Reroute.008",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1996,
+    540
+   ],
+   "mute": false,
+   "name": "Reroute.009",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1480,
+    -701
    ],
    "mute": false,
    "name": "Reroute.010",
@@ -3801,8 +3783,8 @@
    },
    "label": "",
    "location": [
-    -1380,
-    -715
+    -940,
+    -701
    ],
    "mute": false,
    "name": "Reroute.011",
@@ -3826,61 +3808,11 @@
    },
    "label": "",
    "location": [
-    1836,
-    575
+    594,
+    -62
    ],
    "mute": false,
    "name": "Reroute.012",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Select]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1976,
-    575
-   ],
-   "mute": false,
-   "name": "Reroute.013",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    510,
-    248
-   ],
-   "mute": false,
-   "name": "Reroute.014",
    "outputs": [
     "Output"
    ],
@@ -3901,8 +3833,58 @@
    },
    "label": "",
    "location": [
-    510,
-    -26
+    860,
+    -62
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1120,
+    225
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Select]",
+   "props": {
+    "socket_idname": "NodeSocketGeometry"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1805,
+    225
    ],
    "mute": false,
    "name": "Reroute.015",
@@ -3926,8 +3908,8 @@
    },
    "label": "",
    "location": [
-    840,
-    -26
+    1850,
+    36
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -3951,15 +3933,15 @@
    },
    "label": "",
    "location": [
-    1100,
-    265
+    3060,
+    36
    ],
    "mute": false,
    "name": "Reroute.017",
    "outputs": [
     "Output"
    ],
-   "parent": "[Select]",
+   "parent": "[Mirror]",
    "props": {
     "socket_idname": "NodeSocketGeometry"
    },
@@ -3976,17 +3958,17 @@
    },
    "label": "",
    "location": [
-    1765,
-    265
+    -2620,
+    -505
    ],
    "mute": false,
    "name": "Reroute.018",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Custom]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketObject"
    },
    "width": 140.0
   },
@@ -4001,17 +3983,17 @@
    },
    "label": "",
    "location": [
-    1830,
-    72
+    2080,
+    310
    ],
    "mute": false,
    "name": "Reroute.019",
    "outputs": [
     "Output"
    ],
-   "parent": "[Select]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -4026,8 +4008,8 @@
    },
    "label": "",
    "location": [
-    3020,
-    72
+    3060,
+    310
    ],
    "mute": false,
    "name": "Reroute.020",
@@ -4036,7 +4018,7 @@
    ],
    "parent": "[Mirror]",
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -4051,17 +4033,17 @@
    },
    "label": "",
    "location": [
-    2060,
-    346
+    1850,
+    -4
    ],
    "mute": false,
    "name": "Reroute.021",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Select]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -4076,89 +4058,14 @@
    },
    "label": "",
    "location": [
-    3020,
-    346
+    3240,
+    -4
    ],
    "mute": false,
    "name": "Reroute.022",
    "outputs": [
     "Output"
    ],
-   "parent": "[Mirror]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    160,
-    -548
-   ],
-   "mute": false,
-   "name": "Reroute.023",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Custom]",
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1830,
-    32
-   ],
-   "mute": false,
-   "name": "Reroute.024",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Select]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    3220,
-    32
-   ],
-   "mute": false,
-   "name": "Reroute.025",
-   "outputs": [
-    "Output"
-   ],
    "parent": null,
    "props": {
     "socket_idname": "NodeSocketFloat"
@@ -4176,11 +4083,11 @@
    },
    "label": "",
    "location": [
-    1434,
-    -50
+    1454,
+    -110
    ],
    "mute": false,
-   "name": "Reroute.026",
+   "name": "Reroute.023",
    "outputs": [
     "Output"
    ],
@@ -4201,11 +4108,11 @@
    },
    "label": "",
    "location": [
-    3220,
-    -59
+    3240,
+    -95
    ],
    "mute": false,
-   "name": "Reroute.027",
+   "name": "Reroute.024",
    "outputs": [
     "Output"
    ],
@@ -4242,8 +4149,8 @@
    },
    "label": "Resample Custom",
    "location": [
-    -1780,
-    -940
+    -1880,
+    -960
    ],
    "mute": false,
    "name": "Resample Custom",
@@ -4303,8 +4210,8 @@
    },
    "label": "Round",
    "location": [
-    20,
-    1940
+    60,
+    2080
    ],
    "mute": false,
    "name": "Round",
@@ -4339,8 +4246,8 @@
    },
    "label": "Round Facts",
    "location": [
-    20,
-    1400
+    80,
+    1540
    ],
    "mute": false,
    "name": "Round Facts",
@@ -4365,8 +4272,8 @@
    },
    "label": "Round Flag",
    "location": [
-    1460,
-    520
+    1480,
+    480
    ],
    "mute": false,
    "name": "Round Flag",
@@ -4395,8 +4302,8 @@
    },
    "label": "Segments / Multiple",
    "location": [
-    1440,
-    60
+    1460,
+    20
    ],
    "mute": false,
    "name": "Segments / Multiple",
@@ -4429,8 +4336,8 @@
    },
    "label": "Step",
    "location": [
-    20,
-    20
+    60,
+    80
    ],
    "mute": false,
    "name": "Step",
@@ -4451,8 +4358,8 @@
    },
    "label": "Step Ceil",
    "location": [
-    -760,
-    0
+    -820,
+    60
    ],
    "mute": false,
    "name": "Step Ceil",
@@ -4481,8 +4388,8 @@
    },
    "label": "Step Drop",
    "location": [
-    -560,
-    -60
+    -540,
+    -120
    ],
    "mute": false,
    "name": "Step Drop",
@@ -4515,8 +4422,8 @@
    },
    "label": "Step Facts",
    "location": [
-    40,
-    -140
+    80,
+    -80
    ],
    "mute": false,
    "name": "Step Facts",
@@ -4537,8 +4444,8 @@
    },
    "label": "Step Floor",
    "location": [
-    -560,
-    -20
+    -540,
+    -80
    ],
    "mute": false,
    "name": "Step Floor",
@@ -4558,8 +4465,8 @@
    "inputs": {},
    "label": "Step Index",
    "location": [
-    -960,
-    80
+    -1080,
+    140
    ],
    "mute": false,
    "name": "Step Index",
@@ -4575,8 +4482,8 @@
    "inputs": {},
    "label": "Step Order",
    "location": [
-    -180,
-    -140
+    -140,
+    -80
    ],
    "mute": false,
    "name": "Step Order",
@@ -4605,8 +4512,8 @@
    },
    "label": "Step Point",
    "location": [
-    -340,
-    -40
+    -300,
+    20
    ],
    "mute": false,
    "name": "Step Point",
@@ -4635,8 +4542,8 @@
    },
    "label": "Step Points",
    "location": [
-    -180,
-    20
+    -140,
+    80
    ],
    "mute": false,
    "name": "Step Points",
@@ -4661,8 +4568,8 @@
    },
    "label": "Step X",
    "location": [
-    -760,
-    -40
+    -820,
+    20
    ],
    "mute": false,
    "name": "Step X",
@@ -4691,8 +4598,8 @@
    },
    "label": "Step Y",
    "location": [
-    -560,
-    -100
+    -540,
+    -160
    ],
    "mute": false,
    "name": "Step Y",
@@ -4721,8 +4628,8 @@
    },
    "label": "Step k/2",
    "location": [
-    -760,
-    40
+    -820,
+    100
    ],
    "mute": false,
    "name": "Step k/2",
@@ -4763,8 +4670,8 @@
    },
    "label": "Swap Axes",
    "location": [
-    2700,
-    300
+    2740,
+    260
    ],
    "mute": false,
    "name": "Swap Axes",
@@ -4793,8 +4700,8 @@
    },
    "label": "Swapped",
    "location": [
-    2560,
-    180
+    2600,
+    140
    ],
    "mute": false,
    "name": "Swapped",
@@ -4827,8 +4734,8 @@
    },
    "label": "Tag Chamfer",
    "location": [
-    240,
-    1340
+    300,
+    1480
    ],
    "mute": false,
    "name": "Tag Chamfer",
@@ -4865,8 +4772,8 @@
    },
    "label": "Tag Cove",
    "location": [
-    240,
-    980
+    300,
+    1120
    ],
    "mute": false,
    "name": "Tag Cove",
@@ -4903,8 +4810,8 @@
    },
    "label": "Tag Custom",
    "location": [
-    0,
-    -580
+    60,
+    -540
    ],
    "mute": false,
    "name": "Tag Custom",
@@ -4941,8 +4848,8 @@
    },
    "label": "Tag Double Step",
    "location": [
-    240,
-    -220
+    300,
+    -160
    ],
    "mute": false,
    "name": "Tag Double Step",
@@ -4979,8 +4886,8 @@
    },
    "label": "Tag Missing",
    "location": [
-    0,
-    -820
+    60,
+    -780
    ],
    "mute": false,
    "name": "Tag Missing",
@@ -5017,8 +4924,8 @@
    },
    "label": "Tag Ogee",
    "location": [
-    240,
-    380
+    300,
+    520
    ],
    "mute": false,
    "name": "Tag Ogee",
@@ -5055,8 +4962,8 @@
    },
    "label": "Tag Round",
    "location": [
-    240,
-    1940
+    300,
+    2080
    ],
    "mute": false,
    "name": "Tag Round",
@@ -5093,8 +5000,8 @@
    },
    "label": "Tag Step",
    "location": [
-    240,
-    20
+    300,
+    80
    ],
    "mute": false,
    "name": "Tag Step",
@@ -5146,8 +5053,8 @@
    },
    "label": "To Origin",
    "location": [
-    -980,
-    -680
+    -860,
+    -880
    ],
    "mute": false,
    "name": "To Origin",
@@ -5196,7 +5103,7 @@
    "label": "To Unit Square",
    "location": [
     -580,
-    -680
+    -660
    ],
    "mute": false,
    "name": "To Unit Square",
@@ -5225,8 +5132,8 @@
    },
    "label": "Unit Scale",
    "location": [
-    -760,
-    -1180
+    -820,
+    -1160
    ],
    "mute": false,
    "name": "Unit Scale",
@@ -5251,8 +5158,8 @@
    },
    "label": "Warn Profile",
    "location": [
-    2180,
-    620
+    2200,
+    600
    ],
    "mute": false,
    "name": "Warn Profile",

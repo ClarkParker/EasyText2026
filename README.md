@@ -1,6 +1,6 @@
 # Easy Text 2026 (v3)
 
-Geometry Nodes typography and text animation for **Blender 5.2 LTS**: node-group assets
+Geometry Nodes typography and text animation for **Blender 5.3**: node-group assets
 (work as a modifier without any add-on) plus an optional extension for a font picker,
 multi-line text, presets, and camera and light rigs.
 
@@ -12,7 +12,7 @@ Analysis of the previous version: `docs/01-analysis-v2.1.md`, target picture: `d
 development rules and API pitfalls: `docs/03-development.md`, architecture: `docs/04-architecture-v3.md`,
 node layout rules: `docs/05-node-layout.md`.
 
-## Testing in Blender (5.2 LTS)
+## Testing in Blender (5.3)
 
 1. Download `assets/easytext_v3_demo.blend` and open it. It opens in the workspace "Easy Text": the camera view
    on top, the node editor with the control panel directly below, the properties editor on the modifier tab.
@@ -55,7 +55,7 @@ Driven by the scene frame, no keyframes needed.
 
 ## The add-on (sidebar tab "Easy Text")
 
-`extension/easy_text` is a Blender 5.2 extension that bundles the node assets. Install the zip of a release (the
+`extension/easy_text` is a Blender 5.3 extension that bundles the node assets. Install the zip of a release (the
 repository's Releases page; what changed is in `CHANGELOG.md`), of the CI artifact `easy_text-addon` or of
 `python -m easytext_build.package` via Preferences → Get Extensions → Install from Disk.
 In the 3D viewport sidebar (N) a tab **Easy Text** appears:
@@ -106,7 +106,7 @@ Blender gives the same facts as text. Details: `docs/07-handover.md`.
 
 ## Building
 
-Requires Python 3.13 (like Blender 5.2). The `bpy` wheel is Blender as a Python module (~400 MB), pinned to 5.2.0.
+Requires Python 3.13 (like Blender 5.3). The `bpy` wheel is Blender as a Python module (~400 MB), pinned to 5.3.1.
 
 ```bash
 python -m pip install -e ".[dev,bpy]"
@@ -118,7 +118,7 @@ pytest                             # tests without Blender
 ```
 
 The window layout of the demo file (workspace, editors, camera view) needs a real Blender window; headless Blender
-does not keep such changes. With a Blender 5.2.0 installation and a display (or Xvfb):
+does not keep such changes. With a Blender 5.3.1 installation and a display (or Xvfb):
 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" blender assets/easytext_v3_demo.blend \

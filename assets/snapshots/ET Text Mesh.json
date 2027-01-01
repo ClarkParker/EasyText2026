@@ -6405,16 +6405,10 @@
    "Socket_0"
   ],
   [
-   "Reroute",
-   "Output",
-   "Mesh Generation",
-   "Socket_0"
-  ],
-  [
    "Text Source",
    "Socket_16",
-   "Reroute",
-   "Input"
+   "Mesh Generation",
+   "Socket_0"
   ]
  ],
  "name": "ET Text Mesh",
@@ -6579,7 +6573,7 @@
    "label": "Animation",
    "location": [
     940,
-    180
+    120
    ],
    "mute": false,
    "name": "Animation",
@@ -6602,7 +6596,7 @@
    "label": "",
    "location": [
     740,
-    60
+    0
    ],
    "mute": false,
    "name": "Group Input (Animation)",
@@ -6839,8 +6833,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -960,
-    -80
+    -1020,
+    -40
    ],
    "mute": false,
    "name": "Group Input (Lines)",
@@ -7078,7 +7072,7 @@
    "label": "",
    "location": [
     -40,
-    20
+    -40
    ],
    "mute": false,
    "name": "Group Input (Mesh)",
@@ -7315,8 +7309,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -760,
-    -280
+    -820,
+    -240
    ],
    "mute": false,
    "name": "Group Input (Typography)",
@@ -7562,7 +7556,7 @@
    "label": "",
    "location": [
     1340,
-    180
+    120
    ],
    "mute": false,
    "name": "Group Output",
@@ -7596,8 +7590,8 @@
    },
    "label": "Lines Join",
    "location": [
-    -780,
-    -80
+    -840,
+    -40
    ],
    "mute": false,
    "name": "Lines Join",
@@ -8301,7 +8295,7 @@
    "label": "Mesh Generation",
    "location": [
     220,
-    140
+    80
    ],
    "mute": false,
    "name": "Mesh Generation",
@@ -8316,31 +8310,6 @@
     }
    },
    "width": 320.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -160,
-    59
-   ],
-   "mute": false,
-   "name": "Reroute",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
   },
   {
    "hide": false,
@@ -8397,8 +8366,8 @@
    },
    "label": "Text Source",
    "location": [
-    -540,
-    -140
+    -520,
+    40
    ],
    "mute": false,
    "name": "Text Source",

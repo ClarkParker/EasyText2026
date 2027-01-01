@@ -426,6 +426,12 @@ The owner wants the nodes that are new in 5.3 (local chat, 12-31; ledger). Today
 - Branch `claude/cloud-blender-5.3`, cut from the main branch with 3.0.16 in it. Done: the checks above, CI
   green, the answer here in a few lines.
 
+Closed by the local session, 2027-01-01: the first state of `claude/cloud-blender-5.3` (982116e: pins, the
+list in docs/03, CI) is merged as 3.0.19. The rest of the order (minimum, the two lines in `CLAUDE.md`, the
+anchors, README, changelog) was done by the local session on the PC, because the branch had stood still since
+12-31 15:09 and the owner asked for pace; nothing more is needed on that branch. Built with Blender 5.3.1 and
+nodebpy 530.0.3 on the PC (`dist/build-deps-53`, `tools/blender_run.py`).
+
 ### Order 19 (2026-12-31): Loop is periodic
 
 For: the cloud session. May go before order 18.
@@ -468,10 +474,32 @@ Closed by the local session, 2026-12-31: merged as 3.0.18, rebuilt and re-verifi
 stagger stays: a space takes a beat, as in After Effects' range selector by default (Based On: Characters); an
 option to skip spaces can be ordered later.
 
+### Order 20 (2027-01-01): Levels, first version
+
+For: the cloud session.
+
+The owner's wish of 2026-12-28 (ledger, "Levels"; docs/08 P4 and the research consequence "Levels become a baked
+add-on feature"): stacked copies of the text inside one object.
+
+- First cut: up to five levels; per level Offset (inset or outset of the outline), Depth shift, Scale from the
+  common centre and Material. Own profile and image per level come later; the answer says what the cut leaves out.
+- Built as decided in docs/08: the offset is a bake by the add-on (pyclipper as wheels in the extension, named in
+  the manifest, for Windows, Linux and macOS with Python 3.13), the result feeds the node groups. Where 5.3 has a
+  better way (docs/03, "New in Blender 5.3"), say so in the channel before building it differently.
+- Sidebar: a Levels panel in the style of the Layers panel (add, remove, order; the library button at the material).
+- Checks: a case in `addon_check` (levels on both kinds of text, offsets in and out, no self-cut at the default
+  text) and the update check with the old assets. CI green.
+- With it, small: docs/06 and docs/07 name the 5.3 route (Blender 5.3.1, `dist/build-deps-53`, nodebpy 530.0.3).
+- No version number. Branch `claude/cloud-levels`, cut from the main branch with 3.0.19 in it.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-blender-5.3-3.0.19`: 3.0.19. Merge of `claude/cloud-blender-5.3` (order 18: bpy
+  5.3.1 and nodebpy 530.0.3 pinned, the list of new 5.3 nodes in docs/03) plus the minimum 5.3.0 and the rule
+  in `CLAUDE.md` (a rule change on the owner's word, ledger). Build, smoke, verify, update check (16 old
+  versions) and add-on check with Blender 5.3.1 on the PC; pytest.
 - 2026-12-31, `claude/local-loop-3.0.18`: 3.0.18. `claude/cloud-loop-periodic` (order 19: Loop and Ping-Pong
   are exact loops) rebuilt with 5.2.0; smoke, verify, update check (15 old versions) and add-on check in 5.2.0
   and 5.3.1; pytest. With it the owner's confirmation of 5.3 as the minimum (ledger, order 18).

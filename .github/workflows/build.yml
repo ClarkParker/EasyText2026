@@ -43,6 +43,13 @@ jobs:
             git show $tag:assets/easytext_v3.blend > /tmp/old/$tag/easytext_v3.blend
             old="$old${old:+:}/tmp/old/$tag/easytext_v3.blend"
           done
+          # Assets saved by Blender 5.2 of later versions (no tags): 3.0.12, 3.0.14, 3.0.16, 3.0.17, 3.0.18, by commit.
+          for rev in 9dfcf08468bcbe7d59ed74e0466b379c5854296e 23a253a4c86747065d43ff4c14e36e4610ef70f7 674df2e798e3f9a99dabab0068beedbf6849ae95 d662d134e140b70c400f8f465104936b95a26c02 e9adfbc24704d5243776e783795d65db94fb06eb; do
+            git fetch --depth 1 origin $rev
+            mkdir -p /tmp/old/${rev:0:7}
+            git show $rev:assets/easytext_v3.blend > /tmp/old/${rev:0:7}/easytext_v3.blend
+            old="$old${old:+:}/tmp/old/${rev:0:7}/easytext_v3.blend"
+          done
           echo "EASYTEXT_OLD_ASSETS=$old" >> "$GITHUB_ENV"
           EASYTEXT_OLD_ASSETS="$old" python -m easytext_build.update_check
       - name: Operators of the add-on

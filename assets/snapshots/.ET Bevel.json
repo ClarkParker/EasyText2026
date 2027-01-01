@@ -317,7 +317,7 @@
   [
    "Back Edges",
    "Boundary Edges",
-   "Reroute.030",
+   "Reroute.005",
    "Input"
   ],
   [
@@ -359,19 +359,19 @@
   [
    "Clamp Min",
    "Value",
-   "Reroute",
-   "Input"
-  ],
-  [
-   "Clamp Min",
-   "Value",
-   "Reroute.005",
-   "Input"
-  ],
-  [
-   "Clamp Min",
-   "Value",
    "Reroute.007",
+   "Input"
+  ],
+  [
+   "Clamp Min",
+   "Value",
+   "Reroute.009",
+   "Input"
+  ],
+  [
+   "Clamp Min",
+   "Value",
+   "Reroute.040",
    "Input"
   ],
   [
@@ -401,7 +401,7 @@
   [
    "ET Profile",
    "Socket_3",
-   "Reroute.013",
+   "Reroute.048",
    "Input"
   ],
   [
@@ -479,14 +479,14 @@
   [
    "Group Input (Bevel, Width, Depth)",
    "Socket_1",
-   "Limited",
-   "Boolean"
+   "Radius",
+   "Switch"
   ],
   [
    "Group Input (Bevel, Width, Depth)",
    "Socket_1",
-   "Radius",
-   "Switch"
+   "Reroute",
+   "Input"
   ],
   [
    "Group Input (Bevel, Width, Depth)",
@@ -515,13 +515,13 @@
   [
    "Group Input (Mesh, Bevel, Profile)",
    "Socket_0",
-   "Reroute.017",
+   "Reroute.019",
    "Input"
   ],
   [
    "Group Input (Mesh, Bevel, Profile)",
    "Socket_1",
-   "Reroute.022",
+   "Reroute.025",
    "Input"
   ],
   [
@@ -533,7 +533,7 @@
   [
    "Group Input (Mesh, Bevel, Profile)",
    "Socket_4",
-   "Reroute.011",
+   "Reroute.015",
    "Input"
   ],
   [
@@ -581,7 +581,7 @@
   [
    "Limited",
    "Boolean",
-   "Reroute.043",
+   "Reroute.044",
    "Input"
   ],
   [
@@ -653,8 +653,8 @@
   [
    "Reroute",
    "Output",
-   "Reroute.040",
-   "Input"
+   "Limited",
+   "Boolean"
   ],
   [
    "Reroute.001",
@@ -665,7 +665,7 @@
   [
    "Reroute.002",
    "Output",
-   "Reroute.049",
+   "Reroute.046",
    "Input"
   ],
   [
@@ -677,7 +677,7 @@
   [
    "Reroute.004",
    "Output",
-   "Reroute.009",
+   "Reroute.011",
    "Input"
   ],
   [
@@ -689,7 +689,7 @@
   [
    "Reroute.006",
    "Output",
-   "Reroute.024",
+   "Reroute.013",
    "Input"
   ],
   [
@@ -701,7 +701,7 @@
   [
    "Reroute.008",
    "Output",
-   "Reroute.041",
+   "Reroute.027",
    "Input"
   ],
   [
@@ -713,8 +713,8 @@
   [
    "Reroute.010",
    "Output",
-   "Mesh Bevel Front",
-   "Selection"
+   "Reroute.042",
+   "Input"
   ],
   [
    "Reroute.011",
@@ -725,8 +725,8 @@
   [
    "Reroute.012",
    "Output",
-   "Mesh Bevel Back",
-   "Shape"
+   "Mesh Bevel Front",
+   "Selection"
   ],
   [
    "Reroute.013",
@@ -737,7 +737,7 @@
   [
    "Reroute.014",
    "Output",
-   "Reroute.047",
+   "Reroute.029",
    "Input"
   ],
   [
@@ -749,110 +749,110 @@
   [
    "Reroute.016",
    "Output",
+   "Mesh Bevel Back",
+   "Shape"
+  ],
+  [
+   "Reroute.017",
+   "Output",
+   "Reroute.018",
+   "Input"
+  ],
+  [
+   "Reroute.018",
+   "Output",
    "Mesh Bevel Front",
    "Offset"
   ],
   [
-   "Reroute.017",
+   "Reroute.019",
+   "Output",
+   "Reroute.020",
+   "Input"
+  ],
+  [
+   "Reroute.020",
    "Output",
    "Use Bevel",
    "False"
   ],
   [
-   "Reroute.018",
+   "Reroute.021",
    "Output",
-   "Reroute.019",
+   "Reroute.022",
    "Input"
   ],
   [
-   "Reroute.019",
+   "Reroute.022",
    "Output",
    "Mesh Bevel Back",
    "Start Left Offset"
   ],
   [
-   "Reroute.019",
+   "Reroute.022",
    "Output",
    "Mesh Bevel Back",
    "Start Right Offset"
   ],
   [
-   "Reroute.020",
+   "Reroute.023",
    "Output",
-   "Reroute.021",
+   "Reroute.024",
    "Input"
   ],
   [
-   "Reroute.021",
+   "Reroute.024",
    "Output",
    "Mesh Bevel Back",
    "End Left Offset"
   ],
   [
-   "Reroute.021",
+   "Reroute.024",
    "Output",
    "Mesh Bevel Back",
    "End Right Offset"
   ],
   [
-   "Reroute.022",
+   "Reroute.025",
    "Output",
-   "Reroute.023",
+   "Reroute.026",
    "Input"
   ],
   [
-   "Reroute.023",
+   "Reroute.026",
    "Output",
    "Use Bevel",
    "Switch"
   ],
   [
-   "Reroute.024",
+   "Reroute.027",
    "Output",
-   "Reroute.025",
+   "Reroute.028",
    "Input"
   ],
   [
-   "Reroute.025",
+   "Reroute.028",
    "Output",
    "At Most the Limit",
    "Value"
   ],
   [
-   "Reroute.026",
-   "Output",
-   "Reroute.027",
-   "Input"
-  ],
-  [
-   "Reroute.027",
-   "Output",
-   "Group Output",
-   "Socket_10"
-  ],
-  [
-   "Reroute.028",
-   "Output",
-   "Reroute.029",
-   "Input"
-  ],
-  [
    "Reroute.029",
    "Output",
-   "Group Output",
-   "Socket_9"
+   "Reroute.030",
+   "Input"
   ],
   [
    "Reroute.030",
    "Output",
-   "Reroute.031",
-   "Input"
+   "Mesh Bevel Back",
+   "Selection"
   ],
   [
    "Reroute.031",
    "Output",
-   "Mesh Bevel Back",
-   "Selection"
+   "Group Output",
+   "Socket_10"
   ],
   [
    "Reroute.032",
@@ -863,8 +863,8 @@
   [
    "Reroute.033",
    "Output",
-   "Reroute.045",
-   "Input"
+   "Group Output",
+   "Socket_9"
   ],
   [
    "Reroute.034",
@@ -911,86 +911,92 @@
   [
    "Reroute.040",
    "Output",
-   "Reroute.036",
+   "Reroute.041",
    "Input"
   ],
   [
    "Reroute.041",
    "Output",
-   "Reroute.042",
+   "Reroute.036",
    "Input"
   ],
   [
    "Reroute.042",
    "Output",
-   "Reroute.015",
+   "Reroute.043",
    "Input"
   ],
   [
    "Reroute.043",
    "Output",
-   "Reroute.044",
+   "Reroute.017",
    "Input"
   ],
   [
    "Reroute.044",
    "Output",
-   "Reroute.051",
+   "Reroute.045",
    "Input"
   ],
   [
    "Reroute.045",
    "Output",
-   "Reroute.046",
+   "Reroute.050",
    "Input"
   ],
   [
    "Reroute.046",
    "Output",
-   "Reroute.028",
+   "Reroute.047",
    "Input"
   ],
   [
    "Reroute.047",
    "Output",
-   "Reroute.048",
+   "Reroute.052",
    "Input"
   ],
   [
    "Reroute.048",
+   "Output",
+   "Reroute.049",
+   "Input"
+  ],
+  [
+   "Reroute.049",
    "Output",
    "Group Output",
    "Socket_11"
   ],
   [
-   "Reroute.049",
-   "Output",
-   "Reroute.050",
-   "Input"
-  ],
-  [
    "Reroute.050",
    "Output",
-   "Reroute.032",
+   "Reroute.051",
    "Input"
   ],
   [
    "Reroute.051",
    "Output",
-   "Reroute.052",
+   "Reroute.031",
    "Input"
   ],
   [
-   "Reroute.052",
-   "Output",
-   "Reroute.026",
-   "Input"
-  ],
-  [
-   "Reroute.052",
+   "Reroute.051",
    "Output",
    "Warn Bevel",
    "Show"
+  ],
+  [
+   "Reroute.052",
+   "Output",
+   "Reroute.053",
+   "Input"
+  ],
+  [
+   "Reroute.053",
+   "Output",
+   "Reroute.032",
+   "Input"
   ],
   [
    "Share",
@@ -1031,7 +1037,7 @@
   [
    "Width at End",
    "Value",
-   "Reroute.020",
+   "Reroute.023",
    "Input"
   ],
   [
@@ -1049,7 +1055,7 @@
   [
    "Width at Start",
    "Value",
-   "Reroute.018",
+   "Reroute.021",
    "Input"
   ]
  ],
@@ -1070,8 +1076,8 @@
    },
    "label": "At Most the Limit",
    "location": [
-    -720,
-    200
+    -660,
+    140
    ],
    "mute": false,
    "name": "At Most the Limit",
@@ -1096,8 +1102,8 @@
    },
    "label": "Back Edges",
    "location": [
-    -500,
-    440
+    -440,
+    460
    ],
    "mute": false,
    "name": "Back Edges",
@@ -1122,7 +1128,7 @@
    },
    "label": "Bevel Faces Back",
    "location": [
-    1100,
+    1180,
     40
    ],
    "mute": false,
@@ -1151,7 +1157,7 @@
    },
    "label": "Bevel Faces Front",
    "location": [
-    420,
+    500,
     100
    ],
    "mute": false,
@@ -1176,8 +1182,8 @@
    },
    "label": "Bevel Limit",
    "location": [
-    -1140,
-    200
+    -1100,
+    160
    ],
    "mute": false,
    "name": "Bevel Limit",
@@ -1206,8 +1212,8 @@
    },
    "label": "Clamp Max",
    "location": [
-    -1840,
-    -60
+    -1800,
+    -100
    ],
    "mute": false,
    "name": "Clamp Max",
@@ -1236,8 +1242,8 @@
    },
    "label": "Clamp Min",
    "location": [
-    -1840,
-    -100
+    -1800,
+    -140
    ],
    "mute": false,
    "name": "Clamp Min",
@@ -1266,8 +1272,8 @@
    },
    "label": "Corner Width",
    "location": [
-    -700,
-    160
+    -660,
+    100
    ],
    "mute": false,
    "name": "Corner Width",
@@ -1300,8 +1306,8 @@
    },
    "label": "ET Profile",
    "location": [
-    -520,
-    -200
+    -460,
+    -240
    ],
    "mute": false,
    "name": "ET Profile",
@@ -1326,8 +1332,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -720,
-    60
+    -660,
+    0
    ],
    "mute": false,
    "name": "Edge Vertices",
@@ -1351,7 +1357,7 @@
    },
    "label": "Face Group",
    "location": [
-    -940,
+    -880,
     480
    ],
    "mute": false,
@@ -1377,8 +1383,8 @@
    },
    "label": "Front Edges",
    "location": [
-    -500,
-    540
+    -440,
+    560
    ],
    "mute": false,
    "name": "Front Edges",
@@ -1411,8 +1417,8 @@
    },
    "label": "Group Bevel Back",
    "location": [
-    1300,
-    380
+    1360,
+    340
    ],
    "mute": false,
    "name": "Group Bevel Back",
@@ -1449,8 +1455,8 @@
    },
    "label": "Group Bevel Front",
    "location": [
-    600,
-    380
+    680,
+    340
    ],
    "mute": false,
    "name": "Group Bevel Front",
@@ -1470,8 +1476,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -2040,
-    -160
+    -2000,
+    -280
    ],
    "mute": false,
    "name": "Group Input (Bevel, Width, Depth)",
@@ -1495,8 +1501,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -60,
-    320
+    20,
+    300
    ],
    "mute": false,
    "name": "Group Input (Mesh, Bevel, Profile)",
@@ -1520,8 +1526,8 @@
    "inputs": {},
    "label": "",
    "location": [
-    -720,
-    -200
+    -660,
+    -240
    ],
    "mute": false,
    "name": "Group Input (Profile)",
@@ -1573,7 +1579,7 @@
    },
    "label": "",
    "location": [
-    2300,
+    2360,
     -100
    ],
    "mute": false,
@@ -1600,8 +1606,8 @@
    },
    "label": "Half Depth",
    "location": [
-    -1840,
-    20
+    -1800,
+    -20
    ],
    "mute": false,
    "name": "Half Depth",
@@ -1630,7 +1636,7 @@
    },
    "label": "Is Back",
    "location": [
-    -700,
+    -640,
     400
    ],
    "mute": false,
@@ -1661,7 +1667,7 @@
    },
    "label": "Is Front",
    "location": [
-    -700,
+    -640,
     500
    ],
    "mute": false,
@@ -1696,8 +1702,8 @@
    },
    "label": "Limit or None",
    "location": [
-    -940,
-    200
+    -880,
+    160
    ],
    "mute": false,
    "name": "Limit or None",
@@ -1725,7 +1731,7 @@
    },
    "label": "Limited",
    "location": [
-    -1500,
+    -1440,
     -220
    ],
    "mute": false,
@@ -1754,8 +1760,8 @@
    },
    "label": "Max Radius",
    "location": [
-    -1840,
-    -20
+    -1800,
+    -60
    ],
    "mute": false,
    "name": "Max Radius",
@@ -1788,7 +1794,7 @@
    },
    "label": "Mesh",
    "location": [
-    2040,
+    2100,
     -100
    ],
    "mute": false,
@@ -1861,8 +1867,8 @@
    },
    "label": "Mesh Bevel Back",
    "location": [
-    880,
-    320
+    960,
+    300
    ],
    "mute": false,
    "name": "Mesh Bevel Back",
@@ -1935,8 +1941,8 @@
    },
    "label": "Mesh Bevel Front",
    "location": [
-    200,
-    320
+    280,
+    300
    ],
    "mute": false,
    "name": "Mesh Bevel Front",
@@ -1965,8 +1971,8 @@
    },
    "label": "Narrowest",
    "location": [
-    -1120,
-    -20
+    -1080,
+    -40
    ],
    "mute": false,
    "name": "Narrowest",
@@ -1999,8 +2005,8 @@
    },
    "label": "Radius",
    "location": [
-    -1680,
-    -300
+    -1620,
+    -320
    ],
    "mute": false,
    "name": "Radius",
@@ -2024,8 +2030,8 @@
    },
    "label": "",
    "location": [
-    -1665,
-    -119
+    -1620,
+    -221
    ],
    "mute": false,
    "name": "Reroute",
@@ -2034,7 +2040,7 @@
    ],
    "parent": "[Radius]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -2049,8 +2055,8 @@
    },
    "label": "",
    "location": [
-    -800,
-    -34
+    -740,
+    -62
    ],
    "mute": false,
    "name": "Reroute.001",
@@ -2074,8 +2080,8 @@
    },
    "label": "",
    "location": [
-    -1400,
-    -335
+    -1340,
+    -355
    ],
    "mute": false,
    "name": "Reroute.002",
@@ -2099,8 +2105,8 @@
    },
    "label": "",
    "location": [
-    -210,
-    616
+    -160,
+    632
    ],
    "mute": false,
    "name": "Reroute.003",
@@ -2124,8 +2130,8 @@
    },
    "label": "",
    "location": [
-    -162,
-    616
+    -112,
+    632
    ],
    "mute": false,
    "name": "Reroute.004",
@@ -2149,17 +2155,17 @@
    },
    "label": "",
    "location": [
-    -1663,
-    -35
+    -146,
+    288
    ],
    "mute": false,
    "name": "Reroute.005",
    "outputs": [
     "Output"
    ],
-   "parent": "[Radius]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -2174,8 +2180,8 @@
    },
    "label": "",
    "location": [
-    -1400,
-    -45
+    -98,
+    288
    ],
    "mute": false,
    "name": "Reroute.006",
@@ -2184,7 +2190,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -2199,8 +2205,8 @@
    },
    "label": "",
    "location": [
-    -1663,
-    -17
+    -1623,
+    -79
    ],
    "mute": false,
    "name": "Reroute.007",
@@ -2224,8 +2230,8 @@
    },
    "label": "",
    "location": [
-    -1400,
-    -27
+    -1340,
+    -81
    ],
    "mute": false,
    "name": "Reroute.008",
@@ -2249,17 +2255,17 @@
    },
    "label": "",
    "location": [
-    -60,
-    140
+    -1623,
+    -57
    ],
    "mute": false,
    "name": "Reroute.009",
    "outputs": [
     "Output"
    ],
-   "parent": "[Mesh Bevel]",
+   "parent": "[Radius]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -2274,17 +2280,17 @@
    },
    "label": "",
    "location": [
-    80,
-    140
+    -1340,
+    -59
    ],
    "mute": false,
    "name": "Reroute.010",
    "outputs": [
     "Output"
    ],
-   "parent": "[Mesh Bevel]",
+   "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -2299,8 +2305,8 @@
    },
    "label": "",
    "location": [
-    200,
-    -120
+    20,
+    115
    ],
    "mute": false,
    "name": "Reroute.011",
@@ -2309,7 +2315,7 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
-    "socket_idname": "NodeSocketFloatFactor"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -2324,8 +2330,8 @@
    },
    "label": "",
    "location": [
-    760,
-    -120
+    160,
+    115
    ],
    "mute": false,
    "name": "Reroute.012",
@@ -2334,6 +2340,81 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    20,
+    -90
+   ],
+   "mute": false,
+   "name": "Reroute.013",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    160,
+    -90
+   ],
+   "mute": false,
+   "name": "Reroute.014",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    -155
+   ],
+   "mute": false,
+   "name": "Reroute.015",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
     "socket_idname": "NodeSocketFloatFactor"
    },
    "width": 140.0
@@ -2349,83 +2430,8 @@
    },
    "label": "",
    "location": [
-    200,
-    -383
-   ],
-   "mute": false,
-   "name": "Reroute.013",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    770,
-    -383
-   ],
-   "mute": false,
-   "name": "Reroute.014",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -60,
-    122
-   ],
-   "mute": false,
-   "name": "Reroute.015",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Mesh Bevel]",
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    80,
-    122
+    840,
+    -155
    ],
    "mute": false,
    "name": "Reroute.016",
@@ -2434,6 +2440,31 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
+    "socket_idname": "NodeSocketFloatFactor"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    20,
+    97
+   ],
+   "mute": false,
+   "name": "Reroute.017",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
     "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
@@ -2449,33 +2480,8 @@
    },
    "label": "",
    "location": [
-    200,
-    417
-   ],
-   "mute": false,
-   "name": "Reroute.017",
-   "outputs": [
-    "Output"
-   ],
-   "parent": "[Mesh Bevel]",
-   "props": {
-    "socket_idname": "NodeSocketGeometry"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    200,
-    -55
+    160,
+    97
    ],
    "mute": false,
    "name": "Reroute.018",
@@ -2499,8 +2505,8 @@
    },
    "label": "",
    "location": [
-    760,
-    -55
+    280,
+    384
    ],
    "mute": false,
    "name": "Reroute.019",
@@ -2509,7 +2515,7 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -2524,8 +2530,8 @@
    },
    "label": "",
    "location": [
-    200,
-    -83
+    1360,
+    384
    ],
    "mute": false,
    "name": "Reroute.020",
@@ -2534,7 +2540,7 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -2549,8 +2555,8 @@
    },
    "label": "",
    "location": [
-    760,
-    -83
+    280,
+    -82
    ],
    "mute": false,
    "name": "Reroute.021",
@@ -2574,8 +2580,8 @@
    },
    "label": "",
    "location": [
-    200,
-    467
+    840,
+    -82
    ],
    "mute": false,
    "name": "Reroute.022",
@@ -2584,7 +2590,7 @@
    ],
    "parent": "[Mesh Bevel]",
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -2599,11 +2605,61 @@
    },
    "label": "",
    "location": [
-    1460,
-    467
+    280,
+    -118
    ],
    "mute": false,
    "name": "Reroute.023",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    840,
+    -118
+   ],
+   "mute": false,
+   "name": "Reroute.024",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    280,
+    437
+   ],
+   "mute": false,
+   "name": "Reroute.025",
    "outputs": [
     "Output"
    ],
@@ -2624,11 +2680,36 @@
    },
    "label": "",
    "location": [
-    -1266,
-    238
+    1520,
+    437
    ],
    "mute": false,
-   "name": "Reroute.024",
+   "name": "Reroute.026",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    -1226,
+    195
+   ],
+   "mute": false,
+   "name": "Reroute.027",
    "outputs": [
     "Output"
    ],
@@ -2649,11 +2730,11 @@
    },
    "label": "",
    "location": [
-    -800,
-    238
+    -740,
+    195
    ],
    "mute": false,
-   "name": "Reroute.025",
+   "name": "Reroute.028",
    "outputs": [
     "Output"
    ],
@@ -2674,136 +2755,11 @@
    },
    "label": "",
    "location": [
-    1860,
-    -327
-   ],
-   "mute": false,
-   "name": "Reroute.026",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2180,
-    -327
-   ],
-   "mute": false,
-   "name": "Reroute.027",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    1860,
-    -309
-   ],
-   "mute": false,
-   "name": "Reroute.028",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    2180,
-    -309
+    280,
+    -64
    ],
    "mute": false,
    "name": "Reroute.029",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketFloat"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    -200,
-    -36
-   ],
-   "mute": false,
-   "name": "Reroute.030",
-   "outputs": [
-    "Output"
-   ],
-   "parent": null,
-   "props": {
-    "socket_idname": "NodeSocketBool"
-   },
-   "width": 140.0
-  },
-  {
-   "hide": false,
-   "idname": "NodeReroute",
-   "inputs": {
-    "Input": {
-     "linked": true,
-     "name": "Input"
-    }
-   },
-   "label": "",
-   "location": [
-    760,
-    -36
-   ],
-   "mute": false,
-   "name": "Reroute.031",
    "outputs": [
     "Output"
    ],
@@ -2824,8 +2780,58 @@
    },
    "label": "",
    "location": [
-    200,
-    -355
+    840,
+    -64
+   ],
+   "mute": false,
+   "name": "Reroute.030",
+   "outputs": [
+    "Output"
+   ],
+   "parent": "[Mesh Bevel]",
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    2240,
+    -327
+   ],
+   "mute": false,
+   "name": "Reroute.031",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketBool"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1920,
+    -309
    ],
    "mute": false,
    "name": "Reroute.032",
@@ -2849,8 +2855,8 @@
    },
    "label": "",
    "location": [
-    770,
-    -355
+    2240,
+    -309
    ],
    "mute": false,
    "name": "Reroute.033",
@@ -2874,7 +2880,7 @@
    },
    "label": "",
    "location": [
-    1724,
+    1784,
     -225
    ],
    "mute": false,
@@ -2899,7 +2905,7 @@
    },
    "label": "",
    "location": [
-    2000,
+    2060,
     -225
    ],
    "mute": false,
@@ -2924,8 +2930,8 @@
    },
    "label": "",
    "location": [
-    -54,
-    -101
+    16,
+    -136
    ],
    "mute": false,
    "name": "Reroute.036",
@@ -2949,8 +2955,8 @@
    },
    "label": "",
    "location": [
-    760,
-    -101
+    840,
+    -136
    ],
    "mute": false,
    "name": "Reroute.037",
@@ -2974,8 +2980,8 @@
    },
    "label": "",
    "location": [
-    880,
-    -374
+    960,
+    -514
    ],
    "mute": false,
    "name": "Reroute.038",
@@ -2999,8 +3005,8 @@
    },
    "label": "",
    "location": [
-    2180,
-    -374
+    2240,
+    -514
    ],
    "mute": false,
    "name": "Reroute.039",
@@ -3024,15 +3030,15 @@
    },
    "label": "",
    "location": [
-    -152,
-    -132
+    -1620,
+    -175
    ],
    "mute": false,
    "name": "Reroute.040",
    "outputs": [
     "Output"
    ],
-   "parent": null,
+   "parent": "[Radius]",
    "props": {
     "socket_idname": "NodeSocketFloat"
    },
@@ -3049,8 +3055,8 @@
    },
    "label": "",
    "location": [
-    -1276,
-    598
+    -102,
+    -175
    ],
    "mute": false,
    "name": "Reroute.041",
@@ -3074,8 +3080,8 @@
    },
    "label": "",
    "location": [
-    -162,
-    598
+    -1216,
+    613
    ],
    "mute": false,
    "name": "Reroute.042",
@@ -3099,8 +3105,8 @@
    },
    "label": "",
    "location": [
-    -1280,
-    -452
+    -112,
+    613
    ],
    "mute": false,
    "name": "Reroute.043",
@@ -3109,7 +3115,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3124,8 +3130,8 @@
    },
    "label": "",
    "location": [
-    76,
-    -452
+    -1220,
+    -495
    ],
    "mute": false,
    "name": "Reroute.044",
@@ -3149,8 +3155,8 @@
    },
    "label": "",
    "location": [
-    880,
-    -327
+    146,
+    -495
    ],
    "mute": false,
    "name": "Reroute.045",
@@ -3159,7 +3165,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -3174,8 +3180,8 @@
    },
    "label": "",
    "location": [
-    1772,
-    -327
+    -1220,
+    -514
    ],
    "mute": false,
    "name": "Reroute.046",
@@ -3199,8 +3205,8 @@
    },
    "label": "",
    "location": [
-    880,
-    -355
+    146,
+    -514
    ],
    "mute": false,
    "name": "Reroute.047",
@@ -3209,7 +3215,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketGeometry"
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3224,8 +3230,8 @@
    },
    "label": "",
    "location": [
-    2180,
-    -355
+    280,
+    -383
    ],
    "mute": false,
    "name": "Reroute.048",
@@ -3249,8 +3255,8 @@
    },
    "label": "",
    "location": [
-    -1280,
-    -474
+    2240,
+    -383
    ],
    "mute": false,
    "name": "Reroute.049",
@@ -3259,7 +3265,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketGeometry"
    },
    "width": 140.0
   },
@@ -3274,8 +3280,8 @@
    },
    "label": "",
    "location": [
-    76,
-    -474
+    280,
+    -327
    ],
    "mute": false,
    "name": "Reroute.050",
@@ -3284,7 +3290,7 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketFloat"
+    "socket_idname": "NodeSocketBool"
    },
    "width": 140.0
   },
@@ -3299,8 +3305,8 @@
    },
    "label": "",
    "location": [
-    200,
-    -300
+    1832,
+    -327
    ],
    "mute": false,
    "name": "Reroute.051",
@@ -3324,8 +3330,8 @@
    },
    "label": "",
    "location": [
-    1772,
-    -300
+    280,
+    -364
    ],
    "mute": false,
    "name": "Reroute.052",
@@ -3334,7 +3340,32 @@
    ],
    "parent": null,
    "props": {
-    "socket_idname": "NodeSocketBool"
+    "socket_idname": "NodeSocketFloat"
+   },
+   "width": 140.0
+  },
+  {
+   "hide": false,
+   "idname": "NodeReroute",
+   "inputs": {
+    "Input": {
+     "linked": true,
+     "name": "Input"
+    }
+   },
+   "label": "",
+   "location": [
+    1832,
+    -364
+   ],
+   "mute": false,
+   "name": "Reroute.053",
+   "outputs": [
+    "Output"
+   ],
+   "parent": null,
+   "props": {
+    "socket_idname": "NodeSocketFloat"
    },
    "width": 140.0
   },
@@ -3353,8 +3384,8 @@
    },
    "label": "Share",
    "location": [
-    -1120,
-    20
+    -1080,
+    0
    ],
    "mute": false,
    "name": "Share",
@@ -3383,8 +3414,8 @@
    },
    "label": "Too Wide",
    "location": [
-    -1660,
-    -240
+    -1600,
+    -260
    ],
    "mute": false,
    "name": "Too Wide",
@@ -3418,8 +3449,8 @@
    },
    "label": "Use Bevel",
    "location": [
-    1500,
-    520
+    1560,
+    480
    ],
    "mute": false,
    "name": "Use Bevel",
@@ -3447,7 +3478,7 @@
    },
    "label": "Warn Bevel",
    "location": [
-    1860,
+    1920,
     -80
    ],
    "mute": false,
@@ -3476,8 +3507,8 @@
    },
    "label": "Width at End",
    "location": [
-    -480,
-    60
+    -420,
+    40
    ],
    "mute": false,
    "name": "Width at End",
@@ -3506,8 +3537,8 @@
    },
    "label": "Width at Start",
    "location": [
-    -480,
-    220
+    -420,
+    200
    ],
    "mute": false,
    "name": "Width at Start",

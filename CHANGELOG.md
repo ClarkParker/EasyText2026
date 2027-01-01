@@ -1,7 +1,15 @@
 # Changelog
 
-Easy Text v3, a Geometry Nodes text tool for Blender 5.2 LTS and newer. The last number counts up by one with
+Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
+
+## 3.0.19 - 2027-01-01
+
+### Changed
+
+- Blender 5.3 is the minimum (owner's decision): the assets are built and saved with Blender 5.3.1 and the add-on
+  needs 5.3.0 or newer. 3.0.18 is the last version for Blender 5.2 LTS.
+- Texts made with an earlier version update as before (Update in the sidebar).
 
 ## 3.0.18 - 2026-12-31
 

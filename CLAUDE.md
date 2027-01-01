@@ -2,8 +2,9 @@
 
 - Everything in the repository is English: code, names, labels, node groups, docs, commits. Chat with the owner
   may be German.
-- Blender 5.2 LTS is the target; research and API facts must be about 5.2 (see docs/03-development.md). Facts
-  about nodes and the Python API are looked up in the Blender source at tag `v5.2.0` (skill
+- Blender 5.3 is the target (owner's decision, 2026-12-31; 5.2 LTS is dropped, a later LTS is added when it
+  exists); research and API facts must be about 5.3 (see docs/03-development.md). Facts
+  about nodes and the Python API are looked up in the Blender source at tag `v5.3.1` (skill
   `.claude/skills/blender-source/SKILL.md`), not taken from memory, and recorded in docs/03 with path and tag.
 - The node groups are generated from `src/easytext_build/`; never edit `assets/*.blend` by hand. Rebuild with
   `python -m easytext_build.build`, check with `smoke` and `verify`, keep the snapshots committed.
@@ -37,7 +38,7 @@ the repository, not in chat: a card or message only has to say which part to do.
   `docs/10-channel.md`, neither overrules the other, and where they disagree the owner decides. What is to
   land in the main branch `claude/lucid-babbage-9b3k4k` is announced in the channel first (branch, what it
   changes, which checks ran). The merge itself and every release (tag) are made by the local session, after
-  its own build with Blender 5.2 and its tests in 5.2 and 5.3 on the PC: git cannot merge the `.blend`
+  its own build and its tests with Blender 5.3 on the PC: git cannot merge the `.blend`
   assets, and only the PC has the real Blender. A small fix of the local session goes in with its
   announcement. A change to the rules (this file, the channel) or a large rebuild waits for the other
   session's answer in the channel; without an answer the owner decides. A release stays on the owner's word.

@@ -1,11 +1,11 @@
 ---
 name: blender-source
-description: Look up Blender 5.2 facts in the Blender source code (node sockets, defaults, behaviour, RNA, Python UI) instead of from memory. Use before stating any Blender API fact, when a node behaves unexpectedly, or when docs/03 needs a new entry. Works in cloud and local sessions through a small sparse clone of github.com/blender/blender at the tag of the owner's Blender.
+description: Look up Blender 5.3 facts in the Blender source code (node sockets, defaults, behaviour, RNA, Python UI) instead of from memory. Use before stating any Blender API fact, when a node behaves unexpectedly, or when docs/03 needs a new entry. Works in cloud and local sessions through a small sparse clone of github.com/blender/blender at the tag of the owner's Blender.
 ---
 
 # Blender source as the source of truth
 
-The owner runs Blender 5.2.0 LTS (K-Cycles build) and 5.3.1; the build and CI use the bpy 5.2.0 wheel. Facts about
+The owner runs Blender 5.3.1 (K-Cycles build; 5.2.0 LTS is still installed); the build and CI use the bpy 5.3.1 wheel. Facts about
 nodes and the Python API come from the source at those tags, never from memory (CLAUDE.md). The GitHub mirror
 `https://github.com/blender/blender` carries every release tag (`v5.2.0` … `v5.2.6`, `v5.3.0`, `v5.3.1`).
 
@@ -16,7 +16,7 @@ Only the folders that matter, no history, no file contents until read:
 ```bash
 # cloud session (Linux). On the PC use a folder next to the working copy, e.g. O:\PlugIn-DEV\blender-src,
 # never inside EasyText2026; it is the owner's folder, so no deleting or overwriting there (CLAUDE.md).
-GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch v5.2.0 --filter=blob:none --sparse \
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch v5.3.1 --filter=blob:none --sparse \
     https://github.com/blender/blender /home/user/blender/blender
 git -C /home/user/blender/blender sparse-checkout set \
     source/blender/nodes source/blender/makesrna/intern scripts/startup scripts/modules doc/python_api
@@ -25,7 +25,7 @@ git -C /home/user/blender/blender sparse-checkout set \
 Another version for a comparison (5.3 is what the owner tests in):
 
 ```bash
-git -C /home/user/blender/blender fetch --depth 1 origin tag v5.3.1
+git -C /home/user/blender/blender fetch --depth 1 origin tag v5.2.0
 git -C /home/user/blender/blender diff v5.2.0 v5.3.1 -- source/blender/nodes/geometry/nodes/node_geo_mesh_bevel.cc
 ```
 
@@ -50,15 +50,15 @@ Node identifiers (`GeometryNodeMeshBevel`) are the `idname` in the node file's r
 
 ## How to use a finding
 
-- Quote the fact with its path and tag in `docs/03-development.md` ("Mesh Bevel (v5.2.0,
+- Quote the fact with its path and tag in `docs/03-development.md` ("Mesh Bevel (v5.3.1,
   node_geo_mesh_bevel.cc) declares Miter, Spread and a Profile geometry input …"), so the next session reads it
   there and does not clone again for the same question.
-- A fact that differs between v5.2.0 and v5.3.1 goes into docs/03 with both versions; the target stays 5.2.
+- A fact that differs between v5.2.0 and v5.3.1 goes into docs/03 with both versions; the target is 5.3.
 - Do not copy Blender code into this repository (GPL); read it and write the group with our builder.
 
 ## Example (done 2026-12-29)
 
-`grep -n 'add_input\|add_output' source/blender/nodes/geometry/nodes/node_geo_mesh_bevel.cc` at v5.2.0 lists
+`grep -n 'add_input\|add_output' source/blender/nodes/geometry/nodes/node_geo_mesh_bevel.cc` at v5.3.1 lists
 Mesh, Selection, Affect Kind (menu), Start/End Left/Right Offset, Offset, Miter (bool), Spread, Segments,
 Shape, Profile (geometry), and the outputs Vertex Face, Edge Face, Outer Edge, Mid Edge. The output propagates
 all attributes of the input mesh (`propagate_all_geometry`), which is why `.ET Text UV` can read
