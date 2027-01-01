@@ -3,6 +3,20 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.30 - 2027-01-01
+
+### Changed
+
+- Fill Mode Grid is faster: the cap goes to the bevel as triangles, and one dense fill serves the front and
+  the back cap. Measured with Blender 5.3.1 on the PC, Grid Cells 48, bevel on: "Easy Text" 90 to 57 ms
+  (Bevel Width 0.01) and 83 to 51 ms (0.03); 132 letters 870 to 490 ms and 800 to 434 ms. N-gons for
+  comparison: 32 ms and 51 ms. The grid keeps a few more cells at the outline than before.
+
+### Added
+
+- Effects, Scatter: input **Object**. The effect puts your own object on the text instead of the small
+  spheres; the object's rotation and scale are kept, its origin lies on the surface.
+
 ## 3.0.29 - 2027-01-01
 
 3.0.28 was no build: the number went to the owner's cleaned demo file.

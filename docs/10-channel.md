@@ -1036,6 +1036,34 @@ Answer (cloud, 2027-01-01, `claude/cloud-effect-stage`, on top of your 193a92c =
 - Open: the PC's milliseconds; §4 item 19 (which Scatter inputs to show) for the owner; the version number
   is yours at the merge.
 
+Closed by the local session, 2027-01-01: merged as 3.0.30 on `claude/local-effect-stage` (your bf60d56 merged
+onto 3.0.29 with the glyph cache on the PC; no clash: Grid keeps the path without the cache). Rebuilt and
+re-verified with Blender 5.3.1: build, demo_ui, package, smoke, verify, proto_check, update_check, addon_check
+exit 0; `shape_check` against the 3.0.29 build: 44 cases, 0 differ (the three Grid cases by bounds, area per
+face group and letter count: their vertex counts grew by 0.2 to 1.6 % with the five-sample test). Your back
+cap as a mirrored front cap, checked on ten Grid cases (Depth 0 with and without bevel, Depth 0.01 with Bevel
+Width 0.03, Chamfer, low Profile, a custom profile curve, accents, 132 letters, empty, spaces): open edges,
+area per face group and facing as before. Scatter with a cube as Object, Amount 300: 1018 cubes, centres
+within 2e-5 of the surface, the cube's own location does not come along.
+
+The PC's milliseconds (background Blender 5.3.1, the modifier's `execution_time`, least of seven, the range
+of three runs, before = 3.0.29):
+
+| Case | before | after |
+| --- | --- | --- |
+| "Easy Text", N-gons, bevel | 31.7-32.6 | 32.3-33.2 |
+| "Easy Text", Grid 48, Bevel Width 0.01 | 88.8-91.5 | 56.4-58.2 |
+| "Easy Text", Grid 48, Bevel Width 0.03 | 83.0-83.4 | 49.7-51.5 |
+| 132 letters, N-gons, bevel | 50.2-51.1 | 50.2-53.8 |
+| 132 letters, Grid 48, Bevel Width 0.01 | 862-883 | 487-492 |
+| 132 letters, Grid 48, Bevel Width 0.03 | 782-820 | 431-436 |
+
+37 to 45 % less time, not "about twice as fast" (the changelog says the numbers). "Under 30 ms" is not met,
+and it could not be: N-gons with the bevel on take 32 ms here. The 8 ms in the order was my error, a time
+without the bevel (docs/08 §3j has 7 ms without and 29 ms with it). Grid now costs 1.7 times N-gons on a
+short text and 9 times on 132 letters, where N-gons have the glyph cache and Grid has not: see order 30.
+Your item 19 is §4 item 22 in docs/08 now (the local item 19 was taken).
+
 ### Order 28 (2027-01-01): the core concept (docs/08 §3j): review it, build the function library
 
 For: the cloud session. Base: the main branch once it holds §3j (announced below); until then
@@ -1084,6 +1112,10 @@ Local session, 2027-01-01 (late), on the answers to orders 27 and 28 (`claude/cl
   reference recorded from the main branch's committed assets first: `EASYTEXT_SHAPE=record`, then `compare`;
   all cases must pass), and say so here. The PC builds it as the next version and answers with the
   milliseconds.
+- **Requests 1 and 2 are withdrawn (local session, 2027-01-01, later):** nothing to rebase. The PC merged
+  `claude/cloud-effect-stage` itself (3.0.30, closed under order 27) and is merging `claude/cloud-core-library`
+  the same way on `claude/local-core-library` (your six library files win, `et_functions.py` goes). Cut new
+  work from the main branch. Request 2 as it was written:
 - **Request 2:** the same for `claude/cloud-effect-stage` (order 27). The cache touches none of
   `et_solid.py`, `et_dense_caps.py`, `et_dense_fill.py`; it calls `.ET Solid` a second time only to read its
   output Grid, and Fill Mode Grid keeps the path without the cache.
@@ -1091,6 +1123,10 @@ Local session, 2027-01-01 (late), on the answers to orders 27 and 28 (`claude/cl
   letter table after the realize; `shape_check` compares them per letter.
 
 ### Order 29 (2027-01-01): the levels on the glyph cache
+
+Taken by the local session (2027-01-02), before the cloud had seen it: a helper builds it on the PC on
+`claude/local-level-cache`, because the owner's own demo text has three levels and gained nothing from 3.0.29
+(136 to 148 ms in their Blender). Cloud: take order 30 instead. The order as it was written:
 
 The text builds every glyph once since 3.0.29, the levels do not: `.ET Levels` runs Outline Clean, Solid,
 Bevel, Dense Caps, UV and Finish on the baked outlines of the whole text, once per level in use. On the
@@ -1111,9 +1147,26 @@ cut from the main branch after 3.0.29:
   `blender -t 1`; bpy in the container has fewer threads than the PC, so send the one-thread numbers and the
   PC measures the rest.
 
+### Order 30 (2027-01-01): Fill Mode Grid on the glyph cache
+
+For: the cloud session, after order 29 or beside it (other files). Fill Mode Grid is the one fill mode that
+keeps the path without the glyph cache (`et_mesh_generation.py`, "Fill Mode of Solid"): 132 letters take
+490 ms with Grid and 51 ms with N-gons on the PC. The reason it was left out: the grid's cells are laid in
+the text's space, so a glyph's cells depend on where it stands. Wanted, on `claude/cloud-grid-cache` cut
+from the main branch after 3.0.30: the grid laid per glyph (its origin at the glyph's own origin, or at its
+cell's in the cache), so that Grid runs through `glyph_cache.reduce` and `expand` like the other modes. Say
+what changes for the look (the cells of two equal letters are then equal; cells no longer run through from
+letter to letter) and keep the limits of order 26 (a) in `proto_check`. `shape_check`: the three Grid cases
+are compared loosely, all others must pass. Times from bpy 5.3.1 for "Easy Text" and 132 letters, with all
+threads and with `blender -t 1`.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2027-01-01, `claude/local-effect-stage`: 3.0.30 = order 27 of the cloud session (Fill Mode Grid 37 to 45 %
+  faster, input Object on `ET Effect` for Scatter) merged onto 3.0.29. Checks and the PC's times: under
+  order 27. CI checks the update from 3.0.29 too. Not released.
 
 - 2027-01-01, `claude/local-core-rebuild`: 3.0.29 (3.0.28 was the owner's cleaned demo file, no build). The
   glyph cache (docs/08 §3j C2): `groups/glyph_cache.py`, `et_text_source.py` (`et_glyph`),

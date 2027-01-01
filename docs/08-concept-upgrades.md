@@ -853,7 +853,8 @@ shape as they come; FN Curve Deform needs the axis turn of (c).
   vertex for the letter data instead of eight Sample Nearest Surface; one weld in `.ET Dense Caps` instead of
   three: 51 ms. Container totals, "Easy Text" Grid 48 Bevel Width 0.01: 264 ms → 142 ms, N-gons 76..98 ms
   (the container's noise); the outline stage (String to Curves, 30 ms here, 3 on the PC) is the same in both
-  modes. The PC's numbers after the rebuild stand in docs/10 under order 27. What is left for Grid over N-gons
+  modes. The PC's numbers after the rebuild stand in docs/10 under order 27 (Grid 90 → 57 ms, N-gons with
+  bevel 32 ms: the order's "8 ms with N-gons" was a time without the bevel). What is left for Grid over N-gons
   is the size: 14,500 faces against 3,500 through UV, Finish and the weld, and the cut itself (+9 ms here).
 - *Axes*: text space is X along the line, Y up, Z the depth, as Blender's text object has it. A module's Z-up is
   a choice of its Axis menu: the stage exposes FN Deform's Axis with default Y, so Twist turns about the
