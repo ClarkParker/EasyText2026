@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, layers, levels, materials, ops, rigs, update
+from . import assets, layers, levels, materials, ops, rigs, update, variants
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -149,7 +149,7 @@ class EASYTEXT_PT_text(bpy.types.Panel):
         row = layout.row(align=True)
         row.operator(ops.EASYTEXT_OT_set_font.bl_idname, text=font.name if font else "System Font", icon="FONT_DATA")
         row.operator(ops.EASYTEXT_OT_load_font.bl_idname, text="", icon="FILEBROWSER")
-        if mod.node_group.name == assets.PANEL_GROUP:
+        if rigs.is_panel(mod.node_group):
             draw_panel_inputs(layout, mod.node_group)
         else:
             draw_modifier_inputs(layout, mod)
@@ -208,6 +208,19 @@ class EASYTEXT_PT_presets(bpy.types.Panel):
                 col.operator(ops.EASYTEXT_OT_preset.bl_idname, text=ops.PRESETS[key][0]).preset = key
 
 
+class EASYTEXT_PT_variants(bpy.types.Panel):
+    bl_label = "Variants"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = CATEGORY
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, _context):
+        col = self.layout.column()
+        col.operator(variants.EASYTEXT_OT_make_variant.bl_idname, icon="DUPLICATE")
+        col.operator(variants.EASYTEXT_OT_variations.bl_idname)
+
+
 class EASYTEXT_PT_scene(bpy.types.Panel):
     bl_label = "Camera and Light"
     bl_space_type = "VIEW_3D"
@@ -244,6 +257,7 @@ CLASSES = (
     EASYTEXT_PT_layers,
     EASYTEXT_PT_levels,
     EASYTEXT_PT_presets,
+    EASYTEXT_PT_variants,
     EASYTEXT_PT_scene,
     EASYTEXT_PT_export,
 )

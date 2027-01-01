@@ -14,7 +14,7 @@ import tomllib
 
 import bpy
 
-from .rigs import PANEL_GROUP, SOCKET_MAP_KEY  # the control panel inside the node editor; the mark of the build
+from .rigs import PANEL_GROUP, SOCKET_MAP_KEY, is_panel  # the control panel in the node editor; the build's mark
 
 ASSET_FILE = pathlib.Path(__file__).parent / "assets" / "easytext_v3.blend"
 TEXT_GROUP = "ET Text Mesh"  # inputs as modifier panels, for the sidebar
@@ -178,7 +178,7 @@ def ensure_group(name: str) -> bpy.types.NodeTree:
 
 def default_materials(tree: bpy.types.NodeTree) -> list[bpy.types.Material]:
     """The materials a text tree assigns by default (front, side, bevel, plate), for the slots of a new text."""
-    node = tree.nodes.get("Mesh Generation") if tree.name == PANEL_GROUP else None
+    node = tree.nodes.get("Mesh Generation") if is_panel(tree) else None
     if node is not None:  # control panel: the defaults sit on the Mesh Generation node
         values = [s.default_value for s in node.inputs if s.type == "MATERIAL" and not s.is_linked]
     else:  # ET Text Mesh: the defaults sit on the group interface
@@ -199,6 +199,7 @@ def text_modifier(ob: bpy.types.Object | None) -> bpy.types.NodesModifier | None
     if ob is None:
         return None
     for mod in ob.modifiers:
-        if mod.type == "NODES" and mod.node_group is not None and mod.node_group.name in TEXT_GROUPS:
-            return mod
+        if mod.type == "NODES" and mod.node_group is not None:
+            if mod.node_group.name in TEXT_GROUPS or is_panel(mod.node_group):
+                return mod
     return None
