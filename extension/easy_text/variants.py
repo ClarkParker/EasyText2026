@@ -121,7 +121,7 @@ def _copy(context, source: bpy.types.Object, original: bpy.types.Object) -> bpy.
 
 # ---------------------------------------------------------------------------------------------- the place
 def _axes(original: bpy.types.Object) -> tuple[Vector, Vector, Vector]:
-    """The original's local axes as directions in the world: its columns go along X, its rows down along Y."""
+    """The original's local axes as directions in the world: its columns go along X, its rows up along Y."""
     return tuple(original.matrix_world.col[axis].xyz.normalized() for axis in (0, 1, 2))
 
 
@@ -251,8 +251,9 @@ def variations(
 ) -> list[bpy.types.Object]:
     """A grid of `count` varied copies of the text `ob` beside its original; the same seed gives the same grid.
 
-    The steps are measured on the finished copies, so the largest of them has room. When the original has
-    variants already, the grid starts below the lowest of them.
+    The steps are measured on the finished copies, so the largest of them has room. The rows go up from the
+    original's row: a text stands upright as a rule, and below it is the floor. When the original has variants
+    already, the grid starts above the highest of them.
     The copies are selected, so the grid can be moved; `ob` stays active, so the next grid starts from it."""
     original = _original(context, ob)
     earlier = [other for other in context.scene.objects if other.get(ORIGINAL_KEY) == original.name]
@@ -274,9 +275,14 @@ def variations(
     left = max(column, (own[0][1] - own[0][0]) * COLUMN_STEP)  # an original wider than its variants has room too
     start = original.matrix_world.translation.copy()
     right, up, _depth = _axes(original)
-    top = start.dot(up) - min(low for _columns, (low, _high), _depth in before) + row if before else 0.0
+    lift = 0.0
+    if before:
+        # how far a copy reaches below its own origin (they still stand where `ob` does), and the room between rows
+        reach = ob.matrix_world.translation.dot(up) - min(low for _columns, (low, _high), _depth in run)
+        highest = max(high for _columns, (_low, high), _depth in before)
+        lift = highest - start.dot(up) + row * (1.0 - 1.0 / ROW_STEP) + reach
     for index, variant in enumerate(made):
-        _place(variant, ob, start + right * (left + index % columns * column) - up * (top + index // columns * row))
+        _place(variant, ob, start + right * (left + index % columns * column) + up * (lift + index // columns * row))
     for other in context.selected_objects:
         other.select_set(False)
     for variant in made:

@@ -13,10 +13,19 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
   another computer. The words and the font of a text are never part of a preset. A material is stored by name:
   one of the bundled library is fetched when the file lacks it, any other missing one is skipped and counted
   in the Info line.
+- Variants, a new panel. Make Variant puts an independent copy of the active text beside it, in the collection
+  "Easy Text Variants": its values, keyframes and levels are its own, so changing one text leaves the other
+  alone. It takes the first free spot beside the original.
+- Variations makes a grid of such copies (2 to 24, in up to 8 columns) and varies the look preset, the depth
+  and the bevel width, on request the font among those loaded in the file. The same seed gives the same grid.
+  The rows go up from the original's row, a second grid starts above the first, and no two texts overlap. The
+  motion of the text and every keyed or driven input stay as the original has them.
 
 ### Known limits
 
 - A preset names materials, it does not carry them: an own material that the other file lacks is skipped.
+- A variant of a text with the control panel in the node editor gets its own copy of that panel
+  ("Easy Text.001").
 
 ## 3.0.20 - 2027-01-01
 

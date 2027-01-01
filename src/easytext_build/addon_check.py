@@ -773,7 +773,7 @@ def check_variants(errors: list[str]) -> None:
         width, height = (rigs.world_bounds(ob)[1][axis] for axis in (0, 2))
 
         def beside(steps: int, rows: int = 0, width=width, height=height) -> tuple:
-            return 1.0 + steps * width * 1.15, 2.0, 3.0 - rows * height * 1.3
+            return 1.0 + steps * width * 1.15, 2.0, 3.0 + rows * height * 1.3  # rows go up, away from the floor
 
         def off(ob, place) -> bool:
             return max(abs(a - b) for a, b in zip(spot(ob), place, strict=True)) > 1e-3
@@ -869,6 +869,14 @@ def check_variants(errors: list[str]) -> None:
         bpy.data.batch_remove(made)
         if not any(plates) or alone or len(made) != 13 or together:
             errors.append(f"{where}: plates {plates}; overlaps in one grid {alone}, in two after a variant {together}")
+        made = [variant_of(ob), *grid_of(ob, seed=1), *grid_of(ob, seed=1)]
+        floor = rigs.world_bounds(ob)[0][2] - rigs.world_bounds(ob)[1][2] / 2
+        sunk = [item.name for item in made if item.matrix_world.translation[2] < ob.matrix_world.translation[2] - 1e-4]
+        bpy.data.batch_remove(made)
+        if sunk:
+            errors.append(
+                f"{where}: variants of an upright text stand below it (its lowest point is at {floor}): {sunk}"
+            )
         made = grid_of(ob, count=8, columns=8, seed=1)
         made += [variant_of(ob), variant_of(ob)]
         after = overlaps([ob, *made])

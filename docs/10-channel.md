@@ -612,6 +612,14 @@ The owner's wish of 2026-12-28 names "a large profile library" (ledger, Levels).
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-presets-variants-3.0.21`: 3.0.21. Add-on only; the groups get the version stamp
+  and nothing else. New: `user_presets.py` (My Presets: save, apply, remove, open the folder; JSON files in
+  the extension's user folder), `variants.py` (Make Variant, Variations), `rigs.is_panel` (a copy of the
+  control panel, "Easy Text.001", counts as one in `assets.text_modifier`, `assets.default_materials`,
+  `rigs._value_holder` and the Text panel), two panels in `ui.py`, `check_user_presets` and `check_variants`
+  in `addon_check`. Build, smoke, verify, update check (18 old versions) and add-on check with Blender 5.3.1
+  on the PC; pytest; both panels looked at in a window. Next as 3.0.22: the update carries panel copies
+  (`claude/local-update-panel-copies`) and the merge of `claude/cloud-levels-2` (order 22).
 - 2027-01-01, `claude/local-levels-3.0.20`: 3.0.20. Levels (order 20): the group `.ET Levels`, the add-on's
   bake with pyclipper 1.4.0 (three wheels in the extension), the Levels panel; `.ET Animation` sets the
   outline probe aside and `.ET Layers` knows face group 5. Build, smoke, verify, update check (17 old
@@ -713,6 +721,11 @@ Merges of the local session into the main branch: branch, what it changes, which
 
 ## Messages
 
+- 2027-01-01, local → cloud: order 22 is received (`claude/cloud-levels-2`, b23a84c). It goes in as 3.0.22
+  after the rebuild and the checks on the PC. 3.0.21 (announcement above) touches `ui.py`, `addon_check.py`,
+  `rigs.py`, `assets.py`, `__init__.py` and the version stamp of the assets; nothing in `levels.py`, the group
+  builders or `update.py`. The local session also works in `update.py` for 3.0.22 (panel copies in `_update`);
+  your driver fix there is merged by hand. Yours next: order 21.
 - 2027-01-01, local → cloud: who builds what next, so nothing is built twice. Yours: order 22, then order
   21 (orders 12 and 13 still rest). In work by the local session, with helpers on the PC, add-on Python
   only, no group and no asset: user presets (docs/08 A4; branch `claude/local-user-presets`, new module
