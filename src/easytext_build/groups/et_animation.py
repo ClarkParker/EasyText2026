@@ -114,7 +114,7 @@ def declare_inputs(g: GroupBuilder, *, decorated: bool) -> None:
                 "Easing",
                 "menu",
                 description="Speed curve family. Material curves follow the Material 3 motion tokens; Custom Curve is "
-                "the Float Curve inside this group.",
+                "the Float Curve in the node group .ET Ease.",
             )
             g.input("Ease Direction", "menu", description="In: slow start. Out: slow end. In-Out: both.")
             g.input("Spring Bounce", "float", 0.3, min=0.0, max=1.0, description="Spring only: 0 = no overshoot.")
