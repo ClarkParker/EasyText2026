@@ -851,6 +851,167 @@ stay the source of truth in `assets/modules/`.
 **Of §4 items 12 to 18**: 12, 13, 15, 16 and 18 are settled by order 26 (see there); 14 is superseded by the
 grid of order 26 a; 17 waits until the owner has tried the effects.
 
+## 3j. The core before more features: compute once, one stack, text from data (2027-01-01)
+
+**The owner's ask (local chat, 01-01):** a clean concept before anything else is built. Shared maths and shared
+data computed once; what has been collected; what is a single effect and what a group; what combines into one
+system; how to improve each; what else to build; what professionals need; whether four lines are enough and
+whether the opening of a cinema film could be made with it. Measured in Blender 5.3.1 on the PC with add-on
+3.0.27; scripts, research reports and their comparison are in `docs/reference/research-round7/`. Times are
+medians; the long cases move by about 10 ms between runs.
+
+### (a) What was measured
+
+**Structure.** 23 node groups, 2,495 nodes. One text with all groups unfolded: **9,087 nodes**, 274 inputs.
+6,962 of them (77 %) are five copies of the chain Outline Clean, Solid, Bevel, Caps, UV, Finish, one per
+level; the text itself is the sixth copy. 585 nodes (23 %) repeat maths that exists elsewhere: a 286-node part
+twice in `.ET Outline Clean`, the easing four times (61 nodes each) in `.ET Animation`, the letter rule (27)
+and the colour mix (10) eight times each in `.ET Layers`, the falloffs once in `.ET Animation` and once in
+`.ET Select`, bounds maths in `.ET Plate` and `ET Light Rig`. "Which letters" is answered in four places:
+layers, animation, `.ET Select`, the FN modules.
+
+**Time of one text** ("Easy Text", 8 letters; a credits block of 132 letters in 12 lines with 22 different
+glyphs):
+
+| Case | 8 letters | 132 letters |
+|---|---|---|
+| as created, no bevel | 7 ms | 29 ms |
+| bevel on | 29 ms | 172 to 184 ms |
+| bevel, Fill Mode Grid | 85 ms | 805 ms |
+| bevel, plate or three layers | 30 ms | 180 ms |
+| bevel, one level / three levels | 30 / 33 ms | 203 to 237 / 233 to 238 ms |
+| three levels, no bevel | 7 ms | 33 ms |
+| bevel, **nothing animated, the frame changes** | 30 ms | 175 to 191 ms |
+| bevel, Reveal playing, per frame | 30 ms | 177 to 188 ms |
+
+Stage by stage for the 132 letters with the bevel: source 2 ms, Outline Clean 40, Solid 22, **Bevel 106 to
+116**, caps and UV 8, Finish 3; levels, plate and layers switched off: 0, inside the noise. Without the bevel
+the Solid stage is nearly the whole cost (23 of 29 ms).
+
+**How Blender evaluates** (test trees with 490,000 points, a real font for the glyph rows):
+
+| Question | Measured | Rule |
+|---|---|---|
+| A field read by two nodes | 8.3 ms read once; 16.6 wired into two; 16.4 built twice; 17.5 as a group used twice | every reader computes the field again; a shared wire or a group saves nothing |
+| The field kept once | 8.8 ms with Capture Attribute; 8.7 stored and read by name | keep it once, read the kept value |
+| A geometry read by six nodes | 55 ms built once; 101 to 106 built six times; 120 in a Repeat zone of six different rounds | built once per output; copies and loops pay per copy |
+| Switch with a plain on or off | 1.2 against 124 ms (geometry), 5.2 against 14.4 (field) | the unused side is skipped |
+| Switch with a condition per point | 12.1 against 4.8 ms | both sides are computed |
+| The frame changes, the heavy part does not depend on it | 55 to 61 ms per frame; 0.1 ms behind a Bake node (still, packed) or read from a kept mesh; the move behind it still plays | nothing is kept between frames unless it is baked |
+| 132 letters, 22 glyphs: fill and extrude | 33 ms every letter; 1.8 ms each glyph once | equal instances are processed once (18 times faster) |
+| the same with a subdivision | 248 against 25 ms; 1,320 letters: 2,661 against 84 ms | 10 to 32 times |
+| 1,320 letters moving per frame | 2,686 ms realized first; 83 ms realized last; 8 ms left as instances | move instances, not points |
+| Pair kerning | "AV" sits where "AA" sits (Arial has the pair) | String to Curves applies none |
+| Export of a text with bevel, a level and Bounce, 12 frames | USD: mesh, 4 materials, UV, all `et_*` attributes, motion. Alembic: mesh, UV, motion; no materials or attributes. glTF: materials, UV, triangles; no motion | USD is the exchange format |
+
+### (b) What this says about "the same groups again and again make it slow"
+
+The copies are there, but they are not where the time goes: a switched-off copy costs nothing, and a group
+used twice costs what two hand-built copies cost. The time goes to four things.
+
+1. Every letter is built on its own, although a text has few different glyphs (22 of 132).
+2. The whole text is rebuilt on every frame, also when nothing moves; the animation moves the finished mesh
+   (it sits behind `.ET Mesh Generation`).
+3. The bevel is 60 % of a bevelled text; Fill Mode Grid costs four times the rest.
+4. A field is computed again by every node that reads it.
+
+The copies cost elsewhere: 274 inputs, four answers to "which letters", every fix six times, 17 minutes for
+the build and check chain.
+
+### (c) The core: five parts
+
+| # | Part | What it is | What it replaces | Check |
+|---|---|---|---|---|
+| C1 | Letter table | one record per letter, made once behind the layout and carried on the instances: index and count, line, word, index in line and word, glyph, box, pivot, random, position 0..1 | the `et_*` attributes written per point on the finished mesh (44,104 values for 132 letters; 626 Store and 431 read nodes in one text) | 132 values; every "which letters" reads the same record |
+| C2 | Glyph cache | Outline Clean, Solid, Bevel, caps and the local UV run on the instances of String to Curves; realized last | every letter through the whole chain | 132 letters with bevel under 40 ms (172 to 184 now); 1,320 letters workable; the regression set shows the same picture |
+| C3 | Still and moving apart | the animation moves the instances before they are realized; a Bake node behind the build as "Freeze for playback" | the animation on the finished mesh, the rebuild per frame | a frame costs the move only; 0.1 ms measured on the test tree with a bake |
+| C4 | Function library | easing, falloff, bounds, remap and colour mix as shared groups, built once in `src/easytext_build` | 585 repeated nodes | same results, one behaviour, a shorter build; no gain in evaluation time (measured) |
+| C5 | One stack, three hooks | every change to a text is an entry: what (operator), where (`.ET Select`), when (timing), how much. An entry sits on the outline, on the letters or on the mesh | five systems with their own inputs: layers 8 × 16, levels 5 × 7, animation 38, plate, effects | a new effect is an entry, not a feature; a preset is a saved stack |
+
+To be proven in the C2 prototype, because it differs between two equal letters today: Fill Rule Even-Odd
+across overlapping letters and Join Letters (both need the outlines of the whole text and keep a per-text
+path), the overflow scaling of the text box, UV normalised to the text and the material per letter (both cheap
+fields behind the realize).
+
+The three hooks. **Outline** (curves, before the solid): levels, plate, neon tube, rope, pipe, fence, cut-outs.
+**Letters** (instances, behind the build): move, rotate, scale, reveal, stagger, text on a curve, per word and
+line. **Mesh** (points, behind the realize): deform, displace, wave, scatter, dissolve, material layers. The
+shape is the one Cinema 4D's Fields and Cavalry's Behaviours use: a unit with an index, a weight 0..1, an
+operator, an ordered stack with named blend modes (round 7, bucket 4). Open, to be answered by a prototype:
+each entry as a modifier of its own (as `ET Effect` today: any number, the panel lists them, and the text
+modifier splits into outline and solid) or slots inside one tree (as layers and levels today).
+
+### (d) What we have, and where each thing belongs
+
+Inventory: 23 node groups; 25 presets (21 motion, 2 number, Headline, Sign); 7 layer and 4 level presets; 35
+materials in 6 groups; 3 effects; 10 module files with the owner's 61 modules, 13 of which add as they come
+and 8 after a change (§3h); two recreation guides checked in §3f and §3g; seven research rounds.
+
+The rule: it is **core** when every text needs it or other parts read it. It is a **stack entry** when a text
+works without it; the hook follows from what it needs (outline, letters, points). A **preset** is a saved
+stack, never a feature of its own.
+
+| Where | In Easy Text today | From the collection (§3h) | Asked for outside (round 7) |
+|---|---|---|---|
+| Source and layout | four line fields, text box, number text | | text from a table, any number of lines, columns, pair kerning, word wrap, text on a curve |
+| Outline hook | levels, plate, Join Letters | Curve Resample, Curve to Mesh (neon), Rope, Pipe, Fence | write-on, cut out of a plate |
+| Letters hook | animation: move, rotate, scale, reveal, bounce | Random Transform, Align Rotation, Array | word and line units, stretch, glitch steps |
+| Mesh hook | Deform, Displace, Scatter, layers | Curl Noise, Wave, Smooth, Curve Deform, Boolean, Project, Grass, Particles | dissolve, melt, shatter, inflate (need a bake path), reaction to an object |
+| Look | 35 materials, layer and level presets | Shader Pattern, Shader Noise | bevel with preview and render quality, a saved brand kit |
+
+### (e) Better, system by system
+
+| System | Finding | Change |
+|---|---|---|
+| Outline Clean | 481 nodes, a 286-node part twice; 40 ms of 172 with the bevel, 1 ms without | the part once; per glyph (C2) |
+| Solid | 22 ms; nearly the whole cost without a bevel | per glyph |
+| Bevel | 106 to 116 ms, 60 % | per glyph; Segments for the viewport and for the render apart |
+| Fill Mode Grid | 805 ms for 132 letters | per glyph; order 27 measures its stages |
+| Levels | five copies, 6,962 nodes; 30 to 60 ms more per text | entries on the outline hook; a loop costs what copies cost, the gain is size, not time |
+| Layers | letter rule and colour mix eight times | `.ET Select` (§4 item 17) and the library |
+| Animation | moves the finished mesh; one fixed set of inputs; the easing four times | on the instances; several entries; letter, word and line as units (String to Curves gives Line and Word) |
+| Plate | own bounds maths | reads the letter table |
+| Effects | mesh hook only | outline and letters hooks; an object input (order 27) |
+| Panel | 274 inputs | lists the stack's entries |
+
+### (f) What professionals need, and the opening of a film
+
+Four lines are enough for a title card and not for credits. The limit is the panel: the first field takes any
+number of lines already (12 measured). What stops a long text today is the time: 172 ms per change for 132
+letters with a bevel, and the same again on every frame.
+
+| Step of a title designer | With Easy Text 3.0.27 | Missing |
+|---|---|---|
+| Look and style frames | presets, 35 materials, levels, layers | |
+| Main title card in 3D with look and motion | works; this is what the tool does | pair kerning ("AV"), tracking per range |
+| 15 to 30 opening credit cards in one style, timed to the cut | each card its own text, by hand | cards from a table, one style for all, a time per card (EDL or OTIO) |
+| Type to the standard of print | Character, Word and Line Spacing for the whole text | kerning from the font, small caps and tabular figures (OpenType), role and name in two columns, variable axes, a font preview |
+| Placing against the picture | Fit Camera | a title-safe guide with the margin set by the user |
+| Late changes of names and order | retyped per text | the table as the source: a change reaches every card |
+| Versions: textless, languages | by hand | one source, several versions, a batch render |
+| Delivery | Blender renders sequences with alpha; USD carries mesh, materials, UV, attributes and motion (tested) | a batch per card |
+| End roll | not realistic: thousands of letters, rebuilt per frame | C2 and C3 first; speed in whole pixels per frame |
+
+So: the main title yes, the opening as a whole not yet. The missing half is data, type and versions, not more
+effects. Libraries the research names for it (none is installed; each needs the owner's yes): fontTools (MIT)
+for kerning pairs and variable axes, uharfbuzz (Apache-2.0) for OpenType features, OpenTimelineIO (Apache-2.0)
+and pysubs2 (MIT) for the timing.
+
+### (g) Order of work
+
+1. **C1 and C2**, local session, inside today's interface so that old files update: letter table, glyph cache.
+2. **C3**: the animation on the instances; Freeze as an option.
+3. **C4** and the one selection (§4 item 17): cloud session in parallel, in other files (animation, select,
+   layers, plate). Order 28.
+4. **C5** as a prototype by the cloud, then the owner's decision on its form.
+5. **Text from data**: any number of lines, cards from a table, kerning.
+6. Then features, each as a stack entry; text on a curve and word and line units first (named most often in
+   round 7).
+
+**Not verified:** guild rules for the size and time of credits, the DCP and IMF pages, sales figures of text
+add-ons (pages refused), the cost of one Store Named Attribute, whether the GPL node packs named in bucket 5
+can replace own maths, ProRes output from Blender 5.3.
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?
@@ -893,3 +1054,12 @@ grid of order 26 a; 17 waits until the owner has tried the effects.
 18. (from order 25) Strength from the engine's timing: done in order 26 as **Follow Animation** on `ET Effect`
     (× 1 − `et_weight`, which stays on the text's output; no `et_progress` needed, the effect runs after the
     text).
+19. (from §3j) The core before new features: letter table and glyph cache (C1, C2), the animation on the
+    instances (C3), the function library (C4), in that order, inside today's interface? Recommendation: yes.
+    It is what makes long texts, credit cards and every later effect possible; 132 letters with a bevel take
+    172 to 184 ms per change today and the same on every frame.
+20. (from §3j) The professional track aims at the main title and the opening credit cards (text from a table,
+    kerning, versions); the end roll comes later, if at all? Recommendation: yes; end rolls are made in 2D
+    tools and need whole-pixel speeds, the 3D title and its cards are where a 3D text tool is used.
+21. (from §3j) The form of the stack (C5): an entry as a modifier of its own or slots inside one tree. Open
+    until the cloud's prototype (order 28 d); the owner decides on its result.

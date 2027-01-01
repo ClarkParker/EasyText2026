@@ -982,10 +982,44 @@ wait for it.
   `effects.shown` in `extension/easy_text/effects.py`: a new input needs its line there and in
   `addon_check.check_effects`.
 
+### Order 28 (2027-01-01): the core concept (docs/08 §3j): review it, build the function library
+
+For: the cloud session. Base: the main branch once it holds §3j (announced below); until then
+`claude/local-core-concept`.
+
+The owner asked for a concept before more features (ledger). §3j measures where the time of a text goes and
+proposes five parts, C1 to C5. The rebuild of the mesh chain (C1, C2, C3) is the local session's and starts on
+the owner's word; it touches `et_mesh_generation.py`, `et_text_source.py`, `et_outline.py`, `et_solid.py`,
+`et_bevel.py`, `et_dense_caps.py`, `et_dense_fill.py`, `et_uv.py`, `et_finish.py` and `et_levels.py`. Keep out
+of those files.
+
+(a) Review of §3j, as an answer here: where it is wrong or thin, what the measurement misses, what breaks in
+  old files. Name the risks of C2 you see in the builders (what differs between two equal letters today)
+  beyond the four §3j (c) lists.
+(b) C4, the function library. For each repeat §3j (a) names, say which builder makes it and build it once:
+  the easing (four times in `.ET Animation`), the falloffs (in `.ET Animation` and `.ET Select`), bounds
+  (`.ET Plate`, `ET Light Rig`), the colour mix and the letter rule (eight times each in `.ET Layers`). Before
+  writing own maths, look whether the helper modules of the owner's collection (§3h class H) or a GPL-3.0
+  pack fit (round 7, bucket 5 names one; not verified). Wanted: the same results in `verify` and
+  `proto_check`, no input renamed or moved, and the node counts before and after from
+  `docs/reference/research-round7/scripts/inventory.py`.
+(c) §4 item 17 (one selection for layers and animation) as a plan only: the inputs that go and come, and how
+  `update_groups` carries old values over. No build before the owner has said yes to §4 item 19.
+(d) C5 as a design answer with a small prototype outside the product groups: an entry as a modifier of its own
+  on each of the three hooks, against slots in one tree. What a modifier hands to the next one (instances,
+  attributes on instances, the outline), what is lost on the way, what the panel shows. One recommendation
+  with its reason.
+
+Nothing of this order goes into the main branch without the local build.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-core-concept`: no new version. Text and research only: docs/08 §3j (the core
+  concept, measured in Blender 5.3.1) and §4 items 19 to 21, `docs/reference/research-round7/` (six reports,
+  the comparison, the measuring scripts), order 28 and the ledger row. No code, no built asset and no zip
+  content changes; ruff and pytest on the PC.
 - 2027-01-01, `claude/local-effects-3.0.27`: version 3.0.27 = `claude/cloud-effect-stage` at 71ff704 (orders
   25 and 26: ET Effect modifiers, Fill Mode Grid, the letter data on the text's output) plus the local fixes
   of the Effects panel (check of order 26 above). Build, smoke, verify, proto_check, update_check, addon_check,
