@@ -114,9 +114,16 @@ def _start(asset: pathlib.Path, names: list[str], *, strip: bool) -> None:
     for library in list(bpy.data.libraries):  # the append's empty library entry is not part of a saved file
         bpy.data.libraries.remove(library)
     if strip:
-        for tree in bpy.data.node_groups:
-            if VERSION_KEY in tree:
-                del tree[VERSION_KEY]
+        _strip_stamps()
+
+
+def _strip_stamps() -> None:
+    """The groups of the file count as older than every version: the next update replaces them."""
+    import bpy
+
+    for tree in bpy.data.node_groups:
+        if VERSION_KEY in tree:
+            del tree[VERSION_KEY]
 
 
 def _text_object(name: str, tree):
@@ -190,7 +197,7 @@ def _names() -> dict[str, list[str]]:
 
 def _file_state(errors: list[str], where: str, *, old_allowed: bool = False, panel_copies: tuple = ()) -> None:
     """After an update: only stamped groups, no leftovers of the append, every built note with its digest.
-    `panel_copies`: the numbered control panels that belong to the file."""
+    `panel_copies`: the numbered groups that belong to the file (control panels, modules next to one in use)."""
     import bpy
 
     for tree in bpy.data.node_groups:
@@ -1251,10 +1258,11 @@ def check_picked_material(label: str, old: pathlib.Path, *, strip: bool, errors:
 def check_effect(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
     """A text with an effect (ET Effect, a second modifier that also has inputs without a value: geometry and a
     closure), through the operator: it finishes, both modifiers are on the new groups with every value, a keyed
-    and a driven input of the effect read as before, and the mesh is there."""
+    and a driven input of the effect read as before, and the mesh is there. The modules inside the effect keep
+    their plain names, also after a second update in the same session."""
     import bpy
 
-    _update, rigs, _assets = _addon()
+    update, rigs, _assets = _addon()
     operator = importlib.import_module("easy_text.ops").EASYTEXT_OT_update_groups
     where = f"{label}, effect"
     with bpy.data.libraries.load(str(old), link=False) as (source, _target):
@@ -1300,14 +1308,83 @@ def check_effect(label: str, old: pathlib.Path, *, strip: bool, errors: list[str
     if not strip:  # another version may build another mesh: compare the two inputs alone
         readings, after = ({what: [row[:2] for row in rows] for what, rows in r.items()} for r in (readings, after))
     _same_readings(where, readings, after, errors)
-    # The update does not know the modules inside ET Effect as its own (no socket map): the new ones come in under
-    # a number, next to the old ones that nothing uses any more.
-    modules = set(et_effects.OPERATORS.values())
-    copies = tuple(tree.name for tree in bpy.data.node_groups if COPY_NAME.sub("", tree.name) in modules)
-    _file_state(errors, where, panel_copies=copies)
+    _modules_once(errors, where)
+    _file_state(errors, where)
+    _strip_stamps()
+    update.update_file(paths.BLEND_FILE)
+    if _mesh(ob, effect) != mesh_after:
+        errors.append(f"{where}: the second update made mesh {mesh_after} {_mesh(ob, effect)}")
+    _modules_once(errors, f"{where}, second update")
+    _file_state(errors, f"{where}, second update")
     print(
         f"[update] {where}: {result}, {len(before[0])} + {len(before[1])} inputs kept by name, "
         f"Strength keyed and Scale driven as before, mesh {mesh_before[0]} -> {mesh_after[0]} vertices"
+    )
+
+
+def _modules_once(errors: list[str], where: str) -> None:
+    """Every module of ET Effect is in the file once, under its plain name."""
+    import bpy
+
+    modules = sorted(et_effects.OPERATORS.values())
+    found = sorted(tree.name for tree in bpy.data.node_groups if COPY_NAME.sub("", tree.name) in modules)
+    if found != modules:
+        errors.append(f"{where}: the modules are {found}, expected {modules}")
+
+
+def check_module_in_use(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """A node tree of the user uses the module FN Deform, and FN Displace has a fake user: both stay as they are,
+    under their names. The effect stands on the new modules and works, after one update and after a second one."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    where = f"{label}, module in use"
+    with bpy.data.libraries.load(str(old), link=False) as (source, _target):
+        if et_effects.NAME not in source.node_groups:
+            print(f"[update] {where}: skipped, this version has no {et_effects.NAME}")
+            return
+    _start(old, [registry.MAIN, et_effects.NAME], strip=strip)
+    used, faked = (bpy.data.node_groups[et_effects.OPERATORS[effect]] for effect in ("Deform", "Displace"))
+    own = bpy.data.node_groups.new("My tree", "GeometryNodeTree")
+    own.use_fake_user = True
+    node = own.nodes.new("GeometryNodeGroup")
+    node.node_tree = used
+    used_uid = used.session_uid
+    faked.use_fake_user = True
+    ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+    _set(rigs, mod, {"Text": "Update", "Line 1": "Update"})
+    effect = ob.modifiers.new("Effect", "NODES")
+    effect.node_group = bpy.data.node_groups[et_effects.NAME]
+    _set(rigs, effect, {"Effect": "Deform", "Strength": 0.8})
+    mesh_before = _mesh(ob, effect)
+    kept = {tree.session_uid: (tree.name, len(tree.nodes), len(tree.links)) for tree in (used, faked)}
+
+    for run in ("first update", "second update"):
+        report = update.update_file(paths.BLEND_FILE)
+        now = {tree.session_uid: (tree.name, len(tree.nodes), len(tree.links)) for tree in bpy.data.node_groups}
+        if (
+            {uid: now.get(uid) for uid in kept} != kept
+            or node.node_tree is None
+            or node.node_tree.session_uid != used_uid
+        ):
+            errors.append(f"{where}, {run}: the modules in use {kept} became {[now.get(uid) for uid in kept]}")
+        if report["kept"] != [own.name]:
+            errors.append(f"{where}, {run}: report {report['kept']}, expected {[own.name]}")
+        inside = {n.node_tree for n in effect.node_group.nodes if n.type == "GROUP" and n.node_tree is not None}
+        modules = {COPY_NAME.sub("", tree.name): tree for tree in inside}
+        numbered = tuple(sorted(tree.name for tree in inside if COPY_NAME.search(tree.name)))
+        if not modules.keys() >= set(et_effects.OPERATORS.values()) or any(t.session_uid in kept for t in inside):
+            errors.append(f"{where}, {run}: the effect uses {sorted(tree.name for tree in inside)}")
+        if [COPY_NAME.sub("", name) for name in numbered] != sorted(name for name, *_counts in kept.values()):
+            errors.append(f"{where}, {run}: numbered modules {numbered}, expected one next to each module in use")
+        mesh_after = _mesh(ob, effect)
+        if mesh_after[0] == 0 or mesh_after[2] or (strip and mesh_after != mesh_before):
+            errors.append(f"{where}, {run}: mesh {mesh_before} became {mesh_after}")
+        _file_state(errors, f"{where}, {run}", panel_copies=numbered)
+        _strip_stamps()
+    print(
+        f"[update] {where}: {own.name!r} keeps {node.node_tree.name}, the fake user keeps {faked.name}, the effect "
+        f"uses {', '.join(numbered)}, mesh {mesh_before[0]} -> {mesh_after[0]} vertices, after two updates"
     )
 
 
@@ -1465,6 +1542,7 @@ def main() -> int:
             check_stops,
             check_picked_material,
             check_effect,
+            check_module_in_use,
             check_create,
             check_motion,
         ):
