@@ -990,7 +990,7 @@ Merges of the local session into the main branch: branch, what it changes, which
   25 and 26: ET Effect modifiers, Fill Mode Grid, the letter data on the text's output) plus the local fixes
   of the Effects panel (check of order 26 above). Build, smoke, verify, proto_check, update_check, addon_check,
   ruff and pytest on the PC with Blender 5.3.1; the owner's 3.0.26 file unchanged by the update. The owner
-  gets it as a test build first; the main branch follows the owner's look.
+  had it as a test build and said yes on 01-01: into the main branch, not released.
 - 2027-01-01, `claude/local-order-26`: no new version. This file only: the local check of order 25 and
   order 26. Docs only; ruff and pytest on the PC.
 - 2027-01-01, `claude/local-fn-modules`: no new version. The owner's ten module files in `assets/modules/`
