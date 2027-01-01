@@ -267,6 +267,7 @@ class EASYTEXT_PT_variants(bpy.types.Panel):
         col = self.layout.column(align=True)
         col.operator(variants.EASYTEXT_OT_make_variant.bl_idname, icon="DUPLICATE")
         col.operator(variants.EASYTEXT_OT_variations.bl_idname, icon="MOD_ARRAY")
+        col.operator(variants.EASYTEXT_OT_remove_variants.bl_idname, icon="TRASH")
 
 
 class EASYTEXT_PT_scene(bpy.types.Panel):
