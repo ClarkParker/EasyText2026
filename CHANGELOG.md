@@ -31,7 +31,11 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
 - Update Groups stopped on a file whose text has an effect ("'Socket_0' object has no attribute 'value'").
   Nothing had changed in such a file; it updates now, with every value of the effect kept.
 - Update Groups left the modules of an effect twice in the file (`FN Deform.001`). They keep their plain names
-  now; a module your own node trees still use stays as it is.
+  now. A module your own node trees still use stays as it is, and a group of your own that only has the name
+  of a module is never touched. Keyframes or drivers inside a module stop the update before anything changes,
+  as they do inside the Easy Text groups.
+- Update Groups: an input switched to an attribute stays switched to that attribute (it fell back to its
+  value when the input's place in the group had changed between versions).
 
 ### Internal
 
