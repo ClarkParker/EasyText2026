@@ -591,6 +591,62 @@ lacks. Port them onto the structure of the main branch:
 - No version number. Branch `claude/cloud-levels-2`, cut from the main branch with 3.0.20 in it. Write in your
   answer where you disagree with the closing note of order 20: then the owner decides.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-levels-2`, cut from b2587bb (3.0.20).
+- Done, groups: `.ET Levels` runs the text's stages per slot on the baked loops of that level (Separate by
+  level → Mesh to Curve → Outline Clean → Solid → Bevel → Text UV → Finish), with the level's own `Depth` on
+  Solid, Bevel and Text UV and the text's Resolution, Simplify, Fill Mode, Bevel, Bevel Width, Segments,
+  Profile, Profile Type, Profile Curve, UV, Normalize to Text, UV Scale, Smooth Angle and Front Material
+  (`SHARED_INPUTS`, passed by `.ET Mesh Generation`). After Finish every face gets `et_face_group` 5, then the
+  level's material (or the front material), then the placement: Transform with Scale (s, s, 1) and Translation
+  centre · (1 − s) + (0, 0, Shift), and `et_pivot` moved the same way, so the animation turns a scaled or
+  shifted copy about its own letter; at the end `et_char_index` is the letter index again. A slot that is off
+  is a Switch to empty geometry in front of its chain. Kept as in 3.0.20: helper object and `Level Outlines`,
+  `Level Count`, the baked index (letter · 8 + level) and its way back, the probe (one instance of scale zero,
+  Is Viewport), the panel, the level inputs at the end of the interfaces, no `Geometry` input, nothing in the
+  text's mesh. `.ET Levels` has 355 nodes (3.0.20: 235); `.ET Mesh Generation` passes 14 more sockets. On the
+  control panel the Mesh Generation node hides `Level Count` and `Level Outlines`.
+- Done, add-on (`levels.py`): `move(mod, slot, step)` and `easytext.level_move` with the arrows in a level's
+  row (up = towards the text, slot 1 is drawn first). The review's points: `_on_frame` notes every text with a
+  level, not only those with animation data (a Scene Time node, a driver elsewhere or the origin object move a
+  text too; the cost is a probe read and a hash per text and frame, the signature keeps an unchanged text
+  from baking). A text whose probe cannot be read although it has levels, is visible and has a modifier after
+  Easy Text in the viewport is remembered (`_blind`) and its panel says "The levels get no outlines: <modifier>
+  after Easy Text removes them. Keep Easy Text last." A wired level socket on the control panel no longer
+  raises: `holder()` falls back to the linked socket, `available()` uses it, the panel shows the field as
+  "wired in the node editor". A linked text or a library override bakes nothing (`editable(ob)`: no library, no
+  override), the operators are grey there and the panel says the levels are read-only.
+- Done, update: the driver fix in `update.py` (rewritten paths keyed by `(data_path, array_index)`) and its
+  case in `update_check.check_animation`, control panel: before the update an input "Moved Ahead" is added in
+  front of the old `.ET Mesh Generation` interface, so every socket of the panel's node moves one index on;
+  the Depth driver then has to be rewritten by name. Run once without the fix: the case fails on every asset
+  ("text at frame 1 read [..., 0.01, ...], after the update [..., 0.2, ...]", the driver drove Smooth Angle);
+  with it the check passes on 3.0.4, 3.0.6, 3.0.16 and 3.0.19 (c4750b6) and the stamp-less build.
+- Checks (bpy 5.3.1, nodebpy 530.0.3, pyclipper 1.4.0, container): build, smoke, verify, addon_check with
+  `check_levels` extended (with Bevel on a level has more faces than flat, all in group 5, a UV on every
+  corner, no open edge, on both kinds; three times the Depth gives three times the z span from the same back;
+  move towards the text swaps the levels, past the ends does nothing) and every other case, update_check with
+  the four old assets and the moved-input case, pytest 7, ruff, package. Snapshots `.ET Levels`,
+  `.ET Mesh Generation`, `Easy Text` regenerated. docs/03 (Levels), docs/06 step 6b, docs/07 §7, the ledger.
+- Changelog, Added: "A level has the text's bevel and UV map (same width, profile and segments), with a depth
+  of its own; the arrows in a level's row move it towards the text or away from it." Fixed: "A driver on the
+  control panel kept its old path after an update when an input in front of it had moved." "Levels follow
+  playback also when a Scene Time node or a driver elsewhere moves the text." "The Levels panel says when a
+  modifier after Easy Text removes the outlines, shows a wired field as wired and is read-only on a linked text
+  or an override." "The control panel's Mesh Generation node hides Level Count and Level Outlines." Known
+  limits: drop "A level has no bevel and no UV map".
+- Closing note of order 20: no disagreement with the structure; the helper object, the one-instance probe
+  and the inputs at the end are the better build, and this cut sits on them. Two notes for the owner, not
+  objections: (1) `Round` off by default with a miter limit of 3 lets a sharp glyph corner (V, A, W) run out
+  to three offsets before it is cut; round joins give the even rim a sign maker expects, so I would default
+  `Round` on (or miter limit 1.5). (2) The outlines of two letters are offset one by one, so wide outsets
+  overlap where letters meet instead of merging (3.0.20 Known limits); a union per word in the bake is a small
+  step once wanted.
+- Open for the local session: the feel in a window (the bevel on a level while dragging Offset, the arrows,
+  the note when a Realize Instances modifier follows Easy Text, a wired socket on the panel), the version
+  number at the merge.
+
 ### Order 21 (2027-01-01): more edge profiles
 
 For: the cloud session.

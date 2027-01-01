@@ -3,6 +3,21 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.22 - 2027-01-01
+
+### Added
+
+- A level has the text's bevel and UV map (same width, profile and segments), with a depth of its own. The
+  arrows in a level's row move it towards the text or away from it.
+
+### Fixed
+
+- A driver on the control panel kept its old path after an update when an input in front of it had moved.
+- Levels follow playback also when a Scene Time node or a driver elsewhere moves the text.
+- The Levels panel says when a modifier after Easy Text removes the outlines, shows a wired field as wired
+  and is read-only on a linked text or an override.
+- The control panel's Mesh Generation node hides Level Count and Level Outlines.
+
 ## 3.0.21 - 2027-01-01
 
 ### Added

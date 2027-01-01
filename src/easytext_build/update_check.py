@@ -599,6 +599,16 @@ def check_animation(label: str, old: pathlib.Path, *, strip: bool, errors: list[
     _start(old, [registry.PANEL], strip=strip)
     panel = bpy.data.node_groups[registry.PANEL]
     ob, mod = _text_object("text", panel)
+    # An input added in front of the animated ones, as a later version may do: every socket of the panel's
+    # Mesh Generation node moves one index on, so the paths of the old file point one socket off in the new
+    # tree. The update has to rewrite them by name (without the fix of order 22 the Depth driver kept its
+    # index and drove Smooth Angle).
+    old_mesh = bpy.data.node_groups[registry.MAIN.replace("ET Text Mesh", ".ET Mesh Generation")]
+    depth_path = rigs.panel_socket(panel, "Depth").path_from_id("default_value")
+    ahead = old_mesh.interface.new_socket("Moved Ahead", in_out="INPUT", socket_type="NodeSocketFloat")
+    old_mesh.interface.move(ahead, 0)
+    if rigs.panel_socket(panel, "Depth").path_from_id("default_value") == depth_path:
+        errors.append(f"{where}: an input added in front did not move the panel's sockets ({depth_path})")
     _keys(rigs.panel_socket(panel, "Stagger"), "default_value", ((1, 1.0), (20, 3.0)))
     orphan = panel.animation_data.action
     orphan.use_fake_user = True

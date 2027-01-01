@@ -11,8 +11,14 @@ read from the evaluated text itself, where `.ET Levels` hands them out as an ins
 
 The bake runs after every change that gives the text other outlines or other offsets: the operators here call
 it directly, and a handler on depsgraph updates and frame changes calls it through a timer. A signature of
-what went in is kept on the helper's mesh, so nothing is baked twice. Renders are left alone: a level keeps
-the outlines of its last bake there, which only shows when the typography or an Offset is keyframed."""
+what went in is kept on the helper's mesh, so nothing is baked twice; on a frame change every text with a
+level is looked at (a Scene Time node or a driver elsewhere can move the text without animation data of its
+own), which costs a read of its probe and a hash per text and frame. Renders are left alone: a level keeps
+the outlines of its last bake there, which only shows when the typography or an Offset is keyframed.
+
+A linked text (from another file) and a library override are read-only here: no helper is made for them and
+the panel says so. On the control panel a level input may be wired in the node editor; the panel then shows
+the field as wired instead of a value."""
 
 from __future__ import annotations
 
@@ -91,18 +97,60 @@ def field(slot: int, name: str) -> str:
     return f"Level {slot} {name}".rstrip()
 
 
+def _wired_socket(mod, name: str):
+    """The panel socket of input `name` when it is wired in the node editor (`rigs.panel_socket` returns only
+    free sockets), else None."""
+    if mod.node_group.name != assets.PANEL_GROUP:
+        return None
+    for node in mod.node_group.nodes:
+        if node.type != "GROUP" or node.node_tree is None:
+            continue
+        try:
+            identifier = rigs.socket_identifier(node.node_tree, name)
+        except KeyError:
+            continue
+        for sock in node.inputs:
+            if sock.identifier == identifier:
+                return sock
+    return None
+
+
+def holder(mod, name: str):
+    """(RNA owner, property) of an input, as `rigs.value_holder`, but a wired socket of the control panel is
+    returned too (its default value is what the panel shows, greyed) instead of raising KeyError."""
+    try:
+        return rigs.value_holder(mod, name)
+    except KeyError:
+        sock = _wired_socket(mod, name)
+        if sock is None:
+            raise
+        return sock, "default_value"
+
+
+def wired(mod, name: str) -> bool:
+    """True when the input is a socket of the control panel with a link on it."""
+    sock = _wired_socket(mod, name)
+    return sock is not None and sock.is_linked
+
+
 def available(mod) -> bool:
     """True for a text whose node groups have the levels (3.0.20 and later)."""
     try:
         for name in (COUNT, SOURCE, *(field(1, name) for name in DEFAULTS)):
-            rigs.value_holder(mod, name)
+            holder(mod, name)
     except (KeyError, AttributeError):
         return False
     return True
 
 
+def editable(ob) -> bool:
+    """True for a text whose modifier inputs can be written: not linked from another file, not an override."""
+    return ob.library is None and ob.override_library is None
+
+
 def get(mod, slot: int, name: str):
-    return rigs.get_modifier_input(mod, field(slot, name))
+    owner, attribute = holder(mod, field(slot, name))
+    return getattr(owner, attribute)
 
 
 def read(mod, slot: int) -> dict:
@@ -116,7 +164,8 @@ def write(mod, slot: int, values: dict) -> None:
 
 def count(mod) -> int:
     """Number of levels in the stack."""
-    return max(0, min(SLOTS, int(rigs.get_modifier_input(mod, COUNT))))
+    owner, attribute = holder(mod, COUNT)
+    return max(0, min(SLOTS, int(getattr(owner, attribute))))
 
 
 def color(slot: int) -> tuple[float, float, float]:
@@ -167,6 +216,17 @@ def remove(mod, slot: int) -> bool:
         write(mod, lower, read(mod, lower + 1))
     write(mod, last, DEFAULTS)
     rigs.set_modifier_input(mod, COUNT, last - 1)
+    return True
+
+
+def move(mod, slot: int, step: int) -> bool:
+    """Swap a level with its neighbour: step -1 towards the text (slot 1), +1 away from it."""
+    last, other = count(mod), slot + step
+    if not (1 <= slot <= last and 1 <= other <= last):
+        return False
+    here, there = read(mod, slot), read(mod, other)
+    write(mod, slot, there)
+    write(mod, other, here)
     return True
 
 
@@ -383,7 +443,7 @@ def refresh(ob, depsgraph, *, force: bool = False) -> bool:
 
     Returns True when it baked. The depsgraph has to be up to date and for the viewport."""
     mod = assets.text_modifier(ob)
-    if pyclipper is None or mod is None or not available(mod) or not count(mod):
+    if pyclipper is None or mod is None or not editable(ob) or not available(mod) or not count(mod):
         return False
     shape = outline(ob, depsgraph)
     if shape is None:
@@ -403,11 +463,37 @@ def refresh(ob, depsgraph, *, force: bool = False) -> bool:
 # ---------------------------------------------------------------------------------------------- handlers
 _pending: set[str] = set()
 _failed: set[str] = set()  # texts whose last automatic bake raised: their panel says so and offers Refresh
+_blind: set[str] = set()  # texts with levels whose probe cannot be read: a later modifier takes it away
 
 
 def _has_levels(ob) -> bool:
     mod = assets.text_modifier(ob)
-    return mod is not None and available(mod) and count(mod) > 0
+    return mod is not None and editable(ob) and available(mod) and count(mod) > 0
+
+
+def _later_modifiers(ob, mod) -> list[str]:
+    """Names of the modifiers after Easy Text that show in the viewport; one of them may realize or drop the
+    instance that carries the outlines."""
+    after = False
+    names = []
+    for other in ob.modifiers:
+        if other == mod:
+            after = True
+        elif after and other.show_viewport:
+            names.append(other.name)
+    return names
+
+
+def _note_probe(ob, depsgraph) -> None:
+    """Remember a text whose levels get no outlines although it has levels and is visible: the panel tells."""
+    mod = assets.text_modifier(ob)
+    if mod is None or not count(mod) or not ob.visible_get():
+        _blind.discard(ob.name)
+        return
+    if outline(ob, depsgraph) is None and _later_modifiers(ob, mod):
+        _blind.add(ob.name)
+    else:
+        _blind.discard(ob.name)
 
 
 def _bake_pending():
@@ -427,6 +513,7 @@ def _bake_pending():
             continue
         try:
             refresh(ob, depsgraph)
+            _note_probe(ob, depsgraph)
             _failed.discard(name)
         except Exception:  # a failed bake leaves the last outlines; the timer must not raise into Blender
             if name not in _failed:
@@ -457,14 +544,12 @@ def _on_update(_scene, depsgraph) -> None:
 
 @persistent
 def _on_frame(scene, depsgraph) -> None:
+    """Every text with a level: what moves it need not be its own animation data (a Scene Time node, a driver
+    on another object, the origin object of the animation). The signature keeps a text that did not change
+    from being baked again."""
     if pyclipper is None or depsgraph is None or depsgraph.mode != "VIEWPORT":
         return
-    names = []
-    for ob in scene.objects:
-        mod = assets.text_modifier(ob)
-        animated = ob.animation_data is not None or (mod is not None and mod.node_group.animation_data is not None)
-        if animated and _has_levels(ob):
-            names.append(ob.name)
+    names = [ob.name for ob in scene.objects if _has_levels(ob)]
     if names:
         _note(names)
 
@@ -474,6 +559,7 @@ def _on_load(*_args) -> None:
     """Another file: the names noted for the last one mean nothing here."""
     _pending.clear()
     _failed.clear()
+    _blind.clear()
 
 
 def register_handlers() -> None:
@@ -498,6 +584,7 @@ def unregister_handlers() -> None:
         bpy.app.timers.unregister(_bake_pending)
     _pending.clear()
     _failed.clear()
+    _blind.clear()
 
 
 # ---------------------------------------------------------------------------------------------- operators
@@ -508,7 +595,9 @@ def _mod(context):
 
 def _bake_now(context, *, force: bool = False) -> bool:
     """Bake right after an operator changed the stack, so its result shows at once and undo holds both."""
-    baked = refresh(context.active_object, context.evaluated_depsgraph_get(), force=force)
+    depsgraph = context.evaluated_depsgraph_get()
+    baked = refresh(context.active_object, depsgraph, force=force)
+    _note_probe(context.active_object, depsgraph)
     _failed.discard(context.active_object.name)
     return baked
 
@@ -518,7 +607,7 @@ class _LevelOperator:
 
     @classmethod
     def poll(cls, context):
-        return pyclipper is not None and _mod(context) is not None
+        return pyclipper is not None and _mod(context) is not None and editable(context.active_object)
 
 
 class EASYTEXT_OT_level_add(_LevelOperator, bpy.types.Operator):
@@ -545,6 +634,22 @@ class EASYTEXT_OT_level_remove(_LevelOperator, bpy.types.Operator):
 
     def execute(self, context):
         if not remove(_mod(context), self.slot):
+            return {"CANCELLED"}
+        _bake_now(context)
+        return {"FINISHED"}
+
+
+class EASYTEXT_OT_level_move(_LevelOperator, bpy.types.Operator):
+    """Move this level one step towards the text or away from it"""
+
+    bl_idname = "easytext.level_move"
+    bl_label = "Move Level"
+
+    slot: IntProperty(name="Level", min=1, max=SLOTS, default=1)
+    step: IntProperty(name="Step", min=-1, max=1, default=1)
+
+    def execute(self, context):
+        if not move(_mod(context), self.slot, self.step):
             return {"CANCELLED"}
         _bake_now(context)
         return {"FINISHED"}
@@ -601,8 +706,14 @@ class EASYTEXT_MT_level_specials(bpy.types.Menu):
 
 
 def _prop(layout, mod, slot: int, name: str, **kwargs) -> None:
-    holder, attribute = rigs.value_holder(mod, field(slot, name))
-    layout.prop(holder, attribute, **kwargs)
+    """The field of a slot; on the control panel a wired socket is shown as such instead of its value."""
+    full = field(slot, name)
+    if wired(mod, full):
+        text = kwargs.get("text") or name or "On"
+        layout.label(text=f"{text}: wired in the node editor", icon="LINKED")
+        return
+    owner, attribute = holder(mod, full)
+    layout.prop(owner, attribute, **kwargs)
 
 
 def _summary(offset: float) -> str:
@@ -627,6 +738,13 @@ def draw(layout, mod) -> None:
         layout.label_multiline(text="Levels need pyclipper. Easy Text ships none for this system.", icon="ERROR")
         return
     last = count(mod)
+    if not editable(mod.id_data):
+        what = "linked from another file" if mod.id_data.library is not None else "a library override"
+        layout.label_multiline(
+            text=f"This text is {what}: its levels are read-only here. Make it local to edit them.", icon="LINKED"
+        )
+        if not last:
+            return
     row = layout.row(align=True)
     cell = row.row(align=True)
     cell.enabled = last < SLOTS
@@ -642,6 +760,12 @@ def draw(layout, mod) -> None:
         action = alert.row()
         action.alignment = "RIGHT"
         action.operator(EASYTEXT_OT_level_refresh.bl_idname, text="Refresh")
+    if mod.id_data.name in _blind:
+        names = ", ".join(_later_modifiers(mod.id_data, mod)) or "a later modifier"
+        layout.label_multiline(
+            text=f"The levels get no outlines: {names} after Easy Text removes them. Keep Easy Text last.",
+            icon="ERROR",
+        )
     roomy = _roomy()
     for slot in range(1, last + 1):
         on = bool(get(mod, slot, ""))
@@ -659,7 +783,13 @@ def draw(layout, mod) -> None:
             note.alignment = "RIGHT"
             note.active = False
             note.label(text=_summary(float(get(mod, slot, "Offset"))))
-        header.operator(EASYTEXT_OT_level_remove.bl_idname, text="", icon="X", emboss=False).slot = slot
+        buttons = header.row(align=True)
+        for icon, step in (("TRIA_UP", -1), ("TRIA_DOWN", 1)):  # up = towards the text (slot 1 is drawn first)
+            cell = buttons.row(align=True)
+            cell.enabled = 1 <= slot + step <= last
+            op = cell.operator(EASYTEXT_OT_level_move.bl_idname, text="", icon=icon, emboss=False)
+            op.slot, op.step = slot, step
+        buttons.operator(EASYTEXT_OT_level_remove.bl_idname, text="", icon="X", emboss=False).slot = slot
         if body is None:
             continue
         col = body.column(align=True)
@@ -679,6 +809,7 @@ def draw(layout, mod) -> None:
 CLASSES = (
     EASYTEXT_OT_level_add,
     EASYTEXT_OT_level_remove,
+    EASYTEXT_OT_level_move,
     EASYTEXT_OT_level_preset,
     EASYTEXT_OT_level_refresh,
     EASYTEXT_OT_level_clear,

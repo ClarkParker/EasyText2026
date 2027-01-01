@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from .. import catalog, materials, style
 from ..core import GroupBuilder, NodeRef, builtin_font, group_socket, heading
-from . import et_animation, et_layers, et_lines_join, et_mesh_generation, et_text_source
+from . import et_animation, et_layers, et_levels, et_lines_join, et_mesh_generation, et_text_source
 
 NAME = "Easy Text"
 TITLE = "Easy Text Geometry Node 3"
@@ -170,6 +170,8 @@ def build():
             style.note(g.tree, "Export Note", EXPORT, (WIDE_W, EXPORT_H), box, parent=card, label="Export")
             mesh = _panel_node(g, et_mesh_generation, "Mesh Generation", WIDE_W, {"Curves": glyph_wire})
             group_socket(mesh.node, "Bevel").default_value = True  # the good-looking default
+            for name in (et_levels.COUNT, et_levels.SOURCE):  # the sidebar's Levels panel manages these two
+                group_socket(mesh.node, name).hide = True
             for name, value in (
                 ("Fill Mode", "N-gons"),
                 ("Fill Rule", "Even-Odd"),

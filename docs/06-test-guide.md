@@ -72,7 +72,12 @@ wrong place.
    the letter; a second Add Level puts a wider, darker step behind it; the presets Outline, Frame, Steps and
    Inlay do it in one
    click. Change the text, its size or a level's Offset: the levels follow a moment later. A negative Offset
-   makes a level narrower than the letter; play an animation: a level moves with its letter.
+   makes a level narrower than the letter; play an animation: a level moves with its letter. With Bevel on,
+   the levels are bevelled like the text (same width, profile and segments) and carry the UV map; a level's
+   Depth is its own. The arrows in a level's row move it towards the text or away from it. A text whose level
+   inputs are wired in the node editor (control panel) shows those fields as wired; a modifier after Easy Text
+   that realizes instances gets a note in the panel (the levels lose their outlines); a linked text or a
+   library override shows its levels read-only.
 7. Select the demo text (the one on the control panel). Expected: the panel shows the cards 1. Text Input,
    2. Font Settings, 3. Mesh Settings, 4. Animation; a value changed here changes on the node and the other way
    round; System Font and the presets work on it.

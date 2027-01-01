@@ -291,6 +291,9 @@ the channel as an order or a request, on its branch.
   out since order 9. A letter with a counter next to its stem (b, d, p, q in DejaVu, FreeMono, FreeSerif) still
   shows a few pairs from Bevel Width 0.02 on: the N-gon cap is split into two faces along the stem, and the
   thin one folds at the bevel (order 9, point 3; cause and smallest case in the channel answer).
+- `id()` of a bpy object is no key: every access makes a new wrapper. The update's driver move keyed the new
+  paths by `id(fcurve)` and silently kept the old path; harmless while no index in front of an animated socket
+  moved. Keyed by `(data_path, array_index)` since order 22, with a case in the update check (docs/03, "Levels").
 - 2026-12-28: a local session ("EasyTextV3 repos") made a backup `O:/PlugIn-DEV/EasyText_v2.1_backup` and worked
   with a test file `dist/easytext_v3_demo_test.blend`; nothing of it was pushed. Later sessions list these, they do
   not delete them.

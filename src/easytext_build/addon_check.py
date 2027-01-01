@@ -235,6 +235,49 @@ def _open_edges(ob, material) -> int:
     return sum(1 for used in uses.values() if used != 2)
 
 
+def _level_faces(ob, material) -> tuple[int, int, int]:
+    """(faces, faces whose et_face_group is 5, corners with a UV off (0, 0)) of the faces with `material` in the
+    evaluated mesh. Keep Helper Attributes has to be on for the face group."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0, 0, 0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    groups = mesh.attributes.get("et_face_group")
+    uv = mesh.uv_layers.get("UVMap")
+    faces = grouped = mapped = 0
+    for polygon in mesh.polygons:
+        if polygon.material_index not in slots:
+            continue
+        faces += 1
+        if groups is not None and groups.data[polygon.index].value == 5:
+            grouped += 1
+        if uv is not None:
+            mapped += sum(1 for corner in polygon.loop_indices if any(abs(c) > 1e-6 for c in uv.data[corner].uv))
+    return faces, grouped, mapped
+
+
+def _z_range(ob, material) -> tuple[float, float]:
+    """(lowest, highest) z of the vertices of the faces with `material` in the evaluated mesh."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()
+    mesh = geometry.mesh
+    if not mesh or material is None:
+        return 0.0, 0.0
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    z = [
+        mesh.vertices[v].co.z for polygon in mesh.polygons if polygon.material_index in slots for v in polygon.vertices
+    ]
+    return (min(z), max(z)) if z else (0.0, 0.0)
+
+
 def _highest_letter(ob) -> int:
     """The highest et_char_index on the evaluated mesh (Keep Helper Attributes has to be on)."""
     import bpy
@@ -373,6 +416,39 @@ def check_levels(errors: list[str]) -> None:
         ):
             errors.append(f"{where}: a layer changes the faces of the levels")
         layers.remove(mod, 1)
+        # the text's bevel and UVs on a level (order 22): more faces, still closed, face group 5 on all of them,
+        # a UV on (nearly) every corner; the level's own depth sets its thickness
+        bevel_before = rigs.get_modifier_input(mod, "Bevel")  # on by default on the control panel
+        rigs.set_modifier_input(mod, "Bevel", False)
+        flat = _level_faces(ob, mat)
+        rigs.set_modifier_input(mod, "Bevel", True)
+        faces, grouped, mapped = _level_faces(ob, mat)
+        if faces <= flat[0] or grouped != faces or mapped < 3 * faces or _open_edges(ob, mat):
+            errors.append(
+                f"{where}: with the bevel the level has {faces} faces (flat {flat[0]}), {grouped} in group 5, "
+                f"{mapped} mapped corners, {_open_edges(ob, mat)} open edges"
+            )
+        if flat[1] != flat[0] or flat[2] < 3 * flat[0]:
+            errors.append(
+                f"{where}: without the bevel {flat[1]} of {flat[0]} level faces are in group 5, {flat[2]} mapped"
+            )
+        thin = _z_range(ob, mat)
+        levels.write(mod, 1, {"Depth": levels.get(mod, 1, "Depth") * 3.0})
+        thick = _z_range(ob, mat)
+        if abs((thick[1] - thick[0]) - 3.0 * (thin[1] - thin[0])) > 1e-3 or abs(thick[0] - thin[0]) > 1e-4:
+            errors.append(f"{where}: level 1 three times as deep spans z {thick}, before {thin}")
+        levels.write(mod, 1, {"Depth": levels.get(mod, 1, "Depth") / 3.0})
+        rigs.set_modifier_input(mod, "Bevel", bevel_before)
+        # move: level 2 towards the text swaps the two; back again
+        if (
+            not levels.move(mod, 2, -1)
+            or levels.get(mod, 1, "Material") != second
+            or levels.get(mod, 2, "Material") != mat
+        ):
+            errors.append(f"{where}: moving level 2 towards the text did not swap the levels")
+        if levels.move(mod, 1, -1) or not levels.move(mod, 1, 1) or levels.get(mod, 1, "Material") != mat:
+            errors.append(f"{where}: moving past the ends or back did not behave")
+        bake(ob)
         # the baked outlines are saved with the file
         with tempfile.TemporaryDirectory() as folder:
             path = str(pathlib.Path(folder) / "levels.blend")
@@ -422,9 +498,8 @@ def check_levels(errors: list[str]) -> None:
         if levels.count(mod) or _shape(ob) != plain or probe(ob):
             errors.append(f"{where}: after Remove All Levels the text is {_shape(ob)}, before {plain}")
         print(
-            f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, toggle, layer, save, copy, "
-            f"remove, clear, "
-            f"{len(levels.PRESETS)} presets"
+            f"[addon] {where}: add, bake, size, foreign mesh, no letters, inset, round, toggle, layer, bevel and "
+            f"UV, depth, move, save, copy, remove, clear, {len(levels.PRESETS)} presets"
         )
 
 

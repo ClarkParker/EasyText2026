@@ -6,11 +6,14 @@ letter (et_letter_index, et_word_index, et_line_index, et_pivot) and, as et_char
 LEVEL_BASE plus the level (1..5). That number is one per level and letter, so .ET Solid fills and closes every
 letter of every level on its own, and it tells this group the level of each point.
 
-This group turns all levels in use into solids with one .ET Solid and one .ET Finish, gives each its depth,
-its shift along the depth, its scale from the centre of the text and its material, and joins them to the text.
-That happens before the plate, so a plate that fits the text fits the levels too. At the end et_char_index is
-the letter's own index again, so .ET Animation moves a level with its letter. et_face_group is 5 on a level,
-outside the groups a layer paints. A level has no bevel and no UV map yet.
+Every level in use runs through the text's own stages (order 22): Outline Clean gives the loops the bevel
+limit and the u coordinate, Solid fills and extrudes them by the level's Depth, Bevel and Text UV use the text's
+bevel settings with that depth, Finish smooths and splits. So a level has the text's bevel and UV map, its face
+groups and attributes; et_face_group is set to 5 on all its faces afterwards, outside the groups a layer
+paints. Then the level gets its material (or the front material), is scaled from the centre of the text in the
+text plane and shifted along the depth, with its et_pivot moved the same way, so .ET Animation turns and scales
+the copy about its letter. At the end et_char_index is the letter's own index again. The levels join the text
+before the plate, so a plate that fits the text fits the levels too.
 
 For the bake the add-on has to read the outlines the text has right now: font, size, spacing and alignment are
 inputs, and every one of them may be keyframed. The output Probe hands them out: the clean outlines as one
@@ -21,7 +24,7 @@ gets it.
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_finish, et_solid
+from . import et_bevel, et_finish, et_outline, et_profile, et_solid, et_uv
 
 NAME = ".ET Levels"
 SLOTS = 5
@@ -31,6 +34,24 @@ COUNT = "Level Count"
 SOURCE = "Level Outlines"
 # Per-slot fields; "" is the panel toggle. Offset and Round are read by the add-on's bake, the others by nodes.
 SLOT_FIELDS = ("", "Offset", "Round", "Shift", "Depth", "Scale", "Material")
+# Inputs of .ET Mesh Generation that the levels take under the same names: the text's outline cleaning, fill,
+# bevel, UV and finish settings. A level's depth is its own.
+SHARED_INPUTS = (
+    "Resolution",
+    "Simplify",
+    "Fill Mode",
+    "Bevel",
+    "Bevel Width",
+    "Segments",
+    "Profile",
+    "Profile Type",
+    "Profile Curve",
+    "Smooth Angle",
+    "Front Material",
+    "UV",
+    "Normalize to Text",
+    "UV Scale",
+)
 
 
 def slot_input(slot: int, field: str) -> str:
@@ -100,87 +121,138 @@ def build():
     g.input("Fill Mode", "menu")
     g.input("Front Material", "material", materials.ensure("ET Front"))
     g.input("Smooth Angle", "float", 30.0, min=0.0, max=180.0)
+    g.input("Resolution", "int", 12, min=1, max=64)
+    g.input("Simplify", "float", 0.5, min=0.0, max=10.0)
+    g.input("Bevel", "bool", False)
+    g.input("Bevel Width", "float", 0.01, min=0.0, max=1.0, subtype="DISTANCE")
+    g.input("Segments", "int", 3, min=1, max=16)
+    g.input("Profile", "float", 0.5, min=0.0, max=1.0, subtype="FACTOR")
+    g.input("Profile Type", "menu", description=et_profile.TYPE_DESCRIPTION)
+    g.input("Profile Curve", "object", description=et_profile.CURVE_DESCRIPTION)
+    g.input("UV", "bool", True)
+    g.input("Normalize to Text", "bool", True)
+    g.input("UV Scale", "float", 1.0, min=0.0001, max=1000.0)
     declare_inputs(g, decorated=True)
     g.output("Mesh", "geometry", description="Text and levels joined.")
     g.output("Probe", "geometry", description="The outlines as one instance of scale zero; empty without a level.")
     g.menu_default("Fill Mode", "N-gons")
+    g.menu_default("Profile Type", "Round")
 
     def n(slot: int, field: str) -> str:
         return slot_input(slot, field)
 
     slots = range(1, SLOTS + 1)
     with g.frame("Slots"):
-        names = (COUNT, *(n(slot, field) for slot in slots for field in ("", "Shift", "Depth", "Scale")))
-        gi = g.inputs(*names, label="Levels")
-        # as long as et_char_index is the baked number, these are fields over the points and faces of a level
+        gi = g.inputs(COUNT, *(n(slot, "") for slot in slots), label="Levels")
+        # as long as et_char_index is the baked number, this is the level of a point of the baked outlines
         baked_index = g.named("et_char_index", "INT", name="Baked Index")["Attribute"]
         level = g.int_math("FLOORED_MODULO", baked_index, LEVEL_BASE, name="Level")[0]
+        letter = g.int_math("DIVIDE_FLOOR", baked_index, LEVEL_BASE, name="Letter of Level")[0]
         any_level = g.compare("GREATER_THAN", gi[COUNT], 0, data_type="INT", name="Any Level")[0]
         on = []
         for slot in slots:
             in_stack = g.compare("GREATER_EQUAL", gi[COUNT], slot, data_type="INT", name=f"L{slot} In Stack")[0]
             on.append(g.boolean("AND", in_stack, gi[n(slot, "")], name=f"L{slot} On")[0])
-        level_on = g.index_switch("BOOLEAN", level, [False, *on], name="Level On")[0]
-        depth = g.index_switch("FLOAT", level, [0.0, *(gi[n(slot, "Depth")] for slot in slots)], name="Level Depth")[0]
-        shift = g.index_switch("FLOAT", level, [0.0, *(gi[n(slot, "Shift")] for slot in slots)], name="Level Shift")[0]
-        scale = g.index_switch("FLOAT", level, [1.0, *(gi[n(slot, "Scale")] for slot in slots)], name="Level Scale")[0]
 
-    with g.frame("Solids"):
-        gi = g.inputs(SOURCE, "Fill Mode", "Front Material", "Smooth Angle", label="Solids")
+    with g.frame("Centre"):
+        gi = g.inputs("Mesh", label="Centre")
+        bounds = g.node("GeometryNodeBoundBox", "Text Bounds", inputs={"Geometry": gi["Mesh"]})
+        centre = g.vmath(
+            "SCALE", g.vmath("ADD", bounds["Min"], bounds["Max"], name="Min + Max")[0], scale=0.5, name="Text Centre"
+        )[0]
+        # the text lies in XY and is extruded along +Z: a level scales in the text plane only
+        centre_xy = g.vmath("MULTIPLY", centre, (1.0, 1.0, 0.0), name="Centre XY")[0]
+
+    with g.frame("Outlines"):
+        gi = g.inputs(SOURCE, "Front Material", label="Outlines")
         baked = g.node(
             "GeometryNodeObjectInfo",
             "Baked Outlines",
             inputs={"Object": gi[SOURCE], "As Instance": False},
             props={"transform_space": "ORIGINAL"},
         )["Geometry"]
-        in_use = g.node(
-            "GeometryNodeSeparateGeometry",
-            "Levels in Use",
-            inputs={"Geometry": baked, "Selection": level_on},
-            props={"domain": "POINT"},
-        )["Selection"]
-        loops = g.node("GeometryNodeMeshToCurve", "Outline Loops", inputs={"Mesh": in_use})["Curve"]
         front = g.fallback("MATERIAL", gi["Front Material"], materials.ensure("ET Front"), name="Front Material")
-        # Depth is a field here: .ET Solid extrudes every face by the depth of its level
-        solid = g.group(
-            et_solid.NAME,
-            "Level Solids",
-            inputs={"Curves": loops, "Depth": depth, "Fill Mode": gi["Fill Mode"], "Front Material": front},
-        )["Mesh"]
-        solid = g.group(
-            et_finish.NAME,
-            "Level Finish",
-            inputs={
-                "Mesh": solid,
-                "Side Material": front,
-                "Bevel Material": front,
-                "Smooth Angle": gi["Smooth Angle"],
-            },
-        )["Mesh"]
-        solid = g.store(solid, "et_face_group", FACE_LEVEL, domain="FACE", data_type="INT", name="Group Level")[0]
 
-    with g.frame("Place"):
-        gi = g.inputs("Mesh", label="Place")
-        bounds = g.node("GeometryNodeBoundBox", "Text Bounds", inputs={"Geometry": gi["Mesh"]})
-        centre = g.vmath(
-            "SCALE", g.vmath("ADD", bounds["Min"], bounds["Max"], name="Min + Max")[0], scale=0.5, name="Text Centre"
-        )[0]
-        position = g.node("GeometryNodeInputPosition", "Position")[0]
-        from_centre = g.vmath("SUBTRACT", position, centre, name="From Centre")[0]
-        scaled = g.vmath("MULTIPLY", from_centre, g.combine_xyz(scale, scale, 1.0, name="Scale XY")[0], name="Scaled")[
-            0
-        ]
-        placed = g.vmath(
-            "ADD",
-            g.vmath("ADD", centre, scaled, name="Back to Centre")[0],
-            g.combine_xyz(0.0, 0.0, shift, name="Shift Z")[0],
-            name="Level Position",
-        )[0]
-        solid = g.node("GeometryNodeSetPosition", "Place Levels", inputs={"Geometry": solid, "Position": placed})[0]
-
-    with g.frame("Materials"):
-        gi = g.inputs(*(n(slot, "Material") for slot in slots), label="Materials")
-        for slot, is_on in zip(slots, on, strict=True):
+    levels = []
+    for slot, is_on in zip(slots, on, strict=True):
+        with g.frame(f"Level {slot}"):
+            gi = g.inputs(*SHARED_INPUTS, *(n(slot, field) for field in SLOT_FIELDS[3:]), label=f"Level {slot}")
+            depth = gi[n(slot, "Depth")]
+            is_level = g.compare("EQUAL", level, slot, data_type="INT", name=f"L{slot} Points")[0]
+            loops = g.node(
+                "GeometryNodeSeparateGeometry",
+                f"L{slot} Outlines",
+                inputs={"Geometry": baked, "Selection": is_level},
+                props={"domain": "POINT"},
+            )["Selection"]
+            # a level that is off costs nothing: its stages run on empty geometry
+            loops = g.node(
+                "GeometryNodeSwitch",
+                f"L{slot} Used",
+                props={"input_type": "GEOMETRY"},
+                inputs={"Switch": is_on, "True": loops},
+            )[0]
+            curves = g.node("GeometryNodeMeshToCurve", f"L{slot} Loops", inputs={"Mesh": loops})["Curve"]
+            # the text's stages: cleaning (bevel limit, u), fill and extrusion, bevel, UVs, finish
+            clean = g.group(
+                et_outline.NAME,
+                f"L{slot} Outline Clean",
+                inputs={
+                    "Curves": curves,
+                    "Resolution": gi["Resolution"],
+                    "Simplify": gi["Simplify"],
+                    "Bevel": gi["Bevel"],
+                },
+            )["Curves"]
+            solid = g.group(
+                et_solid.NAME,
+                f"L{slot} Solid",
+                inputs={"Curves": clean, "Depth": depth, "Fill Mode": gi["Fill Mode"], "Front Material": front},
+            )["Mesh"]
+            bevel = g.group(
+                et_bevel.NAME,
+                f"L{slot} Bevel",
+                inputs={
+                    "Mesh": solid,
+                    "Bevel": gi["Bevel"],
+                    "Width": gi["Bevel Width"],
+                    "Segments": gi["Segments"],
+                    "Profile": gi["Profile"],
+                    "Profile Type": gi["Profile Type"],
+                    "Profile Curve": gi["Profile Curve"],
+                    "Depth": depth,
+                },
+            )
+            with_uv = g.group(
+                et_uv.NAME,
+                f"L{slot} Text UV",
+                inputs={
+                    "Mesh": bevel["Mesh"],
+                    "Reference": solid,
+                    "UV": gi["UV"],
+                    "Depth": depth,
+                    "Radius": bevel["Radius"],
+                    "Profile": bevel["Profile"],
+                    "Profile Length": bevel["Profile Length"],
+                    "Segments": bevel["Segments"],
+                    "Normalize to Text": gi["Normalize to Text"],
+                    "Scale": gi["UV Scale"],
+                },
+            )["Mesh"]
+            finished = g.group(
+                et_finish.NAME,
+                f"L{slot} Finish",
+                inputs={
+                    "Mesh": with_uv,
+                    "Side Material": front,
+                    "Bevel Material": front,
+                    "Smooth Angle": gi["Smooth Angle"],
+                },
+            )["Mesh"]
+            finished = g.store(
+                finished, "et_face_group", FACE_LEVEL, domain="FACE", data_type="INT", name=f"L{slot} Group Level"
+            )[0]
+            # one material for the whole level, the front material when the slot has none
             none = g.node(
                 "FunctionNodeCompare",
                 f"L{slot} No Material",
@@ -189,22 +261,47 @@ def build():
             )[0]
             paint = g.switch("MATERIAL", none, gi[n(slot, "Material")], front, name=f"L{slot} Material")[0]
             painted = g.node(
-                "GeometryNodeSetMaterial",
-                f"Set Level {slot}",
-                inputs={
-                    "Geometry": solid,
-                    "Selection": g.compare("EQUAL", level, slot, data_type="INT", name=f"Is Level {slot}")[0],
-                    "Material": paint,
-                },
+                "GeometryNodeSetMaterial", f"L{slot} Set Material", inputs={"Geometry": finished, "Material": paint}
             )[0]
-            # a level that is off must not leave its material behind as an empty slot
-            solid = g.switch("GEOMETRY", is_on, solid, painted, name=f"L{slot} Painted")[0]
+            # place: scale about the centre of the text in the text plane, then shift along the depth;
+            # p' = c + (p - c) * s + shift = p * (s, s, 1) + (c * (1 - s) + shift)
+            scale = gi[n(slot, "Scale")]
+            scale_xy = g.combine_xyz(scale, scale, 1.0, name=f"L{slot} Scale XY")[0]
+            one_minus = g.math("SUBTRACT", 1.0, scale, name=f"L{slot} 1 - Scale")[0]
+            translation = g.vmath(
+                "ADD",
+                g.vmath("SCALE", centre_xy, scale=one_minus, name=f"L{slot} Centre Term")[0],
+                g.combine_xyz(0.0, 0.0, gi[n(slot, "Shift")], name=f"L{slot} Shift Z")[0],
+                name=f"L{slot} Translation",
+            )[0]
+            placed = g.node(
+                "GeometryNodeTransform",
+                f"L{slot} Place",
+                inputs={"Geometry": painted, "Translation": translation, "Scale": scale_xy},
+            )[0]
+            # the letter's pivot moves with its copy, so the animation turns the copy about its own letter
+            pivot = g.named("et_pivot", "FLOAT_VECTOR", name=f"L{slot} Pivot")["Attribute"]
+            pivot_moved = g.vmath(
+                "ADD",
+                g.vmath("MULTIPLY", pivot, scale_xy, name=f"L{slot} Pivot Scaled")[0],
+                translation,
+                name=f"L{slot} Pivot Moved",
+            )[0]
+            placed = g.store(placed, "et_pivot", pivot_moved, data_type="FLOAT_VECTOR", name=f"L{slot} Move Pivot")[0]
+            # et_char_index is the letter's own index again; a level that is off leaves no material slot behind
+            placed = g.store(placed, "et_char_index", letter, data_type="INT", name=f"L{slot} Letter Index")[0]
+            levels.append(
+                g.node(
+                    "GeometryNodeSwitch",
+                    f"L{slot} Mesh",
+                    props={"input_type": "GEOMETRY"},
+                    inputs={"Switch": is_on, "True": placed},
+                )[0]
+            )
 
     with g.frame("Join"):
         gi = g.inputs("Mesh", label="Join")
-        letter = g.int_math("DIVIDE_FLOOR", baked_index, LEVEL_BASE, name="Letter of Level")[0]
-        solid = g.store(solid, "et_char_index", letter, data_type="INT", name="Letter Index Back")[0]
-        joined = g.node("GeometryNodeJoinGeometry", "Text + Levels", inputs={"Geometry": [gi["Mesh"], solid]})[0]
+        joined = g.node("GeometryNodeJoinGeometry", "Text + Levels", inputs={"Geometry": [gi["Mesh"], *levels]})[0]
         # without a level the text passes through untouched: same mesh, same material slots as before
         g.set_output("Mesh", g.switch("GEOMETRY", any_level, gi["Mesh"], joined, name="Levels?")[0])
 
