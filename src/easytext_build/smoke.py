@@ -455,6 +455,90 @@ def main() -> int:
     for name, value in (("Keep Helper Attributes", True), ("Layer 1 Mode", "Material")):
         rigs.set_modifier_input(mod, name, value)
 
+    # order 23, number text: for every format the string at a frame must equal the same text typed by hand.
+    # Source Number at the frame gives the same glyph mesh as Source Text with the expected string in Line 1
+    # (same font, same alignment, Animate off). The expected strings follow the node chain: Map Range clamped,
+    # Value to String (std::fixed), the timecode from whole seconds and the frame rate Frame / Seconds.
+    text_node = bpy.data.node_groups[registry.PANEL].nodes["Text Settings"]
+    lines_node = bpy.data.node_groups[registry.PANEL].nodes["Text Lines"]
+    group_socket(anim, "Animate").default_value = False
+    scene = bpy.context.scene
+    fps = scene.render.fps / scene.render.fps_base
+
+    def expected_string(value, fmt, decimals, rounding="Nearest"):
+        if rounding != "Nearest" and fmt in ("Number", "Percent"):  # the node chain's cut to Decimals places
+            value = math.floor(value * 10**decimals + {"Down": 0.001, "Up": 0.999}[rounding]) / 10**decimals
+        if fmt == "Number":
+            return f"{value:.{decimals}f}"
+        if fmt == "Percent":
+            return f"{value:.{decimals}f}%"
+        seconds = max(value, 0.0)
+        whole = int(math.floor(seconds))
+        if fmt == "Timecode mm:ss":
+            return f"{whole // 60:02d}:{whole % 60:02d}"
+        frames = int(math.floor((seconds - whole) * fps + 0.001))
+        return f"{whole // 3600:02d}:{whole // 60 % 60:02d}:{whole % 60:02d}:{frames:02d}"
+
+    def panel_points(frame):
+        scene.frame_set(frame)
+        pmod.node_group = pmod.node_group
+        panel.update_tag()
+        depsgraph.update()
+        geo = panel.evaluated_get(depsgraph).evaluated_geometry()
+        if geo.mesh is None:
+            return []
+        return sorted((round(v.co.x, 4), round(v.co.y, 4), round(v.co.z, 4)) for v in geo.mesh.vertices)
+
+    number_cases = (
+        # From, To, Start Frame, Duration, Decimals, Format, Prefix, Suffix, frames (values exact in float), Rounding
+        (0.0, 100.0, 1, 100, 0, "Number", "", "", (1, 26, 51, 101, 150), "Nearest"),
+        (0.0, 100.0, 1, 100, 1, "Percent", "", "", (26, 76), "Nearest"),
+        (100.0, 0.0, 1, 100, 2, "Number", "$ ", " off", (26, 101), "Nearest"),
+        (3590.0, 3610.0, 1, 20, 0, "Timecode mm:ss", "", "", (1, 11, 21), "Nearest"),
+        (0.0, 90.0, 1, 180, 0, "Timecode hh:mm:ss:ff", "", "", (46, 91, 181), "Nearest"),
+        (3590.0, 3610.0, 1, 20, 0, "Timecode hh:mm:ss:ff", "", "", (11,), "Nearest"),
+        # the Countdown preset: 10 for the whole first second, 9 from frame 25, 1 up to frame 240, 0 at 241
+        (10.0, 0.0, 1, 240, 0, "Number", "", "", (1, 24, 25, 240, 241), "Up"),
+        (0.0, 10.0, 1, 240, 0, "Number", "", "", (24, 25, 241), "Down"),
+        (0.0, 1.0, 1, 100, 1, "Percent", "", "", (2, 11, 12), "Up"),
+    )
+    for i in (2, 3, 4):
+        lines_node.inputs[f"Line {i}"].default_value = ""
+    wrong, checked = [], 0
+    for start_value, end_value, start_frame, duration, decimals, fmt, prefix, suffix, frames, rounding in number_cases:
+        for frame in frames:
+            t = min(max((frame - start_frame) / duration, 0.0), 1.0)
+            value = start_value + (end_value - start_value) * t
+            want = prefix + expected_string(value, fmt, decimals, rounding) + suffix
+            for name, value in (
+                ("Source", "Number"),
+                ("From", start_value),
+                ("To", end_value),
+                ("Start Frame", start_frame),
+                ("Duration", duration),
+                ("Decimals", decimals),
+                ("Rounding", rounding),
+                ("Format", fmt),
+                ("Prefix", prefix),
+                ("Suffix", suffix),
+            ):
+                group_socket(text_node, name).default_value = value
+            as_number = panel_points(frame)
+            group_socket(text_node, "Source").default_value = "Text"
+            lines_node.inputs["Line 1"].default_value = want
+            as_text = panel_points(frame)
+            checked += 1
+            if not as_number or as_number != as_text:
+                wrong.append(
+                    f"{fmt} {rounding} at frame {frame}: not {want!r} ({len(as_number)} vs {len(as_text)} vertices)"
+                )
+    print(
+        f"[smoke] number text: {checked} strings over the four formats match the typed text; "
+        f"wrong: {wrong[:3] or 'none'}"
+    )
+    if wrong:
+        errors.append("number text: " + "; ".join(wrong[:6]))
+
     # light rig: three instances of the light objects around the text
 
     rig = rigs.add_light_rig(bpy.context.scene, obj)

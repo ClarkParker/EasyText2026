@@ -3,6 +3,16 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.25 - 2027-01-01
+
+### Added
+
+- Number text: with Source = Number the text is a value that runs from From to To over Duration frames, shown as
+  a number, a percent or a timecode (mm:ss, hh:mm:ss:ff), between Prefix and Suffix. Rounding is Nearest, Down
+  or Up.
+- Presets Count Up (0 to 100) and Countdown (10 to 0, every number for its whole second, 0 when the time is up)
+  in a new group "Number".
+
 ## 3.0.24 - 2027-01-01
 
 The first release since 3.0.6. New since then, each with its own section below: the animation engine (3.0.8),

@@ -150,6 +150,9 @@ def build():
                 ("Align Y", "Middle"),
                 ("Pivot", "Midpoint"),
                 ("Overflow", "Overflow"),
+                ("Source", "Text"),
+                ("Rounding", "Nearest"),
+                ("Format", "Number"),
             ):
                 text.node.inputs[name].default_value = value
 

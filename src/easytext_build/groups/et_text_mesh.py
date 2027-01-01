@@ -112,6 +112,7 @@ def build():
             "et_color stays either way.",
         )
     et_levels.declare_inputs(g, decorated=False)  # last: the identifiers of the inputs before it stay
+    et_text_source.declare_number_inputs(g, decorated=False)  # order 23, after Levels for the same reason
     g.output("Geometry", "geometry")
     for name, value in (
         ("Align X", "Center"),
@@ -121,6 +122,9 @@ def build():
         ("Fill Mode", "N-gons"),
         ("Fill Rule", "Even-Odd"),
         ("Profile Type", "Round"),
+        ("Source", "Text"),
+        ("Rounding", "Nearest"),
+        ("Format", "Number"),
     ):
         g.menu_default(name, value)
 
@@ -133,10 +137,15 @@ def build():
             inputs={f"Line {i}": gi[name] for i, name in enumerate(LINE_INPUTS, start=1)},
         )["String"]
         gi = g.inputs(*et_text_source.TYPOGRAPHY_INPUTS, label="Typography")
+        gn = g.inputs(*et_text_source.NUMBER_INPUTS, label="Number")
         curves = g.group(
             et_text_source.NAME,
             "Text Source",
-            inputs={"Text": joined, **{name: gi[name] for name in et_text_source.TYPOGRAPHY_INPUTS}},
+            inputs={
+                "Text": joined,
+                **{name: gi[name] for name in et_text_source.TYPOGRAPHY_INPUTS},
+                **{name: gn[name] for name in et_text_source.NUMBER_INPUTS},
+            },
         )["Curves"]
 
     # ------------------------------------------------------------------ Mesh: curves -> finished mesh

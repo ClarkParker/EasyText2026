@@ -356,9 +356,46 @@ PRESETS.update(
 )
 
 # The two groups of the Presets panel; every preset is in exactly one of them.
+# Number presets (order 23): the text becomes a number that runs with the frame. They switch the letter
+# animation off so the digits stand still while they count, and leave size, depth and bevel alone.
+_NUMBER_BASE = {
+    "Source": "Number",
+    "Start Frame": 1,
+    "Rounding": "Nearest",
+    "Prefix": "",
+    "Suffix": "",
+    "Plate": False,
+    "Animate": False,
+}
+NUMBER_PRESETS = ("COUNT_UP", "COUNTDOWN")
+PRESETS.update(
+    {
+        "COUNT_UP": (
+            "Count Up",
+            "The text is a number that counts from 0 to 100 over 100 frames",
+            {**_NUMBER_BASE, "From": 0.0, "To": 100.0, "Duration": 100, "Decimals": 0, "Format": "Number"},
+        ),
+        "COUNTDOWN": (
+            "Countdown",
+            "The text counts down from 10 to 0, one step a second at 24 fps",
+            # Rounding Up: every number shows for its whole second, 0 only when the time is up
+            {
+                **_NUMBER_BASE,
+                "From": 10.0,
+                "To": 0.0,
+                "Duration": 240,
+                "Decimals": 0,
+                "Format": "Number",
+                "Rounding": "Up",
+            },
+        ),
+    }
+)
+
 PRESET_GROUPS = (
     ("Look", ("HEADLINE", "SIGN")),
-    ("Motion", tuple(key for key in PRESETS if key not in ("HEADLINE", "SIGN"))),
+    ("Motion", tuple(key for key in PRESETS if key not in ("HEADLINE", "SIGN") + NUMBER_PRESETS)),
+    ("Number", NUMBER_PRESETS),
 )
 
 

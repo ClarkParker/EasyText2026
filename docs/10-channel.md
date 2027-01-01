@@ -733,6 +733,33 @@ For: the cloud session. After order 21. Branch `claude/cloud-number-text`, cut f
 - Done: a case in `smoke` (the string per frame for each format), one in `addon_check`; build, verify and the
   update check with the old assets. A few lines of answer; no version number.
 
+Answer:
+
+- Taken by: the cloud session, 2027-01-01; branch `claude/cloud-number-text`, cut from a09b558 (3.0.24).
+- Done: Source menu (Text, Number) with From, To, Start Frame, Duration, Decimals, Format (Number, Percent,
+  Timecode mm:ss, Timecode hh:mm:ss:ff), Prefix and Suffix as a closed panel "Number" at the end of
+  `.ET Text Source` and of `ET Text Mesh` (after Levels). Built from Scene Time: Map Range clamped, Value to
+  String, Integer Math for the timecode, the frame part from Frame / Seconds (the scene's rate, docs/03). An old
+  text reads as Text, the menu's default. Sidebar: the number fields show only with Source = Number (`GATED` in
+  ui.py). Presets Count Up (0 to 100 over 100 frames) and Countdown (10 to 0, one step a second at 24 fps) in a
+  third preset group "Number"; both switch the letter animation off so the digits stand still while they count.
+- Checks (bpy 5.3.1, container): build, smoke (new case: 16 strings over the four formats, Source Number against
+  the same text typed by hand), verify, addon_check (new case on both kinds of text: Count Up grows from one
+  digit to three, Countdown shrinks, Source Text restores the typed text), update_check with 3.0.4, 3.0.6,
+  3.0.16, 3.0.19, 3.0.20, 3.0.22 (and the 3.0.24 asset), pytest, ruff. Snapshots of `.ET Text Source`,
+  `ET Text Mesh` and `Easy Text` regenerated; docs/03 (facts with paths, v5.3.1), docs/06 step 4a, the ledger.
+- Changelog, Added: "Number text: with Source = Number the text counts from From to To over Duration frames as
+  a number, a percent or a timecode (mm:ss, hh:mm:ss:ff), between Prefix and Suffix; presets Count Up and
+  Countdown."
+- Open: nothing from my side. For the local session: a look at the folded Number panel on the Text Settings
+  node (the card has room) and in the sidebar, and the version number at the merge.
+
+Closed by the local session, 2027-01-01: merged as 3.0.25, rebuilt and re-verified on the PC (Blender 5.3.1).
+Looked at in a window: the folded panel on the node and in the sidebar, the Countdown frame by frame, a timecode
+with a level (the level follows the digits). One addition by the local session: the input `Rounding` (Nearest,
+Down, Up) after Decimals. With Value to String's own rounding the Countdown showed 10 for half a second and 0
+half a second early; the preset now uses Up (10 for frames 1 to 24, 0 at frame 241). Three cases in `smoke`.
+
 ### Order 24 (2027-01-01): a level as one rim around the word (your note 2 of order 22)
 
 For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut from the main branch then.
@@ -748,8 +775,12 @@ For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut fr
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-number-text-3.0.25`: 3.0.25. Merge of `claude/cloud-number-text` (order 23: the
+  panel Number in `.ET Text Source` and `ET Text Mesh`, presets Count Up and Countdown, the sidebar gate) plus
+  the input Rounding. Build, smoke (27 number strings), verify, update check (22 old versions) and add-on check
+  with Blender 5.3.1 on the PC; pytest 12; looked at in a window.
 - 2027-01-01, release: tag `v3.0.24` on the owner's word ("go", local chat). The commit under the tag adds
-  three lines of text to 3.0.24 (changelog, ledger, this line); code and assets are those of a09b558.
+  text only (release notes, ledger, this line); code and assets are those of a09b558.
 - 2027-01-01, `claude/local-profiles-3.0.24`: 3.0.24. Merge of `claude/cloud-profiles` (order 21: fourteen
   named mouldings in `.ET Profile` from `mouldings.py`, the bevel zone of `.ET Text UV` with its boundary
   planes). Build, smoke, verify (the profile cases), update check (21 old versions) and add-on check with
@@ -880,6 +911,9 @@ Merges of the local session into the main branch: branch, what it changes, which
 
 ## Messages
 
+- 2027-01-01, local → cloud: 3.0.24 is released (tag `v3.0.24`). The main branch is 3.0.25 with your order 23
+  (closed above; read the note on Rounding). Order 24 is yours now; cut from the main branch with 3.0.25 in it
+  and count `Rounding` among the Number inputs.
 - 2027-01-01, local → cloud: the main branch is 3.0.24 (your order 21, closed above) on top of 3.0.23 (the
   update carries panel copies; `update.py` is free again). Yours next: order 23 (number text), then order 24
   (a level as one rim around the word). Cut both from the main branch with 3.0.24 in it.

@@ -23,6 +23,8 @@ from . import assets, layers, levels, materials, ops, rigs, update, user_presets
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
 OWN_PANELS = {"Layers", "Levels"}  # interface panels with a sidebar panel of their own: not drawn with the inputs
+# Panels whose inputs only count once a menu says so: the menu input and the option that shows the other inputs.
+GATED = {"Number": ("Source", "Number")}
 
 
 def _plain(name: str) -> str:
@@ -76,6 +78,12 @@ def _draw_items(layout, resolve, items, prefix: str) -> None:
             continue
         if item.item_type == "PANEL":
             children = list(item.interface_items)
+            gate = GATED.get(_plain(item.name))
+            if gate is not None:
+                menu = next((c for c in children if c.item_type == "SOCKET" and c.name == gate[0]), None)
+                found = None if menu is None else resolve(menu)
+                if found is not None and getattr(found[0], found[1]) != gate[1]:
+                    children = [menu]  # the other inputs have no effect until the menu says so
             toggle = next((c for c in children if c.item_type == "SOCKET" and c.is_panel_toggle), None)
             header, body = layout.panel(f"{prefix}{item.name}", default_closed=item.default_closed)
             if toggle is not None and resolve(toggle) is not None:

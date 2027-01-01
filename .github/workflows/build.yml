@@ -37,7 +37,7 @@ jobs:
         # Against the build itself and against the asset files of the released versions (their inputs differ).
         run: |
           old=""
-          for tag in v3.0.4 v3.0.5 v3.0.6; do
+          for tag in v3.0.4 v3.0.5 v3.0.6 v3.0.24; do
             git fetch --depth 1 origin refs/tags/$tag:refs/tags/$tag
             mkdir -p /tmp/old/$tag
             git show $tag:assets/easytext_v3.blend > /tmp/old/$tag/easytext_v3.blend
