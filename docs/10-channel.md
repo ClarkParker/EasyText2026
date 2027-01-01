@@ -963,6 +963,25 @@ Local check of order 26 (PC, 2027-01-01; `claude/cloud-effect-stage` at 71ff704,
 - Seen, for a later order: Grid with the bevel costs 90 ms on "Easy Text" against 8 ms with
   N-gons; Scatter as a modifier cannot take the owner's own object (Source is a geometry input).
 
+### Order 27 (2027-01-01): Grid fill faster; Scatter with the owner's object
+
+For: the cloud session. Base: take `claude/local-effects-3.0.27` (c6e19e3) into your branch first, it holds
+the local fixes of the Effects panel. The main branch gets 3.0.27 after the owner's look; this order does not
+wait for it.
+
+(a) Speed of Fill Mode Grid. Measured on the PC (Blender 5.3.1, window, the modifier's `execution_time`,
+  "Easy Text", Size 1, Grid Cells 48): N-gons with Bevel Width 0.01 take 8 ms, Grid 90 ms (82 ms at Bevel
+  Width 0.03). A text with a per-letter animation is rebuilt on every frame, so Grid plays at about 10 frames
+  a second. Wanted: the time per stage (the cut in `.ET Solid`, `.ET Dense Caps`, Fill Curve, the merges), then
+  the same text under 30 ms, or the reason it cannot be and the floor you reach. The cap keeps the limits of
+  order 26 (a). `proto_check` prints the time of its three acceptance cases.
+(b) Scatter with an object. As a modifier `ET Effect` has no way to take a Source geometry. Add an input
+  Object (Object Info, relative, as an instance; empty: the small sphere; Source stays for the use as a node)
+  and say in the answer what else FN Scatter offers that the wrapper hides (rotation, scale range, align to
+  the normal), with a recommendation which of it the effect should show. The sidebar's table is
+  `effects.shown` in `extension/easy_text/effects.py`: a new input needs its line there and in
+  `addon_check.check_effects`.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
