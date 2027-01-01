@@ -3,6 +3,21 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.21 - 2027-01-01
+
+### Added
+
+- My Presets, first in the Presets panel: Save Preset keeps the look of the text, its motion or both under a
+  name; a click on the name applies it to any other text, in any file. A preset is one small JSON file in the
+  presets folder of Easy Text (Open Presets Folder in the menu beside the button), so it can be copied to
+  another computer. The words and the font of a text are never part of a preset. A material is stored by name:
+  one of the bundled library is fetched when the file lacks it, any other missing one is skipped and counted
+  in the Info line.
+
+### Known limits
+
+- A preset names materials, it does not carry them: an own material that the other file lacks is skipped.
+
 ## 3.0.20 - 2027-01-01
 
 ### Added

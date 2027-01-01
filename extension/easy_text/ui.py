@@ -198,6 +198,8 @@ class EASYTEXT_PT_presets(bpy.types.Panel):
         return assets.text_modifier(context.active_object) is not None
 
     def draw(self, context):
+        # The user's own presets come first: below the built-in lists they would sit under the fold.
+        user_presets.draw(self.layout, assets.text_modifier(context.active_object))
         for name, keys in ops.PRESET_GROUPS:
             header, body = self.layout.panel(f"easytext/presets/{name.lower()}", default_closed=False)
             header.label(text=name)
@@ -206,7 +208,6 @@ class EASYTEXT_PT_presets(bpy.types.Panel):
             col = body.column(align=True)
             for key in keys:
                 col.operator(ops.EASYTEXT_OT_preset.bl_idname, text=ops.PRESETS[key][0]).preset = key
-        user_presets.draw(self.layout, assets.text_modifier(context.active_object))
 
 
 class EASYTEXT_PT_scene(bpy.types.Panel):

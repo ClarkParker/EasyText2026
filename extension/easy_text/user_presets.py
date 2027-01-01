@@ -32,6 +32,7 @@ SCOPES = (
     ("MOTION", "Motion", "Only the motion"),
 )
 NOTES = {"LOOK": "Look", "MOTION": "Motion"}  # what a row of the list says; nothing for a preset with both
+NOTE_WIDTH = 2.6  # of the notes' column, in widget units: room for the longer of the two words
 
 
 class Preset(NamedTuple):
@@ -390,28 +391,40 @@ class EASYTEXT_MT_user_preset_specials(bpy.types.Menu):
         self.layout.operator(EASYTEXT_OT_user_preset_folder.bl_idname, icon="FILE_FOLDER")
 
 
+def _roomy(units: float = 13.0) -> bool:
+    """Whether the region being drawn has room for more than the names (the measure the Levels panel uses)."""
+    region = bpy.context.region
+    if region is None:
+        return True
+    return region.width >= units * 20.0 * bpy.context.preferences.system.ui_scale
+
+
 def draw(layout, _mod) -> None:
     """The section My Presets: one main action, Save Preset, then a row per preset; a click applies it."""
     header, body = layout.panel("easytext/presets/user", default_closed=False)
     header.label(text="My Presets")
     if body is None:
         return
+    roomy = _roomy()
     row = body.row(align=True)
-    row.operator(EASYTEXT_OT_user_preset_save.bl_idname, icon="ADD")
+    row.operator(EASYTEXT_OT_user_preset_save.bl_idname, icon="ADD" if roomy else "NONE")
     row.menu(EASYTEXT_MT_user_preset_specials.__name__, text="", icon="DOWNARROW_HLT")
     presets = listing()
     if not presets:
         body.label_multiline(text="Save the look of this text to use it again.", icon="INFO")
         return
+    # One column for the notes, as wide in every row, so the names line up; a narrow sidebar keeps the names.
+    notes = roomy and any(preset.scope in NOTES for preset in presets)
     col = body.column(align=True)
     for preset in presets:
         row = col.row(align=True)
         row.operator(EASYTEXT_OT_user_preset_apply.bl_idname, text=preset.name, translate=False).name = preset.name
-        if preset.scope in NOTES:
+        if notes:
             note = row.row()
+            note.ui_units_x = NOTE_WIDTH
             note.alignment = "RIGHT"
             note.active = False
-            note.label(text=NOTES[preset.scope])
+            note.label(text=NOTES.get(preset.scope, ""))
         row.operator(EASYTEXT_OT_user_preset_remove.bl_idname, text="", icon="X", emboss=False).name = preset.name
 
 

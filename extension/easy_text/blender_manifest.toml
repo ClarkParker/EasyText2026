@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "easy_text"
-version = "3.0.20"
+version = "3.0.21"
 name = "Easy Text"
 tagline = "Typography and text animation with Geometry Nodes"
 maintainer = "Clark Parker"
@@ -25,7 +25,7 @@ wheels = [
 ]
 
 [permissions]
-files = "Load font files from the system font folders"
+files = "Load font files from the system font folders; save and read your presets"
 
 [build]
 paths_exclude_pattern = ["__pycache__/", "*.pyc", "/.git/", "*.zip"]

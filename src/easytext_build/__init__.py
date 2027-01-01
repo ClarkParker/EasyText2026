@@ -1,3 +1,3 @@
 """Build tooling for the Easy Text v3 node-group assets."""
 
-__version__ = "3.0.20"
+__version__ = "3.0.21"
