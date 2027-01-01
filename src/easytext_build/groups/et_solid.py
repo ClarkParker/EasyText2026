@@ -320,8 +320,12 @@ def build():
                 f"Fill {mode_name}",
                 inputs={"Curve": curves, "Group ID": letter, "Mode": mode_name, "Fill Rule": gi["Fill Rule"]},
             )["Mesh"]
+        # Grid: the cap goes to the bevel as triangles. Mesh Bevel's cost grows with the square of a bevelled
+        # face's corner count (v5.3.1, measured: a 500-gon cap 133 ms, a 1000-gon 511 ms, a 2000-gon 2 s), and
+        # the cut outline makes a letter's cap a 100..300-gon; .ET Dense Caps rebuilds the cap after the bevel
+        # anyway, so nothing of this triangulation reaches the output.
         fill = g.index_switch(
-            "GEOMETRY", mode, [fills["N-gons"], fills["Triangles"], fills["N-gons"]], name="Fill by Mode"
+            "GEOMETRY", mode, [fills["N-gons"], fills["Triangles"], fills["Triangles"]], name="Fill by Mode"
         )[0]
         normal_z = g.separate_xyz(g.node("GeometryNodeInputNormal", "Normal")["Normal"], name="Normal XYZ")["Z"]
         faces_down = g.compare("LESS_THAN", normal_z, 0.0, name="Faces Down")[0]

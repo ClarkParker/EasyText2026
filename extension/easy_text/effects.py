@@ -21,7 +21,7 @@ NAME = "Effect"  # the modifier's name: Effect, Effect.001, ...
 KINDS = (
     ("Deform", "Deform", "Bend, twist, taper or stretch every letter about its own pivot"),
     ("Displace", "Displace", "Push the surface in and out along a noise; the caps need Fill Mode Grid"),
-    ("Scatter", "Scatter", "Place small spheres, or your own object, on the surface"),
+    ("Scatter", "Scatter", "Place small spheres, or an object of yours, on the surface"),
 )
 
 
@@ -159,7 +159,7 @@ def _effect_name(mod: bpy.types.NodesModifier) -> str:
 # Scatter). The sidebar shows each kind only the inputs it uses, under what they mean for it; the modifier's own
 # panel in the Properties editor shows all of them with their tooltips.
 _DEFORM_ONLY = frozenset({"Deform Mode", "Axis", "Letter Frame"})
-_SHARED = frozenset({"Strength", "Follow Animation", "Amount", "Scale", "Seed", "Source"})
+_SHARED = frozenset({"Strength", "Follow Animation", "Amount", "Scale", "Seed", "Object", "Source"})
 _SELECTION = frozenset(
     {
         "Basis",
@@ -204,14 +204,15 @@ def shown(mod: bpy.types.NodesModifier) -> tuple[frozenset[str], dict[str, str]]
     kind = _menu(mod, "Effect")
     if kind == "Deform":
         angle = _menu(mod, "Deform Mode") in ("Bend", "Twist")  # the other two take a factor
-        hide = {"Seed", "Source", "Scale" if angle else "Amount"}
+        hide = {"Seed", "Object", "Source", "Scale" if angle else "Amount"}
         labels = {"Deform Mode": "Mode", "Amount": "Angle", "Scale": "Factor"}
     elif kind == "Displace":
-        hide, labels = _DEFORM_ONLY | {"Source"}, {"Amount": "Height", "Scale": "Noise Scale"}
+        hide, labels = _DEFORM_ONLY | {"Object", "Source"}, {"Amount": "Height", "Scale": "Noise Scale"}
     elif kind == "Scatter":
-        hide, labels = set(_DEFORM_ONLY), {"Amount": "Density", "Scale": "Size"}
+        # Source is a geometry socket, for ET Effect as a node; the modifier takes an Object instead
+        hide, labels = _DEFORM_ONLY | {"Source"}, {"Amount": "Density", "Scale": "Size"}
     elif kind == "Custom":
-        hide, labels = set(_DEFORM_ONLY), {}
+        hide, labels = _DEFORM_ONLY | {"Source"}, {}
     else:  # None: the menu alone
         return _DEFORM_ONLY | _SHARED | _SELECTION, {}
     return frozenset(hide | _selection_hidden(mod)), labels | _SELECTION_LABELS

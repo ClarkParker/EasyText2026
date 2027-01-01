@@ -798,3 +798,30 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
    link only. `ob.modifiers.move(from, to)` reorders the stack; the sidebar keeps every effect after the text.
 10. **The bpy wheel** (measured): `import mathutils` fails before `import bpy` in a script run with the wheel
     (`ModuleNotFoundError`); import `bpy` first, or stay with the vectors the mesh hands out.
+11. **Mesh Bevel's cost grows with the square of a bevelled face's corner count** (measured, order 27): a
+    cylinder whose cap is a 500-gon, its rim bevelled with 3 segments, takes 133 ms in the container; a
+    1000-gon 511 ms, a 2000-gon 2.0 s, a 4000-gon 8.2 s (four times per doubling). The source: for every
+    bevelled vertex the node walks the whole face it sits on (`face_point_inside_test`, mesh_bevel.cc:3877,
+    through `find_face_internal_boundverts`, 3935, from `bevel_build_poly` 4365 and `bevel_build_trifan`
+    4467). A text's cap cut to the cell is a 100..300-gon per letter, so Fill Mode Grid paid about four times
+    the N-gon bevel there. `.ET Solid` therefore fills the Grid cap with Fill Curve's Triangles mode before the
+    bevel (every cap face is a triangle; `.ET Dense Caps` rebuilds the cap behind the bevel anyway): the bevel
+    stage then costs the same as with N-gons. Splitting the two cap loops into one Mesh Bevel pass instead of
+    two changes nothing (measured: 105 vs 108 ms), nor does breaking the collinear runs of the cut (98 ms).
+12. **Fill Curve, Triangles mode** keeps the order of its input points as the N-gons mode does (both come from
+    one CDT, `node_geo_curve_fill.cc:275` only merges the triangles for N-gons): the Transfer Attributes frame
+    of `.ET Solid` reads vertex i as point i in both modes (checked by `verify` and `proto_check` on the letter
+    data of the Grid cases).
+13. **Object Info** (`G/node_geo_object_info.cc:231-239`): transform space Original gives the object's own
+    geometry without its transform, Relative the geometry in the modifier object's space, with the object's
+    location, rotation and scale towards it. `ET Effect` reads the Scatter object Relative, As Instance, and
+    moves the instance back by the node's Location output, so the object's rotation and scale towards the text
+    are kept and its origin is what the scatter puts on the surface. Realize Instances inside the Scatter
+    operator bakes the instance's transform into the geometry it places.
+14. **Sample Nearest on the face domain, then Sample Index on that face** (measured): one BVH query per point
+    where Sample Nearest Surface per attribute would cost one each. `.ET Dense Fill` moves its eight letter
+    attributes onto the cells that way (they are constant per letter; a cap face lies inside one letter). A
+    point attribute read on the face domain is its mean over the face's corners, exact for a constant.
+15. **Attribute Statistic** (Mean, float, point domain) of the caps' z gives the depth between the two caps
+    without a Depth input: `.ET Dense Caps` moves the filled front cap down by it for the back cap.
+

@@ -1289,10 +1289,14 @@ def check_effects(errors: list[str]) -> None:
     rigs.set_modifier_input(second, "Effect", "Deform")
     # the sidebar's table of what each kind shows names inputs of the group, and leaves each kind its own
     names = {item.name for item in second.node_group.interface.items_tree if item.item_type == "SOCKET"}
-    for kind, keeps in (("Deform", "Amount"), ("Displace", "Seed"), ("Scatter", "Seed")):
+    for kind, keeps, drops in (
+        ("Deform", "Amount", "Object"),
+        ("Displace", "Seed", "Object"),
+        ("Scatter", "Object", "Source"),
+    ):
         rigs.set_modifier_input(second, "Effect", kind)
         hide, labels = effects.shown(second)
-        if (hide | set(labels)) - names or keeps in hide or "Strength" in hide:
+        if (hide | set(labels)) - names or keeps in hide or drops not in hide or "Strength" in hide:
             errors.append(
                 f"{where}: {kind} hides {sorted(hide)} and relabels {sorted(labels)}; inputs: {sorted(names)}"
             )

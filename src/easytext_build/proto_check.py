@@ -65,6 +65,19 @@ def _stage(ob, effect: dict, select: dict, *, custom: bool = False, weight_only:
     mod.node_group = g.finish()
 
 
+def _time(ob, repeats: int = 5) -> float:
+    """The text modifier's execution time in ms, the least of `repeats` evaluations (order 27 a)."""
+    import bpy
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    times = []
+    for _ in range(repeats):
+        ob.update_tag()
+        depsgraph.update()
+        times.append(ob.evaluated_get(depsgraph).modifiers["Text"].execution_time * 1000.0)
+    return min(times)
+
+
 def _mesh(ob):
     import bpy
 
@@ -197,6 +210,13 @@ def check_grid() -> list[str]:
             problems.append(
                 f"grid, {label}: {share * 100:.1f} % of the cap in long faces, allowed {LONG_SHARE * 100:.0f} %"
             )
+        # the time of the whole text, Grid against N-gons (order 27 a; the PC's numbers count, these are the
+        # container's, single-threaded parts slower there)
+        grid_ms = _time(ob)
+        rigs.set_modifier_input(ob.modifiers["Text"], "Fill Mode", "N-gons")
+        ngon_ms = _time(ob)
+        rigs.set_modifier_input(ob.modifiers["Text"], "Fill Mode", "Grid")
+        print(f"[proto] grid, {label}: text {grid_ms:.0f} ms, the same with N-gons {ngon_ms:.0f} ms")
 
         # vertices inside the strokes: every face around them is a front face; Displace must move some in every letter
         groups = _values(mesh, "et_face_group")
@@ -388,8 +408,34 @@ def check_effects() -> list[str]:
     rises = [(a - b) for a, b in zip(_positions(mesh), base, strict=True)]
     if len(rises) != base_count or max(abs(r.x) + abs(r.y) + abs(r.z - 1.0) for r in rises) > TOL:
         problems.append("effects, custom closure: the text was not lifted by 1.0")
+    # Scatter with an Object (order 27 b): a cube far away, small; its faces come in sixes, and its origin lands on
+    # the surface (the object's location is not carried along)
+    cube_mesh = bpy.data.meshes.new("proto cube")
+    c = 1.0
+    cube_mesh.from_pydata(
+        [(x, y, z) for x in (-c, c) for y in (-c, c) for z in (-c, c)],
+        [],
+        [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)],
+    )
+    cube = bpy.data.objects.new("proto cube", cube_mesh)
+    bpy.context.scene.collection.objects.link(cube)
+    cube.location = (10.0, 0.0, 0.0)
+    cube.scale = (0.02, 0.02, 0.02)
+    ob = _text_object({"Text": "ll", "Bevel": False, "Depth": 0.2})
+    _geo, mesh = _mesh(ob)
+    plain_faces = len(mesh.polygons)
+    right = max(v.co.x for v in mesh.vertices)
+    _stage(ob, {"Effect": "Scatter", "Amount": 50.0, "Scale": 1.0, "Object": cube}, {"Rule": "Every Element"})
+    _geo, mesh = _mesh(ob)
+    added = len(mesh.polygons) - plain_faces
+    far = max(v.co.x for v in mesh.vertices)
+    if added <= 0 or added % 6:
+        problems.append(f"effects, scatter object: {added} faces added, expected a multiple of six cube faces")
+    if far > right + 0.1:
+        problems.append(f"effects, scatter object: instances reach x = {far:.2f}, the object's location came along")
     print(
-        f"[proto] scatter: {scattered - base_count} vertices added on every 2nd letter, none at weight 0; custom lift 1"
+        f"[proto] scatter: {scattered - base_count} vertices added on every 2nd letter, none at weight 0; "
+        f"custom lift 1; Object: {added // 6} cubes on the text, origin on the surface"
     )
     return problems
 
@@ -403,7 +449,8 @@ def main() -> int:
         print("[proto] FAILED:\n  " + "\n  ".join(problems))
         return 1
     print(
-        "[proto] OK: selection rules, grid fill behind the bevel, deform per letter, displace, scatter, custom operator"
+        "[proto] OK: selection rules, grid fill behind the bevel (with times), deform per letter, displace, scatter "
+        "(also with an Object), custom operator"
     )
     return 0
 

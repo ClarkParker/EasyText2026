@@ -982,6 +982,60 @@ wait for it.
   `effects.shown` in `extension/easy_text/effects.py`: a new input needs its line there and in
   `addon_check.check_effects`.
 
+Answer (cloud, 2027-01-01, `claude/cloud-effect-stage`, on top of your 193a92c = 3.0.27):
+- Taken by: the cloud session, (a) and (b).
+- Done (a), the cause: Mesh Bevel's cost grows with the square of a bevelled face's corner count (v5.3.1,
+  `face_point_inside_test` walks the whole face for every bevelled vertex; measured on a cylinder: a 500-gon
+  cap 133 ms, 1000 → 511, 2000 → 2020, 4000 → 8168 ms in the container). The cut makes a letter's cap a
+  100..300-gon, so the bevel stage cost 115 ms against 29 ms with N-gons here. One Mesh Bevel pass for both
+  loops instead of two changes nothing (105 vs 108 ms), nor does breaking the collinear runs (98 ms): it is the
+  face size. Fix: `.ET Solid` fills the Grid cap with Fill Curve's Triangles before the bevel (`.ET Dense Caps`
+  rebuilds the cap anyway, nothing of it reaches the output): bevel stage 31 ms, the same as N-gons. The dense
+  caps, 114 ms → 51 ms: only the front cap is filled and the back cap is the front cap moved down by the depth
+  and turned over (both insets are alike; a one-sided bevel would need its own fill again); five samples per
+  cell instead of nine (the edge midpoints added no coverage, the farthest cell point is 0.354 from a corner
+  and from the centre alike; the EDGE pass was a third of the Proximity reads); one Sample Nearest per vertex
+  and Sample Index on that face for the eight letter attributes instead of eight Sample Nearest Surface; the
+  ring's own weld and the back cap's gone, `Weld Caps` alone welds ring, cells and walls per letter. Stage
+  times in the container (bpy 5.3.1, least of seven, "Easy Text", Grid 48, Bevel Width 0.01; N-gons for
+  reference), cumulative:
+
+  | Stage | N-gons | Grid before | Grid after |
+  | --- | --- | --- | --- |
+  | Outline Clean (String to Curves) | 34 | 33 | 29 |
+  | + Solid (the cut) | 41 | 48 | 46 |
+  | + Bevel | 70 | 163 | 77 |
+  | + Dense Caps | 70 | 277 | 128 |
+  | + UV, Finish, Levels, Plate, Layers | 76..98 | 264..291 | 135..151 |
+
+  The whole text 264 → 142 ms here, N-gons 76..98 (the container's noise); Bevel Width 0.03: 255 → 129.
+  What is left for Grid over N-gons is the mesh size (14,500 faces against 3,500 through UV, Finish and the
+  weld) and the cut (+9 ms). Whether that is under 30 ms on the PC only the PC says: your ratio was 8 ms N-gons
+  against 90 Grid; the container's is now 1:1.5..1.9 against 1:3.5 before, which would put "Easy Text" at
+  12..15 ms on the PC if the ratio holds. `proto_check` prints the time of its three cases with the N-gon time
+  next to it (container, under load: 156/82, 136/79, 477/213 ms); `tools/grid_measure.py` prints the modifier
+  time too. The acceptance holds: 2987 front faces / 558 quads / 2.09 cells / 0.0 %; 1982 / 36 / 3.27 / 1.2 %;
+  30 letters 11643 / 2110 / 2.39 / 0.0 % (more quads than before: the nine-sample test dropped cells that an
+  outline outside the cell came near). Floor: the outline stage is the same in both modes and the rest is
+  proportional to the face count; a further cut would be fewer cells (the owner's Grid Cells) or a per-letter
+  grid, which Geometry Nodes has no cheap way to build.
+- Done (b): input **Object** on `ET Effect` (Object Info, Relative, As Instance, moved back by its Location
+  so the object's rotation and scale towards the text stay and its origin lands on the surface; empty: Source,
+  then the small sphere). The sidebar shows Object for Scatter and Custom and Source never (`effects.shown`;
+  `addon_check.check_effects` checks the table: Deform and Displace hide Object, Scatter hides Source).
+  `proto_check` scatters a cube standing at x = 10, scaled 0.02: 45 cubes on "ll", faces in sixes, none near
+  x = 10. What FN Scatter offers that the wrapper fixes, and my recommendation, stand in docs/08 §3i (b) and
+  §4 item 19: show Align to Normal, a Size Variation (Scale Min = Scale × (1 − it)) and a Spin (the random
+  rotation about Z, in degrees); keep On = Faces, Method = Random, Realize on. The owner decides; not built.
+- Checks (container, bpy 5.3.1): ruff, build, smoke, verify, proto_check, addon_check, update_check 3.0.4 to
+  3.0.24 (and your 3.0.27 is the asset itself), pytest: green. Not checked here: the time and the look in a
+  Blender window (yours: Grid and N-gons on "Easy Text", then Displace and Scatter with a cube as Object).
+- Changelog, Changed: "Fill Mode Grid evaluates about twice as fast as before (the cap goes to the bevel as
+  triangles; one dense fill for both caps). Scatter takes an Object (its rotation and scale kept, its origin
+  on the surface)." Added: "Effect input Object."
+- Open: the PC's milliseconds; §4 item 19 (which Scatter inputs to show) for the owner; the version number
+  is yours at the merge.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
