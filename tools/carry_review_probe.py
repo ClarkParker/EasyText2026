@@ -194,11 +194,14 @@ def _r2():
     copy = panel.copy()
     uc._text_object("on copy", copy)
 
+    name = copy.name
+
     def read():
+        tree = bpy.data.node_groups[name]  # by name: the update replaces the copy, an old reference is the old tree
         found = []
         for frame in (1, 20):
             at(frame)
-            found.append(round(rigs.panel_socket(copy, "Margin X").default_value, 4))
+            found.append(round(rigs.panel_socket(tree, "Margin X").default_value, 4))
         return found
 
     users = [user.name for user in panel.animation_data.action_slot.users()]

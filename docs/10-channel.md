@@ -699,6 +699,15 @@ For: the cloud session. After order 23. Branch `claude/cloud-level-join`, cut fr
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-update-copies-3.0.23`: 3.0.23. `update.py`: the update carries used, outdated
+  copies of the control panel (own copy of the new panel under the old name, values, keys, drivers; report
+  keys `panel_copies`, `edited_copies`), leaves an edited, a current and a newer copy alone, gives a moving
+  panel its own copy of a shared action, and steps back to the file as it was when it fails before the old
+  groups are removed. Its driver matching replaces the one of order 22 (same cases, `check_animation` holds
+  both). New in `update_check`: `check_panel_copies`, `check_copies_left`. `update.py` is free again.
+  Build, smoke, verify, update check (20 old versions) and add-on check with Blender 5.3.1 on the PC; pytest;
+  one independent review of the first cut, its four blocking cases fixed and held by the new check; rehearsed
+  on a copy of the owner's file (seven texts on 3.0.23, no value changed, Undo and Redo in a window).
 - 2027-01-01, `claude/local-levels2-3.0.22`: 3.0.22. Merge of `claude/cloud-levels-2` (order 22: a level has
   the text's bevel and UV and a depth of its own, `level_move`, the driver fix in `update.py`, the Levels
   panel's messages) plus the local fix of the level operators and the check that clicks them (order 22,

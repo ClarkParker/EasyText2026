@@ -5,8 +5,25 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
 
 ## 3.0.23 - 2027-01-01
 
+### Added
+
+- Update Node Groups also updates the copies of the control panel ("Easy Text.001") that variants of a
+  control-panel text use: each copy becomes the new panel under its own name, with its values, keyframes and
+  drivers. The Info line counts them.
+- A copy you changed in the node editor (a node added, removed or muted, a link changed, another group on a
+  node) is left as it is and named with the reason; its text keeps its mesh. A copy that is already current,
+  or comes from a newer version, is not touched.
+- An update that fails before the old groups are removed puts the file back as it was and says so. Later than
+  that the message names Undo (Ctrl+Z), which takes the whole update back.
+
+### Fixed
+
+- A control panel and a copy that share one action no longer stop the update or mix their keyframes: the panel
+  that moves gets its own copy of the action, the one that stays keeps its animation.
+
 ### Known limits
 
+- Custom properties you added to a copy of the control panel are not carried over.
 - A level with the text's bevel costs about as much as the bevel of the text: on a text of 27 letters with
   three levels one change of a level takes about half a second (3.0.21, flat levels: a quarter). Bevel off
   while setting the levels up keeps it fast.
