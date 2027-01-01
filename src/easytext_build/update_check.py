@@ -178,8 +178,9 @@ def _names() -> dict[str, list[str]]:
     return names
 
 
-def _file_state(errors: list[str], where: str, *, old_allowed: bool = False) -> None:
-    """After an update: only stamped groups, no leftovers of the append, every built note with its digest."""
+def _file_state(errors: list[str], where: str, *, old_allowed: bool = False, panel_copies: tuple = ()) -> None:
+    """After an update: only stamped groups, no leftovers of the append, every built note with its digest.
+    `panel_copies`: the numbered control panels that belong to the file."""
     import bpy
 
     for tree in bpy.data.node_groups:
@@ -190,6 +191,7 @@ def _file_state(errors: list[str], where: str, *, old_allowed: bool = False) -> 
             errors.append(f"{where}: {tree.name} has version stamp {tree.get(VERSION_KEY)!r}")
     for kind in ("node_groups", "materials", "fonts") + (() if old_allowed else ("texts",)):
         copies = [item.name for item in getattr(bpy.data, kind) if COPY_NAME.search(item.name)]
+        copies = [name for name in copies if name not in panel_copies]
         if copies:
             errors.append(f"{where}: copies left behind: {copies}")
     for text in bpy.data.texts:
@@ -344,6 +346,256 @@ def check_panel(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]
         f"[update] {where}: {done} values set, {len(before)} inputs kept by name, {len(added)} new at their defaults, "
         f"mesh {mesh_before[0]} -> {mesh_after[0]} vertices, {report['groups']} groups replaced, "
         f"old notes kept as texts: {len(report['notes'])}"
+    )
+
+
+def _everything() -> dict:
+    """What an update may change in the file's own data, to show that a step back left it as it was: the names,
+    the values, paths, drivers and users, and the identity of the groups."""
+    import bpy
+
+    found = {
+        "names": _names(),
+        "groups": sorted((t.session_uid, t.name, t.use_fake_user) for t in bpy.data.node_groups),
+    }
+    found["materials"] = sorted((m.session_uid, m.name, m.use_fake_user) for m in bpy.data.materials)
+    found["panels"] = {t.name: _panel_values(t) for t in bpy.data.node_groups if t.name.startswith(registry.PANEL)}
+    found["paths"] = [
+        (action.name, curve.data_path)
+        for action in bpy.data.actions
+        for layer in action.layers
+        for strip in layer.strips
+        for bag in strip.channelbags
+        for curve in bag.fcurves
+    ]
+    for owner in [*bpy.data.objects, *bpy.data.node_groups]:
+        data = owner.animation_data
+        if data is not None:
+            slot = data.action_slot and data.action_slot.handle
+            strips = [(s.name, s.frame_start, s.frame_end) for track in data.nla_tracks for s in track.strips]
+            found[f"animation of {owner.name}"] = (data.action and data.action.name, slot, strips)
+        for driver in data.drivers if data is not None else ():
+            targets = [t for variable in driver.driver.variables for t in variable.targets]
+            read = [(t.id and t.id.session_uid, t.data_path) for t in targets]
+            found.setdefault(f"drivers of {owner.name}", []).append((driver.data_path, driver.driver.expression, read))
+    for ob in bpy.data.objects:
+        for mod in ob.modifiers:
+            slots = [getattr(mod.properties.inputs, i, None) for i in dict(mod.node_group[SOCKET_MAP_KEY]).values()]
+            found[f"modifier of {ob.name}"] = (
+                mod.node_group.session_uid,
+                [(_norm(s.value), getattr(s, "type", ""), getattr(s, "attribute_name", "")) for s in slots if s],
+            )
+    return found
+
+
+def check_panel_copies(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """A second text on its own copy of the control panel ("Easy Text.001") is updated with the original: own
+    values, own material, own keys and drivers. Also when only the copy is left, and when an earlier update left
+    the copy behind on ".old" groups. A failure while the copy is carried leaves the file as it was, and so do
+    the cases that the original's functions do not carry exactly; what shares an action slot moves together."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    where = f"{label}, panel copies"
+    copy_name = f"{registry.PANEL}.001"
+    frames = ((1, 0.1), (20, 0.6))
+
+    def build(*, shared: bool = False, mesh_text: bool = False):
+        """(original text, text on the copy): with `shared` Margin X is keyed before the panel is copied, so that
+        both trees use one action slot; else it is keyed on the copy only."""
+        _start(old, [registry.PANEL, *([registry.MAIN] if mesh_text else [])], strip=strip)
+        panel = bpy.data.node_groups[registry.PANEL]
+        pair = _text_object("text", panel)
+        _set(rigs, pair[1], VALUES)
+        if shared:
+            _keys(rigs.panel_socket(panel, "Margin X"), "default_value", frames)
+        copy = panel.copy()
+        on_copy = _text_object("on copy", copy)
+        rigs.panel_socket(copy, "Depth").default_value = 0.4
+        rigs.panel_socket(copy, "Size").default_value = 1.2
+        rigs.panel_socket(copy, "Front Material").default_value = bpy.data.materials.new("Brick")
+        if not shared:
+            _keys(rigs.panel_socket(copy, "Margin X"), "default_value", frames)
+        if copy.name != copy_name:
+            errors.append(f"{where}: the copy is named {copy.name}")
+        return pair, on_copy
+
+    def margins(tree) -> list[float]:
+        found = []
+        for frame, _value in frames:
+            bpy.context.scene.frame_set(frame)
+            found.append(round(rigs.panel_socket(tree, "Margin X").default_value, 4))
+        bpy.context.scene.frame_set(1)
+        return found
+
+    def compare(what: str, texts: tuple, *, second=None) -> dict | None:
+        """Update, then every text of `texts` must read as before on its own tree of this version."""
+        here = f"{where}, {what}"
+        before = [(margins(mod.node_group), _panel_values(mod.node_group), _mesh(ob, mod)) for ob, mod in texts]
+        try:
+            report = update.update_file(paths.BLEND_FILE)
+        except update.UpdateError as exc:
+            errors.append(f"{here}: {exc}")
+            return None
+        trees = [mod.node_group for _ob, mod in texts]
+        if len({tree.name for tree in trees}) != len(trees) or any(update.is_outdated(tree) for tree in trees):
+            errors.append(f"{here}: the texts use {[(t.name, t.get(VERSION_KEY)) for t in trees]}")
+        for (ob, mod), (keyed, values, mesh) in zip(texts, before, strict=True):
+            tree = mod.node_group
+            if margins(tree) != keyed:
+                errors.append(f"{here}: Margin X of {ob.name!r} read {keyed}, after the update {margins(tree)}")
+            errors.extend(f"{here}: {ob.name!r}: {line}" for line in _differences(values, _panel_values(tree)))
+            mesh_after = _mesh(ob, mod)
+            if mesh_after[0] == 0 or mesh_after[2] or mesh_after[3] != mesh[3] or (strip and mesh_after != mesh):
+                errors.append(f"{here}: the mesh of {ob.name!r} was {mesh}, is {mesh_after}")
+        if report.get("panel_copies") != [copy_name] or report["copies"] or report["lost"] or report["kept"]:
+            errors.append(f"{here}: report {report}")
+        _file_state(errors, here, panel_copies=(copy_name,))
+        return report
+
+    # (a) two texts, each with its own values; the copy has its own action
+    original, on_copy = build()
+    rigs.panel_socket(original[1].node_group, "Margin X").default_value = 0.33
+    report = compare("two texts", (original, on_copy))
+    read = [
+        [round(rigs.panel_socket(mod.node_group, name).default_value, 4) for name in ("Depth", "Size")]
+        for _ob, mod in (original, on_copy)
+    ]
+    keyed = [margins(mod.node_group) for _ob, mod in (original, on_copy)]
+    if read != [[0.25, 1.7], [0.4, 1.2]] or keyed != [[0.33, 0.33], [0.1, 0.6]]:
+        errors.append(f"{where}, two texts: Depth and Size {read}, Margin X at the two frames {keyed}")
+    if report is not None:
+        print(
+            f"[update] {where}: {report['groups']} groups and {report.get('panel_copies')} replaced, "
+            f"Depth and Size {read}, Margin X at frames 1 and 20 {keyed}"
+        )
+
+    # one action slot for both trees, a driver on a moved input of the copy, a follower that reads the copy
+    original, on_copy = build(shared=True)
+    copy = on_copy[1].node_group
+    rigs.panel_socket(copy, "Stagger").driver_add("default_value").driver.expression = "frame / 10"
+    follower = bpy.data.objects.new("follower", None)
+    bpy.context.scene.collection.objects.link(follower)
+    driver = follower.driver_add("location", 0).driver
+    driver.expression = "v"
+    variable = driver.variables.new()
+    variable.name = "v"
+    variable.targets[0].id_type = "NODETREE"
+    variable.targets[0].id = copy
+    variable.targets[0].data_path = rigs.panel_socket(copy, "Margin X").path_from_id("default_value")
+    compare("a shared action", (original, on_copy))
+    copy = on_copy[1].node_group
+    target = follower.animation_data.drivers[0].driver.variables[0].targets[0]
+    want = rigs.panel_socket(copy, "Margin X").path_from_id("default_value")
+    if target.id != copy or target.data_path != want:
+        errors.append(f"{where}, a shared action: the follower reads {target.id} {target.data_path}, not {want}")
+    bpy.context.scene.frame_set(20)
+    bpy.context.view_layer.update()
+    driven = round(rigs.panel_socket(copy, "Stagger").default_value, 4)
+    if driven != 2.0 or abs(follower.location.x - 0.6) > 1e-4:
+        errors.append(f"{where}, a shared action: at frame 20 Stagger {driven}, the follower {follower.location.x}")
+
+    # (b) only the copy is left: without the original's text, and without the original panel
+    for what in ("the original's text deleted", "the original panel deleted"):
+        original, on_copy = build()
+        bpy.data.objects.remove(original[0])
+        if what.startswith("the original panel"):
+            bpy.data.node_groups.remove(bpy.data.node_groups[registry.PANEL])
+        compare(what, (on_copy,))
+        if (registry.PANEL in bpy.data.node_groups) == what.startswith("the original panel"):
+            errors.append(f"{where}, {what}: node groups {_names()['node_groups']}")
+
+    # an earlier update left the copy on .old groups, next to a panel of this version with its own action
+    original, on_copy = build()
+    bpy.data.objects.remove(original[0])
+    bpy.data.node_groups.remove(bpy.data.node_groups[registry.PANEL])
+    for tree in bpy.data.node_groups:
+        if tree != on_copy[1].node_group:
+            tree.name += ".old"
+    known = _assets.known_ids()
+    with bpy.data.libraries.load(str(paths.BLEND_FILE), link=False) as (_source, target):
+        target.node_groups = [registry.PANEL]
+    _assets.keep_own_data(known)
+    for library in list(bpy.data.libraries):
+        bpy.data.libraries.remove(library)
+    current = _text_object("text", bpy.data.node_groups[registry.PANEL])
+    uid, groups = current[1].node_group.session_uid, len(bpy.data.node_groups)
+    compare("left behind by an earlier update", (current, on_copy))
+    if current[1].node_group.session_uid != uid or len(bpy.data.node_groups) >= groups:
+        errors.append(f"{where}, left behind by an earlier update: node groups {_names()['node_groups']}")
+
+    # (c) every stop and every failure leaves the file as it was
+    def unchanged(what: str, expected: str) -> None:
+        before = _everything()
+        try:
+            update.update_file(paths.BLEND_FILE)
+            errors.append(f"{where}, {what}: the update ran")
+            return
+        except update.UpdateError as exc:
+            message = str(exc)
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"
+            errors.append(f"{where}, {what}: raised {message}")
+        if expected not in message:
+            errors.append(f"{where}, {what}: the message does not name {expected!r}: {message}")
+        after = _everything()
+        changed = [key for key in before if after.get(key) != before[key]] + [key for key in after if key not in before]
+        if changed:
+            errors.append(f"{where}, {what}: stopped, but the file changed: {changed}")
+
+    def fail_on_copy(tree, *_args) -> None:
+        if tree.name == copy_name:
+            raise ValueError("staged")
+
+    stages = {  # function of update.py: when it fails (the arguments are those of the call)
+        "_apply_panel": fail_on_copy,
+        "_move_animation": lambda _source, tree, *_args: fail_on_copy(tree),
+        "_leftovers": lambda copies: fail_on_copy(type("Copy", (), {"name": copy_name})) if copies else None,
+    }
+    for name, fail in stages.items():
+        _original, on_copy = build(shared=True, mesh_text=True)
+        mesh_ob, mesh_mod = _text_object("mesh text", bpy.data.node_groups[registry.MAIN])
+        _set(rigs, mesh_mod, VALUES)
+        _keys(rigs.input_slot(mesh_mod, "Stagger"), "value", ((1, 1.0), (20, 2.0)))
+        rigs.input_slot(mesh_mod, "Size").attribute_name = "mine"
+        bpy.data.materials["ET Side"].name = "My Side"
+        mesh_before = _mesh(mesh_ob, mesh_mod)
+        real = getattr(update, name, None)
+
+        def staged(*args, _real=real, _fail=fail):
+            _fail(*args)
+            return _real(*args)
+
+        setattr(update, name, staged)
+        try:
+            unchanged(f"{name} fails on the copy", "staged")
+        finally:
+            setattr(update, name, real)
+        if _mesh(mesh_ob, mesh_mod) != mesh_before:
+            errors.append(f"{where}, {name} fails on the copy: the mesh of another text changed")
+
+    def strip_on_copy():
+        _original, (_ob, mod) = build()
+        data = mod.node_group.animation_data
+        clip = data.nla_tracks.new().strips.new("clip", 1, data.action)
+        data.action = None
+        return data, clip
+
+    _data, clip = strip_on_copy()
+    clip.use_auto_blend = True
+    unchanged("auto blend on a strip of the copy", "use_auto_blend")
+    data, _clip = strip_on_copy()
+    data.use_nla = False
+    unchanged("NLA switched off on the copy", "use_nla")
+    _original, (_ob, mod) = build()
+    mod.node_group.animation_data.action_slot = None
+    unchanged("an action without a slot on the copy", "action_slot")
+    _original, (_ob, mod) = build()
+    value = mod.node_group.nodes.new("ShaderNodeValue")
+    mod.node_group.links.new(value.outputs[0], rigs.panel_socket(mod.node_group, "Depth"))
+    unchanged("a node of the user in the copy", value.name)
+    print(
+        f"[update] {where}: only the copy left, left behind by an earlier update, a shared action; stops and failures"
     )
 
 
@@ -911,6 +1163,7 @@ def main() -> int:
         for check in (
             check_modifier,
             check_panel,
+            check_panel_copies,
             check_own_tree,
             check_animation,
             check_stops,

@@ -614,13 +614,17 @@ class EASYTEXT_OT_update_groups(bpy.types.Operator):
         except update.UpToDate as exc:
             self.report({"INFO"}, str(exc))
             return {"CANCELLED"}
-        except update.UpdateError as exc:  # nothing was changed
+        except update.UpdateError as exc:  # the file is as it was
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}
         except Exception as exc:  # stopped halfway: finish, so that Undo brings the file back
             self.report({"ERROR"}, f"Update stopped ({exc}). Undo with Ctrl+Z")
             return {"FINISHED"}
-        text = f"Easy Text {report['version']}: {report['groups']} node groups updated, {report['carried']} values kept"
+        text = f"Easy Text {report['version']}: {report['groups']} node groups updated"
+        panels = len(report["panel_copies"])
+        if panels:
+            text += f", {panels} control panel {'copy' if panels == 1 else 'copies'}"
+        text += f", {report['carried']} values kept"
         if report["notes"]:  # nothing is lost: the old wording is in the Text Editor
             text += f", {len(report['notes'])} old notes kept as texts"
         warnings = []
