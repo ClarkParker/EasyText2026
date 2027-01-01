@@ -649,6 +649,107 @@ repeat zone with 8 constant iterations.
    reports the owner leans (next LTS 5.5, about November 2027)? The verdicts above are for 5.2; only 3.12 flips.
 9. The stitch look: a thread-count setting, render-only, or dropped?
 
+## 3h. The owner's 61 node modules, tested on a real text (2027-01-01)
+
+**Question (owner, local chat, 01-01).** Which of the 61 node groups "FN ..." of the owner's collection
+(`modules/free`, CC0, read at 6c8a183) have real added value for Easy Text? The first answer named four picks
+from reading; the owner: "du hast nur ein paar Sachen rausgepickt.. so sieht auch unser Tool aktuell aus
+anstatt universell zu sein".
+
+**Method.** Every module ran in Blender 5.3.1 on the output of `ET Text Mesh` ("Easy", Depth 0.2, bevel) or on
+the outlines of `.ET Text Source`: 109 cases, each computed, timed, read back and rendered (Workbench; the
+shader modules in EEVEE and Cycles). No case gave an error or a node warning. Scripts, results and nine
+picture sheets: `dist/collection-check/` on the PC (not in the repository). Values were set by hand once or
+twice per case, so a "no" means "not as it comes".
+
+**Criterion.** Added value = on a real text the module gives a result Easy Text cannot give today, clean, at
+interactive speed (the text alone: 22 ms). A = adds, works as it comes (16). B = adds, but only after a
+change in Easy Text (8). C = Easy Text has it (12). H = helper without an effect of its own
+(15). D = nothing for a text tool (10).
+
+| Module | Verdict | Evidence (case) |
+|---|---|---|
+| FN Ease | C | the engine has 16 curves; missing there: Quintic, Circular, Smootherstep, direction Out-In (G06) |
+| FN Remap | H | value mapping inside FN Falloff and FN Stagger (F05) |
+| FN Falloff | C | the engine's Distance has Linear, Sphere, Box, Noise, but only for the animation; new: Cylinder, Geometry (G01) |
+| FN Select | C | Every Nth, Range, Random exist twice (layer rules, the engine's Selector); new: Normal (K03, N02) and Box (G03, R07) |
+| FN Stagger | C | the engine's Timing; driven by `et_char_index` it steps the letters the same way (R10, G05) |
+| FN Noise | H | field source for FN Displace (K06) |
+| FN Curl Noise | B | swirl offset, only on a dense mesh (G04) |
+| FN Align Rotation | B | instances turn to a point (F01, cones); letters would have to be rigid parts; not tested on letters |
+| FN Bounds | H | bounds and relative position (F03, A04, O05) |
+| FN Coordinates | H | cylinder and sphere conversion; the wrap did not show with my set-up (F02): not judged |
+| FN Index | C | Easy Text writes letter, word and line index (F06, R09) |
+| FN Random Transform | B | random offset, turn, size per instance (F04); the engine has no random amount per letter; letters as rigid parts needed |
+| FN Transfer | H | nearest and raycast transfer (F05) |
+| FN Curve Offset | C | clean at +0.04 (C01), crosses itself and fills wrongly at ±0.15 (C02, C03); the baked offset of Levels is exact |
+| FN Curve Resample | A | Trim draws the outlines on (C04, R12); Easy Text has no write-on of outlines |
+| FN Loft | D | pairs splines in order, one spline per letter only (C06, C07) |
+| FN Revolve | D | turns the first curve (C05) |
+| FN Curve to Mesh | A | outlines as tubes or bands: wire and neon text (K01, K02, R12; 0.6 ms) |
+| FN Displace | B | no effect on the text as it comes (K04); works on a dense mesh (K05, K06) |
+| FN Extrude | C | Depth, Layers and Levels cover it; the inset is uneven on the n-gon fronts (K03, G02) |
+| FN Mirror | D | a reflection copy (K07); Blender's Mirror modifier after the text does it |
+| FN Boolean | A | cuts the text (W01 54 ms, Bisect W02 94 ms); a text cut out of or sunk into a plate works (X01 117 ms, X02 72 ms; rough shading at the y) |
+| FN Fracture | D | face shards with fans, no solid pieces (W03) |
+| FN Primitive | C | the plate is a rounded box already; capsule, ring, torus, tube would be new plate shapes (W09, W10) |
+| FN Remesh | H | Voxel is dense but drops UV and material (R07); Subdivide keeps them and fans the caps (R08); Subdivision Surface destroys the letters in 7.4 s (W06) |
+| FN UV | C | Easy Text writes its own UV (W08) |
+| FN Grass | A | blades on the letters, with FN Select only on top (N01, N02; 25 ms) |
+| FN Rock | D | a prop; works as a scatter object (N03) |
+| FN Terrain | D | a ground to project onto (N04) |
+| FN Tree | D | a prop (N05) |
+| FN Array | A | Linear, Radial, Grid of the whole text (O06 to O08); Curve mode needs the axis adapter (O09, R06) |
+| FN Curve Deform | B | text along a curve: mirrored as it comes (O16, O17), right with Twist 180° or a stood-up text (R03, R05); the caps need a dense fill |
+| FN Deform | B | Twist, Taper, Stretch work on the whole text (O02 to O04) and by letter mask (R11), in the text's space, not the letter's; Bend gave nothing usable in nine tries (O01, R01, R02) |
+| FN Project | A | the text lies on a wavy surface and keeps its thickness (O15, N04); To Sphere flattens the depth (O14) |
+| FN Scatter | A | objects on faces, Random and Poisson, and along outlines (O10 to O12, N03, C08) |
+| FN Smooth | B | clay letters, only after Voxel (O13, 69 ms) |
+| FN Spring | C | the engine has Spring and Bounce without a simulation zone; no lag showed with my set-up (S01): not judged |
+| FN Wave | B | rings on a plate (S02); on letters only with a dense fill |
+| FN Particles | A | points leave the letters, fall and bounce (S03, S04); a simulation zone, so it plays from the first frame only |
+| FN Collide | H | the floor for FN Particles (S04) |
+| FN Velocity | H | speed of moving points, exact (S05) |
+| FN Freeze | H | holds a state from a frame on (S07) |
+| FN Accumulate | H | a mask that stays where something passed (S06) |
+| FN Rope | A | a sign on two ropes, a cable (A01, R12) |
+| FN Pipe | A | outlines as pipes with flanges (A02) |
+| FN Fence | A | posts and a rail along the outlines (A03); a look, minor |
+| FN Floor | D | a prop: planks as a back wall (A04) |
+| FN Wall | D | a prop (A05) |
+| FN Stairs | D | a prop (A06) |
+| FN Shader Mapping | H | turn, polar, tile for the patterns (H01, H02) |
+| FN Shader Pattern | A | stripes, dots, bricks on the letters, the same in EEVEE and Cycles (H01, H06, H07) |
+| FN Shader Mask | C | layers have Gradient; new: Radial, Box, Ring (H03, H05) |
+| FN Shader Noise | A | cells and fractal as colour (H08); minor |
+| FN Shader Color Adjust | H | hue and contrast of another module (H09) |
+| FN Shader Posterize | H | steps (H10) |
+| FN Shader Random | C | layers have Random Hue in both engines; the Island source here is grey in EEVEE (H11) |
+| FN Shader Rim | A | rim light as emission, both engines (H12) |
+| FN Shader Edge Wear | A | worn edges in Cycles, nothing in EEVEE (H13) |
+| FN Shader Pixelate | H | a pixel raster for another module (H14) |
+| FN Shader Halftone | A | a gradient as dot raster, both engines (H15) |
+| FN Shader Remap | H | steps and easing of a gradient (H04) |
+
+**What the test shows beyond the single verdicts.**
+
+1. Nothing fails technically: every module computes on Easy Text's mesh and takes a field as mask. With `Keep
+   Helper Attributes` the mesh carries letter, word and line index and the pivot (R09), and a module driven by
+   `et_char_index` acts letter by letter (R10, R11). What is missing is a place in Easy Text to put an operator.
+2. Three gaps in Easy Text decide every B. Fill: the caps are n-gons or triangles with long edges, so nothing
+   bends or displaces them (K04), and FN Remesh is no cure (see its row); Easy Text needs a dense even fill of
+   its own. Axes: the modules assume Z up, a text lies in XY with its depth in Z (Curve Deform mirrored, Array
+   on a curve edge-on). Letter space: deformers work in the bounds of the whole text; per letter they need the
+   letter's own frame.
+3. Easy Text today, measured on `ET Text Mesh`: 268 inputs, 171 of them in fixed slots (8 layers × 17, 5
+   levels × 7). "Which letters" is answered twice with different inputs (7 per layer; Selector and Distance, 10,
+   in the animation). Easing, stagger and falloff exist only inside the animation, which can move, rotate and
+   scale letters and nothing else. That is the "picked together" the owner means.
+4. Direction (the local session's, put to the cloud as order 25): one selection that layers, levels, the
+   animation and effects share, and one effect stage after the mesh (operator × selection × strength, the
+   strength optionally from the engine's timing), so the 16 A and the 8 B are operators to plug in, not 24
+   features to build one by one.
+
 ## 4. Decisions for the owner
 
 1. Layer system with a fixed maximum of 8 layers in the nodes (more needs 5.3 lists, which 5.2 LTS lacks): OK?

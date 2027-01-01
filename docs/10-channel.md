@@ -798,10 +798,39 @@ Answer:
 - Open: nothing from my side. For the local session: a look at a wide outset with and without the switch in a
   window (docs/06 step 6c) and the version number at the merge.
 
+### Order 25 (2027-01-01): one selection and one effect stage instead of more single features (design, prototype)
+
+For: the cloud session. After order 24. Branch `claude/cloud-effect-stage`, cut from the main branch (3.0.26).
+A large rebuild under the rule in CLAUDE.md: nothing of it is merged before the owner has seen it.
+
+Why: the owner, local chat, 01-01: "so sieht auch unser Tool aktuell aus anstatt universell zu sein". The
+numbers and the test of the owner's 61 modules on a real text are in docs/08 §3h: every module computes on the
+text, but Easy Text has no place to put an operator, asks "which letters" twice and keeps easing, stagger and
+falloff inside the animation.
+
+- Look up at tag `v5.3.1` what Geometry Nodes 5.3 offers for an open-ended stack (lists, bundles, closures;
+  decision 1 of docs/08 §4 named "5.3 lists") and record it in docs/03 with path and tag.
+- Design, as a short section docs/08 §3i: (a) one selection group (letters, words, lines by rule, range,
+  random, falloff shape, face side) for layers, levels, the animation and effects; (b) one effect stage after
+  the mesh: operator × selection × strength, the strength optionally from the engine's timing, so any effect
+  runs per letter with the same stagger and easing; (c) what Easy Text hands out for it: the letter data as a
+  fixed contract, a dense even fill of the caps as a third Fill Mode (n-gons and triangles do not bend: K04,
+  R08 in §3h), an answer to the axis question (the modules assume Z up, a text lies in XY) and a letter frame
+  for deformers. Say how old files keep their look and what the input count becomes.
+- A prototype on the branch, not wired into the panel: the selection group and the stage with three operators
+  of your own that stand for the three kinds the test found: a deformer per letter in the letter's own frame,
+  a noise displacement on the dense fill, a scatter on the faces. With checks. The owner's modules are in a
+  private repository: do not copy them; whether they may be bundled is asked of the owner.
+- Answer with the open points as questions for the owner, each with a recommendation.
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-01, `claude/local-level-join-3.0.26`: 3.0.26. Merge of `claude/cloud-level-join` (order 24: the
+  switch Join Letters per level, BAKE_VERSION 2) plus docs/08 §3h (the owner's 61 modules tested on a real
+  text) and order 25. Build, smoke, verify, update check and add-on check with Blender 5.3.1 on the PC;
+  pytest; looked at in a window.
 - 2027-01-01, `claude/local-number-text-3.0.25`: 3.0.25. Merge of `claude/cloud-number-text` (order 23: the
   panel Number in `.ET Text Source` and `ET Text Mesh`, presets Count Up and Countdown, the sidebar gate) plus
   the input Rounding. Build, smoke (27 number strings), verify, update check (22 old versions) and add-on check

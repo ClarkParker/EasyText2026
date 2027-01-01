@@ -3,6 +3,13 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.26 - 2027-01-01
+
+### Added
+
+- Join Letters per level: the offset outlines of a word's letters become one rim without faces inside each
+  other; the rim moves with the word's first letter in a per-letter animation.
+
 ## 3.0.25 - 2027-01-01
 
 ### Added
