@@ -305,16 +305,30 @@ class EASYTEXT_OT_variations(_VariantOperator, bpy.types.Operator):
     count: IntProperty(name="Count", description="Number of variants", min=2, max=24, default=6)
     columns: IntProperty(name="Columns", description="Variants side by side in a row", min=1, max=8, default=3)
     seed: IntProperty(name="Seed", description="Another seed gives another grid", default=1)
-    vary_preset: BoolProperty(name="Vary preset", description="Give each variant one of the look presets", default=True)
+    vary_preset: BoolProperty(name="Vary Preset", description="Give each variant one of the look presets", default=True)
     vary_depth: BoolProperty(
-        name="Vary depth", description="From 0.6 to 1.5 times the depth of the original", default=True
+        name="Vary Depth", description="From 0.6 to 1.5 times the depth of the original", default=True
     )
     vary_bevel: BoolProperty(
-        name="Vary bevel", description="From 0.5 to 1.5 times the bevel width, where the bevel is on", default=True
+        name="Vary Bevel", description="From 0.5 to 1.5 times the bevel width, where the bevel is on", default=True
     )
     vary_font: BoolProperty(
-        name="Vary font", description="Give each variant one of the fonts loaded in this file", default=False
+        name="Vary Font", description="Give each variant one of the fonts loaded in this file", default=False
     )
+
+    def draw(self, _context):
+        layout = self.layout
+        layout.use_property_split = True
+        layout.use_property_decorate = False
+        col = layout.column()
+        col.prop(self, "count")
+        col.prop(self, "columns")
+        col.prop(self, "seed")
+        col = layout.column(heading="Vary")  # one heading for the four switches, as Blender's own dialogs do
+        col.prop(self, "vary_preset", text="Preset")
+        col.prop(self, "vary_depth", text="Depth")
+        col.prop(self, "vary_bevel", text="Bevel")
+        col.prop(self, "vary_font", text="Font")
 
     def execute(self, context):
         variations(

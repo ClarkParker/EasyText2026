@@ -217,10 +217,14 @@ class EASYTEXT_PT_variants(bpy.types.Panel):
     bl_category = CATEGORY
     bl_options = {"DEFAULT_CLOSED"}
 
+    @classmethod
+    def poll(cls, context):
+        return assets.text_modifier(context.active_object) is not None
+
     def draw(self, _context):
-        col = self.layout.column()
+        col = self.layout.column(align=True)
         col.operator(variants.EASYTEXT_OT_make_variant.bl_idname, icon="DUPLICATE")
-        col.operator(variants.EASYTEXT_OT_variations.bl_idname)
+        col.operator(variants.EASYTEXT_OT_variations.bl_idname, icon="MOD_ARRAY")
 
 
 class EASYTEXT_PT_scene(bpy.types.Panel):
