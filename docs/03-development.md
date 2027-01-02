@@ -939,6 +939,19 @@ them).
 - A bake made with Blender's own button in the modifier is Blender's: the sidebar shows it as frozen and can release
   it, but the add-on has no signature for it and does not release it by itself.
 
+- **Why a still text is computed on every frame** (`source/blender/modifiers/intern/MOD_nodes.cc`,
+  `depends_on_time`; `source/blender/nodes/intern/dependencies.cc`, `gather_geometry_nodes_eval_dependencies`):
+  the modifier depends on time when one of its bakes is in Animation mode, or when the tree or a group nested
+  in it has animation data, a Simulation Input node, a Scene Time node that is not muted, or an integer or
+  float socket whose default input is the scene frame. Presence decides, not use: the nested groups are
+  gathered from every group node, linked or not. `.ET Animation` and `.ET Text Source` hold Scene Time nodes,
+  so an Easy Text is evaluated on every frame change, with Animate off too (measured: "Easy Text" 40 ms still,
+  39 ms animated). A bake in Still mode does not change that; it makes the evaluation cheap.
+- **Where the time of a text with a bevel goes** (measured 2027-01-02 on a copy of the owner's demo text: two
+  lines, Segments 8, Bevel Width 0.2, three levels, 95,634 vertices, 145 ms): 18 ms with Bevel off; the two
+  Mesh Bevel nodes of `.ET Bevel` carry about 108 ms over the four bodies. One Mesh Bevel pass over the front
+  and the back loop together gives the same mesh (within 3e-8) in the same time, so the two passes stay.
+
 ## Function library and the form of the stack (order 28, tag `v5.3.1`)
 
 - The modifier stack hands one geometry set along: `source/blender/blenkernel/intern/mesh_data_update.cc`,

@@ -1225,7 +1225,17 @@ Local session, 2027-01-01 (late), on the answers to orders 27 and 28 (`claude/cl
 - Your C2 risk (a shared glyph can carry no value per letter): the cache takes every value per letter from a
   letter table after the realize; `shape_check` compares them per letter.
 
+Closed by the local session, 2027-01-02: (b) the function library is in the main branch as part of 3.0.31
+(your 27c710a merged on the PC, `et_functions.py` removed; 428 animation, selection, layer and plate rows
+equal to 3.0.30 exactly, 44 shape cases equal). (a), (c) and (d) are read; §4 item 23 (the form of the
+stack) waits for the owner's word.
+
 ### Order 29 (2027-01-01): the levels on the glyph cache
+
+Closed by the local session, 2027-01-02, as part of 3.0.31: the bake writes `et_glyph` (BAKE_VERSION 3), a
+level runs through `glyph_cache.reduce` and `expand`; a level of an older bake and Fill Mode Grid go past
+the cache. On the PC: credits with one level 200 to 72 ms, with three levels 469 to 135 ms, the owner's demo
+text 134 to 113 ms; with `-t 1` 1521 to 411 ms for three levels.
 
 Taken by the local session (2027-01-02), before the cloud had seen it: a helper builds it on the PC on
 `claude/local-level-cache`, because the owner's own demo text has three levels and gained nothing from 3.0.29
@@ -1266,6 +1276,16 @@ threads and with `blender -t 1`.
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
+
+- 2027-01-02, `claude/local-stage-3.0.31`: 3.0.31 = the function library (order 28 b), the levels on the
+  glyph cache (order 29) and Freeze for Playback (docs/08 §3j C3, first part: a Bake node "Freeze" as the
+  last node of `.ET Mesh Generation`, `extension/easy_text/freeze.py`, a row in the sidebar, `update.py`
+  releases a frozen text first; facts in docs/03 "Freeze for playback"). Three helpers of the local
+  session built the parts in working copies of their own; the local session merged them, rebuilt and ran
+  build, demo_ui, package, smoke, verify, proto_check, update_check, addon_check, shape_check, ruff and
+  pytest on the PC with Blender 5.3.1. CI checks the update from 3.0.30 too. Known and in work on
+  `claude/local-number-duration`: the Number text's own Duration does nothing (two inputs of one name).
+  Part of the core rebuild the owner said yes to on 01-01. Not released.
 
 - 2027-01-01, `claude/local-effect-stage`: 3.0.30 = order 27 of the cloud session (Fill Mode Grid 37 to 45 %
   faster, input Object on `ET Effect` for Scatter) merged onto 3.0.29. Checks and the PC's times: under

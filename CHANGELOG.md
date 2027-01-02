@@ -3,6 +3,39 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.31 - 2027-01-02
+
+### Added
+
+- **Freeze for Playback** (sidebar, under the font): bakes the finished, still text. While a text is frozen a
+  frame costs the motion only. Measured with Blender 5.3.1 per frame, bevel and entrance on, open against
+  frozen: "Easy Text" 39 and 1.5 ms; 132 letters 59 and 2.0 ms; 528 letters 68 and 3.4 ms; 132 letters with
+  Fill Mode Grid 552 and 3.7 ms; 132 letters with three levels 271 and 3.7 ms. A text that changes releases
+  its freeze by itself (the text, a size, the font, a level, a value on the control panel); a change of the
+  animation keeps it. **Release** ends it by hand. A frozen text renders from its bake too. The button is
+  off, with the reason as its tooltip, where a freeze would show a wrong text: Source = Number (the text
+  itself runs), a keyframe or a driver on an input of the still text, a hidden or linked text. The bake is
+  stored in the file: 132 letters with bevel add 6 MB (1.3 MB in a compressed file). Update Groups releases
+  a frozen text first.
+
+### Changed
+
+- Speed: a level builds every different glyph once, as the text does since 3.0.29. Measured with Blender
+  5.3.1, per change of a value: a credits block of 132 letters with one level 200 ms before, 72 ms now; with
+  three levels 469 ms before, 135 ms now; the demo text with three levels 134 ms before, 113 ms now. A text
+  that repeats no glyph takes the time it took. Fill Mode Grid keeps the old way. The levels of a file from
+  before keep their mesh until their outlines are baked again, which the add-on does once with the next
+  change of the text; from then on a level's letter that overlaps its neighbour is built without the
+  neighbour, as the letters of the text are: its bevel is no longer narrowed there (up to 0.013 at size 1).
+- Internal: the easing, the falloff, the range shapes, the bounds, the letter rule and the layer colour are
+  node groups of their own (function library, order 28 of the cloud session). No result changes.
+
+### Known limits
+
+- A bake made with Blender's own button in the modifier shows as frozen, but a change does not release it.
+- Number text: its own Duration does nothing, the animation's Duration runs the number (in every version
+  since 3.0.25; the fix is in work).
+
 ## 3.0.30 - 2027-01-01
 
 ### Changed
