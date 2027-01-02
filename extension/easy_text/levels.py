@@ -47,7 +47,8 @@ SOURCE = "Level Outlines"
 SIGNATURE_KEY = "et_levels_signature"  # on the helper's mesh: what the bake was made from
 OWNER_KEY = "et_levels_owner"  # on the helper: the name of the text it was made for
 HELPER_KEY = "et_levels_helper"  # on the helper's mesh: the add-on made it; the bake writes to no other mesh
-BAKE_VERSION = 2  # part of the signature: raise it when the bake itself changes (2: Join Letters, order 24)
+# part of the signature: raise it when the bake itself changes (2: Join Letters, order 24; 3: et_glyph, order 29)
+BAKE_VERSION = 3
 UNITS = 100000.0  # the polygon offset works on integers: 1 unit = 0.00001 m
 MITER_LIMIT = 3.0  # a sharp corner may reach this many offsets out before it is cut square
 ARC = 0.008  # how far a round corner may leave the true arc, as a share of the offset: as round at any size
@@ -304,7 +305,7 @@ def outline(ob, depsgraph) -> dict | None:
         return {
             "position": np.zeros((0, 2), dtype=np.float64),
             "offsets": np.zeros(1, dtype=np.int32),
-            **dict.fromkeys(("char", "letter", "word", "line"), none),
+            **dict.fromkeys(("char", "letter", "word", "line", "glyph"), none),
             "pivot": np.zeros((0, 3), dtype=np.float32),
         }
     position = np.empty(len(curves.points) * 3, dtype=np.float32)
@@ -322,6 +323,7 @@ def outline(ob, depsgraph) -> dict | None:
         "letter": ints("et_letter_index"),
         "word": ints("et_word_index"),
         "line": ints("et_line_index"),
+        "glyph": ints("et_glyph") if "et_glyph" in curves.attributes else None,  # groups before 3.0.29 have none
         "pivot": _per_curve(curves, "et_pivot", "vector", 3, np.float32, offsets),
     }
 
@@ -349,6 +351,8 @@ def signature(shape: dict, levels: list, rule: str) -> str:
     digest.update(np.round(shape["pivot"].astype(np.float64) * UNITS).astype(np.int64).tobytes())
     for key in ("offsets", "char", "letter", "word", "line"):
         digest.update(np.ascontiguousarray(shape[key]).tobytes())
+    if shape["glyph"] is not None:
+        digest.update(np.ascontiguousarray(shape["glyph"]).tobytes())
     return digest.hexdigest()
 
 
@@ -383,7 +387,12 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
     Join Letters merges the offset outlines of the letters of a word (same line, same word index) into one body
     that carries the attributes of the word's first letter, the lowest character index: .ET Solid fills it as
     one letter with holes and .ET Animation moves it as that letter. A word of one letter is written as without
-    the switch."""
+    the switch.
+
+    et_glyph tells .ET Levels which letters are the same glyph, so a level builds each glyph once: the number the
+    text gave the letter, and for a merged body one that nothing else has. A text whose groups know no glyphs
+    (before 3.0.29) gets no et_glyph: 0 for every letter would make all of them the same. The letters of a level
+    are written in rising order, which .ET Levels counts on."""
     fill = pyclipper.PFT_NONZERO if rule == "Non-Zero" else pyclipper.PFT_EVENODD
     grid = np.round(shape["position"] * UNITS).astype(np.int64)
     offsets, char = shape["offsets"], shape["char"]
@@ -393,15 +402,17 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
         if end - start >= 3:
             letters.setdefault(int(char[curve]), (curve, []))[1].append(grid[start:end].tolist())
     cleaned: dict[int, tuple[int, list]] = {}  # letter index -> (its first curve, its clean polygons)
-    for letter, (curve, paths) in letters.items():
+    for letter, (curve, paths) in sorted(letters.items()):
         try:
             cleaned[letter] = (curve, pyclipper.SimplifyPolygons(paths, fill))
         except pyclipper.ClipperException:
             continue
-    points, edges, index, rows = [], [], [], []
+    points, edges, index, rows, glyphs = [], [], [], [], []
     total = 0
+    known = shape["glyph"] is not None
+    merged = int(shape["glyph"].max()) + 1 if known and len(shape["glyph"]) else 0  # + letter: a merged body's
 
-    def emit(result: list, letter: int, curve: int, level: int) -> None:
+    def emit(result: list, letter: int, curve: int, level: int, *, body: bool = False) -> None:
         nonlocal total
         for path in result:
             size = len(path)
@@ -412,6 +423,8 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
             edges.append(np.stack((ring, np.roll(ring, -1)), axis=1))
             index.append(np.full(size, letter * LEVEL_BASE + level, dtype=np.int32))
             rows.append(np.full(size, curve, dtype=np.int32))
+            if known:
+                glyphs.append(np.full(size, merged + letter if body else shape["glyph"][curve], dtype=np.int32))
             total += size
 
     for level, (delta, rounded, joined) in enumerate(levels, start=1):
@@ -426,8 +439,8 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
                 body[0], body[1] = letter, curve
             body[2].extend(result)
             body[3] += 1
-        for letter, curve, paths, members in bodies.values():
-            emit(_union(paths) if members > 1 and paths else paths, letter, curve, level)
+        for letter, curve, paths, members in sorted(bodies.values(), key=lambda body: body[0]):
+            emit(_union(paths) if members > 1 and paths else paths, letter, curve, level, body=members > 1)
     mesh.clear_geometry()
     if total:
         row = np.concatenate(rows)
@@ -442,6 +455,7 @@ def bake(mesh: bpy.types.Mesh, shape: dict, levels: list, rule: str) -> int:
             ("et_letter_index", shape["letter"][row]),
             ("et_word_index", shape["word"][row]),
             ("et_line_index", shape["line"][row]),
+            *((("et_glyph", np.concatenate(glyphs)),) if known else ()),
         ):
             mesh.attributes.new(name, "INT", "POINT").data.foreach_set("value", values.astype(np.int32))
         pivot = np.ascontiguousarray(shape["pivot"][row], dtype=np.float32)

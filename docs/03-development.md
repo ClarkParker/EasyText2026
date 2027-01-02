@@ -870,6 +870,27 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
   point on its outline near the lower left end, 3e-5 off the straight line between its neighbours. The other
   93 glyphs have the same vertex counts. Where the glyph is built decides such a point; since the cache it
   is the same for every "J" of one text.
+- **The levels are on the cache too (order 29).** The bake writes `et_glyph` on the helper mesh: the number the
+  text gave the letter (the probe's curves still carry it after `expand`), for a body that Join Letters merged
+  one of its own. Per slot `reduce` and `expand` stand around Outline Clean to Dense Caps, as in the text.
+  - Order of the letters: Mesh to Curve (`mesh_to_curve_convert.cc`, `edges_to_curve_point_indices`, tag
+    `v5.3.1`) starts the closed loops at their lowest vertex, in rising order, so the curves stand as the bake
+    wrote them, letter by letter.
+  - A bake without `et_glyph` (add-on up to 3.0.29) goes past the cache: the attribute's Exists, read at the
+    first point of the level, switches it, and the mesh is the one of 3.0.29 to the last bit (18 texts with
+    levels). Every letter as a glyph of its own in the cache was tried first and is not the same: 132 letters
+    with three levels got 16 vertices more, a point of four letters up to 0.022 off.
+  - **Copies of a glyph were never quite the same in a level.** The bake rounds to 0.00001 where the letter
+    stands, so the baked outlines of two copies differ, and Simplify and the bevel limit make more of it: in
+    3.0.29 the copies of one letter differ by up to 0.023 at single points and now and then by 8 vertices (132
+    letters set wide apart). Now every copy is the first one: within 0.0001 of the first copy of 3.0.29, but
+    for one "G" with one more outline point in its cell (as the "J" above).
+  - Times (ms, least of seven, bevel on, all 32 threads / one thread, before and after): 132 letters with one
+    level 200 / 283 and 72 / 114, with three levels 469 / 1521 and 135 / 411; "Easy Text" with three levels (7 of
+    8 letters differ) 71 / 135 and 72 / 143, the owner's demo text with three levels 134 / 416 and 113 / 336.
+  - With other builds on the PC (CPU at 90 %) 3 of 8 runs of the owner's demo text had evaluations of about 210
+    instead of 125 ms, as if text and level ran one after the other (reading, not shown); with the CPU at 50 %
+    none of 6 did, nor any with 2 to 16 threads.
 
 ## Freeze for playback (tag `v5.3.1`; measured in Blender 5.3.1)
 
