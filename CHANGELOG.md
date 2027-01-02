@@ -27,14 +27,28 @@ every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its note
   before keep their mesh until their outlines are baked again, which the add-on does once with the next
   change of the text; from then on a level's letter that overlaps its neighbour is built without the
   neighbour, as the letters of the text are: its bevel is no longer narrowed there (up to 0.013 at size 1).
+- Speed: the bevel uses all cores. Each body of a text is bevelled by itself, side by side (Blender's Mesh
+  Bevel works on one core). Measured with Blender 5.3.1, per change of a value, 3.0.30 against now: two lines
+  with eight bevel segments 87 and 74 ms; letters and digits (62 different glyphs) with three segments 168
+  and 138 ms, with eight 297 and 192 ms; 132 letters with Fill Mode Grid 513 and 332 ms. A short text with
+  three segments takes the time it took (34 ms). The shape is the same; the order of the faces in the mesh
+  is not.
 - Internal: the easing, the falloff, the range shapes, the bounds, the letter rule and the layer colour are
   node groups of their own (function library, order 28 of the cloud session). No result changes.
+
+### Fixed
+
+- Number text: the duration of the number works. Since 3.0.25 the number ran over the Duration of the
+  animation and its own Duration did nothing, because both inputs had one name. The input in the panel
+  Number is now **Number Duration**. Update Groups keeps what a text showed: a Number text takes the
+  animation's Duration, with its keyframes or driver, as its Number Duration. The presets Count Up and
+  Countdown set Number Duration; on a text that is not updated yet they ask for the update first.
 
 ### Known limits
 
 - A bake made with Blender's own button in the modifier shows as frozen, but a change does not release it.
-- Number text: its own Duration does nothing, the animation's Duration runs the number (in every version
-  since 3.0.25; the fix is in work).
+- Update Groups stops when a Number text has keyframes or a driver on the old Duration of the panel Number
+  (they did nothing): delete them first.
 
 ## 3.0.30 - 2027-01-01
 

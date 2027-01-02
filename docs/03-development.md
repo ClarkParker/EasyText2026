@@ -952,6 +952,31 @@ them).
   Mesh Bevel nodes of `.ET Bevel` carry about 108 ms over the four bodies. One Mesh Bevel pass over the front
   and the back loop together gives the same mesh (within 3e-8) in the same time, so the two passes stay.
 
+## Bevel, side by side (3.0.31, tag `v5.3.1`; measured in Blender 5.3.1)
+
+- **Mesh Bevel works on one core**: `source/blender/geometry/intern/mesh_bevel.cc` (`mesh_bevel`, called by
+  `source/blender/nodes/geometry/nodes/node_geo_mesh_bevel.cc` once per real geometry) has no use of
+  `threading::` at all.
+- **A For Each Element zone runs its elements on the worker threads**:
+  `source/blender/nodes/intern/geometry_nodes_foreach_geometry_element_zone.cc` makes one lazy-function node per
+  element (`lf_body_nodes`) in a graph of its own and runs it with `lf::GraphExecutor`; the elements do not
+  depend on each other. Measured with plain nodes (String to Curves, Fill, Extrude, Mesh Bevel), 62 glyphs, eight
+  segments: 99.1 ms in one call, 12.9 ms with one glyph per element; the same vertices within 7e-5.
+- **In `.ET Bevel`**: Split to Instances by Mesh Island (domain Face), Sort Elements by the Group ID, the zone
+  "Each Body" over the instances (`GroupBuilder.for_each`). An element is an instance: it is realized inside,
+  because the fields of the group read the mesh. The zone's output "Mesh" joins what the elements made, in their
+  order. The bodies of a text do not touch, so the shape is the same (`shape_check`, 44 cases); the order of the
+  faces follows the islands.
+- **Not the whole chain**: a zone around Outline Clean, Solid, Bevel and Dense Caps per letter gave the same
+  shape, but the zone builds its body once per element, and that chain has thousands of nodes: 132 letters without
+  bevel went from 16 to 38 ms. Two Mesh Bevel nodes are a small body.
+- **Times**, least of nine, 3.0.30 / 3.0.31: "Easy Text", three segments 34 / 34 ms, eight 47 / 44; two lines
+  (24 letters), eight segments, Bevel Width 0.2: 87 / 74; 132 letters, three segments 53 / 52, eight 79 / 72;
+  62 different glyphs, three segments 168 / 138, eight 297 / 192; 132 letters, Fill Mode Grid 513 / 332.
+- **What a bevel still costs**: the two lines take 12.5 ms with Bevel off and 74 ms with it. Muting
+  `Store et_bevel_limit` in `.ET Outline Clean` takes about 12 ms off (the ray search of `bevel_limit`), for
+  "Easy Text" about 12 of 34 ms: order 31.
+
 ## Function library and the form of the stack (order 28, tag `v5.3.1`)
 
 - The modifier stack hands one geometry set along: `source/blender/blenkernel/intern/mesh_data_update.cc`,

@@ -1273,6 +1273,23 @@ letter to letter) and keep the limits of order 26 (a) in `proto_check`. `shape_c
 are compared loosely, all others must pass. Times from bpy 5.3.1 for "Easy Text" and 132 letters, with all
 threads and with `blender -t 1`.
 
+### Order 31 (2027-01-02): the bevel limit search is the next cost
+
+For: the cloud session, beside order 30 (other file: `et_outline.py`). With Bevel on, `bevel_limit` in
+`.ET Outline Clean` (the ray search) takes about 12 ms on the PC, for "Easy Text" (34 ms in all) as for two
+lines with 24 letters (74 ms; measured by muting `Store et_bevel_limit`). With bevel, every different glyph
+costs about 2 ms (62 glyphs, three segments: 138 ms); without bevel 132 letters take 12 ms. Wanted, on
+`claude/cloud-bevel-limit` cut from the main branch after 3.0.31:
+
+- the same limits for less time: fewer rays, a cheaper first test, or the search only at corners that can
+  collide. `shape_check` (44 cases, 0 differ) and the bevel cases of `verify` must pass unchanged.
+- where else the time per glyph goes with Bevel on (Solid, Dense Caps, UV, Finish), as a table from bpy
+  5.3.1, and what you would change first.
+- times with all threads and with `blender -t 1` for "Easy Text", the two lines "Easy Text" / "Geometry Node
+  v3" (Segments 8, Bevel Width 0.2, Depth 0.6) and letters with digits (62 glyphs), three and eight segments.
+- not wanted: a For Each zone around the whole chain. The PC tried it: the zone builds its body once per
+  element, and 132 letters without bevel went from 16 to 38 ms (docs/03 "Bevel, side by side").
+
 ## Announcements
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
@@ -1283,8 +1300,10 @@ Merges of the local session into the main branch: branch, what it changes, which
   releases a frozen text first; facts in docs/03 "Freeze for playback"). Three helpers of the local
   session built the parts in working copies of their own; the local session merged them, rebuilt and ran
   build, demo_ui, package, smoke, verify, proto_check, update_check, addon_check, shape_check, ruff and
-  pytest on the PC with Blender 5.3.1. CI checks the update from 3.0.30 too. Known and in work on
-  `claude/local-number-duration`: the Number text's own Duration does nothing (two inputs of one name).
+  pytest on the PC with Blender 5.3.1. CI checks the update from 3.0.30 too. Also in it: the bevel per
+  body in a For Each zone (`et_bevel.py`, docs/03 "Bevel, side by side") and the fix of the Number text's
+  duration: the input of the panel Number is now **Number Duration** (two inputs had the name Duration;
+  `verify` now fails on such a pair). Cloud: use that name in anything you write for the Number text.
   Part of the core rebuild the owner said yes to on 01-01. Not released.
 
 - 2027-01-01, `claude/local-effect-stage`: 3.0.30 = order 27 of the cloud session (Fill Mode Grid 37 to 45 %

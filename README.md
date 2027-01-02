@@ -66,6 +66,8 @@ In the 3D viewport sidebar (N) a tab **Easy Text** appears:
   over the fonts installed on the computer) and a font-file loader. For a text on the `Easy Text` control panel
   the panel shows the four cards instead (1. Text Input, 2. Font Settings, 3. Mesh Settings, 4. Animation) with
   the same controls and the same values as the node editor; presets and the font picker work on it too.
+  **Freeze for Playback** bakes the finished letters, so that playback computes the animation only; a change of
+  the text releases the freeze by itself.
 - **Presets**: Headline, Sign (bevel + plate with relief), Reveal (letters rise and turn into place), Typewriter,
   Bounce. The plate belongs to Sign; every other preset switches it off.
 - **Camera and Light**: Add Light Rig (ET Light Rig with key, fill, rim), Add Camera Orbit, Fit Camera to Text,
