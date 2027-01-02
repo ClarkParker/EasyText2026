@@ -82,8 +82,7 @@ def _holds(tree, targets: set[int]) -> bool:
 
 def _idle(node) -> set[str]:
     """The inputs of Text Source that do nothing while its Source is Text, and a frozen text has no other Source: the
-    rest of its panel Number. They must not count, because in ET Text Mesh the input Duration of the animation is
-    wired to the Duration of the number too."""
+    rest of its panel Number. They must not count: a change of them, or keyframes on them, leave the text still."""
     if node.type != "GROUP" or node.node_tree is None or not node.node_tree.name.startswith(CLOCK_GROUP):
         return set()
     return {

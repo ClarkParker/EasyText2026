@@ -495,7 +495,8 @@ def main() -> int:
         return sorted((round(v.co.x, 4), round(v.co.y, 4), round(v.co.z, 4)) for v in geo.mesh.vertices)
 
     number_cases = (
-        # From, To, Start Frame, Duration, Decimals, Format, Prefix, Suffix, frames (values exact in float), Rounding
+        # From, To, Start Frame, Number Duration, Decimals, Format, Prefix, Suffix, frames (values exact in float),
+        # Rounding
         (0.0, 100.0, 1, 100, 0, "Number", "", "", (1, 26, 51, 101, 150), "Nearest"),
         (0.0, 100.0, 1, 100, 1, "Percent", "", "", (26, 76), "Nearest"),
         (100.0, 0.0, 1, 100, 2, "Number", "$ ", " off", (26, 101), "Nearest"),
@@ -520,7 +521,7 @@ def main() -> int:
                 ("From", start_value),
                 ("To", end_value),
                 ("Start Frame", start_frame),
-                ("Duration", duration),
+                ("Number Duration", duration),
                 ("Decimals", decimals),
                 ("Rounding", rounding),
                 ("Format", fmt),

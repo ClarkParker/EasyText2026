@@ -4283,7 +4283,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": "Quad",
-   "description": "Speed curve family. Material curves follow the Material 3 motion tokens; Custom Curve is the Float Curve inside this group.",
+   "description": "Speed curve family. Material curves follow the Material 3 motion tokens; Custom Curve is the Float Curve in the node group .ET Ease.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_210",
@@ -6038,7 +6038,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": "Text",
-   "description": "Text: the typed lines. Number: a value that runs from From to To over Duration frames.",
+   "description": "Text: the typed lines. Number: a value that runs from From to To over Number Duration frames.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_302",
@@ -6081,7 +6081,7 @@
    "default_attribute_name": "",
    "default_input": "VALUE",
    "default_value": 100.0,
-   "description": "Value at Start Frame + Duration.",
+   "description": "Value after Number Duration.",
    "hide_in_modifier": false,
    "hide_value": false,
    "identifier": "Socket_304",
@@ -6138,7 +6138,7 @@
    "max_value": 1000000,
    "menu_expanded": false,
    "min_value": 1,
-   "name": "Duration",
+   "name": "Number Duration",
    "optional_label": false,
    "parent": "Number",
    "socket_type": "NodeSocketInt",
@@ -7778,12 +7778,6 @@
   ],
   [
    "Group Input (Number)",
-   "Socket_202",
-   "Text Source",
-   "Socket_21"
-  ],
-  [
-   "Group Input (Number)",
    "Socket_302",
    "Text Source",
    "Socket_17"
@@ -7805,6 +7799,12 @@
    "Socket_305",
    "Text Source",
    "Socket_20"
+  ],
+  [
+   "Group Input (Number)",
+   "Socket_306",
+   "Text Source",
+   "Socket_21"
   ],
   [
    "Group Input (Number)",
@@ -10577,7 +10577,7 @@
     },
     "Socket_21": {
      "linked": true,
-     "name": "Duration"
+     "name": "Number Duration"
     },
     "Socket_22": {
      "linked": true,

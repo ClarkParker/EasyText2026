@@ -36,7 +36,12 @@ means the file is as it was. Limits, each a stop or a line in the report, never 
   user's and is not touched.
 - Changes made inside the Easy Text groups themselves are replaced with the groups.
 - A menu option that a version renamed is carried over through `RENAMED_OPTIONS` (the old option becomes the new
-  one, with the companion inputs it needs); an option that is not in that table is lost and reported."""
+  one, with the companion inputs it needs); an option that is not in that table is lost and reported.
+- The input Number Duration was named Duration up to 3.0.30, like the one of the animation, and is found by its
+  place in the old groups (`_input_names`). On ET Text Mesh the animation's Duration ran the number then, so there a
+  Number text takes its value, keyframes and driver for Number Duration too (`_Carry.counting`): it counts as it
+  did. Keyframes or a driver on the input that did nothing stop the update. On the control panel each of the two
+  had its own effect: both are carried as they are."""
 
 from __future__ import annotations
 
@@ -78,6 +83,9 @@ RENAMED_OPTIONS: dict[str, dict[str, tuple[str, dict[str, object]]]] = {
 }
 
 
+NUMBER_DURATION = "Number Duration"
+
+
 class UpdateError(RuntimeError):
     """The update did not start or stepped back; the file is as it was."""
 
@@ -103,6 +111,34 @@ def _plain(value):
         return value
 
 
+def _input_names(tree: bpy.types.NodeTree) -> dict[str, str]:
+    """{input name: identifier} of an Easy Text group, by the names of this version. Up to 3.0.30 the Duration of
+    the number, next to Start Frame, had the name of the animation's."""
+    names = dict(tree.get(rigs.SOCKET_MAP_KEY) or {})
+    if NUMBER_DURATION in names:
+        return names
+    for item in tree.interface.items_tree:
+        if item.item_type != "SOCKET" or item.in_out != "INPUT" or item.name != "Duration" or item.parent is None:
+            continue
+        if any(other.item_type == "SOCKET" and other.name == "Start Frame" for other in item.parent.interface_items):
+            if names.get("Duration") == item.identifier:
+                del names["Duration"]
+            names[NUMBER_DURATION] = item.identifier
+    return names
+
+
+def _animation_ran_number(tree: bpy.types.NodeTree) -> bool:
+    """True for an ET Text Mesh that has both inputs under the one name: the animation's fed the number too."""
+    names = _input_names(tree)
+    return {"Duration", NUMBER_DURATION} <= names.keys() and NUMBER_DURATION not in tree[rigs.SOCKET_MAP_KEY]
+
+
+def _socket_names(node: bpy.types.Node) -> list[str]:
+    """The names of a group node's inputs, by the names of this version."""
+    number = _input_names(node.node_tree).get(NUMBER_DURATION)
+    return [NUMBER_DURATION if sock.identifier == number else sock.name for sock in node.inputs]
+
+
 _SLOT_SOURCE = ("type", "attribute_name", "layer_name")  # where an input reads from: its value, an attribute, a layer
 
 
@@ -110,7 +146,7 @@ def _modifier_values(mod: bpy.types.NodesModifier) -> dict[str, tuple]:
     """{input name: (value, {setting of _SLOT_SOURCE: its value})} of a modifier, by the logical names of its group.
     Geometry and closure inputs (ET Effect has them) are slots without a value: there is nothing to carry."""
     found = {}
-    for name, identifier in (mod.node_group.get(rigs.SOCKET_MAP_KEY) or {}).items():
+    for name, identifier in _input_names(mod.node_group).items():
         slot = getattr(mod.properties.inputs, identifier, None)
         if hasattr(slot, "value"):
             source = {setting: getattr(slot, setting) for setting in _SLOT_SOURCE if hasattr(slot, setting)}
@@ -202,11 +238,11 @@ def _panel_sockets(tree: bpy.types.NodeTree) -> Iterator[tuple[tuple[str, str, i
         if node.type != "GROUP" or node.node_tree is None:
             continue
         seen: dict[str, int] = {}
-        for sock in node.inputs:
-            occurrence = seen.get(sock.name, 0)
-            seen[sock.name] = occurrence + 1
+        for name, sock in zip(_socket_names(node), node.inputs, strict=True):
+            occurrence = seen.get(name, 0)
+            seen[name] = occurrence + 1
             if not sock.is_linked and hasattr(sock, "default_value"):
-                yield (node.name, sock.name, occurrence), sock
+                yield (node.name, name, occurrence), sock
 
 
 def _panel_values(tree: bpy.types.NodeTree) -> dict[tuple[str, str, int], tuple]:
@@ -398,10 +434,10 @@ def _panel_positions(tree: bpy.types.NodeTree) -> dict[tuple[str, int], tuple[st
         if node.type != "GROUP" or node.node_tree is None:
             continue
         seen: dict[str, int] = {}
-        for index, sock in enumerate(node.inputs):
-            occurrence = seen.get(sock.name, 0)
-            seen[sock.name] = occurrence + 1
-            found[(node.name, index)] = (node.name, sock.name, occurrence)
+        for index, name in enumerate(_socket_names(node)):
+            occurrence = seen.get(name, 0)
+            seen[name] = occurrence + 1
+            found[(node.name, index)] = (node.name, name, occurrence)
     return found
 
 
@@ -514,8 +550,7 @@ class _Carry:
             for uid, tree in self.panels.items()
         }
         self.names_of = {  # old group -> {identifier: input name}
-            tree.session_uid: {identifier: name for name, identifier in (tree.get(rigs.SOCKET_MAP_KEY) or {}).items()}
-            for tree in old
+            tree.session_uid: {identifier: name for name, identifier in _input_names(tree).items()} for tree in old
         }
         self.positions = {uid: _panel_positions(tree) for uid, tree in self.panels.items()}
         self.needs: dict[int, set[str]] = collections.defaultdict(set)  # old group -> input names to find again
@@ -526,6 +561,8 @@ class _Carry:
         self.panel_pointers: list = []  # (driver target, panel): they point at a panel with another path
         self.panel_drivers: list = []  # (driver F-curve on an old panel, panel, key or None, rebuild or None)
         self.loose: list = []  # (F-curve, key or None, rebuild, text): no user, and no panel it surely belongs to
+        self.number_curves: list = []  # (F-curve or driver, input name, its modifiers, old group, rebuild)
+        self.added: list = []  # (collection, F-curve or driver) that `share_durations` made
         self.undo: list = []  # (holder, attribute, value) before `carry`
         self.actions: list[bpy.types.Action] = []  # the copies of actions that `carry` made
 
@@ -588,7 +625,30 @@ class _Carry:
             kept = self._panel_kept(tree)
             if kept:
                 self.stops.append(f"{label}'s animation while {', '.join(kept)} still uses the old control panel")
+        # the texts whose number runs, now or by keyframes on Source, over the Duration of the animation
+        by_source = [mod for _curve, name, found, *_rest in self.number_curves if name == "Source" for mod in found]
+        self.counting = [
+            mod
+            for _ob, mod in mods
+            if _animation_ran_number(mod.node_group)
+            and (mod in by_source or _modifier_values(mod)["Source"][0] == "Number")
+        ]
+        self.stops += [
+            f"keyframes or a driver on the Duration in the panel Number of {mod.id_data.name!r}, which had no effect "
+            "(delete them first)"
+            for _curve, name, curve_mods, *_rest in self.number_curves
+            if name == NUMBER_DURATION
+            for mod in curve_mods
+            if mod in self.counting
+        ]
         self.stops = sorted(set(self.stops))
+
+    def values(self, mod: bpy.types.NodesModifier) -> dict[str, tuple]:
+        """The values of an old modifier that give the same text on the new group."""
+        found = _modifier_values(mod)
+        if mod in self.counting:
+            found[NUMBER_DURATION] = found["Duration"]
+        return found
 
     def _panel_kept(self, panel: bpy.types.NodeTree) -> list[str]:
         """Users of an old panel tree that the update leaves on it (a node tree of the user): the texts move to
@@ -619,13 +679,14 @@ class _Carry:
         if parsed is None:
             return
         address, identifier, rebuild = parsed
-        hits = {}  # old group -> input name, over the modifiers the path fits
+        hits, hit_mods = {}, []  # old group -> input name, over the modifiers the path fits
         for ob, mod in self.mods:
             if (users and ob not in users) or _modifier_at(ob, address) != mod:
                 continue
             name = self.names_of[mod.node_group.session_uid].get(identifier)
             if name is not None:
                 hits[mod.node_group.session_uid] = name
+                hit_mods.append(mod)
         if not hits:
             return
         if len(hits) > 1:
@@ -634,6 +695,9 @@ class _Carry:
         ((uid, name),) = hits.items()
         self.needs[uid].add(name)
         self.paths.append((holder, uid, name, rebuild))
+        # an action without a user plays nothing: it says nothing about a text and its keyframes stay as they are
+        if users and isinstance(holder, bpy.types.FCurve) and name in ("Source", "Duration", NUMBER_DURATION):
+            self.number_curves.append((holder, name, hit_mods, uid, rebuild))
 
     def _note_slot(self, action: bpy.types.Action, channelbag, users: list) -> None:
         """An action slot that animates panels. A copy of a panel keeps the slot of its original, so several panels
@@ -847,6 +911,27 @@ class _Carry:
             if key not in index_of or rebuild(key[0], index_of[key]) != fcurve.data_path
         }
         return count, sorted(left)
+
+    def share_durations(self, new: dict[str, bpy.types.NodeTree], names: dict[int, str]) -> None:
+        """After `carry`: what animates the Duration of a counting text animates its Number Duration too."""
+        for curve, name, mods, uid, rebuild in self.number_curves:
+            if name != "Duration" or names[uid] not in new or not any(mod in self.counting for mod in mods):
+                continue
+            path, owner = rebuild(new[names[uid]][rigs.SOCKET_MAP_KEY][NUMBER_DURATION]), curve.id_data
+            if isinstance(owner, bpy.types.Action):
+                curves = next(
+                    channelbag.fcurves
+                    for layer in owner.layers
+                    for strip in layer.strips
+                    for channelbag in getattr(strip, "channelbags", ())
+                    if any(item == curve for item in channelbag.fcurves)
+                )
+                copy = curves.new_from_fcurve(curve, data_path=path)
+            else:
+                curves = owner.animation_data.drivers
+                copy = curves.from_existing(src_driver=curve)
+                copy.data_path = path
+            self.added.append((curves, copy))
 
 
 def _action_for(data, own: dict) -> tuple[bpy.types.Action | None, bpy.types.ActionSlot | None]:
@@ -1079,6 +1164,8 @@ class _StepBack:
             elif assets.DIGEST_KEY in text:
                 del text[assets.DIGEST_KEY]
 
+        for curves, curve in self.carry.added:
+            attempt("the animation of Number Duration", curves.remove, curve)
         for holder, attribute, value in [*reversed(self.carry.undo), *reversed(self.settings)]:
             attempt(attribute, write, holder, attribute, value)
         for mod, tree, state in self.modifiers:
@@ -1086,7 +1173,7 @@ class _StepBack:
                 continue
             owner = mod.id_data.name
             attempt(f"the group of {owner!r}", write, mod, "node_group", tree)
-            labels = {identifier: name for name, identifier in (tree.get(rigs.SOCKET_MAP_KEY) or {}).items()}
+            labels = {identifier: name for name, identifier in _input_names(tree).items()}
             for kind, identifier, settings in state:
                 for name, value in settings.items():
                     what = f"{labels.get(identifier, identifier)} of {owner!r}"
@@ -1197,7 +1284,7 @@ def _update(asset: pathlib.Path) -> dict:
     if stops:
         raise UpdateError(f"Not carried over by the update: {'; '.join(stops)}")
 
-    modifier_values = [(ob, mod, names[mod.node_group.session_uid], _modifier_values(mod)) for ob, mod in mods]
+    modifier_values = [(ob, mod, names[mod.node_group.session_uid], carry.values(mod)) for ob, mod in mods]
     panel_values = {names[uid]: _panel_values(tree) for uid, tree in carry.panels.items()}
     places = {names[tree.session_uid]: _material_places(tree) for tree in old}
     fake_users = {names[tree.session_uid]: tree.use_fake_user for tree in old}
@@ -1273,6 +1360,7 @@ def _update(asset: pathlib.Path) -> dict:
             carried += count
             lost += missing if name == assets.PANEL_GROUP else [f"{name}: {item}" for item in missing]
         animated, loose = carry.carry(new, names)
+        carry.share_durations(new, names)
         lost += loose
 
         # With the values back: a material of the old groups that has no place any more stays in the file.

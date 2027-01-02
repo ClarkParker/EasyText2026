@@ -8,6 +8,8 @@ For a plain text and for a bevelled one it checks the evaluated mesh:
   - sides and bevel are quads, caps are n-gons or triangles
   - UVMap: present on corners, finite, caps inside 0..1 when normalised, the band (sides and bevel) continuous:
     the two U values along every band edge differ by less than one contour step, so there is no hidden seam
+Before that, every node group of the file: no two inputs and no two outputs of one name, because the builder and the
+add-on find them by name.
 """
 
 from __future__ import annotations
@@ -442,6 +444,19 @@ def check_profile(label: str, mesh, profile: str, walls) -> list[str]:
     return problems
 
 
+def check_socket_names() -> list[str]:
+    """Two inputs (or two outputs) of one name in a group: whatever looks one up by its name gets the first, so the
+    other does nothing (the Duration of the number and of the animation in ET Text Mesh, up to 3.0.30)."""
+    import bpy
+
+    found = []
+    for tree in bpy.data.node_groups:
+        names = Counter((item.in_out, item.name) for item in tree.interface.items_tree if item.item_type == "SOCKET")
+        found += [f"{tree.name}: {n} {io.lower()}s named {name!r}" for (io, name), n in names.items() if n > 1]
+    print(f"[verify] socket names: {len(bpy.data.node_groups)} groups, double: {found or 'none'}")
+    return found
+
+
 def main() -> int:
     import bpy
 
@@ -498,7 +513,7 @@ def main() -> int:
     cases["grid fill, holes"] = {"Text": HOLES_TEXT, "Font": shipped_font(), "Fill Mode": "Grid", "Bevel": False}
     cases["touching letters, grid fill"] = {**touching, "Fill Mode": "Grid", "Bevel": False}
     open_findings = {"euro, even-odd": ("non-manifold edges",), "euro, even-odd, bevel": ("non-manifold edges",)}
-    problems: list[str] = []
+    problems = check_socket_names()
     walls = None
     for label, settings in cases.items():
         tree = registry.PANEL if label.startswith("control panel") else registry.MAIN
