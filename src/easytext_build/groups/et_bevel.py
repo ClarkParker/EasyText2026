@@ -133,9 +133,31 @@ def build():
                 name=f"Group Bevel {label}",
             )[0]
 
-        ring = bevel_loop(gi["Mesh"], front_edges, profile["Profile"], "Front")
+        # Mesh Bevel works on one core, and a text is many bodies that do not touch. Each island of the mesh is
+        # an element of a For Each zone, so the bodies are bevelled side by side on the worker threads
+        # (docs/03 "Bevel, side by side"). An element is an instance: it is realized for the fields of this
+        # group, which read the mesh itself.
+        bodies = g.node(
+            "GeometryNodeSplitToInstances",
+            "Bodies",
+            props={"domain": "FACE"},
+            inputs={
+                "Geometry": gi["Mesh"],
+                "Group ID": g.node("GeometryNodeInputMeshIsland", "Island")["Island Index"],
+            },
+        )
+        in_order = g.node(
+            "GeometryNodeSortElements",
+            "Bodies in Order",
+            props={"domain": "INSTANCE"},
+            inputs={"Geometry": bodies["Instances"], "Sort Weight": bodies["Group ID"]},
+        )[0]
+        zone_in, zone_out = g.for_each("Each Body", in_order, ("Mesh",))
+        one = g.node("GeometryNodeRealizeInstances", "Body of this Round", inputs={"Geometry": zone_in["Element"]})[0]
+        ring = bevel_loop(one, front_edges, profile["Profile"], "Front")
         ring = bevel_loop(ring, back_edges, profile["Profile Mirrored"], "Back")
-        body = g.switch("GEOMETRY", gi["Bevel"], gi["Mesh"], ring, name="Use Bevel")[0]
+        g.set_input(zone_out, "Mesh", ring)
+        body = g.switch("GEOMETRY", gi["Bevel"], gi["Mesh"], zone_out["Mesh"], name="Use Bevel")[0]
 
     with g.frame("Warning"):
         shown = g.node(
