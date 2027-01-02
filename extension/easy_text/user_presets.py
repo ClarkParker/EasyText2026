@@ -245,8 +245,11 @@ def apply(mod, name: str) -> tuple[int, int]:
     data = _load(preset.path) if preset is not None else None
     if data is None:
         raise FileNotFoundError(f"There is no preset {name}")
-    done = skipped = 0
-    for key, value in data["values"].items():
+    values, done, skipped = dict(data["values"]), 0, 0
+    if values.get("Source") == "Number" and "Duration" in values:
+        # saved up to 3.0.30, when the one Duration ran the number too: both take it, and the text counts as saved
+        values.setdefault("Number Duration", values["Duration"])
+    for key, value in values.items():
         try:
             rigs.set_modifier_input(mod, key, _fitting(mod, key, value))
             done += 1

@@ -830,6 +830,73 @@ def check_number_text(errors: list[str]) -> None:
         print(f"[addon] {where}: Count Up grows, Countdown shrinks, Source Text gives the typed text back")
 
 
+def _durations(mod) -> tuple[int, int]:
+    """(Duration of the animation, Number Duration), each from its own socket and not by way of `rigs`."""
+    if mod.node_group.name == registry.PANEL:
+        nodes = mod.node_group.nodes
+        animation = group_socket(nodes["Animation"], "Duration")
+        return animation.default_value, group_socket(nodes["Text Settings"], "Number Duration").default_value
+    names = dict(mod.node_group[SOCKET_MAP_KEY])
+    return tuple(getattr(mod.properties.inputs, names[name]).value for name in ("Duration", "Number Duration"))
+
+
+def check_durations(errors: list[str]) -> None:
+    """Duration is the animation's and Number Duration the number's, on both kinds of text: every built-in preset
+    sets the one it names and leaves the other alone. A user preset of an older version has one Duration: it goes to
+    the animation, and to the number as well when the preset makes the text a number, which ran on it."""
+    import json
+    import tempfile
+
+    import bpy
+
+    _update, rigs, _assets = _addon()
+    ops = importlib.import_module("easy_text.ops")
+    presets = importlib.import_module("easy_text.user_presets")
+    before = os.environ.get(presets.FOLDER_VARIABLE)
+    for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+        where = f"durations, {kind}"
+        _start(paths.BLEND_FILE, [group], strip=False)
+        _ob, mod = _text_object("text", bpy.data.node_groups[group])
+
+        def reset(mod=mod) -> None:
+            for name, value in (("Source", "Text"), ("Duration", 777), ("Number Duration", 888)):
+                rigs.set_modifier_input(mod, name, value)
+
+        motion = number = 0
+        for key, (_label, _description, values) in ops.PRESETS.items():
+            reset()
+            want = (values.get("Duration", 777), values.get("Number Duration", 888))
+            ops.apply_preset(mod, key)
+            if _durations(mod) != want:
+                errors.append(f"{where}: {key} gives Duration, Number Duration {_durations(mod)}, expected {want}")
+            motion += want[0] != 777
+            number += want[1] != 888
+        if not motion or number != len(ops.NUMBER_PRESETS):
+            errors.append(f"{where}: {motion} presets set Duration, {number} Number Duration")
+        with tempfile.TemporaryDirectory() as folder:
+            os.environ[presets.FOLDER_VARIABLE] = folder
+            try:
+                for name, values, want in (
+                    ("Old Motion", {"Duration": 33}, (33, 888)),
+                    ("Old Number", {"Source": "Number", "Duration": 33}, (33, 33)),
+                    ("New Number", {"Source": "Number", "Duration": 33, "Number Duration": 44}, (33, 44)),
+                ):
+                    content = json.dumps({"name": name, "values": values})
+                    (pathlib.Path(folder) / f"{name}.json").write_text(content, encoding="utf-8")
+                    reset()
+                    _done, skipped = presets.apply(mod, name)
+                    if _durations(mod) != want or skipped:
+                        errors.append(f"{where}: {name} gives {_durations(mod)}, expected {want}, {skipped} skipped")
+            finally:
+                os.environ.pop(presets.FOLDER_VARIABLE, None)
+                if before is not None:
+                    os.environ[presets.FOLDER_VARIABLE] = before
+        print(
+            f"[addon] {where}: {motion} presets set the animation's Duration and leave Number Duration, {number} the "
+            "other way round; user presets with one Duration and with both"
+        )
+
+
 def check_material_library(errors: list[str]) -> None:
     """The bundled material library on both kinds of text: every material appends once, complete and without a
     library entry, and the menu's operator puts it on a layer and on a base material input."""
@@ -1656,8 +1723,7 @@ def check_freeze(errors: list[str]) -> None:
     run = bpy.ops.easytext
 
     def motion_input(mod, name: str) -> tuple:
-        """(owner, property) of an input of the animation. On the control panel two nodes have a Duration, and by its
-        name alone the one of the number text is found."""
+        """(owner, property) of an input of the animation, on the control panel from the node Animation itself."""
         if rigs.is_panel(mod.node_group):
             return group_socket(mod.node_group.nodes["Animation"], name), "default_value"
         return rigs.value_holder(mod, name)
@@ -1876,6 +1942,7 @@ def main() -> int:
     check_levels(errors)
     check_level_glyphs(errors)
     check_number_text(errors)
+    check_durations(errors)
     check_material_library(errors)
     check_user_presets(errors)
     check_variants(errors)

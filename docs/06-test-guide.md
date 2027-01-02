@@ -76,9 +76,9 @@ wrong place.
    other preset after Sign and the plate is gone. The animation presets keep the depth and the bevel the
    letters have.
 4a. **Number text**: preset Count Up, play. Expected: the text counts 0 to 100 over frames 1 to 101 and then
-   holds; the fields From, To, Start Frame, Duration, Decimals, Rounding, Format, Prefix, Suffix appear in the main panel
-   only while Source is Number (panel Number, folded, at the end). Format Timecode mm:ss with From 90, To 0,
-   Duration 2160 is a 90-second countdown at 24 fps; hh:mm:ss:ff adds the frame part; Prefix and Suffix frame
+   holds; the fields From, To, Start Frame, Number Duration, Decimals, Rounding, Format, Prefix, Suffix appear in the
+   main panel only while Source is Number (panel Number, folded, at the end). Format Timecode mm:ss with From 90, To 0,
+   Number Duration 2160 is a 90-second countdown at 24 fps; hh:mm:ss:ff adds the frame part; Prefix and Suffix frame
    the number. Source back to Text shows the typed lines again.
 5. **Camera and Light**: Add Light Rig, Add Camera Orbit, then Fit Camera to Text on a camera without an orbit.
 6. **Export**: Mesh Copy for Export, then File → Export → glTF. Expected: UVMap and material slots in the export.

@@ -157,6 +157,7 @@ def _modifier_values(mod) -> dict:
 
 
 def _panel_values(tree) -> dict:
+    """{"node: input": value}; the Duration of Text Settings (up to 3.0.30) goes by its name of today."""
     found = {}
     for node in tree.nodes:
         if node.type != "GROUP" or node.node_tree is None:
@@ -165,9 +166,9 @@ def _panel_values(tree) -> dict:
         for sock in node.inputs:
             seen[sock.name] = seen.get(sock.name, 0) + 1
             if not sock.is_linked and hasattr(sock, "default_value"):
-                found[f"{node.name}: {sock.name}" + (f" #{seen[sock.name]}" if seen[sock.name] > 1 else "")] = _norm(
-                    sock.default_value
-                )
+                name = f"{node.name}: {sock.name}" + (f" #{seen[sock.name]}" if seen[sock.name] > 1 else "")
+                name = "Text Settings: Number Duration" if name == "Text Settings: Duration" else name
+                found[name] = _norm(sock.default_value)
     return found
 
 
@@ -1697,6 +1698,161 @@ def check_motion(label: str, old: pathlib.Path, *, strip: bool, errors: list[str
     )
 
 
+def _durations(mod) -> dict[str, tuple]:
+    """{"animation" and "number": (owner, property)} of the two durations of a text, found by their places: up to
+    3.0.30 both are named Duration, and on the modifier a name finds only the animation's."""
+    if mod.node_group.name == registry.PANEL:
+        nodes = mod.node_group.nodes
+        number = next(sock for sock in nodes["Text Settings"].inputs if sock.name in ("Duration", "Number Duration"))
+        return {
+            "animation": (nodes["Animation"].inputs["Duration"], "default_value"),
+            "number": (number, "default_value"),
+        }
+    return {
+        "number" if item.parent.name == "Number" else "animation": (
+            getattr(mod.properties.inputs, item.identifier),
+            "value",
+        )
+        for item in mod.node_group.interface.items_tree
+        if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.name in ("Duration", "Number Duration")
+    }
+
+
+def check_number(label: str, old: pathlib.Path, *, strip: bool, errors: list[str]) -> None:
+    """A Number text counts after the update as it did before. Up to 3.0.30 a text on the modifier ran over the
+    Duration of the animation, and its own did nothing: Number Duration takes that value, its keyframes and its
+    driver, also where Source itself is keyed; keyframes on the one that did nothing stop the update. A text with
+    Source Text keeps both, and so does the control panel, where each of the two always had its own effect."""
+    import bpy
+
+    update, rigs, _assets = _addon()
+    frames = (6, 21, 50)
+    counts = {"Source": "Number", "From": 0.0, "To": 100.0, "Start Frame": 1}
+
+    def shown(ob, mod) -> list:
+        found = []
+        for frame in frames:
+            bpy.context.scene.frame_set(frame)
+            found.append((_mesh(ob, mod)[0], _span(ob)))
+        return found
+
+    def make(name: str, tree, values: dict):
+        ob, mod = _text_object(name, tree)
+        _set(rigs, mod, values)
+        for what, value in (("number", 10), ("animation", 40)):
+            setattr(*_durations(mod)[what], value)
+        return ob, mod
+
+    def read(mod) -> tuple:
+        return tuple(getattr(*_durations(mod)[what]) for what in ("number", "animation"))
+
+    def curves(ob) -> list[str]:
+        """The paths of an object's F-curves and drivers."""
+        data = ob.animation_data
+        bags = data.action.layers[0].strips[0].channelbags if data and data.action else ()
+        return [c.data_path for bag in bags for c in bag.fcurves] + [
+            d.data_path for d in (data.drivers if data else ())
+        ]
+
+    # --- texts on the modifier, all in one file
+    where = f"{label}, number, modifier"
+    _start(old, [registry.MAIN], strip=strip)
+    tree = bpy.data.node_groups[registry.MAIN]
+    if "Source" not in tree[SOCKET_MAP_KEY]:
+        print(f"[update] {where}: this version has no Number text")
+        return
+    crossed = "Number Duration" not in tree[SOCKET_MAP_KEY]  # the animation's Duration runs the number
+    texts = {name: make(name, tree, counts) for name in ("counter", "keyed", "driven", "switched")}
+    texts |= {name: make(name, tree, {**counts, "Source": "Text"}) for name in ("typed", "typed, keyed")}
+    runs = "animation" if crossed else "number"  # what runs the number in the old file
+    _keys(*_durations(texts["keyed"][1])[runs], ((1, 20), (30, 60)))
+    owner, attribute = _durations(texts["driven"][1])[runs]
+    owner.driver_add(attribute).driver.expression = "30 + frame / 2"
+    _keys(rigs.input_slot(texts["switched"][1], "Source"), "value", ((1, "Number"), (50, "Text")))
+    _keys(*_durations(texts["typed, keyed"][1])["number"], ((1, 20), (30, 60)))
+    before = {name: shown(*text) for name, text in texts.items()}
+    bpy.context.scene.frame_set(1)
+    if len({str(row) for row in before["counter"]}) < 2 or before["counter"] == before["keyed"]:
+        errors.append(f"{where}: the texts do not count before the update: {before}")
+    paths_before = {name: curves(ob) for name, (ob, _mod) in texts.items()}
+
+    if crossed:  # keyframes that never did anything must not start to run the number
+        ob, mod = make("dead keys", tree, counts)
+        _keys(*_durations(mod)["number"], ((1, 20), (30, 60)))
+        names = _names()
+        try:
+            update.update_file(paths.BLEND_FILE)
+            errors.append(f"{where}: keyframes on the Duration without effect did not stop the update")
+            return
+        except update.UpdateError as exc:
+            if "dead keys" not in str(exc) or _names() != names:
+                errors.append(f"{where}: stopped with {exc}, the file changed: {_names() != names}")
+        action = ob.animation_data.action
+        bpy.data.objects.remove(ob)
+        bpy.data.actions.remove(action)
+    show_new = update._show_new  # a failure after the curves are in: the step back takes them out
+
+    def fail(*_args):
+        raise RuntimeError("stopped by the check")
+
+    update._show_new = fail
+    try:
+        update.update_file(paths.BLEND_FILE)
+        errors.append(f"{where}: the update did not stop")
+    except update.UpdateError:
+        pass
+    finally:
+        update._show_new = show_new
+    if {name: curves(ob) for name, (ob, _mod) in texts.items()} != paths_before or read(texts["counter"][1]) != (
+        10,
+        40,
+    ):
+        errors.append(f"{where}: the step back left other curves or values")
+
+    try:
+        report = update.update_file(paths.BLEND_FILE)
+    except update.UpdateError as exc:
+        errors.append(f"{where}: {exc}")
+        return
+    for name, text in texts.items():
+        after = shown(*text)
+        if after != before[name]:
+            errors.append(f"{where}: {name} shows {after} at frames {frames}, before the update {before[name]}")
+    bpy.context.scene.frame_set(1)
+    want = {"counter": (40 if crossed else 10, 40), "switched": (40 if crossed else 10, 40), "typed": (10, 40)}
+    found = {name: read(texts[name][1]) for name in want}
+    if found != want or report["lost"]:
+        errors.append(f"{where}: Number Duration and Duration are {found}, expected {want}; lost {report['lost']}")
+    for name, whats in (("keyed", {"number", runs}), ("driven", {"number", runs}), ("typed, keyed", {"number"})):
+        ob, mod = texts[name]
+        slots = _durations(mod)
+        expected = sorted(slots[what][0].path_from_id("value") for what in whats)
+        if sorted(curves(ob)) != expected:
+            errors.append(f"{where}: {name} animates {curves(ob)}, expected {expected}")
+    print(
+        f"[update] {where}: six texts the same at frames {frames}; 10 and 40 became Number Duration, Duration "
+        f"{found['counter']} on a Number text and {found['typed']} on a typed one; keyframes, driver, keyed Source"
+    )
+
+    # --- a control-panel text: each duration had its own effect
+    where = f"{label}, number, control panel"
+    for source in ("Number", "Text"):
+        _start(old, [registry.PANEL], strip=strip)
+        ob, mod = make("text", bpy.data.node_groups[registry.PANEL], {**counts, "Source": source})
+        was = shown(ob, mod)
+        setattr(*_durations(mod)["animation"], 41)  # the evidence for the rule: this does not touch the number
+        if shown(ob, mod) != was:
+            errors.append(f"{where}: the animation's Duration changes the text before the update")
+        setattr(*_durations(mod)["animation"], 40)
+        report = update.update_file(paths.BLEND_FILE)
+        if shown(ob, mod) != was or read(mod) != (10, 40) or report["lost"]:
+            errors.append(
+                f"{where}: Source {source}: {shown(ob, mod)} with Number Duration, Duration {read(mod)}, "
+                f"before the update {was} with (10, 40); lost {report['lost']}"
+            )
+        print(f"[update] {where}: Source {source}: the same at frames {frames}, Number Duration, Duration {read(mod)}")
+
+
 def main() -> int:
     if not paths.BLEND_FILE.exists():
         print(f"[update] build the assets first: {paths.BLEND_FILE} is missing")
@@ -1726,6 +1882,7 @@ def main() -> int:
             check_attribute_mode,
             check_create,
             check_motion,
+            check_number,
         ):
             check(label, path, strip=strip, errors=errors)
     if errors:

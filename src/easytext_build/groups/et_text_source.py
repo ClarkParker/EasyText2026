@@ -1,6 +1,6 @@
 """Text source ("Text Settings" on the control panel): String to Curves with every option exposed in panels,
 the character index stored per glyph, glyphs realized. Takes the already joined text (see .ET Lines Join), or
-makes the text itself: with Source = Number the string is a value that runs from From to To over Duration
+makes the text itself: with Source = Number the string is a value that runs from From to To over Number Duration
 frames from Start Frame (Scene Time, Map Range clamped), written as a number with Decimals, a percent, or a
 timecode (mm:ss, or hh:mm:ss:ff with the frame part from the scene's frame rate), between Prefix and Suffix
 (order 23)."""
@@ -27,7 +27,7 @@ NUMBER_INPUTS = (
     "From",
     "To",
     "Start Frame",
-    "Duration",
+    "Number Duration",  # not "Duration": ET Text Mesh has the animation's under that name
     "Decimals",
     "Rounding",
     "Format",
@@ -38,7 +38,7 @@ ROUNDING_DESCRIPTION = (
     "How Number and Percent are cut to Decimals. Nearest: the closest step. Down: a step shows once it is "
     "reached. Up: a countdown shows each number for its whole step and 0 only at the end."
 )
-SOURCE_DESCRIPTION = "Text: the typed lines. Number: a value that runs from From to To over Duration frames."
+SOURCE_DESCRIPTION = "Text: the typed lines. Number: a value that runs from From to To over Number Duration frames."
 FORMAT_DESCRIPTION = (
     "Number or Percent with Decimals; Timecode mm:ss or hh:mm:ss:ff takes the value as seconds "
     "(ff = frames at the scene's frame rate)."
@@ -54,9 +54,9 @@ def declare_number_inputs(g: GroupBuilder, *, decorated: bool = True) -> None:
     ):
         g.input("Source", "menu", description=SOURCE_DESCRIPTION)
         g.input("From", "float", 0.0, min=-1000000.0, max=1000000.0, description="Value at Start Frame.")
-        g.input("To", "float", 100.0, min=-1000000.0, max=1000000.0, description="Value at Start Frame + Duration.")
+        g.input("To", "float", 100.0, min=-1000000.0, max=1000000.0, description="Value after Number Duration.")
         g.input("Start Frame", "int", 1, min=-1000000, max=1000000, description="Frame where the number starts to run.")
-        g.input("Duration", "int", 100, min=1, max=1000000, description="Frames from From to To.")
+        g.input("Number Duration", "int", 100, min=1, max=1000000, description="Frames from From to To.")
         g.input("Decimals", "int", 0, min=0, max=6, description="Decimal places of Number and Percent.")
         g.input("Rounding", "menu", description=ROUNDING_DESCRIPTION)
         g.input("Format", "menu", description=FORMAT_DESCRIPTION)
@@ -106,13 +106,13 @@ def build():
         typed = gi["Text"]
 
     with g.frame("Number"):
-        # The value runs from From to To between Start Frame and Start Frame + Duration, held outside (Map
-        # Range, clamped; a Duration of 0 is kept out by the input's minimum). Scene Time gives the frame and the
+        # The value runs from From to To between Start Frame and Start Frame + Number Duration, held outside (Map
+        # Range, clamped; a duration of 0 is kept out by the input's minimum). Scene Time gives the frame and the
         # seconds of the scene; their ratio is the scene's frame rate (node_geo_input_scene_time.cc, v5.3.1:
         # Seconds = frame / (frs_sec / frs_sec_base)), 0 at frame 0 where the Math node's divide is safe.
         gn = g.inputs(*NUMBER_INPUTS, label="Number")
         time = g.node("GeometryNodeInputSceneTime", "Scene Time")
-        end_frame = g.math("ADD", gn["Start Frame"], gn["Duration"], name="End Frame")[0]
+        end_frame = g.math("ADD", gn["Start Frame"], gn["Number Duration"], name="End Frame")[0]
         value = g.node(
             "ShaderNodeMapRange",
             "Run",

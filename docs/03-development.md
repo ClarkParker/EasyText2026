@@ -419,8 +419,8 @@ Measured on 5.2.0 with a cube edge and with the text mesh; the UV band and `veri
 - Scene Time: `Seconds = frame / (frs_sec / frs_sec_base)` (`node_geo_input_scene_time.cc`); Frame / Seconds is
   the scene's frame rate (0 at frame 0, where the Math node's divide is safe), so the frame part of the timecode
   follows the scene without an input of its own.
-- Map Range (FLOAT, Linear, Clamp) holds the value at From before Start Frame and at To after Start Frame +
-  Duration; Duration has a minimum of 1.
+- Map Range (FLOAT, Linear, Clamp) holds the value at From before Start Frame and at To after Start Frame + Number
+  Duration, which has a minimum of 1.
 - Value to String: FLOAT writes `std::fixed` with Decimals places; INT pads with zeros to Padding characters
   (`node_fn_value_to_string.cc`). Integer Math DIVIDE_FLOOR and MODULO split the whole seconds; Float to Integer
   FLOOR takes the whole seconds and the frame part, the latter with 0.001 frame of slack (`fraction * fps +

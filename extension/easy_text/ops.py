@@ -373,7 +373,14 @@ PRESETS.update(
         "COUNT_UP": (
             "Count Up",
             "The text is a number that counts from 0 to 100 over 100 frames",
-            {**_NUMBER_BASE, "From": 0.0, "To": 100.0, "Duration": 100, "Decimals": 0, "Format": "Number"},
+            {
+                **_NUMBER_BASE,
+                "From": 0.0,
+                "To": 100.0,
+                "Number Duration": 100,
+                "Decimals": 0,
+                "Format": "Number",
+            },
         ),
         "COUNTDOWN": (
             "Countdown",
@@ -383,7 +390,7 @@ PRESETS.update(
                 **_NUMBER_BASE,
                 "From": 10.0,
                 "To": 0.0,
-                "Duration": 240,
+                "Number Duration": 240,
                 "Decimals": 0,
                 "Format": "Number",
                 "Rounding": "Up",
@@ -409,7 +416,8 @@ def _own(value):
 def apply_preset(mod: bpy.types.NodesModifier, key: str) -> list[str]:
     """Set the inputs the preset names on the text; an input this tree does not have is skipped.
 
-    A text made with an older version can lack a menu option the preset uses (3.0.8 gave Easing its families).
+    A text made with an older version can lack a menu option the preset uses (3.0.8 gave Easing its families), or the
+    input Number Duration, without which a number preset would count over the frames of the animation.
     Then nothing is changed and the inputs in question are returned: that text needs the Update button first."""
     done, unknown = [], []
     for name, value in PRESETS[key][2].items():
@@ -417,6 +425,8 @@ def apply_preset(mod: bpy.types.NodesModifier, key: str) -> list[str]:
             before = _own(rigs.get_modifier_input(mod, name))
             rigs.set_modifier_input(mod, name, value)
         except KeyError:
+            if name == "Number Duration":
+                unknown.append(name)
             continue
         except TypeError:  # a menu option the node groups of this text do not have
             unknown.append(name)
