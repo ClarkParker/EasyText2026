@@ -28,13 +28,14 @@ jobs:
       - name: Tests without Blender
         run: pytest -q
       - name: Build assets
-        run: python -m easytext_build.build
+        # ci_check.sh repeats the lines of a failed check as annotations, readable without signing in.
+        run: bash tools/ci_check.sh python -m easytext_build.build
       - name: Smoke test
-        run: python -m easytext_build.smoke
+        run: bash tools/ci_check.sh python -m easytext_build.smoke
       - name: Mesh quality
-        run: python -m easytext_build.verify
+        run: bash tools/ci_check.sh python -m easytext_build.verify
       - name: Prototype of the effect stage (order 25)
-        run: python -m easytext_build.proto_check
+        run: bash tools/ci_check.sh python -m easytext_build.proto_check
       - name: Update path of the add-on
         # Against the build itself and against the asset files of the released versions (their inputs differ).
         run: |
@@ -56,10 +57,10 @@ jobs:
             old="$old${old:+:}/tmp/old/${rev:0:7}/easytext_v3.blend"
           done
           echo "EASYTEXT_OLD_ASSETS=$old" >> "$GITHUB_ENV"
-          EASYTEXT_OLD_ASSETS="$old" python -m easytext_build.update_check
+          EASYTEXT_OLD_ASSETS="$old" bash tools/ci_check.sh python -m easytext_build.update_check
       - name: Operators of the add-on
         # With the same old asset files: presets on a text that is not updated yet.
-        run: python -m easytext_build.addon_check
+        run: bash tools/ci_check.sh python -m easytext_build.addon_check
       - name: Snapshots must be committed
         run: git diff --exit-code -- assets/snapshots assets/blender_assets.cats.txt
       - name: Package the add-on
