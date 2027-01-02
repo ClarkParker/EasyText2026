@@ -8,7 +8,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import assets, fonts, rigs, update
+from . import assets, fonts, lines, rigs, update
 
 # A preset sets the inputs it names and leaves the others. The plate belongs to Sign: every other preset
 # switches it off, so it never stays behind when another preset follows Sign. Reveal, Typewriter and Bounce
@@ -475,9 +475,7 @@ class EASYTEXT_OT_create_text(bpy.types.Operator):
         mod = ob.modifiers.new("Easy Text", "NODES")
         mod.node_group = tree
         if not self.control_panel:
-            lines = self.text.splitlines() or [""]
-            for i, name in enumerate(("Text", "Line 2", "Line 3", "Line 4")):
-                rigs.set_modifier_input(mod, name, lines[i] if i < len(lines) else "")
+            lines.write(mod, self.text.splitlines() or [""])
         for other in context.selected_objects:
             other.select_set(False)
         ob.select_set(True)

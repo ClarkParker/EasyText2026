@@ -18,7 +18,7 @@ import re
 
 import bpy
 
-from . import assets, effects, freeze, layers, levels, materials, ops, rigs, update, user_presets, variants
+from . import assets, effects, freeze, layers, levels, lines, materials, ops, rigs, update, user_presets, variants
 
 CATEGORY = "Easy Text"
 DECORATION = re.compile(r"^[-=| ]+|[-=| ]+$")  # the ASCII frame of node-editor titles
@@ -72,21 +72,29 @@ def _draw_socket(layout, resolve, item, *, text=None):
     layout.prop(owner, attribute, text=item.name if text is None else text)
 
 
-def _draw_items(layout, resolve, items, prefix: str, hide=frozenset(), labels=None, inline=frozenset()) -> None:
+def _draw_items(
+    layout, resolve, items, prefix: str, hide=frozenset(), labels=None, inline=frozenset(), custom=None
+) -> None:
     """`hide`: names of inputs left out; `labels`: input name -> the label shown instead; `inline`: names of
     panels whose inputs are drawn without the panel's own title (all three for a caller that shows a group's
-    shared inputs under what they mean in its case, as the Effects panel does)."""
+    shared inputs under what they mean in its case, as the Effects panel does); `custom`: input name -> a
+    function that draws in its place, or None for nothing (the list of lines in place of the line fields)."""
+    custom = custom or {}
     for item in items:
         if item.item_type == "PANEL" and _plain(item.name) in OWN_PANELS:
             continue
         if item.item_type == "SOCKET" and item.name in hide:
+            continue
+        if item.item_type == "SOCKET" and item.in_out == "INPUT" and item.name in custom:
+            if custom[item.name] is not None:
+                custom[item.name](layout)
             continue
         if item.item_type == "PANEL":
             children = [c for c in item.interface_items if not (c.item_type == "SOCKET" and c.name in hide)]
             if not children and hide:
                 continue  # every input of this panel is left out: no empty title
             if _plain(item.name) in inline:
-                _draw_items(layout, resolve, children, f"{prefix}{item.name}/", hide, labels, inline)
+                _draw_items(layout, resolve, children, f"{prefix}{item.name}/", hide, labels, inline, custom)
                 continue
             gate = GATED.get(_plain(item.name))
             if gate is not None:
@@ -109,6 +117,7 @@ def _draw_items(layout, resolve, items, prefix: str, hide=frozenset(), labels=No
                     hide,
                     labels,
                     inline,
+                    custom,
                 )
         elif item.in_out == "INPUT" and not item.hide_in_modifier and not item.is_panel_toggle:
             if item.socket_type == "NodeSocketMaterial" and resolve(item) is not None:
@@ -120,13 +129,14 @@ def _draw_items(layout, resolve, items, prefix: str, hide=frozenset(), labels=No
 
 
 def draw_modifier_inputs(
-    layout, mod: bpy.types.NodesModifier, hide=frozenset(), labels=None, inline=frozenset()
+    layout, mod: bpy.types.NodesModifier, hide=frozenset(), labels=None, inline=frozenset(), custom=None
 ) -> None:
     tree = mod.node_group
-    _draw_items(layout, _modifier_values(mod), _top_level(tree), f"easytext/{tree.name}/", hide, labels, inline)
+    prefix = f"easytext/{tree.name}/"
+    _draw_items(layout, _modifier_values(mod), _top_level(tree), prefix, hide, labels, inline, custom)
 
 
-def draw_panel_inputs(layout, tree: bpy.types.NodeTree) -> None:
+def draw_panel_inputs(layout, tree: bpy.types.NodeTree, custom=None) -> None:
     """The group nodes of a control-panel tree, one section per card (the first one open)."""
     first = True
     for node in tree.nodes:
@@ -138,7 +148,8 @@ def draw_panel_inputs(layout, tree: bpy.types.NodeTree) -> None:
         header, body = layout.panel(prefix, default_closed=not first)
         header.label(text=title)
         if body is not None:
-            _draw_items(body.column(align=True), _node_values(node), _top_level(node.node_tree), f"{prefix}/")
+            column, items = body.column(align=True), _top_level(node.node_tree)
+            _draw_items(column, _node_values(node), items, f"{prefix}/", custom=custom)
         first = False
 
 
@@ -176,10 +187,11 @@ class EASYTEXT_PT_text(bpy.types.Panel):
         row.operator(ops.EASYTEXT_OT_set_font.bl_idname, text=font.name if font else "System Font", icon="FONT_DATA")
         row.operator(ops.EASYTEXT_OT_load_font.bl_idname, text="", icon="FILEBROWSER")
         freeze.draw(layout, mod)
+        custom = lines.custom(ob, mod)  # the list of lines in place of the line fields
         if rigs.is_panel(mod.node_group):
-            draw_panel_inputs(layout, mod.node_group)
+            draw_panel_inputs(layout, mod.node_group, custom)
         else:
-            draw_modifier_inputs(layout, mod)
+            draw_modifier_inputs(layout, mod, custom=custom)
 
 
 class EASYTEXT_PT_layers(bpy.types.Panel):
