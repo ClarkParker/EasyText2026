@@ -447,6 +447,23 @@ class GroupBuilder:
             self.set_input(ref, f"Item_{i}", value)
         return ref
 
+    def for_each(
+        self, name: str, geometry, outputs: tuple[str, ...], *, domain: str = "INSTANCE"
+    ) -> tuple[NodeRef, NodeRef]:
+        """A For Each Element zone: its body runs once for every element of `geometry`. Returns (zone input node,
+        zone output node): the input's `Element` is one element; the output takes one geometry per name in
+        `outputs` and gives, under the same name, what all elements made, in the order of the elements."""
+        zone_in = self.node("GeometryNodeForeachGeometryElementInput", f"{name} In", label=name)
+        zone_out = self.node("GeometryNodeForeachGeometryElementOutput", f"{name} Out", label=name)
+        zone_in.node.pair_with_output(zone_out.node)
+        zone_out.node.domain = domain
+        items = zone_out.node.generation_items
+        items.clear()
+        for item_name in outputs:
+            items.new("GEOMETRY", item_name)
+        self.set_input(zone_in, "Geometry", geometry)
+        return zone_in, zone_out
+
     def closure(self, name: str, inputs: dict[str, str], outputs: dict[str, str]) -> tuple[NodeRef, NodeRef]:
         """A Closure zone (Blender 5.3): `inputs` and `outputs` map socket names to socket types ("GEOMETRY",
         "FLOAT", ...). Returns (zone input node, zone output node): the zone input's outputs are the closure's
