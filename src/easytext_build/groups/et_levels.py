@@ -6,6 +6,11 @@ letter (et_letter_index, et_word_index, et_line_index, et_pivot) and, as et_char
 LEVEL_BASE plus the level (1..5). That number is one per level and letter, so .ET Solid fills and closes every
 letter of every level on its own, and it tells this group the level of each point.
 
+A level builds every different glyph once, as the text does (order 29, glyph_cache): the bake writes the glyph
+number of each letter too (et_glyph; a body that Join Letters merged has a number of its own). Outlines of
+an older bake have no et_glyph: they go past the cache, every letter built where it stands, until the add-on bakes
+again. Fill Mode Grid goes past it too, as in the text.
+
 Every level in use runs through the text's own stages (order 22): Outline Clean gives the loops the bevel
 limit and the u coordinate, Solid fills and extrudes them by the level's Depth, Bevel and Text UV use the text's
 bevel settings with that depth, Dense Caps rebuilds the caps as quads in Fill Mode Grid (order 26), Finish
@@ -25,7 +30,7 @@ gets it.
 
 from .. import materials
 from ..core import GroupBuilder, heading, subheading
-from . import et_bevel, et_dense_caps, et_finish, et_outline, et_profile, et_solid, et_uv
+from . import et_bevel, et_dense_caps, et_finish, et_outline, et_profile, et_solid, et_uv, glyph_cache
 
 NAME = ".ET Levels"
 SLOTS = 5
@@ -176,7 +181,7 @@ def build():
         centre_xy = g.vmath("MULTIPLY", centre, (1.0, 1.0, 0.0), name="Centre XY")[0]
 
     with g.frame("Outlines"):
-        gi = g.inputs(SOURCE, "Front Material", label="Outlines")
+        gi = g.inputs(SOURCE, "Front Material", "Fill Mode", label="Outlines")
         baked = g.node(
             "GeometryNodeObjectInfo",
             "Baked Outlines",
@@ -184,6 +189,11 @@ def build():
             props={"transform_space": "ORIGINAL"},
         )["Geometry"]
         front = g.fallback("MATERIAL", gi["Front Material"], materials.ensure("ET Front"), name="Front Material")
+        if glyph_cache.ENABLED:
+            # Grid cuts every letter from one grid over the whole text (see .ET Mesh Generation)
+            is_grid = g.group(et_solid.NAME, "Fill Mode of Solid", inputs={"Fill Mode": gi["Fill Mode"]})["Grid"]
+            no_grid = g.boolean("NOT", is_grid, name="No Grid Fill")[0]
+            has_glyph = g.named(glyph_cache.GLYPH, "INT", name="Baked Glyph")["Exists"]
 
     levels = []
     for slot, is_on in zip(slots, on, strict=True):
@@ -205,6 +215,15 @@ def build():
                 inputs={"Switch": is_on, "True": loops},
             )[0]
             curves = g.node("GeometryNodeMeshToCurve", f"L{slot} Loops", inputs={"Mesh": loops})["Curve"]
+            if glyph_cache.ENABLED:
+                # An older bake has no et_glyph; read as 0 it would make every letter a copy of the first. A
+                # level without a point (an inset wider than the strokes) reads as False too and has no letters
+                # to put anywhere.
+                known = g.sample_index(loops, has_glyph, 0, data_type="BOOLEAN", name=f"L{slot} Glyphs Known")[0]
+                cached = g.boolean("AND", no_grid, known, name=f"L{slot} Cached")[0]
+                # Mesh to Curve keeps the order of the baked loops, and the bake writes letter by letter
+                cache = glyph_cache.reduce(g, curves, label=f"L{slot}")
+                curves = g.switch("GEOMETRY", cached, curves, cache["Curves"], name=f"L{slot} Letters to Build")[0]
             # the text's stages: cleaning (bevel limit, u), fill and extrusion, bevel, UVs, finish
             clean = g.group(
                 et_outline.NAME,
@@ -255,6 +274,14 @@ def build():
                     "Front Material": front,
                 },
             )["Mesh"]
+            if glyph_cache.ENABLED:
+
+                def on_every_letter(built, label: str, cached=cached, cache: dict = cache):
+                    every = glyph_cache.expand(g, built, cache["Letters"], domain="FACE", label=label)
+                    return g.switch("GEOMETRY", cached, built, every, name=f"{label} of Level")[0]
+
+                capped = on_every_letter(capped, f"L{slot} Mesh")
+                solid = on_every_letter(solid, f"L{slot} Reference")
             with_uv = g.group(
                 et_uv.NAME,
                 f"L{slot} Text UV",

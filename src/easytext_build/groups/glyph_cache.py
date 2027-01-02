@@ -12,6 +12,8 @@ A letter is therefore the same wherever it stands. Before the cache the chain bu
 stood, and where two of them overlapped (tight spacing, script fonts) the wall of the neighbour narrowed the
 bevel of a letter; that is gone. Letters that do not overlap are built as before.
 
+.ET Levels does the same with the baked outlines of every level, whose glyph numbers the add-on's bake writes.
+
 Measured in Blender 5.3.1 (docs/03-development.md, "Glyph cache"): Instance Reference gives the same index for
 the same glyph. Split to Instances gives its instances in no order of the Group ID (22 letters came as 0, 1, 2,
 3, 4, 5, 89, 9, ...), so they are sorted by it. On Realize an attribute of the instances lands on the point
@@ -32,86 +34,101 @@ SPREAD = 1.5  # cell size in units of the largest glyph, measured around the piv
 LETTER_ATTRIBUTES = ("et_char_index", "et_word_index", "et_line_index", "et_letter_index", "et_pivot")
 
 
-def reduce(g: GroupBuilder, curves) -> dict:
-    """The kept letters, each in a cell of its own ("Curves"), and the letter table ("Letters")."""
-    char = g.named("et_char_index", "INT", name="Letter")["Attribute"]
-    glyph = g.named(GLYPH, "INT", name="Glyph")["Attribute"]
-    pivot = g.named("et_pivot", "FLOAT_VECTOR", name="Pivot")["Attribute"]
+def reduce(g: GroupBuilder, curves, *, label: str = "") -> dict:
+    """The kept letters, each in a cell of its own ("Curves"), and the letter table ("Letters").
+
+    `curves` carry LETTER_ATTRIBUTES and GLYPH, their letters in rising order of et_char_index. `label` goes
+    before the names of the nodes, for a group that holds more than one cache."""
+
+    def n(name: str) -> str:
+        return f"{label} {name}" if label else name
+
+    char = g.named("et_char_index", "INT", name=n("Letter"))["Attribute"]
+    glyph = g.named(GLYPH, "INT", name=n("Glyph"))["Attribute"]
+    pivot = g.named("et_pivot", "FLOAT_VECTOR", name=n("Pivot"))["Attribute"]
 
     def running(name: str, value, group=None, data_type: str = "INT"):
         inputs = {"Value": value}
         if group is not None:
             inputs["Group Index"] = group
         return g.node(
-            "GeometryNodeAccumulateField", name, props={"data_type": data_type, "domain": "POINT"}, inputs=inputs
+            "GeometryNodeAccumulateField", n(name), props={"data_type": data_type, "domain": "POINT"}, inputs=inputs
         )
 
     # Realize keeps the letters in character order, so the first point of a glyph belongs to its first letter.
     first_of_glyph = g.compare(
-        "EQUAL", running("Points of Glyph Before", 1, glyph)["Trailing"], 0, data_type="INT", name="First of Glyph"
+        "EQUAL", running("Points of Glyph Before", 1, glyph)["Trailing"], 0, data_type="INT", name=n("First of Glyph")
     )[0]
     first_of_letter = g.compare(
-        "EQUAL", running("Points of Letter Before", 1, char)["Trailing"], 0, data_type="INT", name="First of Letter"
+        "EQUAL", running("Points of Letter Before", 1, char)["Trailing"], 0, data_type="INT", name=n("First of Letter")
     )[0]
-    kept = running("Kept Letter", g.switch("INT", first_of_glyph, 0, char, name="Letter if First")[0], glyph)["Total"]
-    is_kept = g.compare("EQUAL", char, kept, data_type="INT", name="Is Kept Letter")[0]
+    kept = running("Kept Letter", g.switch("INT", first_of_glyph, 0, char, name=n("Letter if First"))[0], glyph)[
+        "Total"
+    ]
+    is_kept = g.compare("EQUAL", char, kept, data_type="INT", name=n("Is Kept Letter"))[0]
     kept_pivot = running(
         "Pivot of Kept Letter",
-        g.switch("VECTOR", first_of_glyph, (0.0, 0.0, 0.0), pivot, name="Pivot if First")[0],
+        g.switch("VECTOR", first_of_glyph, (0.0, 0.0, 0.0), pivot, name=n("Pivot if First"))[0],
         glyph,
         "FLOAT_VECTOR",
     )["Total"]
     # Split to Instances gives the kept letters in no order; sorted by letter, a kept letter is found by its
     # rank among them (see expand)
     counted = g.switch(
-        "INT", g.boolean("AND", first_of_letter, is_kept, name="Kept Letter Starts")[0], 0, 1, name="Count Kept"
+        "INT", g.boolean("AND", first_of_letter, is_kept, name=n("Kept Letter Starts"))[0], 0, 1, name=n("Count Kept")
     )[0]
     kept_before = running("Kept Letters Before", counted)["Trailing"]
-    rank = running("Rank", g.switch("INT", first_of_glyph, 0, kept_before, name="Rank if First")[0], glyph)["Total"]
+    rank = running("Rank", g.switch("INT", first_of_glyph, 0, kept_before, name=n("Rank if First"))[0], glyph)["Total"]
 
     # A cell for every kept letter. All letters laid on their pivots show how far a glyph reaches around its
     # pivot; cells of one and a half times that keep the letters apart (the pivot of a glyph is the same in
     # every letter of it: node_geo_string_to_curves.cc, v5.3.1, create_curve_instances keeps it per character).
-    position = g.node("GeometryNodeInputPosition", "Position")[0]
+    position = g.node("GeometryNodeInputPosition", n("Position"))[0]
     on_pivots = g.node(
         "GeometryNodeSetPosition",
-        "Letters on their Pivots",
-        inputs={"Geometry": curves, "Position": g.vmath("SUBTRACT", position, pivot, name="Around Pivot")[0]},
+        n("Letters on their Pivots"),
+        inputs={"Geometry": curves, "Position": g.vmath("SUBTRACT", position, pivot, name=n("Around Pivot"))[0]},
     )[0]
-    reach = g.node("GeometryNodeBoundBox", "Glyph Reach", inputs={"Geometry": on_pivots})
-    size = g.separate_xyz(g.vmath("SUBTRACT", reach["Max"], reach["Min"], name="Reach Size")[0], name="Reach XY")
-    cell = g.math("MULTIPLY", g.math("MAXIMUM", size["X"], size["Y"], name="Largest Glyph")[0], SPREAD, name="Cell")[0]
-    column = g.int_math("FLOORED_MODULO", rank, COLUMNS, name="Column")[0]
-    row = g.int_math("DIVIDE_FLOOR", rank, COLUMNS, name="Row")[0]
+    reach = g.node("GeometryNodeBoundBox", n("Glyph Reach"), inputs={"Geometry": on_pivots})
+    size = g.separate_xyz(g.vmath("SUBTRACT", reach["Max"], reach["Min"], name=n("Reach Size"))[0], name=n("Reach XY"))
+    cell = g.math(
+        "MULTIPLY", g.math("MAXIMUM", size["X"], size["Y"], name=n("Largest Glyph"))[0], SPREAD, name=n("Cell")
+    )[0]
+    column = g.int_math("FLOORED_MODULO", rank, COLUMNS, name=n("Column"))[0]
+    row = g.int_math("DIVIDE_FLOOR", rank, COLUMNS, name=n("Row"))[0]
     cell_of_glyph = g.combine_xyz(
-        g.math("MULTIPLY", column, cell, name="Cell X")[0],
-        g.math("MULTIPLY", g.math("MULTIPLY", row, cell, name="Row × Cell")[0], -1.0, name="Cell Y")[0],
+        g.math("MULTIPLY", column, cell, name=n("Cell X"))[0],
+        g.math("MULTIPLY", g.math("MULTIPLY", row, cell, name=n("Row × Cell"))[0], -1.0, name=n("Cell Y"))[0],
         0.0,
-        name="Cell of Glyph",
+        name=n("Cell of Glyph"),
     )[0]
-    in_cell = g.vmath("ADD", g.vmath("SUBTRACT", position, kept_pivot, name="Around Kept Pivot")[0], cell_of_glyph)[0]
-    way = g.vmath("SUBTRACT", pivot, cell_of_glyph, name="Way from Cell")[0]
+    in_cell = g.vmath("ADD", g.vmath("SUBTRACT", position, kept_pivot, name=n("Around Kept Pivot"))[0], cell_of_glyph)[
+        0
+    ]
+    way = g.vmath("SUBTRACT", pivot, cell_of_glyph, name=n("Way from Cell"))[0]
 
-    ranked = g.store(curves, RANK, rank, domain="POINT", data_type="INT", name="Store Rank")[0]
-    placed = g.node("GeometryNodeSetPosition", "Ways", inputs={"Geometry": ranked, "Position": way})[0]
+    ranked = g.store(curves, RANK, rank, domain="POINT", data_type="INT", name=n("Store Rank"))[0]
+    placed = g.node("GeometryNodeSetPosition", n("Ways"), inputs={"Geometry": ranked, "Position": way})[0]
     firsts = g.node(
         "GeometryNodeSeparateGeometry",
-        "First Points",
+        n("First Points"),
         props={"domain": "POINT"},
         inputs={"Geometry": placed, "Selection": first_of_letter},
     )["Selection"]
-    table = g.node("GeometryNodeCurveToPoints", "Letter Table", props={"mode": "EVALUATED"}, inputs={"Curve": firsts})[
-        "Points"
+    table = g.node(
+        "GeometryNodeCurveToPoints", n("Letter Table"), props={"mode": "EVALUATED"}, inputs={"Curve": firsts}
+    )["Points"]
+    table = g.node("GeometryNodeRemoveAttribute", n("Table without Glyph"), inputs={"Geometry": table, "Name": GLYPH})[
+        0
     ]
-    table = g.node("GeometryNodeRemoveAttribute", "Table without Glyph", inputs={"Geometry": table, "Name": GLYPH})[0]
     kept_curves = g.node(
         "GeometryNodeSeparateGeometry",
-        "Kept Letters",
+        n("Kept Letters"),
         props={"domain": "CURVE"},
         inputs={"Geometry": curves, "Selection": is_kept},
     )["Selection"]
     kept_curves = g.node(
-        "GeometryNodeSetPosition", "Kept Letters in Cells", inputs={"Geometry": kept_curves, "Position": in_cell}
+        "GeometryNodeSetPosition", n("Kept Letters in Cells"), inputs={"Geometry": kept_curves, "Position": in_cell}
     )[0]
     return {"Curves": kept_curves, "Letters": table}
 

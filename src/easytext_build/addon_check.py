@@ -683,6 +683,115 @@ def check_levels(errors: list[str]) -> None:
         )
 
 
+def _level_points(ob, material) -> tuple[tuple, dict]:
+    """(vertices, edges, faces) of the evaluated mesh, and per letter the vertices of its level faces, measured
+    from the letter's pivot, with the pivot."""
+    import bpy
+    import numpy as np
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    depsgraph.update()
+    geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+    mesh = geometry.mesh
+    slots = {index for index, slot in enumerate(mesh.materials) if slot is not None and slot.name == material.name}
+    used = sorted({v for polygon in mesh.polygons if polygon.material_index in slots for v in polygon.vertices})
+    place = np.array([mesh.vertices[v].co for v in used], dtype=np.float64).reshape(-1, 3)
+    letter = np.array([mesh.attributes["et_char_index"].data[v].value for v in used], dtype=np.int64)
+    pivot = np.array([mesh.attributes["et_pivot"].data[v].vector for v in used], dtype=np.float64).reshape(-1, 3)
+    points = {int(i): (place[letter == i] - pivot[letter == i], pivot[letter == i][0]) for i in np.unique(letter)}
+    return (len(mesh.vertices), len(mesh.edges), len(mesh.polygons)), points
+
+
+def check_level_glyphs(errors: list[str]) -> None:
+    """A level builds every different glyph once (order 29). Every copy of a letter is the first one, moved; an
+    older bake, which wrote no et_glyph, gives the same mesh without a new bake, is baked again by the next
+    refresh, and gives the same mesh then; two joined words that start with the same letter keep their own
+    bodies. The letters stand apart: where they overlap, a letter is built without its neighbour on purpose."""
+    import bpy
+
+    from .shape_check import VERTEX_TOL, _nearest
+
+    _update, rigs, _assets = _addon()
+    levels = importlib.import_module("easy_text.levels")
+    if levels.pyclipper is None:
+        errors.append("level glyphs: pyclipper is not installed in this Python")
+        return
+    copy_tol = 5e-6  # one built glyph moved about: rounding only. Letters built one by one differ by up to 8e-5
+    # text, Join Letters, the bodies of the level, the different ones among them
+    for words, joined, bodies, different in (("Hello Bello", False, 10, 5), ("To Ti", True, 2, 2)):
+        where = f"level glyphs, {words}"
+        _start(paths.BLEND_FILE, [registry.MAIN], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[registry.MAIN])
+        for name, value in (("Text", words), ("Bevel", True), ("Character Spacing", 1.6)):
+            rigs.set_modifier_input(mod, name, value)
+        levels.add(mod)
+        levels.write(mod, 1, {"Offset": 0.05, "Round": True, "Join Letters": joined})
+        material = levels.get(mod, 1, "Material")
+
+        def refresh(ob=ob) -> bool:
+            depsgraph = bpy.context.evaluated_depsgraph_get()
+            depsgraph.update()
+            return levels.refresh(ob, depsgraph)
+
+        def glyphs(mod=mod) -> dict[int, int]:
+            """letter -> et_glyph on the baked outlines"""
+            mesh = rigs.get_modifier_input(mod, levels.SOURCE).data
+            layer, index = mesh.attributes.get("et_glyph"), mesh.attributes["et_char_index"]
+            if layer is None:
+                return {}
+            return {i.value // levels.LEVEL_BASE: g.value for i, g in zip(index.data, layer.data, strict=True)}
+
+        def compare(what: str, one: tuple, other: tuple, where=where) -> None:
+            (counts_a, a), (counts_b, b) = one, other
+            wrong = [f"(vertices, edges, faces) {counts_a} -> {counts_b}"] if counts_a != counts_b else []
+            if a.keys() != b.keys():
+                wrong.append(f"letters {sorted(a)} -> {sorted(b)}")
+            for i in sorted(a.keys() & b.keys()):
+                wrong += _nearest(f"letter {i}", a[i][0] + a[i][1], b[i][0] + b[i][1], VERTEX_TOL)
+            if wrong:
+                errors.append(f"{where}: {what}: {'; '.join(wrong[:4])}")
+
+        refresh()
+        of_letter, built = glyphs(), _level_points(ob, material)
+        first = {}
+        for letter in sorted(of_letter):
+            first.setdefault(of_letter[letter], letter)
+        if len(of_letter) != bodies or len(first) != different or sorted(built[1]) != sorted(of_letter):
+            errors.append(f"{where}: et_glyph per letter {of_letter}, the level has the letters {sorted(built[1])}")
+            continue
+        for letter, glyph in of_letter.items():
+            own, model = built[1][letter][0], built[1][first[glyph]][0]
+            wrong = _nearest("vertices", model, own, copy_tol)
+            if len(own) != len(model) or wrong:
+                errors.append(
+                    f"{where}: letter {letter} is not letter {first[glyph]} moved: {len(model)} -> {len(own)} {wrong}"
+                )
+
+        # the bake of version 2, as the add-on up to 3.0.29 wrote it
+        target = rigs.get_modifier_input(mod, levels.SOURCE)
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        before = {**levels.outline(ob, depsgraph), "glyph": None}
+        version, levels.BAKE_VERSION = levels.BAKE_VERSION, 2
+        try:
+            levels.bake(target.data, before, levels.settings(mod), levels.fill_rule(mod))
+            target.data[levels.SIGNATURE_KEY] = levels.signature(before, levels.settings(mod), levels.fill_rule(mod))
+        finally:
+            levels.BAKE_VERSION = version
+        target.update_tag()
+        if glyphs():
+            errors.append(f"{where}: a bake without glyph numbers wrote et_glyph")
+        old = _level_points(ob, material)
+        compare("an older bake against a new one", built, old)
+        if not refresh() or glyphs() != of_letter or refresh():
+            errors.append(f"{where}: the older bake was not baked again once; et_glyph per letter {glyphs()}")
+        compare("the older bake after the refresh", old, _level_points(ob, material))
+        print(
+            f"[addon] {where}: {bodies} bodies, {different} built, {built[0][0]} vertices; every copy is the first "
+            "one moved; an older bake gives the same mesh before and after its refresh"
+        )
+
+
 def _faces_at(ob, frame: int) -> int:
     import bpy
 
@@ -1517,6 +1626,7 @@ def main() -> int:
     check_presets(errors)
     check_layers(errors)
     check_levels(errors)
+    check_level_glyphs(errors)
     check_number_text(errors)
     check_material_library(errors)
     check_user_presets(errors)
