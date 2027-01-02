@@ -12,7 +12,6 @@ CLASSES = (
     *ops.CLASSES,
     *layers.CLASSES,
     *levels.CLASSES,
-    *lines.CLASSES,
     *effects.CLASSES,
     *freeze.CLASSES,
     *materials.CLASSES,

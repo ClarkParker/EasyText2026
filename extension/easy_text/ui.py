@@ -136,7 +136,7 @@ def draw_modifier_inputs(
     _draw_items(layout, _modifier_values(mod), _top_level(tree), prefix, hide, labels, inline, custom)
 
 
-def draw_panel_inputs(layout, tree: bpy.types.NodeTree, custom=None) -> None:
+def draw_panel_inputs(layout, tree: bpy.types.NodeTree, custom=None, custom_node=None) -> None:
     """The group nodes of a control-panel tree, one section per card (the first one open)."""
     first = True
     for node in tree.nodes:
@@ -149,7 +149,8 @@ def draw_panel_inputs(layout, tree: bpy.types.NodeTree, custom=None) -> None:
         header.label(text=title)
         if body is not None:
             column, items = body.column(align=True), _top_level(node.node_tree)
-            _draw_items(column, _node_values(node), items, f"{prefix}/", custom=custom)
+            here = custom if node == custom_node else None  # the box stands on the node that holds the lines
+            _draw_items(column, _node_values(node), items, f"{prefix}/", custom=here)
         first = False
 
 
@@ -187,9 +188,9 @@ class EASYTEXT_PT_text(bpy.types.Panel):
         row.operator(ops.EASYTEXT_OT_set_font.bl_idname, text=font.name if font else "System Font", icon="FONT_DATA")
         row.operator(ops.EASYTEXT_OT_load_font.bl_idname, text="", icon="FILEBROWSER")
         freeze.draw(layout, mod)
-        custom = lines.custom(ob, mod)  # the list of lines in place of the line fields
+        custom, node = lines.custom(ob, mod)  # the box of lines in place of the line fields
         if rigs.is_panel(mod.node_group):
-            draw_panel_inputs(layout, mod.node_group, custom)
+            draw_panel_inputs(layout, mod.node_group, custom, node)
         else:
             draw_modifier_inputs(layout, mod, custom=custom)
 

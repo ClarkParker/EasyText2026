@@ -49,8 +49,8 @@ jobs:
           # Assets of later versions (no tags), by commit: 3.0.12, 3.0.14, 3.0.16, 3.0.17, 3.0.18 (saved by
           # Blender 5.2), 3.0.19, 3.0.20, the first with Levels, 3.0.21, 3.0.22 and 3.0.23 (saved by 5.3.1),
           # 3.0.26, the first with an effect, 3.0.27 (the last before the glyph cache),
-          # 3.0.29 (the first with it), 3.0.30.
-          for rev in 9dfcf08468bcbe7d59ed74e0466b379c5854296e 23a253a4c86747065d43ff4c14e36e4610ef70f7 674df2e798e3f9a99dabab0068beedbf6849ae95 d662d134e140b70c400f8f465104936b95a26c02 e9adfbc24704d5243776e783795d65db94fb06eb c4750b6b49a8506aa5f1925fcb1ea1113cbb2694 b2587bb8d14c7edfd92566488ea3d72dadc3a3b1 505fbdecf4cb6038d612011a87556c2c8b289b15 08531391abdd746473b63551f5ccac32a1fbfbc8 302da6fa11aa81aabbef8971dfb4dc655e916f90 71ff7047b176807d766dc8baf55ab94018975954 1205d9f47e8ced76bfff7c987dfc796ad9835b6f 81fdd2895c5adce38e26e2ef2ac8913915960518 1f1f1239284e1bc029f40a4ba3ef38010b1fb274; do
+          # 3.0.29 (the first with it), 3.0.30, 3.0.31 (the first with Freeze).
+          for rev in 9dfcf08468bcbe7d59ed74e0466b379c5854296e 23a253a4c86747065d43ff4c14e36e4610ef70f7 674df2e798e3f9a99dabab0068beedbf6849ae95 d662d134e140b70c400f8f465104936b95a26c02 e9adfbc24704d5243776e783795d65db94fb06eb c4750b6b49a8506aa5f1925fcb1ea1113cbb2694 b2587bb8d14c7edfd92566488ea3d72dadc3a3b1 505fbdecf4cb6038d612011a87556c2c8b289b15 08531391abdd746473b63551f5ccac32a1fbfbc8 302da6fa11aa81aabbef8971dfb4dc655e916f90 71ff7047b176807d766dc8baf55ab94018975954 1205d9f47e8ced76bfff7c987dfc796ad9835b6f 81fdd2895c5adce38e26e2ef2ac8913915960518 1f1f1239284e1bc029f40a4ba3ef38010b1fb274 6ad07edee74da6b8fe6d80f215a626089360e929; do
             git fetch --depth 1 origin $rev
             mkdir -p /tmp/old/${rev:0:7}
             git show $rev:assets/easytext_v3.blend > /tmp/old/${rev:0:7}/easytext_v3.blend

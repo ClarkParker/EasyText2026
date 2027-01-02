@@ -121,6 +121,12 @@ wrong place.
    driven input of that text (also on the control panel, in an NLA strip, or read by a driver elsewhere)
    animates after the update exactly as before.
 
+9. **Lines** (3.0.32): select a text; under Text the sidebar shows one box with its lines. Click into it,
+   type, Shift Enter for a new line, Enter to finish. Expected: the text follows after Enter, with as many
+   lines as you typed (an empty line is a gap); Escape drops the edit; Ctrl+Z brings the old lines back;
+   a pasted list of names keeps its lines. On the control panel text a very long list (over about 4000
+   characters) is refused with "Too long for the control panel".
+
 Tell me: missing controls, wrong order, labels you would name differently, anything that needs a tooltip.
 
 ## 4. Known limits in this round

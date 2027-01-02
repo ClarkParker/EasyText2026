@@ -1810,15 +1810,41 @@ def check_lines(errors: list[str]) -> None:
                 sizes = [len(value.encode()) for value in fields(mod)]
                 if max(sizes) > lines.SOCKET_BYTES:
                     errors.append(f"{where}: after 120 lines the fields hold {sizes} bytes")
-                for case, new in (("150 lines", long), ("600 two-byte letters", ["ä" * 600])):
+                refused = (
+                    ("150 lines", long),
+                    ("600 two-byte letters", ["ä" * 600]),
+                    ("a line of 1024 bytes", ["x" * 1024]),
+                    ("five lines of 1023 bytes", ["x" * 1023] * 5),
+                )
+                for case, new in refused:
                     held, points = fields(mod), len(_points(ob, 1))
                     done = lines.write(mod, new)
                     if done or fields(mod) != held or len(_points(ob, 1)) != points or not points:
                         errors.append(f"{where}: {case}: write {done}, or the fields or the mesh changed")
                 put(ob, mod, ["ä" * 500])
+                # to the byte: a field keeps 1023 bytes, and an empty line after a full field goes to the next one
+                for new in (["x" * 1023], ["x" * 1023] * 4, ["x" * 1023, "", "B"], ["ä" * 511 + "x", "B" * 1023]):
+                    put(ob, mod, new)
+                    sizes = [len(value.encode()) for value in fields(mod)]
+                    if max(sizes) > 1023:
+                        errors.append(f"{where}: lines of {[len(line.encode()) for line in new]} bytes: fields {sizes}")
             else:
                 put(ob, mod, long)
                 put(ob, mod, ["ä" * 600])
+
+            # fields filled by hand with a gap between them: written again as read, the text looks the same
+            ob, mod = start(group)
+            fill(mod, ["A", "", "C"])
+            typed = mesh_of(ob)
+            if lines.read(mod) != ["A", "C"] or not lines.write(mod, lines.read(mod)) or not same(typed, mesh_of(ob)):
+                errors.append(f"{where}: fields A, empty, C read {lines.read(mod)} or change when written again")
+
+            # the sidebar draws the box in place of the four fields, on the node that holds them
+            names, node = lines.custom(ob, mod)
+            if list(names) != list(lines.names(mod)) or not callable(names[lines.names(mod)[0]]):
+                errors.append(f"{where}: the sidebar replaces {list(names)}")
+            if (node is not None) != panel or (panel and node.name != "Text Lines"):
+                errors.append(f"{where}: the box stands on the node {node and node.name!r}")
 
             # the property of the whole text
             ob, mod = start(group)
@@ -1850,6 +1876,20 @@ def check_lines(errors: list[str]) -> None:
             if freeze.KEY in ob or _apart(before, _points(ob, 1)) < 1e-4:
                 errors.append(f"{where}: assigning a text leaves it frozen or with its old mesh")
 
+        # a control panel linked from another file: what is written there is not saved, so the box is off
+        where = "lines, linked control panel"
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        with bpy.data.libraries.load(str(paths.BLEND_FILE), link=True) as (_source, target):
+            target.node_groups = [registry.PANEL]
+        tree = bpy.data.node_groups[registry.PANEL]
+        ob, mod = _text_object("text", tree)
+        held = fields(mod)
+        ob.easytext_text = "Changed"
+        if tree.library is None or lines.available(mod) or lines.custom(ob, mod)[0] or fields(mod) != held:
+            errors.append(f"{where}: available {lines.available(mod)}, fields {held} -> {fields(mod)}")
+        if lines.write(mod, ["Changed"]) or fields(mod) != held:
+            errors.append(f"{where}: write changes the linked fields")
+
         where = "lines"
         bpy.ops.wm.read_factory_settings(use_empty=True)
         done = run.create_text(text="\n".join(six), control_panel=False)
@@ -1858,7 +1898,8 @@ def check_lines(errors: list[str]) -> None:
             errors.append(f"{where}: create_text {done} with six lines reads {found}")
         print(
             f"[addon] lines: {len(cases)} line lists on both kinds read back with the mesh of typed lines, panel "
-            "limit, the text property, Create Text, an assigned text releases a freeze"
+            "limit to the byte, fields with a gap, the sidebar hook, the text property, a linked panel is left "
+            "alone, Create Text, an assigned text releases a freeze"
         )
     finally:
         addon.unregister()

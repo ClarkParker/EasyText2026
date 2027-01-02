@@ -1294,6 +1294,15 @@ costs about 2 ms (62 glyphs, three segments: 138 ms); without bevel 132 letters 
 
 Merges of the local session into the main branch: branch, what it changes, which checks ran.
 
+- 2027-01-02, `claude/local-lines-3.0.32`: 3.0.32 = any number of lines (owner's order "Text from data,
+  step 1", and to stop after it). Add-on only: `extension/easy_text/lines.py` shows the text in one
+  multi-line box (`UILayout.textbox`, 5.3) in place of the four line fields and writes the lines into the
+  four fields the groups have; the node groups, presets, variants and the update are untouched (facts in
+  docs/03 "Lines"). New check `check_lines` in addon_check (a helper of the local session wrote it). Ran on
+  the PC with Blender 5.3.1: build, demo_ui, package, smoke, verify, proto_check, update_check,
+  addon_check, shape_check, ruff, pytest, and a window test with typed keys. A small change of the local
+  session; no order for the cloud comes with it.
+
 - 2027-01-02, `claude/local-stage-3.0.31`: 3.0.31 = the function library (order 28 b), the levels on the
   glyph cache (order 29) and Freeze for Playback (docs/08 §3j C3, first part: a Bake node "Freeze" as the
   last node of `.ET Mesh Generation`, `extension/easy_text/freeze.py`, a row in the sidebar, `update.py`

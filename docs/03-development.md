@@ -892,6 +892,33 @@ as in the section above; "measured" means run in bpy 5.3.1 in the container (`pr
     instead of 125 ms, as if text and level ran one after the other (reading, not shown); with the CPU at 50 %
     none of 6 did, nor any with 2 to 16 threads.
 
+## Lines (3.0.32, tag `v5.3.1`; measured in Blender 5.3.1)
+
+- The default value of a string socket is `char value[1024]` (`bNodeSocketValueString`,
+  `source/blender/makesdna/DNA_node_types.h`): a node socket keeps 1023 bytes and cuts the rest without a
+  word. A modifier input and the String node (`NodeInputString.string`, a `char *`) keep any length. So a
+  text on the control panel holds four times 1023 bytes, a text on the modifier any length.
+- The groups need no change for more lines: a line field may hold line breaks (400 lines in the first
+  field: `et_line_index` 0 to 399, 1.6 million vertices). An empty line inside a field is kept as a gap; a
+  field that is empty is left out (`.ET Lines Join`), so `lines.py` puts an empty line at the end of the
+  piece before it. White space at both ends of the whole text is trimmed by the groups.
+- `UILayout.textbox(data, property, text=, initial_visible_lines=, placeholder=)` is the multi-line text
+  box of 5.3; it keeps its height and scroll position in the region. `textbox_with_state` wants a
+  `TextboxState` (the String node has one). In `source/blender/editors/interface/interface_handlers.cc`:
+  Shift Enter inserts a line break in a text box and Enter ends the edit (case `EVT_RETKEY` of the text
+  edit); a paste takes all lines for a text box and the first line for a plain field
+  (`but_get_pasted_text_from_clipboard`, `paste_all_lines`). The box works on a property with `get` and
+  `set`; the edit is one undo step (window test).
+- A simulated test has to move the pointer over the box first (`MOUSEMOVE`): only a highlighted button
+  takes the click that starts the edit.
+- Python writes into a node tree linked from another file without an error, and the value is gone after
+  save and load (run in 5.3.1: a local object on a linked "Easy Text" tree). `lines._fields` therefore
+  gives the box only where the object and the owner of the fields are local and no override; elsewhere
+  the sidebar draws the four fields as before, which Blender greys out itself.
+- Cutting a text for four limited fields: a cut takes a line break away and no piece may be empty, so
+  "as much as fits first" misses texts that fit (26 of 78 120 small cases). `lines._packed` searches all
+  cuttings on the bytes, the widest first; a text that fits is never refused.
+
 ## Freeze for playback (tag `v5.3.1`; measured in Blender 5.3.1)
 
 The Bake node "Freeze" is the last stage of `.ET Mesh Generation`; `extension/easy_text/freeze.py` bakes and

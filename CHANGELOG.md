@@ -3,6 +3,28 @@
 Easy Text v3, a Geometry Nodes text tool for Blender 5.3 and newer (up to 3.0.18: Blender 5.2 LTS and newer). The last number counts up by one with
 every version (rule in `CLAUDE.md`). A release is the tag `v<version>`; its notes are the section below.
 
+## 3.0.32 - 2027-01-02
+
+### Added
+
+- **Any number of lines**: the sidebar shows the text in one box in place of the four line fields. Shift
+  Enter starts a line, Enter ends the edit, Escape drops it; a pasted text keeps its lines, and an empty
+  line stays as a gap. It is Blender's own multi-line text box (new in 5.3): drag its lower edge for more
+  rows. The lines are kept in the four fields the node groups have (the first three lines a field each, the
+  rest in the last), so the node groups, presets, variants and the update are unchanged, and a text of an
+  older version shows its lines in the box as it is. Measured: 400 lines, each with its own line index for
+  Layers and Levels. Create Text keeps every line of its text.
+
+### Known limits
+
+- A text on the control panel holds about 4000 characters (its four fields keep 1023 bytes each). Past
+  that the box says "Too long for the control panel" and the text stays as it was. A text on the modifier
+  has no such limit.
+- More than four lines are edited in the sidebar's box: the modifier in the Properties editor and the
+  node of the control panel show the four fields, the last one with the rest of the lines in one row.
+- A text whose object or control panel is linked from another file, or is an override, keeps its four
+  fields in the sidebar: Blender does not save what is written into linked data.
+
 ## 3.0.31 - 2027-01-02
 
 ### Added

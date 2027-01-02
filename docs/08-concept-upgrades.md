@@ -1011,7 +1011,8 @@ stack, never a feature of its own.
 
 Four lines are enough for a title card and not for credits. The limit is the panel: the first field takes any
 number of lines already (12 measured). What stops a long text today is the time: 172 ms per change for 132
-letters with a bevel, and the same again on every frame.
+letters with a bevel, and the same again on every frame. (3.0.32: the sidebar takes any number of lines in one
+box, `extension/easy_text/lines.py`.)
 
 | Step of a title designer | With Easy Text 3.0.27 | Missing |
 |---|---|---|

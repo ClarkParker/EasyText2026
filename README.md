@@ -25,7 +25,7 @@ node layout rules: `docs/05-node-layout.md`.
      away). The steps are cards on one grid (Text Input above Font Settings), with an Export note in the Mesh
      Settings card and a Tips card under the Result. Four wires with markers, nothing else to connect. The text
      object carries its materials as slots, so the Shader Editor shows them, each with a short note.
-   - `ET Text Mesh`: one node group with inputs as modifier panels: Text (4 lines), Typography (font socket, size,
+   - `ET Text Mesh`: one node group with inputs as modifier panels: Text (four fields; the add-on's sidebar takes any number of lines), Typography (font socket, size,
      alignment, spacing, text box), Shape (depth, bevel, smooth angle), Material, UV, Animate, Outline, Output.
 3. For your own file: File → Append → `easytext_v3.blend` → NodeTree → `ET Text Mesh` or `Easy Text`.
    Alternatively register the `assets/` folder as an asset library in the Preferences; both groups then show up in
