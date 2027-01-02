@@ -1901,7 +1901,7 @@ def check_freeze(errors: list[str]) -> None:
                 errors.append(f"{where}: three levels and a plate: {most_apart(opened, shots(ob))} apart when frozen")
             if levels.refresh(ob, bpy.context.evaluated_depsgraph_get()) or not is_frozen(ob):
                 errors.append(f"{where}: the levels of a frozen text are baked again without a change")
-            with tempfile.TemporaryDirectory(dir=paths.ROOT / "dist") as folder:
+            with tempfile.TemporaryDirectory() as folder:
                 file = str(pathlib.Path(folder) / "frozen.blend")
                 bpy.ops.wm.save_as_mainfile(filepath=file)
                 bpy.ops.wm.open_mainfile(filepath=file)
