@@ -1703,6 +1703,167 @@ def _apart(one, other) -> float:
     return float(abs(one - other).max(initial=0.0)) if one.shape == other.shape else float("inf")
 
 
+def check_lines(errors: list[str]) -> None:
+    """Any number of lines on both kinds of text: `lines.write` and `lines.read` give the same lines back with
+    the mesh of the lines typed into one field, the control panel refuses what its four fields cannot hold, the
+    property `easytext_text` reads and writes the lines, and assigning it releases a frozen text."""
+    import bpy
+
+    _update, rigs, assets = _addon()
+    addon = sys.modules["easy_text"]
+    freeze = importlib.import_module("easy_text.freeze")
+    lines = importlib.import_module("easy_text.lines")
+    run = bpy.ops.easytext
+    six = ["One", "Two", "Three", "Four", "Five", "Six"]
+    four = six[:4]
+    gap = ["A", "", "B"]
+    cases = {
+        "one line": ["One"],
+        "four lines": four,
+        "six lines": six,
+        "an empty line in the middle": gap,
+        "an empty line at the top": ["", "A", "B"],
+        "an empty line at the end": ["A", "B", ""],
+        "only empty lines": ["", ""],
+        "100 short lines": [f"L{number}" for number in range(100)],
+    }
+
+    def start(group: str):
+        """An active text in an empty file."""
+        _start(paths.BLEND_FILE, [group], strip=False)
+        ob, mod = _text_object("text", bpy.data.node_groups[group])
+        bpy.context.view_layer.objects.active = ob
+        return ob, mod
+
+    def fields(mod) -> list[str]:
+        return [rigs.get_modifier_input(mod, name) for name in lines.names(mod)]
+
+    def fill(mod, values: list[str]) -> None:
+        """Type into the fields, as by hand; the fields without a value are emptied."""
+        for name, value in zip(lines.names(mod), values + [""] * (4 - len(values)), strict=True):
+            rigs.set_modifier_input(mod, name, value)
+
+    def put(ob, mod, new: list[str]) -> None:
+        """Write the lines; they must read back as they are, joined in `easytext_text`."""
+        done = lines.write(mod, new)
+        found = lines.read(mod)
+        if not done or found != new or ob.easytext_text != "\n".join(new):
+            errors.append(
+                f"{where}: {len(new)} lines {new[:6]}: write {done}, read {len(found)} lines {found[:8]}, "
+                f"easytext_text is {ob.easytext_text[:40]!r}"
+            )
+
+    def mesh_of(ob) -> tuple:
+        return _points(ob, 1), _shape(ob)
+
+    def same(one: tuple, other: tuple) -> bool:
+        return _apart(one[0], other[0]) < 1e-6 and one[1] == other[1]
+
+    def height(shape: tuple) -> float:
+        return shape[2][1] - shape[1][1]
+
+    def line_values(ob) -> set[int]:
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        geometry = ob.evaluated_get(depsgraph).evaluated_geometry()  # keep the geometry set alive while reading it
+        layer = geometry.mesh.attributes.get("et_line_index") if geometry.mesh else None
+        return {item.value for item in layer.data} if layer else set()
+
+    addon.register()
+    try:
+        for kind, group in (("modifier text", registry.MAIN), ("control panel text", registry.PANEL)):
+            where = f"lines, {kind}"
+            panel = group == registry.PANEL
+            # the lines come back, and make the mesh of the same lines typed into the first field
+            ob, mod = start(group)
+            shapes = {}
+            for case, new in cases.items():
+                put(ob, mod, new)
+                if case == "six lines":
+                    held = fields(mod)
+                    if held != [*six[:3], "\n".join(six[3:])]:
+                        errors.append(f"{where}: after six lines the fields hold {held}")
+                written = mesh_of(ob)
+                shapes[case] = written[1]
+                if any(new) and not written[0].size:
+                    errors.append(f"{where}: {case}: the text has no mesh")
+                fill(mod, ["\n".join(new)])
+                if not same(written, mesh_of(ob)):
+                    errors.append(f"{where}: {case}: written and typed into the first field give different meshes")
+                if case == "four lines":
+                    fill(mod, four)
+                    if not same(written, mesh_of(ob)):
+                        errors.append(f"{where}: {case}: written and one line per field give different meshes")
+            put(ob, mod, ["A", "B"])
+            if not height(shapes["an empty line in the middle"]) > height(_shape(ob)) + 0.1:
+                errors.append(f"{where}: an empty line in the middle leaves no gap")
+            rigs.set_modifier_input(mod, "Keep Helper Attributes", True)
+            put(ob, mod, six)
+            if len(line_values(ob)) != len(six):
+                errors.append(f"{where}: six lines have the et_line_index values {sorted(line_values(ob))}")
+
+            # the room of the fields: 1023 bytes each on the control panel, any length on a modifier
+            ob, mod = start(group)
+            long = [f"{number:03d} " + "x" * 26 for number in range(150)]
+            put(ob, mod, long[:120])
+            if panel:
+                sizes = [len(value.encode()) for value in fields(mod)]
+                if max(sizes) > lines.SOCKET_BYTES:
+                    errors.append(f"{where}: after 120 lines the fields hold {sizes} bytes")
+                for case, new in (("150 lines", long), ("600 two-byte letters", ["ä" * 600])):
+                    held, points = fields(mod), len(_points(ob, 1))
+                    done = lines.write(mod, new)
+                    if done or fields(mod) != held or len(_points(ob, 1)) != points or not points:
+                        errors.append(f"{where}: {case}: write {done}, or the fields or the mesh changed")
+                put(ob, mod, ["ä" * 500])
+            else:
+                put(ob, mod, long)
+                put(ob, mod, ["ä" * 600])
+
+            # the property of the whole text
+            ob, mod = start(group)
+            for text, new in (("A\nB", ["A", "B"]), ("A\r\nB\rC", ["A", "B", "C"])):
+                ob.easytext_text = text
+                if lines.read(mod) != new or ob.easytext_text != "\n".join(new):
+                    errors.append(f"{where}: assigning {text!r} gives {lines.read(mod)}")
+            put(ob, mod, six)
+            written = fields(mod)
+            fill(mod, ["Other"])
+            ob.easytext_text = "\n".join(six)
+            if fields(mod) != written:
+                errors.append(f"{where}: six lines assigned give the fields {fields(mod)}, written {written}")
+            if panel:
+                held, text = fields(mod), ob.easytext_text
+                ob.easytext_text = "\n".join(long)
+                if fields(mod) != held or ob.easytext_text != text:
+                    errors.append(f"{where}: assigning 150 lines changes the text")
+
+            # assigning the text releases a frozen one
+            ob, mod = start(group)
+            put(ob, mod, six)
+            bpy.context.view_layer.update()
+            if run.freeze() != {"FINISHED"} or freeze.KEY not in ob:
+                errors.append(f"{where}: the text cannot be frozen")
+            before = _points(ob, 1)
+            ob.easytext_text = "Another"
+            bpy.context.view_layer.update()
+            if freeze.KEY in ob or _apart(before, _points(ob, 1)) < 1e-4:
+                errors.append(f"{where}: assigning a text leaves it frozen or with its old mesh")
+
+        where = "lines"
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        done = run.create_text(text="\n".join(six), control_panel=False)
+        found = lines.read(assets.text_modifier(bpy.context.view_layer.objects.active))
+        if done != {"FINISHED"} or found != six:
+            errors.append(f"{where}: create_text {done} with six lines reads {found}")
+        print(
+            f"[addon] lines: {len(cases)} line lists on both kinds read back with the mesh of typed lines, panel "
+            "limit, the text property, Create Text, an assigned text releases a freeze"
+        )
+    finally:
+        addon.unregister()
+
+
 FREEZE_FRAMES = (4, 9, 20)  # in the entrance that `check_freeze` plays
 UNSEEN = ("a value inside a node group", "the keys of Depth")  # changes that leave the mesh of this text as it is
 
@@ -1947,6 +2108,7 @@ def main() -> int:
     check_user_presets(errors)
     check_variants(errors)
     check_builtin_font(errors)
+    check_lines(errors)
     check_freeze(errors)
     check_effects(errors)
     check_old_texts(errors)
